@@ -8,11 +8,13 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 51 Tools in 11 Kategorien
+## 57 Tools in 11 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
 |------|-------------|
+| **SPS-Skalierung** | Rohwert (z. B. 0–27648), Strom und Messwert umrechnen. Findet die Ursache, wenn SPS und Messgerät verschieden anzeigen. |
+| **Modbus-Zahlen** | Register in Kommazahlen umrechnen, Byte-Reihenfolge finden, Adressen umrechnen. |
 | **Stromausgangsberechnung** | Signal ↔ Messwert (4–20 mA / 0–20 mA / 0–10 V) mit NAMUR NE43 Bewertung |
 | **Kalibrierpunkte** | Kalibriertabelle für alle Signaltypen mit wählbarer Einheit |
 | **Messwertabweichung** | Soll-Ist-Vergleich mit Toleranzprüfung, Statistik und PDF-Protokoll |
@@ -23,6 +25,8 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Durchfluss
 | Tool | Beschreibung |
 |------|-------------|
+| **Kv-Wert (Regelventil)** | Kv-Wert oder Durchfluss für Flüssigkeit, Gas und Sattdampf. Passender Kvs-Wert, Kavitation und überkritische Strömung. |
+| **Offene Gerinne** | Durchfluss aus der Stauhöhe: Dreieckswehr, Rechteckwehr, Parshall und Khafagi-Venturi. Mit Linearisierungstabelle. |
 | **Impulswertigkeitsberechnung** | Impulswertigkeit, Totalizer, Rückrechnung, Max. Durchfluss |
 | **Fließgeschwindigkeit** | DN-Standardgrößen, Ampel-Bewertung, Vergleichstabelle aller DN |
 | **Blenden/DP-Durchflussrechner** | Durchfluss aus Differenzdruck nach ISO 5167 |
@@ -46,6 +50,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Umrechnung
 | Tool | Beschreibung |
 |------|-------------|
+| **Füllstand über Druck** | Messanfang und Messende für Druck- und Differenzdruck-Transmitter am Behälter, auch mit Druckmittlern. |
 | **Volumen-Masse-Umrechnung** | Beide Richtungen + Volumenstrom ↔ Massenstrom |
 | **Einheiten-Universalrechner** | Druck, Temperatur, Länge, Volumen, Masse, Durchfluss, Geschwindigkeit |
 | **Viskositäts-Umrechner** | Dynamisch ↔ Kinematisch, Referenztabelle mit 40 Stoffen |
@@ -89,6 +94,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Elektrotechnik
 | Tool | Beschreibung |
 |------|-------------|
+| **Ex-i-Nachweis** | Eigensicherheit nachweisen: Trennbarriere, Kabel und Feldgerät vergleichen, zulässige Kabellänge, mit Ausdruck. |
 | **Elektro-Grundlagen** | Ohmsches Gesetz, Leistung, Spannungsteiler, Reihenschaltung |
 | **Kabelquerschnitt** | Querschnitt nach Strom und Leitungslänge (IEC 60364) |
 

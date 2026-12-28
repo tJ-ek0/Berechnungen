@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS-Skalierung – Techniker Berechnungstools</title>
+    <meta name="description" content="Rohwert der Analogkarte, Strom und Messwert ineinander umrechnen und falsche Skalierung finden.">
+    <meta property="og:title" content="SPS-Skalierung – Techniker Berechnungstools">
+    <meta property="og:description" content="Rohwert der Analogkarte, Strom und Messwert ineinander umrechnen und falsche Skalierung finden.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
+
+        .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+        .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
+        .status-bar.status-warn { background: var(--bg-attention); color: var(--text-attention); border-color: var(--text-attention); }
+        .status-bar.status-error { background: var(--bg-danger); color: var(--text-danger); border-color: var(--text-danger); }
+        .status-bar.status-idle { background: var(--bg-subtle); color: var(--text-tertiary); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-ok .status-dot { background: var(--text-success); }
+        .status-warn .status-dot { background: var(--text-attention); }
+        .status-error .status-dot { background: var(--text-danger); }
+        .status-idle .status-dot { background: var(--text-tertiary); }
+
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+        .result-card { background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+        .result-card-value { font-size: 18px; font-weight: 600; color: var(--text-success); font-family: var(--font-mono); }
+        .result-card-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .result-card-sub { font-size: 10px; color: var(--text-tertiary); }
+
+        .info-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .info-box strong { color: var(--text-primary); }
+
+        .container .a-disp #f_grund { font-size: 27px !important; line-height: 1.2; white-space: normal; }
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="sps" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="action-bar">
+                <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
+                <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+                <button class="action-btn" onclick="exportPagePDF('SPS-Skalierung')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+            </div>
+
+            <div class="description">Rechnet zwischen Rohwert der SPS-Analogkarte, Strom und Messwert um. Der zweite Teil sucht die Ursache, wenn SPS und Messgerät verschiedene Werte anzeigen.</div>
+
+        <section class="a-block">
+        <h2 class="a-kopf">Rohwert, Strom und Messwert</h2>
+        <table>
+            <tr class="breit"><td colspan="2">Analogkarte</td><td colspan="4"><select class="input-field" id="karte"><option value="0;27648" selected>Siemens S7: 0 bis 27648</option><option value="0;32767">0 bis 32767</option><option value="0;4095">12 Bit: 0 bis 4095</option><option value="3277;16384">Allen-Bradley: 3277 bis 16384</option><option value="0;10000">0 bis 10000</option><option value="eigen">eigene Werte</option></select></td></tr>
+            <tr id="roh0_row"><td colspan="2">Rohwert bei 4 mA</td><td colspan="4"><input class="input-field" type="number" id="roh0" value="0" step="any"></td></tr>
+            <tr id="roh1_row"><td colspan="2">Rohwert bei 20 mA</td><td colspan="4"><input class="input-field" type="number" id="roh1" value="27648" step="any"></td></tr>
+            <tr><td colspan="2">Messbereich Anfang</td><td colspan="4"><input class="input-field" type="number" id="mb0" value="0" step="any"></td></tr>
+            <tr><td colspan="2">Messbereich Ende</td><td colspan="4"><input class="input-field" type="number" id="mb1" value="100" step="any"></td></tr>
+            <tr><td colspan="2">Einheit</td><td colspan="4"><input class="input-field" type="text" id="einheit" value="m³/h" maxlength="12"></td></tr>
+            <tr><td colspan="2">Bekannt ist</td><td colspan="4"><select class="input-field" id="art"><option value="roh" selected>der Rohwert</option><option value="ma">der Strom in mA</option><option value="wert">der Messwert</option></select></td></tr>
+            <tr><td colspan="2">Bekannter Wert</td><td colspan="4"><input class="input-field" type="number" id="bekannt" value="13824" step="any"></td></tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_wert">—</div><div class="result-card-label">Messwert</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_ma">—</div><div class="result-card-label">Strom</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_roh">—</div><div class="result-card-label">Rohwert</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_pct">—</div><div class="result-card-label">Anteil vom Messbereich</div></div>
+        </div>
+        <p class="disp-empty">Messbereich und bekannten Wert eingeben.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        </section>
+
+        <section class="a-block">
+        <h2 class="a-kopf">Anzeige stimmt nicht?</h2>
+        <table>
+            <tr><td colspan="2">Messgerät zeigt</td><td colspan="4"><input class="input-field" type="number" id="geraet" value="50" step="any"> <span class="field-hint">so wie am Display</span></td></tr>
+            <tr><td colspan="2">SPS zeigt</td><td colspan="4"><input class="input-field" type="number" id="sps" value="60" step="any"> <span class="field-hint">im selben Moment ablesen</span></td></tr>
+        </table>
+        <div class="result-grid" id="fgrid">
+            <div class="result-card is-main"><div class="result-card-value" id="f_grund">—</div><div class="result-card-label">Passt am besten zu</div></div>
+            <div class="result-card"><div class="result-card-value" id="f_diff">—</div><div class="result-card-label">Abweichung</div></div>
+            <div class="result-card"><div class="result-card-value" id="f_ende">—</div><div class="result-card-label">Messende, mit dem die SPS rechnen würde</div></div>
+        </div>
+        <p class="disp-empty">Beide Anzeigen eingeben.</p>
+        <div class="status-bar status-idle" id="fstatus"><div class="status-dot"></div><span></span></div>
+        <div class="info-box" id="f_liste"></div>
+        </section>
+
+        <div class="info-box"><strong>Formel:</strong> Messwert = Anfang + (Rohwert − Roh<sub>4 mA</sub>) ÷ (Roh<sub>20 mA</sub> − Roh<sub>4 mA</sub>) × (Ende − Anfang)<br><strong>Siemens S7:</strong> 0 bis 27648 gilt, wenn die Karte auf 4–20 mA eingestellt ist. Über 27648 ist der Übersteuerungsbereich, 32767 bedeutet Überlauf oder Drahtbruch.<br><strong>Fehlersuche:</strong> Der zweite Teil benutzt den Messbereich von oben. Eine einzige Ablesung kann zu mehreren Ursachen passen. Zur Sicherheit bei einem zweiten Messwert wiederholen.</div>
+
+            <div class="shortcuts-hint" style="margin-top:16px;">
+                <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
+                <span><kbd>Esc</kbd> Zurücksetzen</span>
+                <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        const feld = id => document.getElementById(id);
+
+        function calc() {
+            const eigen = feld('karte').value === 'eigen';
+            ['roh0_row', 'roh1_row'].forEach(id => feld(id).classList.toggle('hidden-row', !eigen));
+            const [r0, r1] = eigen ? [feldZahl('roh0'), feldZahl('roh1')] : feld('karte').value.split(';').map(Number);
+            const m0 = feldZahl('mb0'), m1 = feldZahl('mb1'), x = feldZahl('bekannt'), e = feld('einheit').value.trim(), art = feld('art').value;
+            const bereich = !isNaN(m0) && !isNaN(m1) && m0 !== m1, mitE = t => t + (e ? ' ' + e : '');
+            const ok = bereich && !isNaN(x) && !isNaN(r0) && !isNaN(r1) && r0 !== r1;
+            const a = art === 'roh' ? (x - r0) / (r1 - r0) : art === 'ma' ? (x - 4) / 16 : (x - m0) / (m1 - m0);
+            const ma = 4 + 16 * a, roh = r0 + (r1 - r0) * a;
+            zeigeErgebnis('grid', !ok ? null : { r_wert: mitE(formatSig(m0 + (m1 - m0) * a, 5)), r_ma: formatDE(ma, 3) + ' mA', r_roh: formatDE(roh, 0), r_pct: formatDE(a * 100, 2) + ' %' });
+            if (!ok) statusZeigen('statusBar', 'idle', '');
+            else if (art === 'roh' && feld('karte').value === '0;27648' && x >= 32512) statusZeigen('statusBar', 'error', 'Überlauf oder Drahtbruch, kein Messwert');
+            else if (ma <= 3.6) statusZeigen('statusBar', 'error', 'Störsignal, Drahtbruch oder kein Strom (bis 3,6 mA)');
+            else if (ma >= 21) statusZeigen('statusBar', 'error', 'Störsignal (ab 21 mA)');
+            else if (ma < 4 || ma > 20) statusZeigen('statusBar', 'warn', 'Außerhalb des Messbereichs, aber noch kein Störsignal');
+            else statusZeigen('statusBar', 'ok', '✓ Signal im Messbereich');
+            fehlersuche(m0, m1, bereich, mitE);
+        }
+
+        function fehlersuche(m0, m1, bereich, mitE) {
+            const g = feldZahl('geraet'), s = feldZahl('sps'), ok = bereich && !isNaN(g) && !isNaN(s), spanne = m1 - m0;
+            const a = (g - m0) / spanne, ma = 4 + 16 * a, wert = x => m0 + spanne * x;
+            const liste = feld('f_liste');
+            liste.style.display = 'none';
+            if (!ok) { zeigeErgebnis('fgrid', null); statusZeigen('fstatus', 'idle', ''); return; }
+            const treffer = [
+                ['Karte auf 0–20 mA statt 4–20 mA', wert(ma / 20), 'In der Hardware-Konfiguration den Kanal auf 4–20 mA stellen.'],
+                ['Skalierung für 0–20 mA, Karte auf 4–20 mA', wert((a * 20 - 4) / 16), 'Im Programm den Rohwert bei 4 mA prüfen, er muss 0 sein.'],
+                ['Skaliert auf 32767 statt 27648', wert(a * 27648 / 32767), 'Im Programm den Rohwert bei 20 mA auf 27648 setzen.'],
+                ['Skaliert auf 27648 statt 32767', wert(a * 32767 / 27648), 'Im Programm den Rohwert bei 20 mA auf 32767 setzen.'],
+                ['Signal umgekehrt (20–4 mA)', wert(1 - a), 'Stromausgang am Gerät oder Messbereich in der SPS ist gedreht.'],
+                ['Wurzel doppelt gezogen', a >= 0 ? wert(Math.sqrt(a)) : NaN, 'Bei Differenzdruck: Radizieren nur im Gerät oder nur in der SPS.'],
+                ['Wurzel fehlt', a >= 0 ? wert(a * a) : NaN, 'Bei Differenzdruck: Radizieren im Gerät oder in der SPS einschalten.'],
+            ].filter(t => Math.abs(t[1] - s) <= Math.abs(spanne) * 0.005 && Math.abs(t[1] - g) > Math.abs(spanne) * 0.005);
+            const diff = s - g, gleich = Math.abs(diff) <= Math.abs(spanne) * 0.005, ende = a > 0.02 ? m0 + (s - m0) / a : NaN;
+            zeigeErgebnis('fgrid', { f_grund: gleich ? 'Kein Fehler' : treffer.length ? treffer[0][0] : 'Anderer Messbereich', f_diff: mitE((diff > 0 ? '+' : '') + formatSig(diff, 4)), f_ende: isNaN(ende) ? '—' : mitE(formatSig(ende, 4)) });
+            if (gleich) statusZeigen('fstatus', 'ok', '✓ Beide Anzeigen stimmen auf 0,5 % der Messspanne überein');
+            else statusZeigen('fstatus', 'warn', treffer.length ? treffer[0][2] : 'Messanfang und Messende in Gerät und SPS vergleichen. Danach Stromausgang mit Messgerät nachmessen.');
+            if (gleich) return;
+            const punkte = [...treffer.slice(1).map(t => t[0] + ': ' + t[2]), ...(isNaN(ende) || Math.abs(ende - m1) < Math.abs(spanne) * 0.005 ? [] : ['Messende in der SPS steht auf ' + mitE(formatSig(ende, 4)) + ' statt ' + mitE(formatSig(m1, 4))]),
+                'Fester Versatz von ' + mitE(formatSig(diff, 4)) + ': Messanfang verschieden oder Stromausgang nicht abgeglichen'];
+            liste.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'Passt auch zu:' }), ...punkte.flatMap(t => [document.createElement('br'), t]));
+            liste.style.display = '';
+        }
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
+        calc();
+    </script>
+
+</body>
+</html>

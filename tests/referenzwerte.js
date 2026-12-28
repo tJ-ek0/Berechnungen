@@ -2,6 +2,59 @@
 // Sollwerte sind von Hand oder aus der genannten Quelle berechnet, nicht aus dem Tool abgelesen.
 const pi = Math.PI;
 module.exports = {
+    Fuellstand_Druck: [
+        [{ rho: 1000, h0: 0, h1: 3, ma: 12 }, { r_lrv: [0, 0], r_urv: [294.2, 0.01], r_h: [1.5, 0] }],
+        [{ rho: 850, h0: 0.5, h1: 2.5, tief: 1 }, { r_lrv: [850 * 9.80665 * 1.5 / 100, 0.01], r_urv: [850 * 9.80665 * 3.5 / 100, 0.02] }],
+        [{ aufbau: 'offen_dm', rhof: 900, tief: -1 }, { r_lrv: [-88.26, 0.01] }],
+        [{ aufbau: 'nass', rhof: 1000, tief: 1 }, { r_lrv: [-392.27, 0.01], r_urv: [-98.07, 0.01] }], // Kondensat = Wasser: −4 mWS, −1 mWS
+        [{ aufbau: 'dm' }, { r_lrv: [-376.58, 0.01], r_urv: [-82.38, 0.01], statusBar: ['negativ'] }],
+        [{ aufbau: 'trocken', h1: 5 }, { statusBar: ['über dem oberen Stutzen'] }],
+    ],
+    SPS_Skalierung: [
+        [{}, { r_wert: [50, 0], r_ma: [12, 0], f_grund: ['Karte auf 0–20 mA'] }],
+        [{ art: 'ma', bekannt: 8 }, { r_roh: [6912, 0], r_wert: [25, 0] }],
+        [{ karte: '3277;16384', art: 'wert', bekannt: 100 }, { r_roh: [16384, 0] }],
+        [{ mb0: -50, mb1: 150, bekannt: 27648, geraet: 50, sps: 50 }, { r_wert: [150, 0], f_grund: ['Kein Fehler'] }],
+        [{ bekannt: 32767 }, { statusBar: ['Drahtbruch'] }],
+        [{ geraet: 50, sps: 70.7 }, { f_grund: ['Wurzel doppelt'] }], [{ geraet: 80, sps: 67.5 }, { f_grund: ['32767 statt 27648'] }],
+        [{ geraet: 50, sps: 90 }, { f_grund: ['Anderer Messbereich'], f_ende: [180, 0] }],
+    ],
+    Ex_i_Nachweis: [
+        [{}, { r_erg: ['Passt zusammen'], r_c: [35, 0], r_l: [0.15, 0], r_len: [390, 0] }, 'loadExample()'], // (83 − 5) nF ÷ 200 nF/km
+        [{ ui: 27 }, { r_erg: ['Nicht zulässig'], statusBar: ['Spannung'] }, 'loadExample()'],
+        [{ li: 0.1 }, { r_len: [182, 0], statusBar: ['50-%-Regel'] }, 'loadExample()'], // (41,5 − 5) ÷ 0,2 = 182,5 m
+        [{ len: 400 }, { statusBar: ['Kapazität'] }, 'loadExample()'],
+        [{ niv_g: 'ib', zone: 0 }, { statusBar: ['Schutzniveau'] }, 'loadExample()'], [{ gr_g: 2 }, { statusBar: ['Gasgruppe'] }, 'loadExample()'],
+    ],
+    Kv_Wert: [
+        [{}, { r_haupt: [10, 0], r_kvs: [16, 0], r_art: ['normal'] }], // Definition: 10 m³/h Wasser bei 1 bar
+        [{ q_fl: 20, p1: 8, p2: 4, rho: 800 }, { r_haupt: [20 * Math.sqrt(0.8 / 4), 0.001] }],
+        [{ basis: 'abs', p1: 10, p2: 1 }, { r_art: ['Kavitation'], r_haupt: [10 / Math.sqrt(0.81 * (10 - 0.957 * 0.023)), 0.001] }],
+        [{ medium: 'gas', basis: 'abs', p1: 7, p2: 6 }, { r_haupt: [15.46, 0.01], r_art: ['unterkritisch'] }],
+        [{ medium: 'gas', basis: 'abs', p1: 7, p2: 2 }, { r_haupt: [1000 / (257 * 7) * Math.sqrt(1.293 * 293.15), 0.01], r_art: ['überkritisch'] }],
+        [{ medium: 'dampf', basis: 'abs', p1: 6, p2: 5 }, { r_haupt: [19.36, 0.7] }], // aus v" = 0,3748 m³/kg bei 5 bar: G/31,62 · √(v/Δp)
+        [{ gesucht: 'q', kv_in: 25, p1: 5, p2: 1 }, { r_haupt: [50, 0] }],
+    ],
+    Offene_Gerinne: [
+        [{ h: 304.8 }, { r_q: [2.49 * 0.0283168 * 3600, 0.6] }], // USBR: 90°-Wehr, 1 ft Stauhöhe = 2,49 ft³/s
+        [{ alpha: 60, h: 600 }, { r_q: [799.8, 16] }], // Endress+Hauser SD03445F, auf 2 %
+        [{ bauart: 'p', par: 1, h: 180 }, { r_q: [15.23, 0.05] }], [{ bauart: 'p', par: 3, h: 480 }, { r_q: [203.8, 1] }], // ebenda
+        [{ bauart: 'p', par: 9, h: 630 }, { r_q: [950.5, 2] }], [{ bauart: 'p', par: 12, h: 780 }, { r_q: [1704, 3] }], [{ bauart: 'p', par: 96, h: 780 }, { r_q: [14767, 20] }],
+        [{ bauart: 'k', qv: 48, h: 224 }, { r_q: [40, 0.5] }], [{ bauart: 'k', qv: 640, h: 1147 }, { r_q: [5400, 30] }],
+        [{ bauart: 'r', b: 1000, pw: 500, h: 200 }, { r_q: [2 / 3 * 0.6352 * 4.42869 * 0.2011 ** 1.5 * 3600, 0.5] }],
+        [{ bauart: 'rk', b: 1000, h: 200 }, { r_q: [1.84 * 0.96 * 0.2 ** 1.5 * 3600, 0.5] }],
+        [{ bauart: 'p', par: 12, gesucht: 'h', q: 407.8 }, { r_h: [304.8, 0.2] }],
+        [{ bauart: 'f', h: 300 }, { r_ma: [20, 0] }],
+    ],
+    Modbus: [
+        [{}, { r_wert: [123.456, 0], z_abcd: ['42F6 E979'], z_cdab: ['E979 42F6'], a_null: ['0 (hex 0000)'], a_fc: ['03'] }],
+        [{ reg1: 'E979', reg2: '42F6', erwartet: 120 }, { r_wert: [123.456, 0], r_folge: ['CDAB'] }],
+        [{ format: 'dez', reg1: '17142', reg2: '59769' }, { r_wert: [123.456, 0] }],
+        [{ reg1: 'FFFF', reg2: '' }, { r_wert: ['65535 / -1'] }],
+        [{ zahl: 1, typ: 'f32', adr: 400108 }, { z_abcd: ['3F80 0000'], a_null: ['107'] }],
+        [{ zahl: -2, typ: 'i32', adr: 30010 }, { z_abcd: ['FFFF FFFE'], a_null: ['9 '], a_fc: ['04'] }],
+        [{ zahl: 70000, typ: 'u16' }, { zstatus: ['passt nicht'] }],
+    ],
     Dampftabelle: [ // IAPWS-IF97
         [{ inputMode: 'pressure', inputPressure: 10, pressureUnit: 'bar' }, { res_t: [179.89, 0.05], res_hg: [2777.1, 1], res_hf: [762.7, 0.6] }],
     ],

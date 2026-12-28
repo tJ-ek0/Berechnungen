@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offene Gerinne – Techniker Berechnungstools</title>
+    <meta name="description" content="Durchfluss aus der Stauhöhe für Dreieckswehr, Rechteckwehr, Parshall- und Khafagi-Venturi-Rinne, mit Linearisierungstabelle.">
+    <meta property="og:title" content="Offene Gerinne – Techniker Berechnungstools">
+    <meta property="og:description" content="Durchfluss aus der Stauhöhe für Dreieckswehr, Rechteckwehr, Parshall- und Khafagi-Venturi-Rinne, mit Linearisierungstabelle.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
+
+        .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+        .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
+        .status-bar.status-warn { background: var(--bg-attention); color: var(--text-attention); border-color: var(--text-attention); }
+        .status-bar.status-error { background: var(--bg-danger); color: var(--text-danger); border-color: var(--text-danger); }
+        .status-bar.status-idle { background: var(--bg-subtle); color: var(--text-tertiary); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-ok .status-dot { background: var(--text-success); }
+        .status-warn .status-dot { background: var(--text-attention); }
+        .status-error .status-dot { background: var(--text-danger); }
+        .status-idle .status-dot { background: var(--text-tertiary); }
+
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+        .result-card { background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+        .result-card-value { font-size: 18px; font-weight: 600; color: var(--text-success); font-family: var(--font-mono); }
+        .result-card-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .result-card-sub { font-size: 10px; color: var(--text-tertiary); }
+
+        .info-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .info-box strong { color: var(--text-primary); }
+
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="gerinne" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="action-bar">
+                <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
+                <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+                <button class="action-btn" onclick="exportPagePDF('Offene Gerinne')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+            </div>
+
+            <div class="description">Berechnet den Durchfluss in offenen Gerinnen aus der Stauhöhe, oder umgekehrt. Die Linearisierungstabelle lässt sich direkt in das Füllstandmessgerät übernehmen.</div>
+
+        <table>
+            <tr class="breit"><td colspan="2">Bauart</td><td colspan="4"><select class="input-field" id="bauart"><option value="v" selected>Dreieckswehr</option><option value="r">Rechteckwehr, volle Kanalbreite</option><option value="rk">Rechteckwehr, schmaler als der Kanal</option><option value="p">Parshall-Rinne</option><option value="k">Khafagi-Venturi-Rinne</option><option value="f">Eigene Formel Q = C · hⁿ</option></select></td></tr>
+            <tr><td colspan="2">Gesucht</td><td colspan="4"><select class="input-field" id="gesucht"><option value="q" selected>Durchfluss</option><option value="h">Stauhöhe</option></select></td></tr>
+            <tr id="h_row"><td colspan="2">Stauhöhe</td><td colspan="4"><input class="input-field" type="number" id="h" value="200" step="any"> mm <span class="field-hint">über Wehrkante oder Rinnenboden</span></td></tr>
+            <tr id="q_row"><td colspan="2">Durchfluss</td><td colspan="4"><input class="input-field" type="number" id="q" value="100" step="any"> m³/h</td></tr>
+            <tr id="alpha_row"><td colspan="2">Öffnungswinkel</td><td colspan="4"><input class="input-field" type="number" id="alpha" value="90" step="any"> ° <span class="field-hint">20 bis 100°</span></td></tr>
+            <tr id="b_row"><td colspan="2">Breite der Öffnung</td><td colspan="4"><input class="input-field" type="number" id="b" value="500" step="any"> mm</td></tr>
+            <tr id="pw_row"><td colspan="2">Höhe der Wehrkante</td><td colspan="4"><input class="input-field" type="number" id="pw" value="400" step="any"> mm <span class="field-hint">über dem Kanalboden</span></td></tr>
+            <tr id="par_row"><td colspan="2">Größe (engste Stelle)</td><td colspan="4"><select class="input-field" id="par"><option value="1">1 Zoll</option><option value="2">2 Zoll</option><option value="3">3 Zoll</option><option value="6">6 Zoll</option><option value="9">9 Zoll</option><option value="12" selected>1 Fuß</option><option value="18">1,5 Fuß</option><option value="24">2 Fuß</option><option value="36">3 Fuß</option><option value="48">4 Fuß</option><option value="60">5 Fuß</option><option value="72">6 Fuß</option><option value="84">7 Fuß</option><option value="96">8 Fuß</option></select></td></tr>
+            <tr id="qv_row"><td colspan="2">Größe (engste Stelle)</td><td colspan="4"><select class="input-field" id="qv"><option value="48">QV302 (48 mm)</option><option value="120" selected>QV303 (120 mm)</option><option value="160">QV304 (160 mm)</option><option value="200">QV305 (200 mm)</option><option value="240">QV306 (240 mm)</option><option value="320">QV308 (320 mm)</option><option value="400">QV310 (400 mm)</option><option value="520">QV313 (520 mm)</option><option value="640">QV316 (640 mm)</option></select></td></tr>
+            <tr id="fc_row"><td colspan="2">C aus dem Datenblatt</td><td colspan="4"><input class="input-field" type="number" id="fc" value="1.365" step="any"> <span class="field-hint">für h in m, Q in m³/s</span></td></tr>
+            <tr id="fn_row"><td colspan="2">Exponent n</td><td colspan="4"><input class="input-field" type="number" id="fn" value="2.5" step="any"></td></tr>
+            <tr><td colspan="2">Stauhöhe bei 20 mA</td><td colspan="4"><input class="input-field" type="number" id="hmax" value="300" step="any"> mm <span class="field-hint">für Tabelle und Strom</span></td></tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_q">—</div><div class="result-card-label">Durchfluss</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_h">—</div><div class="result-card-label">Stauhöhe</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_ls">—</div><div class="result-card-label">Durchfluss in l/s</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_ma">—</div><div class="result-card-label">Strom, linear zum Durchfluss</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_qmax">—</div><div class="result-card-label">Durchfluss bei 20 mA</div></div>
+        </div>
+        <p class="disp-empty">Stauhöhe und Abmessungen eingeben.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <hr class="section-divider">
+        <h2 class="section-title">Linearisierungstabelle</h2>
+        <table class="ref-table"><thead><tr><th>Stauhöhe</th><th>Durchfluss</th><th>Anteil</th></tr></thead><tbody id="lin"></tbody></table>
+        <div class="info-box"><strong>Dreieckswehr:</strong> Kindsvater-Shen, Q = 8/15 · C<sub>e</sub> · √(2g) · tan(α/2) · (h + k)<sup>2,5</sup><br><strong>Rechteckwehr, volle Breite:</strong> Rehbock, Q = 2/3 · (0,602 + 0,083 · h/p) · √(2g) · b · (h + 0,0011)<sup>1,5</sup><br><strong>Rechteckwehr, schmaler:</strong> Francis, Q = 1,84 · (b − 0,2 · h) · h<sup>1,5</sup><br><strong>Parshall:</strong> Q = C · h<sup>n</sup>, Werte je Größe<br><strong>Khafagi-Venturi:</strong> Q = 1,744 · b · h<sup>1,5</sup> + 0,091 · h<sup>2,5</sup><br>(h, b, p in m, Q in m³/s)<br><br><strong>Voraussetzung:</strong> freier Abfluss ohne Rückstau, ruhiger Zulauf und die Messstelle weit genug vor dem Wehr (üblich: 3- bis 4-mal die größte Stauhöhe). Für Abrechnung und Behörden zählt die Kalibrierkurve des Herstellers.</div>
+
+            <div class="shortcuts-hint" style="margin-top:16px;">
+                <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
+                <span><kbd>Esc</kbd> Zurücksetzen</span>
+                <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        const WURZEL2G = Math.sqrt(2 * 9.80665), feld = id => document.getElementById(id);
+        // Parshall: C, n (h in m, Q in m³/s), kleinste und größte Stauhöhe in mm (gerundet)
+        const PARSHALL = {
+            1: [0.0604, 1.55, 15, 210], 2: [0.1207, 1.55, 15, 240], 3: [0.1771, 1.55, 30, 330], 6: [0.3812, 1.58, 30, 450], 9: [0.5354, 1.53, 30, 610],
+            12: [0.6909, 1.522, 30, 760], 18: [1.056, 1.538, 30, 760], 24: [1.428, 1.55, 46, 760], 36: [2.184, 1.566, 46, 760], 48: [2.953, 1.578, 60, 760],
+            60: [3.728, 1.587, 76, 760], 72: [4.519, 1.595, 76, 760], 84: [5.312, 1.601, 76, 760], 96: [6.112, 1.607, 76, 760],
+        };
+        const KHAFAGI_MAX = { 48: 324, 120: 351, 160: 461, 200: 585, 240: 567, 320: 853, 400: 1158, 520: 1343, 640: 1768 }; // mm, mit erhöhten Seitenwänden
+
+        function calc() {
+            const art = feld('bauart').value, sucheQ = feld('gesucht').value === 'q';
+            const an = { h: sucheQ, q: !sucheQ, alpha: art === 'v', b: art === 'r' || art === 'rk', pw: art === 'r', par: art === 'p', qv: art === 'k', fc: art === 'f', fn: art === 'f' };
+            Object.entries(an).forEach(([id, a]) => feld(id + '_row').classList.toggle('hidden-row', !a));
+            const b = feldZahl('b') / 1000, p = feldZahl('pw') / 1000, w = feldZahl('alpha'), [pc, pn, pMin, pMax] = PARSHALL[feld('par').value], bk = feld('qv').value / 1000, c = feldZahl('fc'), n = feldZahl('fn');
+            const ce = 0.607165052 - 0.000874466963 * w + 6.10393334e-6 * w * w;
+            const k = (0.0144902648 - 0.00033955535 * w + 3.29819003e-6 * w * w - 1.06215442e-8 * w ** 3) * 0.3048;
+            const fluss = { // m³/s aus h in m
+                v: h => 8 / 15 * ce * WURZEL2G * Math.tan(w * Math.PI / 360) * (h + k) ** 2.5,
+                r: h => 2 / 3 * (0.602 + 0.083 * h / p) * WURZEL2G * b * (h + 0.0011) ** 1.5,
+                rk: h => 1.84 * Math.max(0, b - 0.2 * h) * h ** 1.5,
+                p: h => pc * h ** pn, k: h => 1.744 * bk * h ** 1.5 + 0.091 * h ** 2.5, f: h => c * h ** n,
+            }[art], Q = h => h > 0 ? fluss(h) * 3600 : 0;
+            const masse = { v: w >= 20 && w <= 100, r: b > 0 && p > 0, rk: b > 0, p: true, k: true, f: c > 0 && n > 0 && n <= 5 }[art];
+            const hMax = feldZahl('hmax') / 1000;
+            let h = feldZahl('h') / 1000, ok = masse && (sucheQ ? h > 0 && h <= 10 : feldZahl('q') > 0), zuViel = false;
+            if (ok && !sucheQ) { // Umkehrung durch Halbieren; schmales Rechteckwehr nur bis h = b (dort steigt Q noch)
+                let u = 0, o = art === 'rk' ? b : 10;
+                const ziel = feldZahl('q');
+                if (Q(o) < ziel) { ok = false; zuViel = true; }
+                else { for (let i = 0; i < 60; i++) { const m = (u + o) / 2; if (Q(m) < ziel) u = m; else o = m; } h = o; }
+            }
+            const q = ok ? Q(h) : NaN, tabelle = masse && hMax > 0 && hMax <= 10 && !(art === 'rk' && hMax > b), qMax = tabelle ? Q(hMax) : NaN, ma = 4 + 16 * q / qMax;
+            zeigeErgebnis('grid', !ok ? null : { r_q: formatSig(q, 4) + ' m³/h', r_h: formatSig(h * 1000, 4) + ' mm', r_ls: formatSig(q / 3.6, 4) + ' l/s', r_ma: formatDE(ma, 2) + (isNaN(ma) ? '' : ' mA'), r_qmax: isNaN(qMax) ? '—' : formatSig(qMax, 4) + ' m³/h' });
+            ['r_q', 'r_h'].forEach(id => feld(id).closest('.result-card').classList.toggle('is-main', (id === 'r_q') === sucheQ));
+            feld('lin').innerHTML = !tabelle ? '<tr><td colspan="3">Stauhöhe bei 20 mA und Abmessungen prüfen</td></tr>' : Array.from({ length: 11 }, (_, i) => {
+                const x = Q(hMax * i / 10);
+                return '<tr><td>' + formatSig(hMax * 100 * i, 4) + ' mm</td><td>' + formatSig(x, 4) + ' m³/h</td><td>' + formatDE(x / qMax * 100, 2) + ' %</td></tr>';
+            }).join('');
+            const mm = h * 1000, warnung = !ok ? '' : {
+                v: mm < 60 || mm > 380 ? 'Außerhalb des gesicherten Bereichs für Dreieckswehre (60 bis 380 mm)' : '',
+                r: mm < 30 ? 'Stauhöhe unter 30 mm: Der Strahl löst sich nicht sauber von der Kante' : h > p ? 'Stauhöhe größer als die Wehrhöhe, das Ergebnis wird ungenau' : '',
+                rk: mm < 30 ? 'Stauhöhe unter 30 mm: Der Strahl löst sich nicht sauber von der Kante' : h > b / 3 ? 'Stauhöhe über einem Drittel der Breite, das Ergebnis wird ungenau' : '',
+                p: mm < pMin || mm > pMax ? 'Außerhalb des üblichen Bereichs dieser Größe (' + pMin + ' bis ' + pMax + ' mm)' : '',
+                k: mm > KHAFAGI_MAX[feld('qv').value] ? 'Höher als diese Rinne gebaut wird (höchstens ' + formatSig(KHAFAGI_MAX[feld('qv').value]) + ' mm)' : '', f: '',
+            }[art];
+            if (!ok) statusZeigen('statusBar', zuViel ? 'error' : 'idle', zuViel ? 'So viel Durchfluss schafft diese Öffnung nicht' : art === 'v' && !masse ? 'Winkel zwischen 20 und 100° eingeben' : '');
+            else if (warnung) statusZeigen('statusBar', 'warn', warnung);
+            else if (ma > 20.0001) statusZeigen('statusBar', 'warn', 'Stauhöhe liegt über dem Wert für 20 mA');
+            else statusZeigen('statusBar', 'ok', '✓ Gilt bei freiem Abfluss ohne Rückstau');
+        }
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
+        calc();
+    </script>
+
+</body>
+</html>

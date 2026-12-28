@@ -640,6 +640,12 @@ const _TOOL_META = {
     eh_fehlercodes:  { title: 'E+H Fehlercodes',         href: 'EH_Fehlercodes.html',    ic: 'alert' },
     inbetriebnahme:  { title: 'Inbetriebnahme',          href: 'Inbetriebnahme.html',    ic: 'checklist' },
     kalibrierprotokoll: { title: 'Kalibrierprotokoll',  href: 'Kalibrierprotokoll.html',ic: 'file' },
+    hydrostatik:     { title: 'Füllstand über Druck', href: 'Fuellstand_Druck.html', ic: 'tank' },
+    sps:             { title: 'SPS-Skalierung', href: 'SPS_Skalierung.html', ic: 'sliders' },
+    modbus:          { title: 'Modbus-Zahlen', href: 'Modbus.html', ic: 'list' },
+    exi:             { title: 'Ex-i-Nachweis', href: 'Ex_i_Nachweis.html', ic: 'shield' },
+    kv:              { title: 'Kv-Wert (Regelventil)', href: 'Kv_Wert.html', ic: 'filter' },
+    gerinne:         { title: 'Offene Gerinne', href: 'Offene_Gerinne.html', ic: 'waves' },
     csv:             { title: 'CSV-Umwandler',           href: 'csv.html',               ic: 'list' },
     csvvisu:         { title: 'CSV-Visualisierung',      href: 'csvauswertung.html',     ic: 'chart' },
 };
@@ -694,6 +700,12 @@ const _TOOL_RELATIONS = {
     eh_fehlercodes:  ['loop_diagnose', 'inbetriebnahme', 'stromausgang'],
     inbetriebnahme:  ['kalibrierprotokoll', 'eh_fehlercodes', 'einbau'],
     kalibrierprotokoll: ['abweichung', 'kalibrier', 'stromausgang'],
+    hydrostatik:     ['tank', 'druck', 'stromausgang'],
+    sps:             ['stromausgang', 'loop_diagnose', 'modbus'],
+    modbus:          ['sps', 'stromausgang', 'einheiten'],
+    exi:             ['schutzart', 'burden', 'kabel'],
+    kv:              ['fliess', 'normdurchfluss', 'dampf'],
+    gerinne:         ['fliess', 'tank', 'stromausgang'],
     csv:             ['csvvisu', 'abweichung', 'kalibrierprotokoll'],
     csvvisu:         ['csv', 'abweichung', 'impuls'],
 };
@@ -736,6 +748,12 @@ function injectRelatedTools(toolId) {
 // ============ TOOL-SUCHE (Startseite und Strg+K) ============
 // Begriffe, unter denen Techniker ein Tool suchen, die aber nicht im Titel stehen
 const TOOL_STICHWORTE = {
+    hydrostatik: 'LRV URV hydrostatisch Differenzdruck Druckmittler Kapillare Wirkdruckleitung Kondensat Deltabar Cerabar Deltapilot Behälter',
+    sps: 'PLC Siemens S7 27648 32767 Analogeingang Analogkarte Rohwert Normierung Skalierung SCALE NORM_X Allen-Bradley Leitsystem PLS',
+    modbus: 'Float Hex Register Byte Word Swap Endian RTU TCP RS485 Holding Input Coil Funktionscode IEEE 754 Bus',
+    exi: 'Eigensicherheit eigensicher Zenerbarriere Trennbarriere Speisetrenner ATEX IECEx Ui Ii Pi Ci Li Uo Io Po Co Lo Zone Explosionsschutz',
+    kv: 'Kvs Cv Ventil Regelventil Stellventil Druckabfall Kavitation Druckverlust Auslegung',
+    gerinne: 'Venturi Khafagi Parshall Wehr Überfall Thomson Rehbock Kanal Abwasser Kläranlage Linearisierung Messrinne Stauhöhe Prosonic',
     stromausgang: '4-20 mA 0-10 V Analogausgang Stromsignal Signal NAMUR NE43 Skalierung Messumformer',
     kalibrier: 'Kalibrierung Prüfpunkte 4-20 mA Hysterese NAMUR Justage',
     abweichung: 'Fehler Toleranz Soll Ist As-Found As-Left Genauigkeit',

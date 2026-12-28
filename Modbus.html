@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modbus-Zahlen – Techniker Berechnungstools</title>
+    <meta name="description" content="Modbus-Register in Kommazahlen umrechnen, Byte-Reihenfolge finden, Zahlen in Register wandeln und Adressen umrechnen.">
+    <meta property="og:title" content="Modbus-Zahlen – Techniker Berechnungstools">
+    <meta property="og:description" content="Modbus-Register in Kommazahlen umrechnen, Byte-Reihenfolge finden, Zahlen in Register wandeln und Adressen umrechnen.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
+
+        .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+        .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
+        .status-bar.status-warn { background: var(--bg-attention); color: var(--text-attention); border-color: var(--text-attention); }
+        .status-bar.status-error { background: var(--bg-danger); color: var(--text-danger); border-color: var(--text-danger); }
+        .status-bar.status-idle { background: var(--bg-subtle); color: var(--text-tertiary); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-ok .status-dot { background: var(--text-success); }
+        .status-warn .status-dot { background: var(--text-attention); }
+        .status-error .status-dot { background: var(--text-danger); }
+        .status-idle .status-dot { background: var(--text-tertiary); }
+
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+        .result-card { background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+        .result-card-value { font-size: 18px; font-weight: 600; color: var(--text-success); font-family: var(--font-mono); }
+        .result-card-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .result-card-sub { font-size: 10px; color: var(--text-tertiary); }
+
+        .info-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .info-box strong { color: var(--text-primary); }
+
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="modbus" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="action-bar">
+                <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
+                <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+                <button class="action-btn" onclick="exportPagePDF('Modbus-Zahlen')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+            </div>
+
+            <div class="description">Wandelt zwei Modbus-Register in eine Zahl um und zeigt alle vier Byte-Reihenfolgen. Mit einem ungefähr erwarteten Wert findet das Tool die richtige Reihenfolge selbst.</div>
+
+        <section class="a-block">
+        <h2 class="a-kopf">Register in Zahl</h2>
+        <table>
+            <tr><td colspan="2">Register angegeben als</td><td colspan="4"><select class="input-field" id="format"><option value="hex" selected>Hex, z. B. 42F6</option><option value="dez">Dezimal, z. B. 17142</option></select></td></tr>
+            <tr><td colspan="2">Erstes Register</td><td colspan="4"><input class="input-field" type="text" id="reg1" value="42F6" maxlength="12" autocomplete="off" spellcheck="false"></td></tr>
+            <tr><td colspan="2">Zweites Register</td><td colspan="4"><input class="input-field" type="text" id="reg2" value="E979" maxlength="12" autocomplete="off" spellcheck="false"> <span class="field-hint">leer lassen bei 16 Bit</span></td></tr>
+            <tr><td colspan="2">Erwarteter Wert, ungefähr</td><td colspan="4"><input class="input-field" type="number" id="erwartet" step="any"> <span class="field-hint">z. B. vom Display, darf leer bleiben</span></td></tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_wert">—</div><div class="result-card-label">Kommazahl (Float32)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_folge">—</div><div class="result-card-label">Byte-Reihenfolge</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_u16">—</div><div class="result-card-label">Register einzeln</div></div>
+        </div>
+        <p class="disp-empty">Register eingeben: vier Hex-Zeichen oder eine Zahl von −32768 bis 65535.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <table class="ref-table" data-breit><thead><tr><th>Reihenfolge</th><th>Float32</th><th>Int32</th><th>UInt32</th></tr></thead><tbody id="folgen"></tbody></table>
+        </section>
+
+        <section class="a-block">
+        <h2 class="a-kopf">Zahl in Register</h2>
+        <table>
+            <tr><td colspan="2">Zahl</td><td colspan="4"><input class="input-field" type="number" id="zahl" value="123.456" step="any"></td></tr>
+            <tr><td colspan="2">Datentyp</td><td colspan="4"><select class="input-field" id="typ"><option value="f32" selected>Float32</option><option value="i32">Int32</option><option value="u32">UInt32</option><option value="i16">Int16</option><option value="u16">UInt16</option></select></td></tr>
+        </table>
+        <div class="result-grid" id="zgrid">
+            <div class="result-card is-main"><div class="result-card-value" id="z_abcd">—</div><div class="result-card-label">Register hex (ABCD)</div></div>
+            <div class="result-card"><div class="result-card-value" id="z_dez">—</div><div class="result-card-label">Dezimal (ABCD)</div></div>
+            <div class="result-card"><div class="result-card-value" id="z_cdab">—</div><div class="result-card-label">Hex, Register getauscht (CDAB)</div></div>
+            <div class="result-card"><div class="result-card-value" id="z_ist">—</div><div class="result-card-label">Tatsächlich gespeicherter Wert</div></div>
+        </div>
+        <p class="disp-empty">Zahl eingeben, die in den Datentyp passt.</p>
+        <div class="status-bar status-idle" id="zstatus"><div class="status-dot"></div><span></span></div>
+        </section>
+
+        <section class="a-block">
+        <h2 class="a-kopf">Registeradresse</h2>
+        <table>
+            <tr><td colspan="2">Adresse aus der Anleitung</td><td colspan="4"><input class="input-field" type="number" id="adr" value="40001" step="any"> <span class="field-hint">z. B. 40001 oder 400001</span></td></tr>
+        </table>
+        <div class="result-grid" id="agrid">
+            <div class="result-card is-main"><div class="result-card-value" id="a_null">—</div><div class="result-card-label">Adresse im Telegramm (ab 0)</div></div>
+            <div class="result-card"><div class="result-card-value" id="a_fc">—</div><div class="result-card-label">Lesen mit Funktionscode</div></div>
+            <div class="result-card"><div class="result-card-value" id="a_art">—</div><div class="result-card-label">Bereich</div></div>
+        </div>
+        <p class="disp-empty">Adresse zwischen 1 und 465536 eingeben.</p>
+        <div class="status-bar status-idle" id="astatus"><div class="status-dot"></div><span></span></div>
+        </section>
+
+        <div class="info-box"><strong>Byte-Reihenfolge:</strong> Die Bytes einer 32-Bit-Zahl heißen A, B, C, D (A ist das höchste). Der Standard schreibt nur die Reihenfolge im einzelnen Register vor. Ob das erste Register die hohe oder die niedrige Hälfte enthält, legt der Hersteller fest. Häufig sind ABCD und CDAB.<br><strong>Adressen:</strong> Manche Anleitungen zählen ab 1, das Telegramm zählt ab 0. Liest die SPS das Nachbarregister, ist die Adresse um eins verschoben.</div>
+
+            <div class="shortcuts-hint" style="margin-top:16px;">
+                <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
+                <span><kbd>Esc</kbd> Zurücksetzen</span>
+                <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        const feld = id => document.getElementById(id), hex = n => n.toString(16).toUpperCase().padStart(4, '0');
+        const FOLGEN = { ABCD: [0, 1, 2, 3], CDAB: [2, 3, 0, 1], BADC: [1, 0, 3, 2], DCBA: [3, 2, 1, 0] };
+        const sicht = bytes => new DataView(Uint8Array.from(bytes).buffer);
+        const floatText = f => Number.isFinite(f) ? formatSig(f, 7) : 'keine Zahl', ganz = n => String(n);
+
+        function register(id) { // 0…65535, null = leer, NaN = ungültig
+            const t = feld(id).value.trim(), h = t.replace(/^0x/i, '');
+            if (!t) return null;
+            if (feld('format').value === 'hex') return /^[0-9a-f]{1,4}$/i.test(h) ? parseInt(h, 16) : NaN;
+            const n = Number(t);
+            return /^-?\d+$/.test(t) && n >= -32768 && n <= 65535 ? n & 0xFFFF : NaN;
+        }
+
+        function lesen() {
+            const r1 = register('reg1'), r2 = register('reg2'), soll = feldZahl('erwartet'), tab = feld('folgen');
+            const leer = t => { tab.innerHTML = '<tr><td colspan="4">' + t + '</td></tr>'; };
+            if (r1 === null || isNaN(r1) || (r2 !== null && isNaN(r2))) { zeigeErgebnis('grid', null); statusZeigen('statusBar', 'idle', ''); return leer('Register prüfen'); }
+            const s16 = r => ganz(r) + (r > 32767 ? ' / ' + ganz(r - 65536) : '');
+            const label = feld('r_wert').nextElementSibling;
+            if (r2 === null) {
+                label.textContent = '16-Bit-Zahl (UInt16 / Int16)';
+                zeigeErgebnis('grid', { r_wert: s16(r1), r_folge: 'nur ein Register', r_u16: hex(r1) });
+                statusZeigen('statusBar', 'idle', '');
+                return leer('Für 32-Bit-Zahlen das zweite Register eingeben');
+            }
+            const bytes = [r1 >> 8, r1 & 255, r2 >> 8, r2 & 255];
+            const werte = Object.entries(FOLGEN).map(([name, f]) => { const d = sicht(f.map(i => bytes[i])); return { name, f32: d.getFloat32(0), i32: d.getInt32(0), u32: d.getUint32(0) }; });
+            tab.innerHTML = werte.map(w => '<tr><td>' + w.name + '</td><td>' + floatText(w.f32) + '</td><td>' + ganz(w.i32) + '</td><td>' + ganz(w.u32) + '</td></tr>').join('');
+            const TYP = { f32: 'Float32', i32: 'Int32', u32: 'UInt32' };
+            let best = { name: 'ABCD', typ: 'f32', wert: werte[0].f32, fehler: 9 };
+            if (!isNaN(soll)) werte.forEach(w => Object.keys(TYP).forEach(typ => {
+                const x = w[typ], groesse = Math.max(Math.abs(x), Math.abs(soll)), fehler = Number.isFinite(x) ? (groesse ? Math.abs(x - soll) / groesse : 0) : 9;
+                if (fehler < best.fehler) best = { name: w.name, typ, wert: x, fehler };
+            }));
+            const treffer = !isNaN(soll) && best.fehler <= 0.2;
+            if (!treffer) best = { name: 'ABCD', typ: 'f32', wert: werte[0].f32 };
+            label.textContent = best.typ === 'f32' ? 'Kommazahl (Float32)' : 'Ganzzahl (' + TYP[best.typ] + ')';
+            zeigeErgebnis('grid', { r_wert: best.typ === 'f32' ? floatText(best.wert) : ganz(best.wert), r_folge: best.name, r_u16: ganz(r1) + ' ' + ganz(r2) });
+            if (treffer) statusZeigen('statusBar', 'ok', '✓ Passt zum erwarteten Wert: ' + best.name + ', ' + TYP[best.typ]);
+            else if (!isNaN(soll)) statusZeigen('statusBar', 'warn', 'Keine Reihenfolge passt zum erwarteten Wert. Registeradresse prüfen (oft um eins verschoben) oder einen Faktor wie 0,1 beachten.');
+            else statusZeigen('statusBar', 'idle', 'Erwarteten Wert eingeben, um die Reihenfolge zu finden');
+        }
+
+        function schreiben() {
+            const x = feldZahl('zahl'), typ = feld('typ').value, d = new DataView(new ArrayBuffer(4)), kurz = typ.endsWith('16');
+            const [min, max] = { f32: [-3.4e38, 3.4e38], i32: [-2147483648, 2147483647], u32: [0, 4294967295], i16: [-32768, 32767], u16: [0, 65535] }[typ];
+            const n = typ === 'f32' ? x : Math.round(x);
+            if (isNaN(x) || n < min || n > max) { zeigeErgebnis('zgrid', null); return statusZeigen('zstatus', isNaN(x) ? 'idle' : 'error', isNaN(x) ? '' : 'Die Zahl passt nicht in diesen Datentyp (' + ganz(min) + ' bis ' + ganz(max) + ')'); }
+            if (typ === 'f32') d.setFloat32(0, n); else if (kurz) d.setUint16(0, n & 0xFFFF); else d.setUint32(0, n >>> 0);
+            const a = d.getUint16(0), b = d.getUint16(2);
+            zeigeErgebnis('zgrid', { z_abcd: kurz ? hex(a) : hex(a) + ' ' + hex(b), z_dez: kurz ? ganz(a) : a + ' ' + b, z_cdab: kurz ? '—' : hex(b) + ' ' + hex(a), z_ist: typ === 'f32' ? formatSig(d.getFloat32(0), 9) : ganz(n) });
+            statusZeigen('zstatus', n !== x ? 'warn' : 'idle', n !== x ? 'Dieser Datentyp kennt keine Nachkommastellen, die Zahl wurde gerundet' : '');
+        }
+
+        function adresse() {
+            const a = feldZahl('adr'), BEREICH = { 0: ['01', 'Coils (Bits, schreibbar)'], 1: ['02', 'Discrete Inputs (Bits)'], 3: ['04', 'Input Register'], 4: ['03', 'Holding Register'] };
+            const lang = a > 65536, stufe = lang ? 100000 : 10000, art = Math.floor(a / stufe), nr = a - art * stufe;
+            const ok = Number.isInteger(a) && a >= 1 && BEREICH[art] && nr >= 1 && nr <= (lang ? 65536 : 9999);
+            zeigeErgebnis('agrid', !ok ? null : { a_null: (nr - 1) + ' (hex ' + hex(nr - 1) + ')', a_fc: BEREICH[art][0], a_art: BEREICH[art][1] });
+            statusZeigen('astatus', 'idle', ok ? 'Fängt die Adresse in der Anleitung bei 0 an, ist es schon die Telegramm-Adresse' : '');
+        }
+
+        function calc() { lesen(); schreiben(); adresse(); }
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
+        calc();
+    </script>
+
+</body>
+</html>

@@ -318,6 +318,7 @@ a:focus-visible, button:focus-visible, .cat-head:focus-visible { outline: 3px so
 .pruef-r strong::before, .pruef-t strong::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f5b731; margin-right: 7px; }
 .pruef-g strong::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-fg); margin-right: 7px; }
 .pruef-melden { flex-shrink: 0; color: var(--text-link); padding: 4px 0; }
+.a-block ~ .messstellen, .a-block + :is(.pruefstand, .desc-wrap) { margin-top: 28px; }
 @media print { .messstellen, .pruefstand { display: none !important; } }
 
 /* ---- Aufklappbare Zusatzangaben ---- */

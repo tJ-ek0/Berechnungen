@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kv-Wert – Techniker Berechnungstools</title>
+    <meta name="description" content="Kv-Wert für Regelventile berechnen: Flüssigkeit, Gas und Sattdampf, mit Auswahl des passenden Kvs-Werts.">
+    <meta property="og:title" content="Kv-Wert – Techniker Berechnungstools">
+    <meta property="og:description" content="Kv-Wert für Regelventile berechnen: Flüssigkeit, Gas und Sattdampf, mit Auswahl des passenden Kvs-Werts.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
+
+        .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+        .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
+        .status-bar.status-warn { background: var(--bg-attention); color: var(--text-attention); border-color: var(--text-attention); }
+        .status-bar.status-error { background: var(--bg-danger); color: var(--text-danger); border-color: var(--text-danger); }
+        .status-bar.status-idle { background: var(--bg-subtle); color: var(--text-tertiary); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-ok .status-dot { background: var(--text-success); }
+        .status-warn .status-dot { background: var(--text-attention); }
+        .status-error .status-dot { background: var(--text-danger); }
+        .status-idle .status-dot { background: var(--text-tertiary); }
+
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+        .result-card { background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+        .result-card-value { font-size: 18px; font-weight: 600; color: var(--text-success); font-family: var(--font-mono); }
+        .result-card-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .result-card-sub { font-size: 10px; color: var(--text-tertiary); }
+
+        .info-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .info-box strong { color: var(--text-primary); }
+
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="kv" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="action-bar">
+                <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
+                <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+                <button class="action-btn" onclick="exportPagePDF('Kv-Wert')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+            </div>
+
+            <div class="description">Berechnet den nötigen Kv-Wert eines Regelventils oder den Durchfluss bei bekanntem Kv-Wert. Erkennt, wenn die Strömung im Ventil an ihre Grenze kommt.</div>
+
+        <table>
+            <tr><td colspan="2">Medium</td><td colspan="4"><select class="input-field" id="medium"><option value="fl" selected>Flüssigkeit</option><option value="gas">Gas</option><option value="dampf">Sattdampf</option></select></td></tr>
+            <tr><td colspan="2">Gesucht</td><td colspan="4"><select class="input-field" id="gesucht"><option value="kv" selected>Kv-Wert</option><option value="q">Durchfluss</option></select></td></tr>
+            <tr id="q_fl_row"><td colspan="2">Durchfluss</td><td colspan="4"><input class="input-field" type="number" id="q_fl" value="10" step="any"> m³/h</td></tr>
+            <tr id="q_gas_row"><td colspan="2">Durchfluss (Norm)</td><td colspan="4"><input class="input-field" type="number" id="q_gas" value="1000" step="any"> Nm³/h <span class="field-hint">bei 0 °C und 1013 mbar</span></td></tr>
+            <tr id="q_dampf_row"><td colspan="2">Dampfmenge</td><td colspan="4"><input class="input-field" type="number" id="q_dampf" value="1000" step="any"> kg/h</td></tr>
+            <tr id="kv_in_row"><td colspan="2">Kv-Wert</td><td colspan="4"><input class="input-field" type="number" id="kv_in" value="10" step="any"> m³/h</td></tr>
+            <tr><td colspan="2">Druck vor dem Ventil</td><td colspan="4"><input class="input-field" type="number" id="p1" value="6" step="any"> bar</td></tr>
+            <tr><td colspan="2">Druck nach dem Ventil</td><td colspan="4"><input class="input-field" type="number" id="p2" value="5" step="any"> bar</td></tr>
+            <tr class="breit"><td colspan="2">Drücke sind</td><td colspan="4"><select class="input-field" id="basis"><option value="rel" selected>Überdruck (Manometer)</option><option value="abs">Absolutdruck</option></select></td></tr>
+            <tr id="rho_row"><td colspan="2">Dichte</td><td colspan="4"><input class="input-field" type="number" id="rho" value="1000" step="any"> kg/m³</td></tr>
+            <tr id="pv_row"><td colspan="2">Dampfdruck des Mediums</td><td colspan="4"><input class="input-field" type="number" id="pv" value="0.023" step="any"> bar <span class="field-hint">absolut, Wasser bei 20 °C: 0,023</span></td></tr>
+            <tr id="fl_row"><td colspan="2">F<sub>L</sub>-Wert des Ventils</td><td colspan="4"><input class="input-field" type="number" id="fl" value="0.9" step="any"> <span class="field-hint">Datenblatt, Kugelhahn etwa 0,6</span></td></tr>
+            <tr id="rhon_row"><td colspan="2">Normdichte</td><td colspan="4"><input class="input-field" type="number" id="rhon" value="1.293" step="any"> kg/m³ <span class="field-hint">Luft 1,293</span></td></tr>
+            <tr id="t1_row"><td colspan="2">Temperatur vor dem Ventil</td><td colspan="4"><input class="input-field" type="number" id="t1" value="20" step="any"> °C</td></tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_haupt">—</div><div class="result-card-label">Kv-Wert</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_dp">—</div><div class="result-card-label">Druckabfall</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_kvs">—</div><div class="result-card-label">Passender Kvs-Wert</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_last">—</div><div class="result-card-label">Ausnutzung davon</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_art">—</div><div class="result-card-label">Strömung</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_cv">—</div><div class="result-card-label">Cv-Wert (US)</div></div>
+        </div>
+        <p class="disp-empty">Durchfluss und Drücke eingeben. Der Druck vor dem Ventil muss höher sein als danach.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <div class="info-box"><strong>Kv</strong> ist der Durchfluss von Wasser in m³/h bei 1 bar Druckabfall. <strong>Kvs</strong> ist der Kv-Wert des ganz offenen Ventils. Vorgeschlagen wird der nächste übliche Kvs-Wert mit mindestens 25 % Reserve.<br><br><strong>Flüssigkeit:</strong> Kv = Q · √(ρ ÷ (1000 · Δp)), Δp höchstens F<sub>L</sub>² · (p<sub>1</sub> − F<sub>F</sub> · p<sub>v</sub>). F<sub>F</sub> ist mit dem kritischen Druck von Wasser gerechnet.<br><strong>Gas:</strong> Kv = Q<sub>n</sub> ÷ 514 · √(ρ<sub>n</sub> · T<sub>1</sub> ÷ (Δp · p<sub>2</sub>)). Ist p<sub>2</sub> höchstens halb so groß wie p<sub>1</sub>: Kv = Q<sub>n</sub> ÷ (257 · p<sub>1</sub>) · √(ρ<sub>n</sub> · T<sub>1</sub>)<br><strong>Sattdampf:</strong> Kv = G ÷ (22,4 · √(Δp · p<sub>2</sub>)), im zweiten Fall Kv = G ÷ (11,2 · p<sub>1</sub>)<br><br>Drücke in den Formeln sind absolut. Es sind die üblichen vereinfachten Formeln. Zähe Medien, überhitzter Dampf und Rohrreduzierungen sind nicht berücksichtigt. Die endgültige Auslegung macht der Ventilhersteller. Erste Kavitation kann schon deutlich unter dem Grenzwert auftreten.</div>
+
+            <div class="shortcuts-hint" style="margin-top:16px;">
+                <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
+                <span><kbd>Esc</kbd> Zurücksetzen</span>
+                <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        const KVS = [0.1, 0.16, 0.25, 0.4, 0.63, 1, 1.6, 2.5, 4, 6.3, 10, 16, 25, 40, 63, 100, 160, 250, 400, 630, 1000];
+        const feld = id => document.getElementById(id);
+
+        function calc() {
+            const m = feld('medium').value, sucheKv = feld('gesucht').value === 'kv';
+            const an = { q_fl: m === 'fl' && sucheKv, q_gas: m === 'gas' && sucheKv, q_dampf: m === 'dampf' && sucheKv, kv_in: !sucheKv, rho: m === 'fl', pv: m === 'fl', fl: m === 'fl', rhon: m === 'gas', t1: m === 'gas' };
+            Object.entries(an).forEach(([id, a]) => feld(id + '_row').classList.toggle('hidden-row', !a));
+            const plus = feld('basis').value === 'rel' ? 1.01325 : 0, p1 = feldZahl('p1') + plus, p2 = feldZahl('p2') + plus, dp = p1 - p2;
+            const ein = feldZahl(sucheKv ? 'q_' + m : 'kv_in');
+            let ok = ein > 0 && p2 >= 0 && dp > 0, proKv = NaN, grenze = false, art = 'normal'; // proKv: Durchfluss je Kv 1
+            if (m === 'fl') {
+                const rho = feldZahl('rho'), pv = feldZahl('pv'), fl = feldZahl('fl');
+                const dpMax = fl * fl * (p1 - (0.96 - 0.28 * Math.sqrt(pv / 220.64)) * pv);
+                ok = ok && rho > 0 && pv >= 0 && pv < p1 && fl > 0 && fl <= 1 && dpMax > 0;
+                grenze = dp >= dpMax;
+                proKv = Math.sqrt(1000 * Math.min(dp, dpMax) / rho);
+                art = grenze ? (p2 <= pv ? 'Medium verdampft' : 'Kavitation') : 'normal';
+            } else {
+                grenze = p2 <= p1 / 2;
+                art = grenze ? 'überkritisch' : 'unterkritisch';
+                if (m === 'gas') {
+                    const wurzel = Math.sqrt(feldZahl('rhon') * (feldZahl('t1') + 273.15));
+                    ok = ok && wurzel > 0;
+                    proKv = (grenze ? 257 * p1 : 514 * Math.sqrt(dp * p2)) / wurzel;
+                } else proKv = grenze ? 11.2 * p1 : 22.4 * Math.sqrt(dp * p2);
+            }
+            const kv = sucheKv ? ein / proKv : ein, kvs = KVS.find(k => k >= kv * 1.25), einheit = { fl: ' m³/h', gas: ' Nm³/h', dampf: ' kg/h' }[m];
+            zeigeErgebnis('grid', !ok ? null : {
+                r_haupt: sucheKv ? formatSig(kv, 4) : formatSig(kv * proKv, 4) + einheit, r_dp: formatSig(dp, 4) + ' bar', r_kvs: kvs ? formatSig(kvs) : 'über 1000',
+                r_last: kvs ? formatDE(kv / kvs * 100, 0) + ' %' : '—', r_art: art, r_cv: formatSig(kv * 1.156, 4),
+            });
+            feld('r_haupt').nextElementSibling.textContent = sucheKv ? 'Kv-Wert' : 'Durchfluss';
+            if (!ok) statusZeigen('statusBar', 'idle', '');
+            else if (m === 'fl' && grenze) statusZeigen('statusBar', 'error', p2 <= pvWert() ? 'Das Medium verdampft im Ventil. Mehr Druckabfall bringt nicht mehr Durchfluss.' : 'Kavitation: Das Ventil wird beschädigt. Druckabfall auf mehrere Stufen verteilen oder Ventil mit höherem FL-Wert nehmen.');
+            else if (grenze) statusZeigen('statusBar', 'warn', 'Schallgeschwindigkeit im Ventil: Der Durchfluss hängt nur noch vom Vordruck ab. Auf Lärm achten.');
+            else if (!kvs) statusZeigen('statusBar', 'warn', 'Sehr großer Kv-Wert, bitte beim Hersteller auslegen lassen');
+            else statusZeigen('statusBar', 'ok', '✓ Druckabfall liegt im normalen Bereich');
+        }
+        const pvWert = () => feldZahl('pv') || 0;
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
+        calc();
+    </script>
+
+</body>
+</html>

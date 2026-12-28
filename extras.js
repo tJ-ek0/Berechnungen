@@ -4,6 +4,12 @@
 // Wie belastbar sind die Werte? Neues Tool: hier eintragen, sonst fehlt die Zeile.
 // g = nachgerechnet, t = teilweise geprüft, r = Richtwerte
 const PRUEFSTAND = {
+    hydrostatik: ['g', 'Alle fünf Aufbauten von Hand nachgerechnet. Gewicht der Gassäule vernachlässigt.'],
+    sps: ['g', 'Umrechnung von Hand nachgerechnet. Die Fehlersuche nennt mögliche Ursachen, keine Gewissheit.'],
+    modbus: ['g', 'Umwandlung mit bekannten Float-Werten geprüft.'],
+    exi: ['t', 'Vergleiche und Kabellänge nachgerechnet, aber nicht von einer befähigten Person geprüft. Es gilt EN 60079-14.'],
+    kv: ['t', 'Mit den üblichen vereinfachten Formeln nachgerechnet. Endgültige Auslegung beim Hersteller.'],
+    gerinne: ['t', 'Mit Angaben von Endress+Hauser und USBR verglichen, Rechteckwehre nur nach Formel. Es zählt die Kurve des Herstellers.'],
     stromausgang: ['g', 'Umrechnung von Hand nachgerechnet, Grenzen nach NAMUR NE 43.'],
     kalibrier: ['g', 'Prüfpunkte und Toleranz von Hand nachgerechnet.'],
     abweichung: ['g', 'Abweichung und Statistik von Hand nachgerechnet.'],

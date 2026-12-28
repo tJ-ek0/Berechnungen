@@ -284,3 +284,5 @@ Gerechnet gegen Normen, Tabellenwerke und unabhängige Nachrechnung. Quellen ste
 **Nicht abschließend belegt:** Strombelastbarkeit nach VDE 0298-4, Γ und Halbwertschichten für Se-75, Yb-169, Am-241 und Tm-170, Viskosität von Schwefelsäure 50 %, Einlaufstrecken je Gerätetyp. Dichte- und DK-Tabelle wurden auf Ausreißer geprüft, nicht Zeile für Zeile.
 
 **DK-Werte:** alle 3.376 Einträge mit dem E+H DK-Kompendium CP01076F (deutsche Ausgabe 2015) verglichen. Einzige Abweichung im Wert: Wasser bei 120 °C, bewusst 50,6 statt 20,4 (Fehler im Original). Einzelne Temperaturen stehen schon im Original vermutlich in °F; sie bleiben unverändert und sind auf der Seite erklärt.
+
+**Neue Tools (Füllstand über Druck, SPS-Skalierung, Modbus-Zahlen, Ex-i-Nachweis, Kv-Wert, Offene Gerinne):** Referenzwerte in `tests/referenzwerte.js`. Gerinne gegen Endress+Hauser SD03445F und USBR geprüft, Kv-Dampf gegen das spezifische Dampfvolumen. Die 50-%-Regel im Ex-i-Nachweis (EN 60079-14) ist umgesetzt, die Norm selbst lag nicht vor.
