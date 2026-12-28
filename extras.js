@@ -25,7 +25,7 @@ const PRUEFSTAND = {
     tank: ['g', 'Alle Tankformen geometrisch nachgerechnet. Einbauten und Stutzen sind nicht enthalten.'],
     dampf: ['g', 'Mit Werten nach IAPWS-IF97 verglichen.'],
     flansch: ['t', 'Maße nach EN 1092-1 überarbeitet. Vor einer Bestellung mit der Norm vergleichen.'],
-    dkwerte: ['r', 'Nur auf Ausreißer geprüft, nicht Zeile für Zeile mit der genannten Quelle verglichen.'],
+    dkwerte: ['t', 'Zeile für Zeile mit dem DK-Kompendium von Endress+Hauser verglichen. Einzelne Temperaturen sind dort vermutlich °F.'],
     schutzart: ['t', 'Kurzfassung aus den Normen. Für die Auslegung gilt der Normtext.'],
     abstandsquadrat: ['g', 'Abstandsgesetz nachgerechnet, Bereichsgrenzen nach § 52 StrlSchV. Ersetzt keine Messung.'],
     zerfall: ['g', 'Zerfallsgesetz nachgerechnet.'],

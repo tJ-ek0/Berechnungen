@@ -281,4 +281,6 @@ Gerechnet gegen Normen, Tabellenwerke und unabhängige Nachrechnung. Quellen ste
 | DK-Werte, Dichtetabelle | Einträge mit 0, Wasser mit 22 und 29,3, Glykol zu niedrig | entfernt bzw. korrigiert |
 | Inbetriebnahme, Einlaufstrecken | widersprachen sich, Vollabgleich falsch erklärt | gleiche Werte, richtig erklärt |
 
-**Nicht abschließend belegt:** Strombelastbarkeit nach VDE 0298-4, Γ und Halbwertschichten für Se-75, Yb-169, Am-241 und Tm-170, Viskosität von Schwefelsäure 50 %, Einlaufstrecken je Gerätetyp, die über 3.300 DK-Werte (genannte Quelle: E+H DK-Kompendium CP01076F). Dichte- und DK-Tabelle wurden auf Ausreißer geprüft, nicht Zeile für Zeile.
+**Nicht abschließend belegt:** Strombelastbarkeit nach VDE 0298-4, Γ und Halbwertschichten für Se-75, Yb-169, Am-241 und Tm-170, Viskosität von Schwefelsäure 50 %, Einlaufstrecken je Gerätetyp. Dichte- und DK-Tabelle wurden auf Ausreißer geprüft, nicht Zeile für Zeile.
+
+**DK-Werte:** alle 3.376 Einträge mit dem E+H DK-Kompendium CP01076F (deutsche Ausgabe 2015) verglichen. Einzige Abweichung im Wert: Wasser bei 120 °C, bewusst 50,6 statt 20,4 (Fehler im Original). Einzelne Temperaturen stehen schon im Original vermutlich in °F; sie bleiben unverändert und sind auf der Seite erklärt.
