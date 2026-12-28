@@ -149,12 +149,6 @@
             return treffer;
         }
 
-        function setStatus(id, klasse, text) {
-            const el = document.getElementById(id);
-            el.className = 'status-bar status-' + klasse;
-            el.lastElementChild.textContent = text;
-        }
-
         function calc() {
             const dens = parseFloat(document.getElementById('inp_dens').value);
             const med = MEDIA[activeMed];
@@ -166,10 +160,10 @@
             document.getElementById('r_conc').textContent = treffer.length ? text(treffer[0]) : '—';
             document.getElementById('r_conc2').textContent = treffer.length > 1 ? text(treffer[1]) : '—';
             document.getElementById('r_conc2').parentElement.classList.toggle('is-hidden', treffer.length < 2);
-            if (isNaN(dens)) setStatus('status', 'idle', med.name + ': gültig von ' + bereich);
-            else if (!treffer.length) setStatus('status', 'error', 'Dichte passt nicht zu ' + med.name + ' (' + bereich + '). In g/cm³ eingeben, nicht in kg/m³.');
-            else if (treffer.length > 1) setStatus('status', 'warn', 'Zwei Konzentrationen haben diese Dichte. Anders bestimmen, z. B. über die Leitfähigkeit.');
-            else setStatus('status', 'ok', med.name + ' bei 20 °C');
+            if (isNaN(dens)) statusZeigen('status', 'idle', med.name + ': gültig von ' + bereich);
+            else if (!treffer.length) statusZeigen('status', 'error', 'Dichte passt nicht zu ' + med.name + ' (' + bereich + '). In g/cm³ eingeben, nicht in kg/m³.');
+            else if (treffer.length > 1) statusZeigen('status', 'warn', 'Zwei Konzentrationen haben diese Dichte. Anders bestimmen, z. B. über die Leitfähigkeit.');
+            else statusZeigen('status', 'ok', med.name + ' bei 20 °C');
             renderTable(dens);
         }
 

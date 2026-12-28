@@ -200,12 +200,6 @@
             return Math.max(30, volumen * 0.02);
         }
 
-        function setStatus(id, klasse, text) {
-            const el = document.getElementById(id);
-            el.className = 'status-bar status-' + klasse;
-            el.lastElementChild.textContent = text;
-        }
-
         function calc() {
             const zahl = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
             const zeige = (id, v) => { document.getElementById(id).textContent = formatDE(v, 3); };
@@ -242,10 +236,10 @@
                 ' = <strong>' + formatDE(erforderlich, 3) + ' m³</strong>' +
                 (zuGross ? '<br>Hinweis: Als Gebinde zählen nur Behälter bis 1,25 m³.' : '');
 
-            if (total <= 0) setStatus('status_line', 'idle', 'Behälter mit Volumen eintragen');
-            else if (wanneVol <= 0) setStatus('status_line', 'idle', 'Maße der Wanne eingeben, um sie zu prüfen');
-            else if (diff >= -1e-9) setStatus('status_line', 'ok', '✓ Wanne reicht: ' + formatDE(diff, 2) + ' m³ Reserve');
-            else setStatus('status_line', 'error', '✗ Wanne zu klein: Es fehlen ' + formatDE(-diff, 2) + ' m³');
+            if (total <= 0) statusZeigen('status_line', 'idle', 'Behälter mit Volumen eintragen');
+            else if (wanneVol <= 0) statusZeigen('status_line', 'idle', 'Maße der Wanne eingeben, um sie zu prüfen');
+            else if (diff >= -1e-9) statusZeigen('status_line', 'ok', '✓ Wanne reicht: ' + formatDE(diff, 2) + ' m³ Reserve');
+            else statusZeigen('status_line', 'error', '✗ Wanne zu klein: Es fehlen ' + formatDE(-diff, 2) + ' m³');
         }
 
         // Init

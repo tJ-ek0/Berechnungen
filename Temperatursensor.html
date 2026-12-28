@@ -207,11 +207,11 @@
         document.getElementById('rtd_tol_lbl').textContent='Toleranz Klasse '+cls+' (°C)';
         document.getElementById('rtd_results').style.display='grid';
         const [von,bis]={AA:[-50,250],A:[-100,450],B:[-196,600],C:[-196,600]}[cls];
-            if(t<von||t>bis)setStatus('rtd_status','warn','Klasse '+cls+' gilt nur von '+von+' bis '+bis+' °C (drahtgewickelte Sensoren)');
-            else setStatus('rtd_status','ok',(r0===100?'Pt100':'Pt1000')+', Klasse '+cls);
+            if(t<von||t>bis)statusZeigen('rtd_status','warn','Klasse '+cls+' gilt nur von '+von+' bis '+bis+' °C (drahtgewickelte Sensoren)');
+            else statusZeigen('rtd_status','ok',(r0===100?'Pt100':'Pt1000')+', Klasse '+cls);
         if(typeof trackCalculation==='function')trackCalculation('tempsensor');
     }
-    function hRTD(text,fehler){document.getElementById('rtd_results').style.display='none';setStatus('rtd_status',fehler?'error':'idle',text||'Werte eingeben');}
+    function hRTD(text,fehler){document.getElementById('rtd_results').style.display='none';statusZeigen('rtd_status',fehler?'error':'idle',text||'Werte eingeben');}
 
     function chkRTD(){
         const r0=+document.getElementById('rtd_type').value,cls=document.getElementById('rtd_class').value;
@@ -300,15 +300,9 @@
         document.getElementById('tc_tol').textContent='±'+formatDE(tol, 1);
         document.getElementById('tc_tol_lbl').textContent='Toleranz Klasse '+cls+' (°C)';
         document.getElementById('tc_results').style.display='grid';
-        setStatus('tc_status','ok',tc.nm+' bei '+formatDE(ref,1)+' °C Vergleichsstelle');
+        statusZeigen('tc_status','ok',tc.nm+' bei '+formatDE(ref,1)+' °C Vergleichsstelle');
     }
-    function hTC(text,fehler){document.getElementById('tc_results').style.display='none';setStatus('tc_status',fehler?'error':'idle',text||'Werte eingeben');}
-        function setStatus(id, klasse, text) {
-            const el = document.getElementById(id);
-            el.className = 'status-bar status-' + klasse;
-            el.lastElementChild.textContent = text;
-        }
-
+    function hTC(text,fehler){document.getElementById('tc_results').style.display='none';statusZeigen('tc_status',fehler?'error':'idle',text||'Werte eingeben');}
     function chkTC(){
         const k=document.getElementById('tc_type').value,cls=document.getElementById('tc_cls').value;
         const tR=parseFloat(document.getElementById('tc_chk_t').value),mvM=parseFloat(document.getElementById('tc_chk_mv').value),el=document.getElementById('tc_chk_out'),blk=document.getElementById('tc_chk_block');

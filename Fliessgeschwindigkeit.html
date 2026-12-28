@@ -84,186 +84,90 @@
 
             <div class="description">
                 Berechnet die Fließgeschwindigkeit von Fluids in Rohrleitungen. Die Ampel bewertet ob die Geschwindigkeit im optimalen Bereich liegt.<br><br>
-                <strong>Richtwerte:</strong> Unter 0,5 m/s = zu langsam (Ablagerungen möglich), 0,5–3 m/s = ideal, 3–6 m/s = erhöht (noch akzeptabel), über 6 m/s = kritisch (Erosion, Druckverlust).<br><br>
+                <strong>Richtwerte:</strong> Für Wasser und ähnlich dünne Flüssigkeiten: unter 0,5 m/s Ablagerungen möglich, 0,5 bis 3 m/s gut, 3 bis 6 m/s erhöht, über 6 m/s Erosion und hoher Druckverlust. Für Gase, Dampf und zähe Medien gelten andere Werte.<br><br>
                 <strong>Hinweis:</strong> Die DN-Auswahl setzt vereinfachend Nennweite = Innendurchmesser (DN50 → 50,0 mm). Reale Innendurchmesser weichen je nach Wanddicke ab (z. B. DN50 geschweißt ≈ 53–54 mm) — exakte Werte liefert das <a href="Rohrklassen.html">Rohrklassen-Tool</a>; bei Bedarf den Innendurchmesser manuell eintragen.
             </div>
 
-            <!-- Ampel -->
-            <div class="status-bar status-idle" id="statusBar">
-                <div class="status-dot"></div>
-                <span id="statusText">Werte eingeben um die Bewertung zu starten</span>
-            </div>
+        <section class="a-block">
+        <h2 class="a-kopf">Fließgeschwindigkeit</h2>
+        <table>
+            <tr>
+                <td colspan="2">Nennweite</td>
+                <td colspan="4"><select class="input-field" id="dn_select"> <option value="">eigener Innendurchmesser</option> <option value="4">DN4</option> <option value="6">DN6</option> <option value="8">DN8</option> <option value="10">DN10</option> <option value="15">DN15</option> <option value="20">DN20</option> <option value="25">DN25</option> <option value="32">DN32</option> <option value="40">DN40</option> <option value="50" selected>DN50</option> <option value="65">DN65</option> <option value="80">DN80</option> <option value="100">DN100</option> <option value="125">DN125</option> <option value="150">DN150</option> <option value="200">DN200</option> <option value="250">DN250</option> <option value="300">DN300</option> <option value="350">DN350</option> <option value="400">DN400</option> <option value="500">DN500</option> <option value="600">DN600</option> <option value="800">DN800</option> <option value="1000">DN1000</option> </select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Innendurchmesser</td>
+                <td colspan="4"><input class="input-field" type="number" id="nennweite" value="50" step="any"> mm</td>
+            </tr>
+            <tr>
+                <td colspan="2">Durchfluss</td>
+                <td colspan="4"><input class="input-field" type="number" id="durchfluss" value="10" step="any"><select class="input-field" id="durchfluss_einheit"> <option value="m3h" selected>m³/h</option> <option value="lh">l/h</option> <option value="lmin">l/min</option> <option value="m3min">m³/min</option> <option value="m3sek">m³/s</option> <option value="lsek">l/s</option> <option value="th">t/h</option> <option value="kgh">kg/h</option> <option value="tmin">t/min</option> <option value="kgmin">kg/min</option> </select></td>
+            </tr>
+            <tr id="dichteRow">
+                <td colspan="2">Dichte</td>
+                <td colspan="4"><input class="input-field" type="number" id="dichte" value="1" step="any"> kg/l <span class="field-hint">für t/h, kg/h und andere Masseeinheiten</span></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="v_grid">
+            <div class="result-card is-main"><div class="result-card-value" id="ergebnis_v">—</div><div class="result-card-label">Fließgeschwindigkeit (m/s)</div></div>
+            <div class="result-card"><div class="result-card-value" id="ergebnis_a">—</div><div class="result-card-label">Rohrquerschnitt (cm²)</div></div>
+            <div class="result-card"><div class="result-card-value" id="ergebnis_q">—</div><div class="result-card-label">Volumenstrom (m³/h)</div></div>
+        </div>
+        <p class="disp-empty">Innendurchmesser und Durchfluss eingeben.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        </section>
 
-            <!-- Hauptberechnung -->
-            <table>
-                <tr><th colspan="6">Durchfluss → Fließgeschwindigkeit</th></tr>
-                <tr>
-                    <td colspan="2">Nennweite</td>
-                    <td colspan="4">
-                        <select class="input-field" id="dn_select">
-                            <option value="">— Manuell eingeben —</option>
-                            <option value="4">DN4 (4 mm)</option>
-                            <option value="6">DN6 (6 mm)</option>
-                            <option value="8">DN8 (8 mm)</option>
-                            <option value="10">DN10 (10 mm)</option>
-                            <option value="15">DN15 (15 mm)</option>
-                            <option value="20">DN20 (20 mm)</option>
-                            <option value="25">DN25 (25 mm)</option>
-                            <option value="32">DN32 (32 mm)</option>
-                            <option value="40">DN40 (40 mm)</option>
-                            <option value="50">DN50 (50 mm)</option>
-                            <option value="65">DN65 (65 mm)</option>
-                            <option value="80">DN80 (80 mm)</option>
-                            <option value="100">DN100 (100 mm)</option>
-                            <option value="125">DN125 (125 mm)</option>
-                            <option value="150">DN150 (150 mm)</option>
-                            <option value="200">DN200 (200 mm)</option>
-                            <option value="250">DN250 (250 mm)</option>
-                            <option value="300">DN300 (300 mm)</option>
-                            <option value="350">DN350 (350 mm)</option>
-                            <option value="400">DN400 (400 mm)</option>
-                            <option value="500">DN500 (500 mm)</option>
-                            <option value="600">DN600 (600 mm)</option>
-                            <option value="800">DN800 (800 mm)</option>
-                            <option value="1000">DN1000 (1000 mm)</option>
-                        </select>
-                        <input class="input-field" type="number" id="nennweite" value="0" step="any" placeholder="mm" style="max-width:120px"> mm
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Durchfluss</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="durchfluss" value="0" step="any">
-                        <select class="input-field" id="durchfluss_einheit">
-                            <option value="m3h" selected>m³/h</option>
-                            <option value="lh">l/h</option>
-                            <option value="lmin">l/min</option>
-                            <option value="m3min">m³/min</option>
-                            <option value="m3sek">m³/sek</option>
-                            <option value="lsek">l/sek</option>
-                            <option value="th">t/h</option>
-                            <option value="kgh">kg/h</option>
-                            <option value="tmin">t/min</option>
-                            <option value="kgmin">kg/min</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr id="dichteRow" style="display:none;">
-                    <td colspan="2">Dichte (kg/l)</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="dichte" value="1" step="any">
-                        <span class="dichte-hint visible" id="dichteHint">Wird für Masseeinheiten (t/h, kg/h etc.) benötigt</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Fließgeschwindigkeit</td>
-                    <td colspan="4" class="result-field"><span id="ergebnis_v"></span> m/s</td>
-                </tr>
-                <tr>
-                    <td colspan="2">Rohrquerschnitt</td>
-                    <td colspan="4" class="result-field"><span id="ergebnis_a"></span></td>
-                </tr>
-            </table>
+        <section class="a-block">
+        <h2 class="a-kopf">Größter Durchfluss</h2>
+        <table>
+            <tr>
+                <td colspan="2">Nennweite</td>
+                <td colspan="4"><select class="input-field" id="rev1_dn"> <option value="">eigener Innendurchmesser</option> <option value="4">DN4</option> <option value="6">DN6</option> <option value="8">DN8</option> <option value="10">DN10</option> <option value="15">DN15</option> <option value="20">DN20</option> <option value="25">DN25</option> <option value="32">DN32</option> <option value="40">DN40</option> <option value="50" selected>DN50</option> <option value="65">DN65</option> <option value="80">DN80</option> <option value="100">DN100</option> <option value="125">DN125</option> <option value="150">DN150</option> <option value="200">DN200</option> <option value="250">DN250</option> <option value="300">DN300</option> <option value="350">DN350</option> <option value="400">DN400</option> <option value="500">DN500</option> <option value="600">DN600</option> <option value="800">DN800</option> <option value="1000">DN1000</option> </select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Innendurchmesser</td>
+                <td colspan="4"><input class="input-field" type="number" id="rev1_nw" value="50" step="any"> mm</td>
+            </tr>
+            <tr>
+                <td colspan="2">Höchste Geschwindigkeit</td>
+                <td colspan="4"><input class="input-field" type="number" id="rev1_v" value="3" step="any"> m/s</td>
+            </tr>
+        </table>
+        <div class="result-grid" id="rev1_grid">
+            <div class="result-card is-main"><div class="result-card-value" id="rev1_m3h">—</div><div class="result-card-label">Größter Durchfluss (m³/h)</div></div>
+            <div class="result-card"><div class="result-card-value" id="rev1_lmin">—</div><div class="result-card-label">In l/min</div></div>
+        </div>
+        <p class="disp-empty">Innendurchmesser und Geschwindigkeit eingeben.</p>
+        </section>
 
-            <hr class="section-divider">
+        <section class="a-block">
+        <h2 class="a-kopf">Benötigte Nennweite</h2>
+        <table>
+            <tr>
+                <td colspan="2">Durchfluss</td>
+                <td colspan="4"><input class="input-field" type="number" id="rev2_flow" value="10" step="any"><select class="input-field" id="rev2_einheit"><option value="m3h">m³/h</option><option value="lh">l/h</option><option value="lmin">l/min</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Höchste Geschwindigkeit</td>
+                <td colspan="4"><input class="input-field" type="number" id="rev2_v" value="3" step="any"> m/s</td>
+            </tr>
+        </table>
+        <div class="result-grid" id="rev2_grid">
+            <div class="result-card is-main"><div class="result-card-value" id="rev2_dn">—</div><div class="result-card-label">Empfohlene Nennweite</div></div>
+            <div class="result-card"><div class="result-card-value" id="rev2_result">—</div><div class="result-card-label">Mindestens nötig (mm)</div></div>
+            <div class="result-card"><div class="result-card-value" id="rev2_vist">—</div><div class="result-card-label">Geschwindigkeit darin (m/s)</div></div>
+        </div>
+        <p class="disp-empty">Durchfluss und Geschwindigkeit eingeben.</p>
+        </section>
 
-            <!-- Rückrechnung: Max. Durchfluss -->
-            <table>
-                <tr><th colspan="6">Gewünschte Geschwindigkeit → Max. Durchfluss</th></tr>
-                <tr>
-                    <td colspan="2">Nennweite</td>
-                    <td colspan="4">
-                        <select class="input-field" id="rev1_dn">
-                            <option value="">— Manuell —</option>
-                            <option value="15">DN15</option><option value="25">DN25</option><option value="32">DN32</option><option value="40">DN40</option>
-                            <option value="50">DN50</option><option value="65">DN65</option><option value="80">DN80</option><option value="100">DN100</option>
-                            <option value="125">DN125</option><option value="150">DN150</option><option value="200">DN200</option><option value="250">DN250</option>
-                            <option value="300">DN300</option><option value="400">DN400</option><option value="500">DN500</option><option value="600">DN600</option>
-                        </select>
-                        <input class="input-field" type="number" id="rev1_nw" value="0" step="any" style="max-width:100px"> mm
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Max. Geschwindigkeit</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="rev1_v" value="3" step="any"> m/s
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Max. Durchfluss</td>
-                    <td colspan="4" class="result-field"><span id="rev1_result"></span></td>
-                </tr>
-            </table>
+        <hr class="section-divider">
+        <h2 class="section-title">Vergleich: <span id="tab_titel"></span> in anderen Nennweiten</h2>
+        <table class="ref-table" id="vergleichstabelle">
+            <thead><tr><th>Nennweite</th><th>Fläche (cm²)</th><th>Geschwindigkeit (m/s)</th><th>Bewertung</th></tr></thead>
+            <tbody id="vergleich_body"></tbody>
+        </table>
 
-            <hr class="section-divider">
-
-            <!-- Rückrechnung: Benötigte Nennweite -->
-            <table>
-                <tr><th colspan="6">Durchfluss + Geschwindigkeit → Benötigte Nennweite</th></tr>
-                <tr>
-                    <td colspan="2">Durchfluss</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="rev2_flow" value="0" step="any">
-                        <select class="input-field" id="rev2_einheit">
-                            <option value="m3h" selected>m³/h</option>
-                            <option value="lh">l/h</option>
-                            <option value="lmin">l/min</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Max. Geschwindigkeit</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="rev2_v" value="3" step="any"> m/s
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Min. Nennweite (berechnet)</td>
-                    <td colspan="4" class="result-field"><span id="rev2_result"></span></td>
-                </tr>
-                <tr>
-                    <td colspan="2">Empfohlene DN-Größe</td>
-                    <td colspan="4" class="result-field"><span id="rev2_dn"></span></td>
-                </tr>
-            </table>
-
-            <hr class="section-divider">
-
-            <!-- Vergleichstabelle -->
-            <table>
-                <tr><th colspan="6">Vergleichstabelle: Geschwindigkeit bei verschiedenen DN</th></tr>
-                <tr><td colspan="6" style="padding:4px 16px;">
-                    <div class="info-row">
-                        <span>Durchfluss:</span>
-                        <input class="input-field" type="number" id="tab_flow" value="10" step="any" style="max-width:100px">
-                        <select class="input-field" id="tab_einheit" style="max-width:100px">
-                            <option value="m3h" selected>m³/h</option>
-                            <option value="lh">l/h</option>
-                            <option value="lmin">l/min</option>
-                            <option value="th">t/h</option>
-                            <option value="kgh">kg/h</option>
-                        </select>
-                        <span id="tab_dichte_wrap" style="display:none;">
-                            <span>Dichte:</span>
-                            <input class="input-field" type="number" id="tab_dichte" value="1" step="any" style="max-width:80px"> kg/l
-                        </span>
-                    </div>
-                </td></tr>
-            </table>
-            <table id="vergleichstabelle">
-                <thead>
-                    <tr>
-                        <th>DN</th>
-                        <th>mm</th>
-                        <th>Fläche (cm²)</th>
-                        <th>v (m/s)</th>
-                        <th>Bewertung</th>
-                    </tr>
-                </thead>
-                <tbody id="vergleich_body"></tbody>
-            </table>
-
-            <div class="shortcuts-hint">
+                    <div class="shortcuts-hint">
                 <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
                 <span><kbd>Esc</kbd> Zurücksetzen</span>
                 <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
@@ -283,25 +187,9 @@
         const DN_SIZES = [4,6,8,10,15,20,25,32,40,50,65,80,100,125,150,200,250,300,350,400,500,600,800,1000];
         const MASSE_EINHEITEN = ['th','kgh','tmin','kgmin'];
 
-        function fmt(n) {
-            if (n === 0) return '0';
-            const a = Math.abs(n);
-            if (a >= 10000) return n.toLocaleString('de-DE', {minimumFractionDigits:1, maximumFractionDigits:1});
-            if (a >= 100) return formatDE(n, 1);
-            if (a >= 1) return formatDE(n, 2);
-            return formatDE(n, 3);
-        }
-
         function querschnitt(mm) {
             const r = mm / 2 / 1000;
             return Math.PI * r * r;
-        }
-
-        function isMasseEinheit(e) { return MASSE_EINHEITEN.includes(e); }
-
-        function showDichteRow() {
-            const e = document.getElementById('durchfluss_einheit').value;
-            document.getElementById('dichteRow').style.display = isMasseEinheit(e) ? '' : 'none';
         }
 
         // Durchfluss → m³/s
@@ -322,200 +210,66 @@
             }
         }
 
-        // Simple: vol flow only → m³/s
-        function simpleFlowToM3s(val, einheit) {
-            switch (einheit) {
-                case 'm3h':  return val / 3600;
-                case 'lh':   return val / 1000 / 3600;
-                case 'lmin': return val / 1000 / 60;
-                default:     return val / 3600;
-            }
-        }
-
-        // Geschwindigkeit bewerten
+        // Geschwindigkeit bewerten (Richtwerte für wasserähnliche Flüssigkeiten)
         function bewertung(v) {
-            if (v <= 0) return { cls: 'status-idle', text: '—', short: '—' };
-            if (v < 0.5) return { cls: 'status-low', text: 'Zu langsam — Ablagerungsgefahr', short: 'Zu langsam' };
-            if (v <= 3)  return { cls: 'status-ok', text: 'Ideal (' + fmt(v) + ' m/s)', short: 'Ideal' };
-            if (v <= 6)  return { cls: 'status-warn', text: 'Erhöht (' + fmt(v) + ' m/s) — noch akzeptabel', short: 'Erhöht' };
-            return { cls: 'status-error', text: 'Kritisch (' + fmt(v) + ' m/s) — Erosion, Druckverlust', short: 'Kritisch' };
+            if (v < 0.5) return ['warn', 'Zu langsam', 'Ablagerungen möglich'];
+            if (v <= 3) return ['ok', 'Gut', 'Üblicher Bereich für wasserähnliche Flüssigkeiten'];
+            if (v <= 6) return ['warn', 'Erhöht', 'Mehr Druckverlust, meist noch zulässig'];
+            return ['error', 'Kritisch', 'Erosion und hoher Druckverlust'];
         }
 
-        // ============ HAUPTBERECHNUNG ============
         function berechneHaupt() {
-            const nw = parseFloat(document.getElementById('nennweite').value) || 0;
-            const df = parseFloat(document.getElementById('durchfluss').value) || 0;
-            const einheit = document.getElementById('durchfluss_einheit').value;
-            const dichte = parseFloat(document.getElementById('dichte').value) || 1;
-
-            if (nw <= 0 || df <= 0) {
-                document.getElementById('ergebnis_v').textContent = '';
-                document.getElementById('ergebnis_a').textContent = '';
-                updateAmpel(0);
-                return;
-            }
-
-            const A = querschnitt(nw);
-            const m3s = flowToM3s(df, einheit, dichte);
-            const v = m3s / A;
-
-            document.getElementById('ergebnis_v').textContent = fmt(v);
-
-            const A_cm2 = A * 10000;
-            const A_mm2 = A * 1000000;
-            document.getElementById('ergebnis_a').textContent = fmt(A_cm2) + ' cm²  (' + fmt(A_mm2) + ' mm²)';
-
-            updateAmpel(v);
-        }
-
-        function updateAmpel(v) {
-            const bar = document.getElementById('statusBar');
-            const text = document.getElementById('statusText');
-            const b = bewertung(v);
-            bar.className = 'status-bar ' + b.cls;
-            if (v <= 0) {
-                text.textContent = 'Werte eingeben um die Bewertung zu starten';
+            const nw = feldZahl('nennweite'), df = feldZahl('durchfluss');
+            const wahl = document.getElementById('durchfluss_einheit');
+            const masse = MASSE_EINHEITEN.includes(wahl.value);
+            document.getElementById('dichteRow').style.display = masse ? '' : 'none';
+            const m3s = df > 0 && (!masse || feldZahl('dichte') > 0) ? flowToM3s(df, wahl.value, masse ? feldZahl('dichte') : 1) : NaN;
+            const v = nw > 0 ? m3s / querschnitt(nw) : NaN;
+            if (isNaN(v)) {
+                zeigeErgebnis('v_grid', null);
+                statusZeigen('statusBar', 'idle', '');
             } else {
-                const symbol = b.cls === 'status-ok' ? '✓' : b.cls === 'status-warn' ? '⚠' : b.cls === 'status-error' ? '✕' : '';
-                text.textContent = symbol + ' ' + b.text;
+                zeigeErgebnis('v_grid', { ergebnis_v: formatSig(v, 3), ergebnis_a: formatSig(querschnitt(nw) * 1e4, 4), ergebnis_q: formatSig(m3s * 3600, 4) });
+                const [cls, kurz, lang] = bewertung(v);
+                statusZeigen('statusBar', cls, kurz + ': ' + lang);
             }
+            // Vergleichstabelle für denselben Durchfluss
+            document.getElementById('tab_titel').textContent = m3s > 0 ? formatSig(df) + ' ' + wahl.selectedOptions[0].text : 'dieser Durchfluss';
+            document.getElementById('vergleich_body').innerHTML = !(m3s > 0) ? '<tr><td colspan="4">Durchfluss eingeben</td></tr>'
+                : [15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200, 250, 300, 400, 500, 600].map(dn => {
+                    const w = m3s / querschnitt(dn), [cls, kurz] = bewertung(w);
+                    return '<tr' + (dn === nw ? ' class="highlight"' : '') + '><td>DN ' + dn + '</td><td>' + formatSig(querschnitt(dn) * 1e4, 4) + '</td><td>' + formatSig(w, 3) +
+                        '</td><td class="' + cls + '-text">' + kurz + '</td></tr>';
+                }).join('');
         }
 
-        // DN-Dropdown sync
-        document.getElementById('dn_select').addEventListener('change', function() {
-            if (this.value) document.getElementById('nennweite').value = this.value;
-            berechneHaupt();
-        });
-        document.getElementById('nennweite').addEventListener('input', function() {
-            document.getElementById('dn_select').value = '';
-            berechneHaupt();
-        });
-
-        // Dichte-Zeile
-        document.getElementById('durchfluss_einheit').addEventListener('change', function() {
-            showDichteRow();
-            berechneHaupt();
-        });
-
-        document.querySelectorAll('#durchfluss, #dichte').forEach(el => {
-            el.addEventListener('input', berechneHaupt);
-        });
-
-        // ============ RÜCKRECHNUNG 1: Max. Durchfluss ============
         function berechneRev1() {
-            const nw = parseFloat(document.getElementById('rev1_nw').value) || 0;
-            const vMax = parseFloat(document.getElementById('rev1_v').value) || 0;
-
-            if (nw <= 0 || vMax <= 0) {
-                document.getElementById('rev1_result').textContent = '';
-                return;
-            }
-
-            const A = querschnitt(nw);
-            const m3s = vMax * A;
-            const m3h = m3s * 3600;
-            const lmin = m3s * 60 * 1000;
-
-            document.getElementById('rev1_result').textContent = fmt(m3h) + ' m³/h  (' + fmt(lmin) + ' l/min)';
+            const nw = feldZahl('rev1_nw'), v = feldZahl('rev1_v');
+            const m3s = nw > 0 && v > 0 ? querschnitt(nw) * v : NaN;
+            zeigeErgebnis('rev1_grid', isNaN(m3s) ? null : { rev1_m3h: formatSig(m3s * 3600, 4), rev1_lmin: formatSig(m3s * 60000, 4) });
         }
 
-        document.getElementById('rev1_dn').addEventListener('change', function() {
-            if (this.value) document.getElementById('rev1_nw').value = this.value;
-            berechneRev1();
-        });
-        document.querySelectorAll('#rev1_nw, #rev1_v').forEach(el => {
-            el.addEventListener('input', function() {
-                if (el.id === 'rev1_nw') document.getElementById('rev1_dn').value = '';
-                berechneRev1();
-            });
-        });
-
-        // ============ RÜCKRECHNUNG 2: Benötigte Nennweite ============
         function berechneRev2() {
-            const df = parseFloat(document.getElementById('rev2_flow').value) || 0;
-            const einheit = document.getElementById('rev2_einheit').value;
-            const vMax = parseFloat(document.getElementById('rev2_v').value) || 0;
-
-            if (df <= 0 || vMax <= 0) {
-                document.getElementById('rev2_result').textContent = '';
-                document.getElementById('rev2_dn').textContent = '';
-                return;
-            }
-
-            const m3s = simpleFlowToM3s(df, einheit);
-            // A = Q / v, A = π * (d/2)², d = 2 * sqrt(A / π)
-            const A_needed = m3s / vMax;
-            const d_m = 2 * Math.sqrt(A_needed / Math.PI);
-            const d_mm = d_m * 1000;
-
-            document.getElementById('rev2_result').textContent = fmt(d_mm) + ' mm';
-
-            // Nächste DN-Größe finden
-            let empfohlen = DN_SIZES.find(dn => dn >= d_mm);
-            if (!empfohlen) empfohlen = DN_SIZES[DN_SIZES.length - 1];
-
-            // Geschwindigkeit mit empfohlener DN prüfen
-            const A_dn = querschnitt(empfohlen);
-            const v_dn = m3s / A_dn;
-
-            document.getElementById('rev2_dn').textContent = 'DN' + empfohlen + ' (' + empfohlen + ' mm) → ' + fmt(v_dn) + ' m/s';
+            const df = feldZahl('rev2_flow'), v = feldZahl('rev2_v');
+            if (!(df > 0 && v > 0)) return zeigeErgebnis('rev2_grid', null);
+            const m3s = flowToM3s(df, document.getElementById('rev2_einheit').value, 1);
+            const d = Math.sqrt(4 * m3s / v / Math.PI) * 1000;
+            const dn = DN_SIZES.find(x => x >= d);
+            zeigeErgebnis('rev2_grid', { rev2_dn: dn ? 'DN ' + dn : 'über DN 1000', rev2_result: formatSig(d, 4), rev2_vist: dn ? formatSig(m3s / querschnitt(dn), 3) : '—' });
         }
 
-        document.querySelectorAll('#rev2_flow, #rev2_einheit, #rev2_v').forEach(el => {
-            el.addEventListener('input', berechneRev2);
-            el.addEventListener('change', berechneRev2);
+        // Nennweite wählen füllt den Durchmesser, ein eigener Durchmesser löst die Auswahl
+        [['dn_select', 'nennweite', berechneHaupt], ['rev1_dn', 'rev1_nw', berechneRev1]].forEach(([wahlId, feldId, fn]) => {
+            const wahl = document.getElementById(wahlId), feld = document.getElementById(feldId);
+            wahl.addEventListener('change', () => { if (wahl.value) feld.value = wahl.value; fn(); });
+            feld.addEventListener('input', () => { wahl.value = DN_SIZES.includes(+feld.value) ? feld.value : ''; fn(); });
         });
+        [[berechneHaupt, 'durchfluss,durchfluss_einheit,dichte'], [berechneRev1, 'rev1_v'], [berechneRev2, 'rev2_flow,rev2_einheit,rev2_v']].forEach(([fn, ids]) =>
+            ids.split(',').forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, fn))));
 
-        // ============ VERGLEICHSTABELLE ============
-        function showTabDichte() {
-            const e = document.getElementById('tab_einheit').value;
-            document.getElementById('tab_dichte_wrap').style.display = MASSE_EINHEITEN.includes(e) ? 'inline' : 'none';
-        }
-
-        function updateVergleich() {
-            const df = parseFloat(document.getElementById('tab_flow').value) || 0;
-            const einheit = document.getElementById('tab_einheit').value;
-            const dichte = parseFloat(document.getElementById('tab_dichte').value) || 1;
-            const tbody = document.getElementById('vergleich_body');
-            tbody.innerHTML = '';
-
-            showTabDichte();
-            if (df <= 0) return;
-
-            const m3s = flowToM3s(df, einheit, dichte);
-            const relevantDN = [15,25,32,40,50,65,80,100,125,150,200,250,300,400,500,600];
-
-            relevantDN.forEach(dn => {
-                const A = querschnitt(dn);
-                const v = m3s / A;
-                const A_cm2 = A * 10000;
-                const b = bewertung(v);
-
-                let bewertungHtml = '';
-                if (b.cls === 'status-ok') bewertungHtml = '<span style="color:var(--text-success);font-weight:600;">✓ ' + b.short + '</span>';
-                else if (b.cls === 'status-warn') bewertungHtml = '<span style="color:var(--text-attention);font-weight:600;">⚠ ' + b.short + '</span>';
-                else if (b.cls === 'status-error') bewertungHtml = '<span style="color:var(--text-danger);font-weight:600;">✕ ' + b.short + '</span>';
-                else if (b.cls === 'status-low') bewertungHtml = '<span style="color:var(--accent-fg);font-weight:600;">' + b.short + '</span>';
-                else bewertungHtml = '—';
-
-                tbody.innerHTML += '<tr>' +
-                    '<td>DN' + dn + '</td>' +
-                    '<td>' + dn + '</td>' +
-                    '<td>' + fmt(A_cm2) + '</td>' +
-                    '<td>' + fmt(v) + '</td>' +
-                    '<td>' + bewertungHtml + '</td>' +
-                    '</tr>';
-            });
-        }
-
-        document.querySelectorAll('#tab_flow, #tab_einheit, #tab_dichte').forEach(el => {
-            el.addEventListener('input', updateVergleich);
-            el.addEventListener('change', updateVergleich);
-        });
-
-        // ============ INIT ============
-        showDichteRow();
-        updateVergleich();
+        berechneHaupt();
+        berechneRev1();
+        berechneRev2();
     </script>
 
 </body>

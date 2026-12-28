@@ -83,7 +83,7 @@
                     <svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
                     Kopieren
                 </button>
-                <button class="action-btn" id="resetBtn" onclick="resetFields()">
+                <button class="action-btn" id="resetBtn" onclick="resetAll()">
                     <svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg>
                     Zurücksetzen
                 </button>
@@ -101,132 +101,60 @@
                 Prüft die Steilheit und den Nullpunkt einer pH-Sonde anhand einer Zwei-Punkt-Kalibrierung. Die ideale Steilheit wird nach der Nernst-Gleichung temperaturkompensiert berechnet.
             </div>
 
-            <!-- Ampel -->
-            <div class="status-bar status-idle" id="statusBar">
-                <div class="status-dot"></div>
-                <span id="statusText">Kalibrierwerte eingeben um die Bewertung zu starten</span>
-            </div>
-
-            <!-- Modus -->
-            <div>
-                <div class="mode-toggle">
-                    <button class="mode-toggle-btn active" id="btn2p" onclick="setMode('2p')">2-Punkt</button>
-                    <button class="mode-toggle-btn" id="btn3p" onclick="setMode('3p')">3-Punkt</button>
-                </div>
-            </div>
-
-            <!-- Eingabe -->
-            <table>
-                <tr><th colspan="6">Kalibrierung</th></tr>
-                <tr>
-                    <td colspan="2">Temperatur</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="temperatur" value="25" step="0.1" style="max-width:100px"> °C
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="6" style="padding:4px 16px;">
-                        <div style="font-size:12px;color:var(--text-tertiary);margin-bottom:4px;">Ideale Nernst-Steilheit bei dieser Temperatur: <strong id="idealSlope">59,16</strong> mV/pH</div>
-                    </td>
-                </tr>
-                <tr><th colspan="3">Puffer 1 (sauer)</th><th colspan="3" id="hdr2">Puffer 2 (basisch)</th></tr>
-                <tr>
-                    <td>pH-Wert</td>
-                    <td colspan="2">
-                        <input class="input-field" type="number" id="ph1" value="" step="0.01" placeholder="z.B. 4.01">
-                        <div class="puffer-btns" style="margin-top:4px;">
-                            <button class="puffer-btn" onclick="setVal('ph1',4.01)">4,01</button>
-                            <button class="puffer-btn" onclick="setVal('ph1',6.87)">6,87</button>
-                            <button class="puffer-btn" onclick="setVal('ph1',7.00)">7,00</button>
-                        </div>
-                    </td>
-                    <td>pH-Wert</td>
-                    <td colspan="2">
-                        <input class="input-field" type="number" id="ph2" value="" step="0.01" placeholder="z.B. 9.21">
-                        <div class="puffer-btns" style="margin-top:4px;">
-                            <button class="puffer-btn" onclick="setVal('ph2',7.00)">7,00</button>
-                            <button class="puffer-btn" onclick="setVal('ph2',9.21)">9,21</button>
-                            <button class="puffer-btn" onclick="setVal('ph2',10.01)">10,01</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Spannung</td>
-                    <td colspan="2">
-                        <input class="input-field" type="number" id="mv1" value="" step="0.1" placeholder="mV"> mV
-                    </td>
-                    <td>Spannung</td>
-                    <td colspan="2">
-                        <input class="input-field" type="number" id="mv2" value="" step="0.1" placeholder="mV"> mV
-                    </td>
-                </tr>
-                <tr id="p3HdrRow" style="display:none"><th colspan="3">Puffer 3 (basisch)</th><th colspan="3"></th></tr>
-                <tr id="p3phRow" style="display:none">
-                    <td>pH-Wert</td>
-                    <td colspan="2">
-                        <input class="input-field" type="number" id="ph3" value="" step="0.01" placeholder="z.B. 10.01">
-                        <div class="puffer-btns" style="margin-top:4px;">
-                            <button class="puffer-btn" onclick="setVal('ph3',9.21)">9,21</button>
-                            <button class="puffer-btn" onclick="setVal('ph3',10.01)">10,01</button>
-                        </div>
-                    </td>
-                    <td>Spannung</td>
-                    <td colspan="2">
-                        <input class="input-field" type="number" id="mv3" value="" step="0.1" placeholder="mV"> mV
-                    </td>
-                </tr>
-            </table>
-
-            <!-- Ergebnis-Karten -->
-            <div class="result-grid" id="resultGrid" style="display:none;">
-                <div class="result-card">
-                    <div class="result-card-value" id="res_slope">—</div>
-                    <div class="result-card-label">Steilheit (mV/pH)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_pct">—</div>
-                    <div class="result-card-label">Steilheit (%)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_nullpunkt">—</div>
-                    <div class="result-card-label">Nullpunkt bei pH 7 (mV)</div>
-                </div>
-            </div>
-
-            <!-- Ergebnis-Karten 3-Punkt -->
-            <div class="result-grid" id="resultGrid3p" style="display:none;">
-                <div class="result-card">
-                    <div class="result-card-value" id="res_slope1">—</div>
-                    <div class="result-card-label">Steilheit P1→P2 (mV/pH)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_pct1">—</div>
-                    <div class="result-card-label">Steilheit P1→P2 (%)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_slope2">—</div>
-                    <div class="result-card-label">Steilheit P2→P3 (mV/pH)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_pct2">—</div>
-                    <div class="result-card-label">Steilheit P2→P3 (%)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_nullpunkt3p">—</div>
-                    <div class="result-card-label">Nullpunkt bei pH 7 (mV)</div>
-                </div>
-            </div>
-
+        <div class="seg" role="group" aria-label="Art der Kalibrierung">
+            <button type="button" id="btn2p" aria-pressed="true" onclick="setMode('2p')">2 Puffer</button>
+            <button type="button" id="btn3p" aria-pressed="false" onclick="setMode('3p')">3 Puffer</button>
+        </div>
+        <table>
+            <tr>
+                <td colspan="2">Temperatur der Puffer</td>
+                <td colspan="4"><input class="input-field" type="number" id="temperatur" value="25" step="any"> °C</td>
+            </tr>
+        </table>
+        <table>
+            <tr id="zph1">
+                <td colspan="2">Puffer 1: pH-Wert</td>
+                <td colspan="4"><input class="input-field" type="number" id="ph1" value="4.01" step="any"><div class="puffer-btns"><button type="button" class="puffer-btn" onclick="setVal('ph1',4.01)">4,01</button><button type="button" class="puffer-btn" onclick="setVal('ph1',6.87)">6,87</button></div></td>
+            </tr>
+            <tr id="zmv1">
+                <td colspan="2">Puffer 1: Spannung</td>
+                <td colspan="4"><input class="input-field" type="number" id="mv1" value="" step="any" placeholder="gemessen"> mV</td>
+            </tr>
+            <tr id="zph2">
+                <td colspan="2">Puffer 2: pH-Wert</td>
+                <td colspan="4"><input class="input-field" type="number" id="ph2" value="7.00" step="any"><div class="puffer-btns"><button type="button" class="puffer-btn" onclick="setVal('ph2',7.00)">7,00</button><button type="button" class="puffer-btn" onclick="setVal('ph2',9.21)">9,21</button></div></td>
+            </tr>
+            <tr id="zmv2">
+                <td colspan="2">Puffer 2: Spannung</td>
+                <td colspan="4"><input class="input-field" type="number" id="mv2" value="" step="any" placeholder="gemessen"> mV</td>
+            </tr>
+            <tr id="zph3">
+                <td colspan="2">Puffer 3: pH-Wert</td>
+                <td colspan="4"><input class="input-field" type="number" id="ph3" value="10.01" step="any"><div class="puffer-btns"><button type="button" class="puffer-btn" onclick="setVal('ph3',9.21)">9,21</button><button type="button" class="puffer-btn" onclick="setVal('ph3',10.01)">10,01</button></div></td>
+            </tr>
+            <tr id="zmv3">
+                <td colspan="2">Puffer 3: Spannung</td>
+                <td colspan="4"><input class="input-field" type="number" id="mv3" value="" step="any" placeholder="gemessen"> mV</td>
+            </tr>
+        </table>
+        <div class="result-grid" id="resultGrid">
+            <div class="result-card is-main"><div class="result-card-value" id="res_pct">—</div><div class="result-card-label">Steilheit (%)</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_slope">—</div><div class="result-card-label">Steilheit (mV/pH)</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_pct2">—</div><div class="result-card-label">Steilheit zwischen Puffer 2 und 3 (%)</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_slope2">—</div><div class="result-card-label">Puffer 2 bis 3 (mV/pH)</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_nullpunkt">—</div><div class="result-card-label">Spannung bei pH 7 (mV)</div></div>
+            <div class="result-card"><div class="result-card-value" id="idealSlope">—</div><div class="result-card-label">Ideal bei dieser Temperatur (mV/pH)</div></div>
+        </div>
+        <p class="disp-empty">Gemessene Spannungen der Puffer eingeben. Die pH-Werte müssen verschieden sein.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
             <!-- Info-Box -->
             <div class="info-box">
-                <strong>Bewertungsgrenzen:</strong><br>
-                Steilheit: <strong>≥ 95%</strong> = Sehr gut | <strong>85–95%</strong> = Akzeptabel | <strong>&lt; 85%</strong> = Sonde austauschen<br>
-                Nullpunkt: <strong>±15 mV</strong> = Sehr gut | <strong>±15–30 mV</strong> = Akzeptabel | <strong>&gt; ±30 mV</strong> = Sonde prüfen<br>
-                <strong>Hinweis:</strong> pH-Elektroden liefern bei niedrigem pH positive und bei hohem pH negative Spannung. Die Steilheit ist daher normalerweise negativ. Für die Bewertung wird der Betrag verwendet.
-            </div>
+                <strong>Bewertung:</strong> Steilheit 95 bis 105 % und höchstens ±15 mV bei pH 7: gut. Steilheit ab 85 % und höchstens ±30 mV: noch brauchbar. Sonst Sonde reinigen, neu kalibrieren oder tauschen.<br>
+            Die Grenzen sind übliche Richtwerte, es gilt die Anleitung der Sonde.<br>
+            Bei pH unter 7 ist die Spannung positiv, bei pH über 7 negativ. Die Steilheit ist deshalb negativ.</div>
 
             <!-- Chart -->
-            <div class="chart-wrap" id="chartWrap" style="display:none;">
+            <div class="chart-wrap" id="chartWrap" data-pane="results" style="display:none;">
                 <div class="chart-title">pH-Kennlinie: Ideal vs. Gemessen</div>
                 <canvas id="phChart"></canvas>
             </div>
@@ -249,18 +177,14 @@
     <script src="design.js"></script>
     <script>
         // ============ CONSTANTS ============
-        const R = 8.31446;
-        const F = 96485.33;
         let phChart = null;
         let mode = '2p';
 
-        // ============ NERNST IDEAL SLOPE ============
+        // Nernst-Steilheit in mV/pH: ln(10) · R · T / F
         function idealNernstSlope(tempC) {
-            const T = tempC + 273.15;
-            return (2.3026 * R * T) / F * 1000;
+            return Math.LN10 * 8.314462618 * (tempC + 273.15) / 96485.33212 * 1000;
         }
 
-        // ============ HELPERS ============
         function setVal(id, val) {
             document.getElementById(id).value = val;
             berechne();
@@ -268,24 +192,18 @@
 
         function setMode(m) {
             mode = m;
-            document.getElementById('btn2p').className = 'mode-toggle-btn' + (m === '2p' ? ' active' : '');
-            document.getElementById('btn3p').className = 'mode-toggle-btn' + (m === '3p' ? ' active' : '');
-            const show3p = m === '3p';
-            document.getElementById('p3HdrRow').style.display = show3p ? '' : 'none';
-            document.getElementById('p3phRow').style.display = show3p ? '' : 'none';
-            document.getElementById('hdr2').textContent = show3p ? 'Puffer 2 (Mitte)' : 'Puffer 2 (basisch)';
-            if (!show3p) document.getElementById('resultGrid3p').style.display = 'none';
-            else document.getElementById('resultGrid').style.display = 'none';
+            ['2p', '3p'].forEach(x => document.getElementById('btn' + x).setAttribute('aria-pressed', x === m));
             berechne();
         }
 
+        function resetAll() { mode = '2p'; setMode('2p'); resetFields(); }
         function getChartColors() {
             const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             return {
                 grid: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
                 tick: isDark ? '#8b949e' : '#57606a',
                 ideal: isDark ? '#8b949e' : '#8b949e',
-                measured: isDark ? '#58a6ff' : '#0969da',
+                measured: getComputedStyle(document.documentElement).getPropertyValue('--accent-fg').trim(),
                 points: isDark ? '#f0883e' : '#bf5600',
                 zeroLine: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)'
             };
@@ -293,168 +211,40 @@
 
         // ============ BERECHNUNG ============
         function berechne() {
-            const tempC = parseFloat(document.getElementById('temperatur').value);
-            if (isNaN(tempC)) return;
+            const drei = mode === '3p';
+            ['zph3', 'zmv3'].forEach(id => { document.getElementById(id).style.display = drei ? '' : 'none'; });
+            ['res_pct2', 'res_slope2'].forEach(id => document.getElementById(id).parentElement.classList.toggle('is-hidden', !drei));
+            const chart = document.getElementById('chartWrap');
+            const leer = (klasse, text) => { zeigeErgebnis('resultGrid', null); chart.style.display = 'none'; statusZeigen('statusBar', klasse, text); };
+
+            const tempC = feldZahl('temperatur');
+            if (!(tempC >= -5 && tempC <= 130)) return leer('idle', 'Temperatur zwischen −5 und 130 °C eingeben');
+            const p = (drei ? [1, 2, 3] : [1, 2]).map(i => ({ ph: feldZahl('ph' + i), mv: feldZahl('mv' + i) }));
+            if (p.some(x => isNaN(x.ph) || isNaN(x.mv))) return leer('idle', '');
+            p.sort((a, b) => a.ph - b.ph); // Reihenfolge der Eingabe ist egal
+            if (p.some((x, i) => i && x.ph === p[i - 1].ph)) return leer('error', 'Zwei Puffer haben denselben pH-Wert');
 
             const ideal = idealNernstSlope(tempC);
-            document.getElementById('idealSlope').textContent = ideal.toFixed(2).replace('.', ',');
+            const steil = p.slice(1).map((x, i) => (x.mv - p[i].mv) / (x.ph - p[i].ph));
+            const pct = steil.map(s => -s / ideal * 100); // negativ = Spannung läuft falsch herum
+            const teil = drei && p[1].ph < 7 ? 1 : 0;
+            const np = p[teil].mv + steil[teil] * (7 - p[teil].ph);
+            const prozent = x => formatDE(x, 1) + ' %';
+            zeigeErgebnis('resultGrid', {
+                res_pct: prozent(pct[0]), res_slope: formatDE(steil[0], 2), res_nullpunkt: formatDE(np, 1), idealSlope: formatDE(-ideal, 2),
+                res_pct2: drei ? prozent(pct[1]) : '—', res_slope2: drei ? formatDE(steil[1], 2) : '—',
+            });
 
-            const ph1 = parseFloat(document.getElementById('ph1').value);
-            const ph2 = parseFloat(document.getElementById('ph2').value);
-            const mv1 = parseFloat(document.getElementById('mv1').value);
-            const mv2 = parseFloat(document.getElementById('mv2').value);
-
-            if (isNaN(ph1) || isNaN(ph2) || isNaN(mv1) || isNaN(mv2)) {
-                document.getElementById('resultGrid').style.display = 'none';
-                document.getElementById('resultGrid3p').style.display = 'none';
-                document.getElementById('chartWrap').style.display = 'none';
-                updateAmpel(null, null);
-                return;
-            }
-
-            const dpH = ph2 - ph1;
-            if (dpH === 0) {
-                document.getElementById('resultGrid').style.display = 'none';
-                document.getElementById('resultGrid3p').style.display = 'none';
-                document.getElementById('chartWrap').style.display = 'none';
-                updateAmpel(null, null);
-                return;
-            }
-
-            const slope = (mv2 - mv1) / dpH;
-            const slopePct = (Math.abs(slope) / ideal) * 100;
-            const nullpunkt = mv1 - slope * (ph1 - 7);
-
-            if (mode === '2p') {
-                document.getElementById('resultGrid').style.display = 'grid';
-                document.getElementById('res_slope').textContent = formatDE(slope, 2);
-                document.getElementById('res_pct').textContent = formatDE(slopePct, 1) + '%';
-                document.getElementById('res_nullpunkt').textContent = formatDE(nullpunkt, 1);
-
-                const npEl = document.getElementById('res_nullpunkt');
-                if (Math.abs(nullpunkt) <= 15) npEl.style.color = 'var(--text-success)';
-                else if (Math.abs(nullpunkt) <= 30) npEl.style.color = 'var(--text-attention)';
-                else npEl.style.color = 'var(--text-danger)';
-
-                const pctEl = document.getElementById('res_pct');
-                if (slopePct >= 95 && slopePct <= 105) pctEl.style.color = 'var(--text-success)';
-                else if (slopePct >= 85) pctEl.style.color = 'var(--text-attention)';
-                else pctEl.style.color = 'var(--text-danger)';
-
-                updateAmpel(slopePct, nullpunkt);
-                renderChart(ph1, mv1, ph2, mv2, slope, nullpunkt, ideal, tempC);
-            } else {
-                const ph3 = parseFloat(document.getElementById('ph3').value);
-                const mv3 = parseFloat(document.getElementById('mv3').value);
-
-                if (isNaN(ph3) || isNaN(mv3)) {
-                    document.getElementById('resultGrid3p').style.display = 'none';
-                    document.getElementById('chartWrap').style.display = 'none';
-                    updateAmpel(null, null);
-                    return;
-                }
-
-                const dpH2 = ph3 - ph2;
-                if (dpH2 === 0) {
-                    document.getElementById('resultGrid3p').style.display = 'none';
-                    document.getElementById('chartWrap').style.display = 'none';
-                    updateAmpel(null, null);
-                    return;
-                }
-
-                const slope2 = (mv3 - mv2) / dpH2;
-                const slopePct2 = (Math.abs(slope2) / ideal) * 100;
-
-                let np;
-                if (ph1 <= 7 && 7 <= ph2) np = mv1 + slope * (7 - ph1);
-                else if (ph2 <= 7 && 7 <= ph3) np = mv2 + slope2 * (7 - ph2);
-                else np = mv1 + slope * (7 - ph1);
-
-                document.getElementById('resultGrid3p').style.display = 'grid';
-                document.getElementById('res_slope1').textContent = formatDE(slope, 2);
-                document.getElementById('res_pct1').textContent = formatDE(slopePct, 1) + '%';
-                document.getElementById('res_slope2').textContent = formatDE(slope2, 2);
-                document.getElementById('res_pct2').textContent = formatDE(slopePct2, 1) + '%';
-                document.getElementById('res_nullpunkt3p').textContent = formatDE(np, 1);
-
-                [['res_pct1', slopePct], ['res_pct2', slopePct2]].forEach(([id, pct]) => {
-                    const el = document.getElementById(id);
-                    if (pct >= 95 && pct <= 105) el.style.color = 'var(--text-success)';
-                    else if (pct >= 85) el.style.color = 'var(--text-attention)';
-                    else el.style.color = 'var(--text-danger)';
-                });
-
-                const absNP3p = Math.abs(np);
-                const npEl3p = document.getElementById('res_nullpunkt3p');
-                if (absNP3p <= 15) npEl3p.style.color = 'var(--text-success)';
-                else if (absNP3p <= 30) npEl3p.style.color = 'var(--text-attention)';
-                else npEl3p.style.color = 'var(--text-danger)';
-
-                updateAmpel3p(slopePct, slopePct2, np);
-                renderChart(ph1, mv1, ph2, mv2, slope, np, ideal, tempC, ph3, mv3, slope2);
-            }
+            const maengel = [];
+            if (pct.some(x => x < 85)) maengel.push('Steilheit zu niedrig');
+            if (pct.some(x => x > 105)) maengel.push('Steilheit zu hoch, Puffer und Temperatur prüfen');
+            if (Math.abs(np) > 30) maengel.push('mehr als ±30 mV bei pH 7');
+            if (pct.some(x => x <= 0)) statusZeigen('statusBar', 'error', 'Spannung läuft falsch herum: Vorzeichen, Puffer oder Anschluss vertauscht');
+            else if (maengel.length) statusZeigen('statusBar', 'error', 'Sonde nicht in Ordnung: ' + maengel.join(', '));
+            else if (pct.some(x => x < 95) || Math.abs(np) > 15) statusZeigen('statusBar', 'warn', 'Sonde noch brauchbar, bald reinigen oder tauschen');
+            else statusZeigen('statusBar', 'ok', '✓ Sonde in Ordnung');
+            renderChart(p[0].ph, p[0].mv, p[1].ph, p[1].mv, steil[0], np, ideal, tempC, ...(drei ? [p[2].ph, p[2].mv, steil[1]] : []));
         }
-
-        // ============ AMPEL ============
-        function updateAmpel(slopePct, nullpunkt) {
-            const bar = document.getElementById('statusBar');
-            const text = document.getElementById('statusText');
-
-            if (slopePct === null) {
-                bar.className = 'status-bar status-idle';
-                text.textContent = 'Kalibrierwerte eingeben um die Bewertung zu starten';
-                return;
-            }
-
-            const absNP = Math.abs(nullpunkt);
-            const slopeOk = slopePct >= 95 && slopePct <= 105;
-            const slopeWarn = slopePct >= 85 && slopePct < 95;
-            const npOk = absNP <= 15;
-            const npWarn = absNP > 15 && absNP <= 30;
-
-            if (slopeOk && npOk) {
-                bar.className = 'status-bar status-ok';
-                text.textContent = '✓ Sonde sehr gut — Steilheit ' + formatDE(slopePct, 1) + '%, Nullpunkt ' + formatDE(nullpunkt, 1) + ' mV';
-            } else if ((slopeOk || slopeWarn) && (npOk || npWarn)) {
-                bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ Sonde akzeptabel — Steilheit ' + formatDE(slopePct, 1) + '%, Nullpunkt ' + formatDE(nullpunkt, 1) + ' mV';
-            } else {
-                let reason = '';
-                if (slopePct < 85) reason += 'Steilheit zu niedrig (' + formatDE(slopePct, 1) + '%)';
-                if (slopePct > 105) reason += 'Steilheit zu hoch (' + formatDE(slopePct, 1) + '%)';
-                if (absNP > 30) { if (reason) reason += ', '; reason += 'Nullpunkt zu hoch (' + formatDE(nullpunkt, 1) + ' mV)'; }
-                bar.className = 'status-bar status-error';
-                text.textContent = '✕ Sonde prüfen/austauschen — ' + reason;
-            }
-        }
-
-        function updateAmpel3p(slopePct1, slopePct2, nullpunkt) {
-            const bar = document.getElementById('statusBar');
-            const text = document.getElementById('statusText');
-            const absNP = Math.abs(nullpunkt);
-            const bothGood = slopePct1 >= 95 && slopePct1 <= 105 && slopePct2 >= 95 && slopePct2 <= 105;
-            // >105 % ist wie im 2-Punkt-Modus ein Fehler, kein „akzeptabel"
-            const bothAccept = slopePct1 >= 85 && slopePct1 <= 105 && slopePct2 >= 85 && slopePct2 <= 105;
-
-            if (bothGood && absNP <= 15) {
-                bar.className = 'status-bar status-ok';
-                text.textContent = '✓ Sonde sehr gut — S1: ' + formatDE(slopePct1, 1) + '%, S2: ' + formatDE(slopePct2, 1) + '%, NP: ' + formatDE(nullpunkt, 1) + ' mV';
-            } else if (bothAccept && absNP <= 30) {
-                bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ Sonde akzeptabel — S1: ' + formatDE(slopePct1, 1) + '%, S2: ' + formatDE(slopePct2, 1) + '%, NP: ' + formatDE(nullpunkt, 1) + ' mV';
-            } else {
-                const reasons = [];
-                if (slopePct1 < 85) reasons.push('S1 zu niedrig (' + formatDE(slopePct1, 1) + '%)');
-                if (slopePct1 > 105) reasons.push('S1 zu hoch (' + formatDE(slopePct1, 1) + '%)');
-                if (slopePct2 < 85) reasons.push('S2 zu niedrig (' + formatDE(slopePct2, 1) + '%)');
-                if (slopePct2 > 105) reasons.push('S2 zu hoch (' + formatDE(slopePct2, 1) + '%)');
-                if (absNP > 30) reasons.push('NP zu hoch (' + formatDE(nullpunkt, 1) + ' mV)');
-                bar.className = 'status-bar status-error';
-                text.textContent = '✕ Sonde prüfen/austauschen — ' + reasons.join(', ');
-            }
-        }
-
-        // ============ CHART ============
         function renderChart(ph1, mv1, ph2, mv2, slope, nullpunkt, idealSlope, tempC, ph3, mv3, slope2) {
             document.getElementById('chartWrap').style.display = 'block';
             const colors = getChartColors();

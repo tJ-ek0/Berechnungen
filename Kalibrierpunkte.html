@@ -43,90 +43,59 @@
     </header>
     <div class="back-bar"><a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a></div>
 
-    <div class="page-container"><div class="container">
+    <div class="page-container"><div class="container" data-voll>
         <div class="action-bar">
             <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
-            <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+            <button class="action-btn" onclick="resetAll()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
             <button class="action-btn" onclick="exportPagePDF('Kalibrierpunkte')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
             <button class="action-btn" onclick="generateShareLink()"><svg viewBox="0 0 16 16"><path d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 0 1 0-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95l1.25-1.25a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 0 1-2.83 0z"/></svg> Teilen</button>
         </div>
 
         <div class="description">Kalibrierpunkte berechnen und Istwerte direkt eintragen. Live-Abweichungsprüfung gegen einstellbare Toleranz. Unterstützt 4–20 mA, 0–20 mA und 0–10 V.</div>
 
-        <div class="status-bar status-idle" id="statusBar">
-            <div class="status-dot"></div>
-            <span id="statusText">Istwerte eingeben um die Toleranzprüfung zu starten</span>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="kp_max">—</div><div class="result-card-label">Größte Abweichung</div></div>
+            <div class="result-card"><div class="result-card-value" id="kp_ok">—</div><div class="result-card-label">In Toleranz</div></div>
+            <div class="result-card"><div class="result-card-value" id="kp_hyst">—</div><div class="result-card-label">Hysterese</div></div>
+            <div class="result-card"><div class="result-card-value" id="toleranzAbs">—</div><div class="result-card-label">Erlaubt sind</div></div>
         </div>
-
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
         <table>
-            <tr><th colspan="6">Einstellungen</th></tr>
             <tr>
-                <td colspan="2">Signalbereich</td>
+                <td colspan="2">Signal</td>
                 <td colspan="4"><select class="input-field" id="signalbereich"><option value="4-20mA">4–20 mA</option><option value="0-20mA">0–20 mA</option><option value="0-10V">0–10 V</option></select></td>
             </tr>
             <tr>
-                <td colspan="2">Messbereich</td>
-                <td colspan="4">
-                    <input class="input-field" type="number" id="messbereich_min" value="0" style="max-width:100px">
-                    bis
-                    <input class="input-field" type="number" id="messbereich_max" value="100" style="max-width:100px">
-                    <select class="input-field" id="messbereich_einheit" style="max-width:100px">
-                        <option value="m³/h">m³/h</option><option value="l/min">l/min</option><option value="l/h">l/h</option>
-                        <option value="kg/h">kg/h</option><option value="t/h">t/h</option>
-                        <option value="bar">bar</option><option value="mbar">mbar</option>
-                        <option value="°C">°C</option><option value="mm">mm</option><option value="m">m</option>
-                        <option value="pH">pH</option><option value="µS/cm">µS/cm</option><option value="mS/cm">mS/cm</option>
-                        <option value="%">%</option><option value="">ohne Einheit</option>
-                    </select>
-                </td>
+                <td colspan="2">Zulässige Abweichung</td>
+                <td colspan="4"><input class="input-field" type="number" id="grenzwert" value="0.5" step="any"> % <span class="field-hint">bezogen auf den Messbereich</span></td>
             </tr>
             <tr>
-                <td colspan="2">Verteilung</td>
-                <td colspan="4">
-                    <select class="input-field" id="verteilung" onchange="onVerteilungChange()">
-                        <option value="namur5">NAMUR 5-Punkt: 0 / 25 / 50 / 75 / 100 %</option>
-                        <option value="namur9">NAMUR 9-Punkt Hysterese: ↑ 0→100 ↓ 100→0</option>
-                        <option value="3punkt">3-Punkt: 0 / 50 / 100 %</option>
-                        <option value="linear">Linear gleichmäßig (n Punkte)</option>
-                        <option value="custom">Benutzerdefiniert</option>
-                    </select>
-                </td>
-            </tr>
-            <tr id="row_linear" style="display:none">
-                <td colspan="2">Anzahl Punkte</td>
-                <td colspan="4"><input class="input-field" type="number" id="kalibrierpunkte" value="5" min="2" max="20" style="max-width:80px"></td>
-            </tr>
-            <tr id="row_custom" style="display:none">
-                <td colspan="2">Punkte in %</td>
-                <td colspan="4">
-                    <input class="input-field" type="text" id="custom_pcts" value="0, 10, 25, 50, 75, 90, 100" style="max-width:280px" placeholder="z.B. 0, 10, 50, 90, 100">
-                    <span style="font-size:11px;color:var(--text-tertiary);margin-left:6px">Komma-getrennt</span>
-                </td>
+                <td colspan="2">Messbereich Anfang</td>
+                <td colspan="4"><input class="input-field" type="number" id="messbereich_min" value="0" step="any"></td>
             </tr>
             <tr>
-                <td colspan="2">Toleranz</td>
-                <td colspan="4">
-                    ± <input class="input-field" type="number" id="grenzwert" value="0.5" min="0" step="0.01" style="max-width:80px"> % vom Messbereich
-                    <span style="font-size:11px;color:var(--text-tertiary);margin-left:8px" id="toleranzAbs"></span>
-                </td>
+                <td colspan="2">Messbereich Ende</td>
+                <td colspan="4"><input class="input-field" type="number" id="messbereich_max" value="100" step="any"><select class="input-field" id="messbereich_einheit"> <option value="m³/h">m³/h</option><option value="l/min">l/min</option><option value="l/h">l/h</option> <option value="kg/h">kg/h</option><option value="t/h">t/h</option> <option value="bar">bar</option><option value="mbar">mbar</option> <option value="°C">°C</option><option value="mm">mm</option><option value="m">m</option> <option value="pH">pH</option><option value="µS/cm">µS/cm</option><option value="mS/cm">mS/cm</option> <option value="%">%</option><option value="">ohne Einheit</option> </select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Prüfpunkte</td>
+                <td colspan="4"><select class="input-field" id="verteilung"><option value="namur5">5 Punkte: 0, 25, 50, 75, 100 %</option><option value="namur9">9 Punkte auf und ab (Hysterese)</option><option value="3punkt">3 Punkte: 0, 50, 100 %</option><option value="linear">Gleichmäßig verteilt</option><option value="custom">Eigene Punkte</option></select></td>
+            </tr>
+            <tr id="row_linear">
+                <td colspan="2">Anzahl der Punkte</td>
+                <td colspan="4"><input class="input-field" type="number" id="kalibrierpunkte" value="5" step="any" min="2" max="50"> <span class="field-hint">2 bis 50</span></td>
+            </tr>
+            <tr id="row_custom">
+                <td colspan="2">Eigene Punkte in %</td>
+                <td colspan="4"><input class="input-field" type="text" id="custom_pcts" value="0; 10; 25; 50; 75; 90; 100"> <span class="field-hint">mit Strichpunkt trennen</span></td>
             </tr>
         </table>
-
-        <table id="kalibrierpunkte_tabelle">
-            <thead>
-                <tr>
-                    <th>Punkt</th>
-                    <th>%</th>
-                    <th id="thSignal">Signal (mA)</th>
-                    <th id="thSoll">Sollwert</th>
-                    <th id="thIstwert">Istwert (gemessen)</th>
-                    <th>Abweichung</th>
-                </tr>
-            </thead>
+        <table id="kalibrierpunkte_tabelle" data-toolbar="off">
+            <thead><tr><th>Nr.</th><th>Anteil</th><th id="thSignal">Signal</th><th id="thSoll">Sollwert</th><th id="thIstwert">Gemessen</th><th>Abweichung</th></tr></thead>
             <tbody id="kalibrierpunkte_body"></tbody>
         </table>
 
-        <div class="shortcuts-hint" style="margin-top:16px">
+                <div class="shortcuts-hint" style="margin-top:16px">
             <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
             <span><kbd>Esc</kbd> Zurücksetzen</span>
             <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
@@ -139,155 +108,85 @@
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script>
-        function getSignalConfig() {
-            switch (document.getElementById('signalbereich').value) {
-                case '4-20mA': return { min: 4,  max: 20, einheit: 'mA' };
-                case '0-20mA': return { min: 0,  max: 20, einheit: 'mA' };
-                case '0-10V':  return { min: 0,  max: 10, einheit: 'V' };
-                default:       return { min: 4,  max: 20, einheit: 'mA' };
-            }
-        }
-
-        function onVerteilungChange() {
-            const v = document.getElementById('verteilung').value;
-            document.getElementById('row_linear').style.display = v === 'linear' ? '' : 'none';
-            document.getElementById('row_custom').style.display = v === 'custom' ? '' : 'none';
-            berechneKalibrierpunkte();
-        }
+        const SIGNAL = { '4-20mA': [4, 20, 'mA'], '0-20mA': [0, 20, 'mA'], '0-10V': [0, 10, 'V'] };
+        const PUNKTE = { namur5: [0, 25, 50, 75, 100], namur9: [0, 25, 50, 75, 100, 75, 50, 25, 0], '3punkt': [0, 50, 100] };
 
         function getPcts() {
             const v = document.getElementById('verteilung').value;
-            if (v === 'namur5') return [0, 25, 50, 75, 100];
-            if (v === 'namur9') return [0, 25, 50, 75, 100, 75, 50, 25, 0];
-            if (v === '3punkt') return [0, 50, 100];
             if (v === 'linear') {
-                const anz = Math.max(2, parseInt(document.getElementById('kalibrierpunkte').value) || 5);
-                return Array.from({length: anz}, (_, i) => (i / (anz - 1)) * 100);
+                const n = Math.min(50, Math.max(2, Math.round(feldZahl('kalibrierpunkte')) || 2));
+                return Array.from({ length: n }, (_, i) => i / (n - 1) * 100);
             }
             if (v === 'custom') {
-                const raw = document.getElementById('custom_pcts').value;
-                return raw.split(/[,;\s]+/).map(s => parseFloat(s.trim())).filter(n => !isNaN(n) && n >= 0 && n <= 100);
+                // "12,5" ist eine Dezimalzahl, "0, 25, 50" und "0,25,50" sind Listen
+                return document.getElementById('custom_pcts').value.split(/;|\s+|,(?=\s)/)
+                    .flatMap(t => (t.match(/,/g) || []).length > 1 ? t.split(',') : [t.replace(',', '.')])
+                    .filter(t => t !== '').map(Number).filter(n => n >= 0 && n <= 100);
             }
-            return [0, 25, 50, 75, 100];
+            return PUNKTE[v];
         }
 
-        function berechneKalibrierpunkte() {
-            const mbMin   = parseFloat(document.getElementById('messbereich_min').value) || 0;
-            const mbMax   = parseFloat(document.getElementById('messbereich_max').value) || 0;
-            const grenz   = parseFloat(document.getElementById('grenzwert').value) || 0.5;
-            const cfg     = getSignalConfig();
+        let punkte = []; // { pct, soll } der aktuellen Tabelle
+
+        function tabelleAufbauen() {
+            const v = document.getElementById('verteilung').value;
+            document.getElementById('row_linear').style.display = v === 'linear' ? '' : 'none';
+            document.getElementById('row_custom').style.display = v === 'custom' ? '' : 'none';
+            const [sMin, sMax, sEinheit] = SIGNAL[document.getElementById('signalbereich').value];
+            const min = feldZahl('messbereich_min'), span = feldZahl('messbereich_max') - min;
             const einheit = document.getElementById('messbereich_einheit').value;
-            const mbSpanne = mbMax - mbMin;
-            const pcts    = getPcts();
-            const isHyst  = document.getElementById('verteilung').value === 'namur9';
+            const mit = einheit ? ' (' + einheit + ')' : '';
+            document.getElementById('thSignal').textContent = 'Signal (' + sEinheit + ')';
+            document.getElementById('thSoll').textContent = 'Sollwert' + mit;
+            document.getElementById('thIstwert').textContent = 'Gemessen' + mit;
 
-            document.getElementById('thSignal').textContent  = 'Signal (' + cfg.einheit + ')';
-            document.getElementById('thSoll').textContent    = 'Sollwert' + (einheit ? ' (' + einheit + ')' : '');
-            document.getElementById('thIstwert').textContent = 'Istwert' + (einheit ? ' (' + einheit + ')' : '');
+            // Messwerte behalten, solange die Punkte dieselben sind
+            const pcts = getPcts();
+            const gleich = pcts.length === punkte.length && pcts.every((p, i) => p === punkte[i].pct);
+            const alt = gleich ? Array.from(document.querySelectorAll('.ist-kp-input'), e => e.value) : [];
+            punkte = pcts.map(pct => ({ pct, soll: min + span * pct / 100 }));
+            document.getElementById('kalibrierpunkte_body').innerHTML = punkte.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + formatSig(p.pct, 4) + ' %' +
+                (v === 'namur9' ? (i <= 4 ? ' ↑' : ' ↓') : '') + '</td><td>' + formatDE(sMin + (sMax - sMin) * p.pct / 100, 3) + '</td><td>' + (span ? formatSig(p.soll, 6) : '—') +
+                '</td><td><input class="input-field ist-kp-input" type="number" step="any" aria-label="Messwert Punkt ' + (i + 1) + '" value="' + (alt[i] || '') + '" oninput="pruefen()"></td><td class="abw">—</td></tr>').join('');
+            pruefen();
+        }
 
-            const toleranzAbsVal = Math.abs(mbSpanne) * grenz / 100;
-            document.getElementById('toleranzAbs').textContent =
-                '= ±' + formatDE(toleranzAbsVal, 4) + (einheit ? ' ' + einheit : '');
-
-            const prev = Array.from(document.querySelectorAll('.ist-kp-input')).map(el => el.value);
-            const tbody = document.getElementById('kalibrierpunkte_body');
-            tbody.innerHTML = '';
-
-            pcts.forEach((pct, i) => {
-                const signal = cfg.min + ((cfg.max - cfg.min) * pct / 100);
-                const soll   = mbMin + (mbSpanne * pct / 100);
-                // Direction indicator for hysteresis
-                let dirHtml = '';
-                if (isHyst) {
-                    const up = i <= 4;
-                    dirHtml = ' <span class="' + (up ? 'dir-up' : 'dir-dn') + '">' + (up ? '↑' : '↓') + '</span>';
-                }
-                const tr = document.createElement('tr');
-                tr.dataset.soll  = soll;
-                tr.dataset.mb    = mbSpanne;
-                tr.dataset.grenz = grenz;
-                tr.innerHTML =
-                    '<td style="text-align:center">' + (i + 1) + '</td>' +
-                    '<td style="font-family:var(--font-mono)">' + formatDE(pct, 1) + '%' + dirHtml + '</td>' +
-                    '<td style="font-family:var(--font-mono)">' + formatDE(signal, 3) + ' ' + cfg.einheit + '</td>' +
-                    '<td style="font-family:var(--font-mono)">' + formatDE(soll, 4) + '</td>' +
-                    '<td><input class="input-field ist-kp-input" type="number" step="any" placeholder="—" style="max-width:130px" oninput="pruefAbw(this)"></td>' +
-                    '<td class="abw-cell abw-leer">—</td>';
-                tbody.appendChild(tr);
-
-                if (prev[i] !== undefined && prev[i] !== '') {
-                    tr.querySelector('.ist-kp-input').value = prev[i];
-                    pruefAbw(tr.querySelector('.ist-kp-input'));
-                }
+        function pruefen() {
+            const span = Math.abs(feldZahl('messbereich_max') - feldZahl('messbereich_min')), tol = feldZahl('grenzwert');
+            const einheit = document.getElementById('messbereich_einheit').value;
+            const ok = span > 0 && tol >= 0;
+            const abw = Array.from(document.querySelectorAll('#kalibrierpunkte_body tr'), (tr, i) => {
+                const a = ok ? (parseFloat(tr.querySelector('input').value) - punkte[i].soll) / span * 100 : NaN;
+                const zelle = tr.querySelector('.abw');
+                zelle.textContent = isNaN(a) ? '—' : (a > 0 ? '+' : '') + formatDE(a, 3) + ' %';
+                zelle.className = 'abw' + (isNaN(a) ? '' : Math.abs(a) <= tol + 1e-9 ? ' ok-text' : ' error-text');
+                return a;
             });
-
-            updateStatusBar();
+            const da = abw.filter(a => !isNaN(a)), schlecht = da.filter(a => Math.abs(a) > tol + 1e-9).length;
+            // Hysterese: gleicher Punkt aufwärts und abwärts
+            const istHyst = document.getElementById('verteilung').value === 'namur9';
+            const hyst = istHyst ? [0, 1, 2, 3].map(i => Math.abs(abw[i] - abw[8 - i])).filter(h => !isNaN(h)) : [];
+            document.getElementById('kp_hyst').parentElement.classList.toggle('is-hidden', !istHyst);
+            zeigeErgebnis('grid', {
+                kp_max: da.length ? formatDE(Math.max(...da.map(Math.abs)), 3) + ' %' : '—', kp_ok: da.length - schlecht + ' von ' + da.length,
+                kp_hyst: hyst.length ? formatDE(Math.max(...hyst), 3) + ' %' : '—', toleranzAbs: ok ? '±' + formatSig(span * tol / 100, 4) + (einheit ? ' ' + einheit : '') : '—',
+            });
+            if (!ok) statusZeigen('statusBar', 'warn', 'Messbereich und zulässige Abweichung prüfen');
+            else if (!da.length) statusZeigen('statusBar', 'idle', 'Gemessene Werte in die Tabelle eintragen');
+            else if (schlecht) statusZeigen('statusBar', 'error', 'Nicht bestanden: ' + schlecht + (schlecht > 1 ? ' Punkte' : ' Punkt') + ' außerhalb der Toleranz');
+            else if (da.length < abw.length) statusZeigen('statusBar', 'idle', 'Bisher in Toleranz, noch ' + (abw.length - da.length) + ' offen');
+            else statusZeigen('statusBar', 'ok', '✓ Bestanden: alle ' + da.length + ' Punkte in Toleranz');
         }
 
-        function pruefAbw(input) {
-            const tr    = input.closest('tr');
-            const soll  = parseFloat(tr.dataset.soll);
-            const mb    = parseFloat(tr.dataset.mb);
-            const grenz = parseFloat(tr.dataset.grenz);
-            const ist   = parseFloat(input.value);
-            const cell  = tr.querySelector('.abw-cell');
-
-            if (isNaN(ist) || input.value === '') {
-                cell.textContent = '—';
-                cell.className = 'abw-cell abw-leer';
-            } else {
-                const abw = mb !== 0 ? ((ist - soll) / Math.abs(mb)) * 100 : 0;
-                cell.textContent = (abw >= 0 ? '+' : '') + formatDE(abw, 3) + '%';
-                if (Math.abs(abw) <= grenz) {
-                    cell.className = 'abw-cell abw-ok';
-                } else {
-                    cell.className = 'abw-cell abw-nio';
-                }
-            }
-            updateStatusBar();
+        function resetAll() {
+            resetFields();
+            punkte = []; // Messwerte verwerfen
+            tabelleAufbauen();
         }
 
-        function updateStatusBar() {
-            const grenz = parseFloat(document.getElementById('grenzwert').value) || 0.5;
-            const cells = document.querySelectorAll('.abw-cell');
-            const filled = Array.from(cells).filter(c => c.textContent !== '—');
-            if (filled.length === 0) {
-                setStatus('idle', 'Istwerte eingeben um die Toleranzprüfung zu starten');
-                return;
-            }
-            const nio = Array.from(cells).filter(c => c.classList.contains('abw-nio')).length;
-            const ok  = Array.from(cells).filter(c => c.classList.contains('abw-ok')).length;
-            if (nio === 0) {
-                setStatus('ok', '✓ Alle ' + ok + ' geprüften Punkte innerhalb ±' + grenz + '% Toleranz — i.O.');
-            } else {
-                setStatus('error', '✕ ' + nio + ' Punkt' + (nio > 1 ? 'e' : '') + ' außerhalb ±' + grenz + '% Toleranz — n.i.O.');
-            }
-        }
-
-        function setStatus(type, msg) {
-            document.getElementById('statusBar').className = 'status-bar status-' + type;
-            document.getElementById('statusText').textContent = msg;
-        }
-
-        function resetFields() {
-            document.getElementById('signalbereich').selectedIndex = 0;
-            document.getElementById('messbereich_min').value = '0';
-            document.getElementById('messbereich_max').value = '100';
-            document.getElementById('kalibrierpunkte').value = '5';
-            document.getElementById('grenzwert').value = '0.5';
-            document.getElementById('verteilung').selectedIndex = 0;
-            document.getElementById('custom_pcts').value = document.getElementById('custom_pcts').defaultValue;
-            // Istwerte leeren, BEVOR neu aufgebaut wird (sonst restauriert sie der prev-Mechanismus)
-            document.querySelectorAll('.ist-kp-input').forEach(i => i.value = '');
-            onVerteilungChange();
-        }
-
-        document.querySelectorAll('#messbereich_min,#messbereich_max,#signalbereich,#kalibrierpunkte,#messbereich_einheit,#grenzwert,#custom_pcts').forEach(el => {
-            el.addEventListener('input', berechneKalibrierpunkte);
-            el.addEventListener('change', berechneKalibrierpunkte);
-        });
-
-        berechneKalibrierpunkte();
+        ['messbereich_min', 'messbereich_max', 'signalbereich', 'verteilung', 'kalibrierpunkte', 'messbereich_einheit', 'grenzwert', 'custom_pcts'].forEach(id =>
+            ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, tabelleAufbauen)));
+        tabelleAufbauen();
     </script>
 </body>
 </html>

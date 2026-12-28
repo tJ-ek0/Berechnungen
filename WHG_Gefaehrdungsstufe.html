@@ -238,12 +238,6 @@
             return { ibn: stufe >= ibn, wdh: stufe >= wdh ? 'alle ' + frist : '', still: stufe >= wdh };
         }
 
-        function setStatus(id, klasse, text) {
-            const el = document.getElementById(id);
-            el.className = 'status-bar status-' + klasse;
-            el.lastElementChild.textContent = text;
-        }
-
         function calc() {
             const wgk = document.getElementById('wgk').value;
             let vol = parseFloat(document.getElementById('vol').value);
@@ -260,12 +254,12 @@
             zeige('pr_wdh', !gueltig ? '—' : p.wdh || 'keine Prüfung');
             zeige('pr_still', !gueltig ? '—' : p.still ? 'Prüfung' : 'keine Prüfung');
 
-            if (!gueltig) setStatus('stufe_status', 'idle', 'Volumen eingeben, um die Stufe zu bestimmen');
-            else if (stufe === 'nwg') setStatus('stufe_status', 'ok', 'Nicht wassergefährdend: Die AwSV gilt hier nicht.');
-            else if (stufe === 'keine') setStatus('stufe_status', 'ok', 'Anlagen mit allgemein wassergefährdenden Stoffen haben keine Gefährdungsstufe. Große Anlagen sind trotzdem prüfpflichtig (Anlage 5 AwSV).');
-            else if (p.wdh) setStatus('stufe_status', 'warn', 'Prüfpflichtig: Ein Sachverständiger nach AwSV prüft ' + p.wdh + '.');
-            else if (p.ibn) setStatus('stufe_status', 'warn', 'Ein Sachverständiger nach AwSV prüft einmal vor der Inbetriebnahme.');
-            else setStatus('stufe_status', 'ok', 'Keine Sachverständigenprüfung vorgeschrieben. Der Betreiber überwacht die Anlage selbst (§ 46 AwSV).');
+            if (!gueltig) statusZeigen('stufe_status', 'idle', 'Volumen eingeben, um die Stufe zu bestimmen');
+            else if (stufe === 'nwg') statusZeigen('stufe_status', 'ok', 'Nicht wassergefährdend: Die AwSV gilt hier nicht.');
+            else if (stufe === 'keine') statusZeigen('stufe_status', 'ok', 'Anlagen mit allgemein wassergefährdenden Stoffen haben keine Gefährdungsstufe. Große Anlagen sind trotzdem prüfpflichtig (Anlage 5 AwSV).');
+            else if (p.wdh) statusZeigen('stufe_status', 'warn', 'Prüfpflichtig: Ein Sachverständiger nach AwSV prüft ' + p.wdh + '.');
+            else if (p.ibn) statusZeigen('stufe_status', 'warn', 'Ein Sachverständiger nach AwSV prüft einmal vor der Inbetriebnahme.');
+            else statusZeigen('stufe_status', 'ok', 'Keine Sachverständigenprüfung vorgeschrieben. Der Betreiber überwacht die Anlage selbst (§ 46 AwSV).');
 
             document.getElementById('anf_body').innerHTML = ['A', 'B', 'C', 'D'].map(s => {
                 const q = getPruefung(s, bauweise, lage);
@@ -329,10 +323,10 @@
             zeige('r_gesamt_stufe', stufe);
 
             const wanneVol = parseFloat(document.getElementById('wanne_vol').value) || 0;
-            if (total <= 0) setStatus('wanne_status', 'idle', 'Behälter mit Volumen eintragen');
-            else if (wanneVol <= 0) setStatus('wanne_status', 'idle', 'Vorhandenes Rückhaltevolumen eingeben, um die Wanne zu prüfen');
-            else if (wanneVol >= groesster) setStatus('wanne_status', 'ok', '✓ Wanne reicht: ' + formatDE(wanneVol, 2) + ' m³ bei ' + formatDE(groesster, 2) + ' m³ Bedarf');
-            else setStatus('wanne_status', 'error', '✗ Wanne zu klein: Es fehlen ' + formatDE(groesster - wanneVol, 2) + ' m³');
+            if (total <= 0) statusZeigen('wanne_status', 'idle', 'Behälter mit Volumen eintragen');
+            else if (wanneVol <= 0) statusZeigen('wanne_status', 'idle', 'Vorhandenes Rückhaltevolumen eingeben, um die Wanne zu prüfen');
+            else if (wanneVol >= groesster) statusZeigen('wanne_status', 'ok', '✓ Wanne reicht: ' + formatDE(wanneVol, 2) + ' m³ bei ' + formatDE(groesster, 2) + ' m³ Bedarf');
+            else statusZeigen('wanne_status', 'error', '✗ Wanne zu klein: Es fehlen ' + formatDE(groesster - wanneVol, 2) + ' m³');
         }
 
         // Init

@@ -189,24 +189,18 @@
             document.getElementById('mgl_to_sat').textContent = mgl >= 0 ? formatDE(mgl / c * 100, 1) + ' %' : '—';
         }
 
-        function setStatus(id, klasse, text) {
-            const el = document.getElementById(id);
-            el.className = 'status-bar status-' + klasse;
-            el.lastElementChild.textContent = text;
-        }
-
         function calcMembrane() {
             const v = id => parseFloat(document.getElementById(id).value);
             const hub = v('mem_span') - v('mem_zero'), neu = v('mem_ref_span') - v('mem_zero');
             const pct = hub / neu * 100;
             document.getElementById('mem_slope_cell').textContent = formatDE(hub, 3);
             document.getElementById('mem_pct').textContent = pct > 0 ? formatDE(pct, 1) + ' %' : '—';
-            if (isNaN(hub)) setStatus('memStatusBar', 'idle', 'Signale bei 0 % und 100 % eingeben');
-            else if (hub === 0 || pct <= 0) setStatus('memStatusBar', 'error', 'Kein brauchbares Signal: 0 %- und 100 %-Wert prüfen');
-            else if (!Number.isFinite(pct)) setStatus('memStatusBar', 'idle', 'Für eine Bewertung das 100 %-Signal im Neuzustand eingeben');
-            else if (pct >= 80) setStatus('memStatusBar', 'ok', '✓ Membran in Ordnung');
-            else if (pct >= 60) setStatus('memStatusBar', 'warn', 'Membran bald wechseln');
-            else setStatus('memStatusBar', 'error', 'Membran wechseln');
+            if (isNaN(hub)) statusZeigen('memStatusBar', 'idle', 'Signale bei 0 % und 100 % eingeben');
+            else if (hub === 0 || pct <= 0) statusZeigen('memStatusBar', 'error', 'Kein brauchbares Signal: 0 %- und 100 %-Wert prüfen');
+            else if (!Number.isFinite(pct)) statusZeigen('memStatusBar', 'idle', 'Für eine Bewertung das 100 %-Signal im Neuzustand eingeben');
+            else if (pct >= 80) statusZeigen('memStatusBar', 'ok', '✓ Membran in Ordnung');
+            else if (pct >= 60) statusZeigen('memStatusBar', 'warn', 'Membran bald wechseln');
+            else statusZeigen('memStatusBar', 'error', 'Membran wechseln');
         }
 
         function buildSatTable() {

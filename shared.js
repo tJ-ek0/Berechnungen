@@ -423,6 +423,39 @@ function formatDE(num, decimals) {
     return dezimalKomma(/^-0(\.0*)?$/.test(text) ? text.slice(1) : text);
 }
 
+// Zahl mit n gültigen Stellen, ohne Nullen am Ende: 14,504 / 0,001 / 1,2 · 10⁹
+function formatSig(num, n = 5) {
+    if (!Number.isFinite(num)) return '—';
+    if (num === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(num)));
+    if (e >= 9 || e < -5) {
+        const [m, x] = num.toExponential(n - 1).split('e');
+        const hoch = String(+x).replace(/./g, z => z === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[z]);
+        return dezimalKomma(String(+m)) + ' · 10' + hoch;
+    }
+    const s = formatDE(num, Math.max(0, n - 1 - e));
+    return (s.includes(',') ? s.replace(/,?0+$/, '') : s)
+        .replace(/^-?\d{5,}/, z => z.replace(/\B(?=(\d{3})+$)/g, '.')); // Punkte ab 10.000
+}
+
+// Eingabefeld als Zahl (NaN, wenn leer)
+function feldZahl(id) {
+    return parseFloat(document.getElementById(id).value);
+}
+
+// Ergebnisse { id: text } anzeigen; null blendet die ganze Anzeige aus und den Hinweis ein
+function zeigeErgebnis(gridId, werte) {
+    document.getElementById(gridId).style.display = werte ? 'grid' : 'none';
+    Object.entries(werte || {}).forEach(([id, text]) => { document.getElementById(id).textContent = text; });
+}
+
+// Meldungsleiste: klasse ok, warn, error oder idle
+function statusZeigen(id, klasse, text) {
+    const el = document.getElementById(id);
+    el.className = 'status-bar status-' + klasse;
+    el.lastElementChild.textContent = text;
+}
+
 // Erste Zahl aus einem Anzeigetext lesen: "1.234,56" → 1234.56, "12.000" → 12000,
 // "DN50" → 50, "0.5" → 0.5; ohne Zahl null
 function parseZahlDE(text) {

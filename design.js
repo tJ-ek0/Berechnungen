@@ -7,7 +7,7 @@
    data-voll           am .container: Display oben, Eingaben in voller Breite darunter
    .a-block            eigener Rechner mit eigenem Display, wenn eine Seite mehrere hat */
 
-const EINHEIT = /^(°[CF]|K|mm²?|cm|m[²³]?|km|l|Liter|m[²³]\/h|Nm³\/[hs]|l\/(min|h|s)|kg(\/(h|s|l|m³))?|t(\/h)?|g\/(cm|m)³|g|mg\/l|m\/s|k?Pa|m?bar|hPa|mA|A|V|m?W|kW|kWh|k?J|MJ|k?Ω|Ω|Hz|ms|h|mV(\/pH)?|µS\/cm|cm⁻¹|[µm]?Sv(\/h)?|[kMG]?Bq|W\/\(?m²·?K\)?|m²·?K\/W|%)$/;
+const EINHEIT = /^(°[CF]|K|mm²?|cm²?|m[²³]?|km|l|Liter|m[²³]\/h|Nm³\/[hs]|l\/(min|h|s)|mm²\/s|mPa·s|Pa·s|kg(\/(h|s|l|m³))?|t(\/h)?|lb|gal|g\/(cm|m)³|g|mg\/l|m\/s|k?Pa|m?bar|hPa|mA|A|V|m?W|kW|kWh|k?J|MJ|k?Ω|Ω|Hz|ms|h|mV(\/pH)?|µS\/cm|cm⁻¹|[µm]?Sv(\/h)?|[kMG]?Bq|W\/\(?m²·?K\)?|m²·?K\/W|%)$/;
 
 // „Füllvolumen (m³)“: Einheit neben den Wert, für Kopieren und PDF bleibt sie in der Beschriftung
 function displayEinheiten(root) {
