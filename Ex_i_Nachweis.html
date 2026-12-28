@@ -128,7 +128,7 @@
         <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
         <hr class="section-divider">
         <h2 class="section-title">Einzelne Prüfungen</h2>
-        <table class="ref-table" id="pruef"><thead><tr><th>Prüfung</th><th>Barriere oder Bereich</th><th>Gerät und Kabel</th><th>Ergebnis</th></tr></thead><tbody id="pruef_body"></tbody></table>
+        <table class="ref-table" id="pruef"><thead><tr><th>Prüfung</th><th>Ergebnis</th><th>Barriere oder Bereich</th><th>Gerät und Kabel</th></tr></thead><tbody id="pruef_body"></tbody></table>
         <hr class="section-divider">
         <h2 class="section-title">Angaben für den Ausdruck</h2>
         <table>
@@ -188,7 +188,7 @@
                 ['Schutzniveau für die Zone', text('zone'), 'Stromkreis ' + Object.keys(NIV).find(k => NIV[k] === niv), niv >= ZONE[wahl('zone')]],
                 ['Gasgruppe', text('gr_b'), text('gr_g'), +wahl('gr_g') >= +wahl('gr_b')],
             ];
-            body.innerHTML = pruef.map(([n, a, b, gut]) => '<tr><td>' + n + '</td><td>' + a + '</td><td>' + b + '</td><td class="' + (gut ? 'ok-text">✓ passt' : 'error-text">✕ passt nicht') + '</td></tr>').join('');
+            body.innerHTML = pruef.map(([n, a, b, gut]) => '<tr><td>' + n + '</td><td class="' + (gut ? 'ok-text">✓ passt' : 'error-text">✕ passt nicht') + '</td><td>' + a + '</td><td>' + b + '</td></tr>').join('');
             const schlecht = pruef.filter(p => !p[3]);
             zeigeErgebnis('grid', { r_erg: schlecht.length ? 'Nicht zulässig' : 'Passt zusammen', r_len: maxLen < 0 ? 'keine' : maxLen >= 1e9 ? 'nicht begrenzt' : formatSig(Math.floor(maxLen), 6) + ' m', r_c: z(c, 'nF'), r_l: z(l, 'mH') });
             if (schlecht.length) statusZeigen('statusBar', 'error', 'Passt nicht: ' + schlecht.map(p => p[0]).join('; '));

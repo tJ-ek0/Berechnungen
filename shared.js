@@ -323,11 +323,17 @@ function eingabenSetzen(data) {
 }
 
 // ============ SHARE LINK ============
-function generateShareLink() {
+// name: Messstelle, die beim Öffnen angezeigt wird (QR-Code)
+function teilenLink(name) {
     const { _m, _r, _f, ...felder } = eingabenLesen();
     const params = new URLSearchParams(Object.entries(felder).filter(([, v]) => v !== ''));
     if (_m || _r || _f) params.set('_x', JSON.stringify({ _m, _r, _f }));
-    const url = window.location.origin + window.location.pathname + '?' + params.toString();
+    if (name) params.set('_n', name);
+    return window.location.origin + window.location.pathname + '?' + params.toString();
+}
+
+function generateShareLink() {
+    const url = teilenLink();
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
         navigator.share({ title: document.title, url }).catch(() => {});
         return;
@@ -340,7 +346,7 @@ function generateShareLink() {
 }
 
 function loadFromShareLink() {
-    const { _x, ...felder } = Object.fromEntries(new URLSearchParams(window.location.search));
+    const { _x, _n, ...felder } = Object.fromEntries(new URLSearchParams(window.location.search));
     if (!_x && !Object.keys(felder).length) return;
     let extra = {};
     try { extra = JSON.parse(_x || '{}') || {}; } catch (e) {}
@@ -646,6 +652,9 @@ const _TOOL_META = {
     exi:             { title: 'Ex-i-Nachweis', href: 'Ex_i_Nachweis.html', ic: 'shield' },
     kv:              { title: 'Kv-Wert (Regelventil)', href: 'Kv_Wert.html', ic: 'filter' },
     gerinne:         { title: 'Offene Gerinne', href: 'Offene_Gerinne.html', ic: 'waves' },
+    unsicherheit:    { title: 'Messunsicherheit', href: 'Messunsicherheit.html', ic: 'percent' },
+    radar:           { title: 'Radar-Einbau', href: 'Radar_Einbau.html', ic: 'radio' },
+    mischen:         { title: 'Verdünnen und Mischen', href: 'Mischen.html', ic: 'flask' },
     csv:             { title: 'CSV-Umwandler',           href: 'csv.html',               ic: 'list' },
     csvvisu:         { title: 'CSV-Visualisierung',      href: 'csvauswertung.html',     ic: 'chart' },
 };
@@ -706,6 +715,9 @@ const _TOOL_RELATIONS = {
     exi:             ['schutzart', 'burden', 'kabel'],
     kv:              ['fliess', 'normdurchfluss', 'dampf'],
     gerinne:         ['fliess', 'tank', 'stromausgang'],
+    unsicherheit:    ['abweichung', 'kalibrierprotokoll', 'sps'],
+    radar:           ['dkwerte', 'tank', 'inbetriebnahme'],
+    mischen:         ['konzentration', 'leitfaehigkeit', 'ph'],
     csv:             ['csvvisu', 'abweichung', 'kalibrierprotokoll'],
     csvvisu:         ['csv', 'abweichung', 'impuls'],
 };
@@ -748,6 +760,9 @@ function injectRelatedTools(toolId) {
 // ============ TOOL-SUCHE (Startseite und Strg+K) ============
 // Begriffe, unter denen Techniker ein Tool suchen, die aber nicht im Titel stehen
 const TOOL_STICHWORTE = {
+    unsicherheit: 'GUM Fehlerbudget Genauigkeit Toleranz Fehlergrenze Messkette Drift Abweichung normal',
+    radar: 'Micropilot Abstrahlwinkel Öffnungswinkel Strahlkegel Antenne Rührwerk Wandabstand Mediengruppe Blockdistanz 80 GHz 26 GHz',
+    mischen: 'Verdünnung verdünnen Mischungskreuz Mischkreuz Konzentrat Lauge Säure Natronlauge Kalibrierlösung Leitfähigkeitsstandard KCl Einwaage Molmasse mol',
     hydrostatik: 'LRV URV hydrostatisch Differenzdruck Druckmittler Kapillare Wirkdruckleitung Kondensat Deltabar Cerabar Deltapilot Behälter',
     sps: 'PLC Siemens S7 27648 32767 Analogeingang Analogkarte Rohwert Normierung Skalierung SCALE NORM_X Allen-Bradley Leitsystem PLS',
     modbus: 'Float Hex Register Byte Word Swap Endian RTU TCP RS485 Holding Input Coil Funktionscode IEEE 754 Bus',

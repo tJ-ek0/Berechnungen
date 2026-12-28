@@ -303,6 +303,23 @@
         const sigKey = id => 'kalibprot_' + id;
         const merken = (key, wert) => { try { if (wert) localStorage.setItem(key, wert); else localStorage.removeItem(key); } catch (e) {} };
         const holen = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        // Aus einem anderen Tool übernommen (?neu=1&f_lrv=…): neues Protokoll, Kalibrator und Techniker bleiben
+        (function uebernehmen() {
+            const neu = new URLSearchParams(location.search);
+            if (!neu.has('neu')) return;
+            history.replaceState(null, '', location.pathname); // sonst überschreibt Neuladen die Messwerte
+            let alt = {};
+            try { alt = JSON.parse(holen('kalibprot') || '{}') || {}; } catch (e) {}
+            const belegt = Object.values(alt.istFields || {}).some(Boolean) || alt.f_bem || holen(sigKey('sig_tech')) || holen(sigKey('sig_cust'));
+            if (belegt && !confirm('Neues Protokoll anfangen? Messwerte und Unterschriften des jetzigen Protokolls werden gelöscht.')) return;
+            ['f_kaltyp', 'f_kalsn', 'f_kaldate', 'f_tech', 'f_tol'].forEach(id => { if (alt[id] === undefined) alt[id] = START[id]; });
+            const data = Object.fromEntries(['f_kaltyp', 'f_kalsn', 'f_kaldate', 'f_tech', 'f_tol'].map(id => [id, alt[id]]));
+            ['f_lrv', 'f_urv', 'f_tol'].forEach(id => { if (neu.get(id) && isFinite(neu.get(id))) data[id] = neu.get(id); });
+            ['f_tag', 'f_unit'].forEach(id => { if (neu.has(id)) data[id] = neu.get(id).slice(0, 40); });
+            if (Object.hasOwn(AUSGANG, neu.get('f_out'))) data.f_out = neu.get('f_out');
+            merken('kalibprot', JSON.stringify(data));
+            ['sig_tech', 'sig_cust'].forEach(id => merken(sigKey(id), ''));
+        })();
         function sigLeeren(id) {
             const c = el(id);
             c.getContext('2d').clearRect(0, 0, c.width, c.height);

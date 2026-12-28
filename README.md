@@ -8,11 +8,12 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 57 Tools in 11 Kategorien
+## 60 Tools in 11 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
 |------|-------------|
+| **Messunsicherheit** | Fehler von Messgerät, Temperatur, Drift, Stromausgang und Analogkarte zusammenrechnen. Zeigt, ob eine Abweichung noch normal ist. |
 | **SPS-Skalierung** | Rohwert (z. B. 0–27648), Strom und Messwert umrechnen. Findet die Ursache, wenn SPS und Messgerät verschieden anzeigen. |
 | **Modbus-Zahlen** | Register in Kommazahlen umrechnen, Byte-Reihenfolge finden, Adressen umrechnen. |
 | **Stromausgangsberechnung** | Signal ↔ Messwert (4–20 mA / 0–20 mA / 0–10 V) mit NAMUR NE43 Bewertung |
@@ -37,6 +38,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Analytik
 | Tool | Beschreibung |
 |------|-------------|
+| **Verdünnen und Mischen** | Wie viel Konzentrat und Wasser? Lösungen verdünnen, mischen und Kalibrierlösungen aus Salz ansetzen. |
 | **Dichteberechnung** | Mehrfachwägung, Tara, Streuungsanalyse, 3 Einheiten gleichzeitig |
 | **Dichtetabelle** | Dichte häufiger Medien nach Temperatur |
 | **pH Steilheit** | Nernst-Temperaturkompensation, Steilheit in %, Kennlinien-Chart |
@@ -50,6 +52,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Umrechnung
 | Tool | Beschreibung |
 |------|-------------|
+| **Radar-Einbau** | Trifft der Radarstrahl Wand oder Rührwerk? Mit Strahldurchmesser, Wandabstand und Echo nach DK-Wert. |
 | **Füllstand über Druck** | Messanfang und Messende für Druck- und Differenzdruck-Transmitter am Behälter, auch mit Druckmittlern. |
 | **Volumen-Masse-Umrechnung** | Beide Richtungen + Volumenstrom ↔ Massenstrom |
 | **Einheiten-Universalrechner** | Druck, Temperatur, Länge, Volumen, Masse, Durchfluss, Geschwindigkeit |
@@ -136,6 +139,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 - Reines HTML, CSS, JavaScript — kein Framework, kein Build-Prozess
 - [Chart.js](https://www.chartjs.org/) (MIT) — Diagramme, lokal eingebunden (`lib/`)
 - [jsPDF](https://github.com/parallax/jsPDF) + jspdf-autotable (MIT) — PDF-Export, lokal eingebunden (`lib/`)
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) — QR-Codes für Messstellen, lokal eingebunden (`lib/`). „QR Code“ ist eine Marke der DENSO WAVE INCORPORATED.
 - IBM Plex Sans/Mono (OFL) — selbst gehostet (`fonts/`), kein Google-Fonts-Abruf
 - GitHub Pages — Hosting, keine externen Requests zur Laufzeit
 - `localStorage` — Theme, Favoriten, Einheitenvoreinstellungen, Nutzungsstatistik (max. 90 Tage)
@@ -162,6 +166,7 @@ Berechnungsgrundlagen beziehen sich auf öffentlich zugängliche Normen (IEC, IS
 |-----------|--------|-----------|
 | Chart.js | MIT | Diagramme |
 | jsPDF | MIT | PDF-Export |
+| qrcode-generator | MIT | QR-Codes für Messstellen |
 
 ---
 

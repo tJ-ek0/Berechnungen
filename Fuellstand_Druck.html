@@ -112,6 +112,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script>
+        let fuerProtokoll = null; // Messbereich in Druck, liest extras.js
         const G = 9.80665, PA = { mbar: 100, bar: 1e5, kPa: 1000, mmWS: G };
         const zeile = (id, an) => document.getElementById(id).classList.toggle('hidden-row', !an);
 
@@ -128,6 +129,7 @@
             const ok = rho > 0 && h1 > h0 && h0 >= 0 && !isNaN(tief) && (!braucht.abst || abst > 0) && (!braucht.rhof || rhof > 0);
             const p = x => formatSig(x, 5) + ' ' + einheit;
             const lrv = druck(h0), urv = druck(h1), hIst = h0 + (h1 - h0) * (ma - 4) / 16;
+            fuerProtokoll = ok ? { f_lrv: +lrv.toPrecision(5), f_urv: +urv.toPrecision(5), f_unit: einheit } : null;
             zeigeErgebnis('grid', !ok ? null : { r_lrv: p(lrv), r_urv: p(urv), r_span: p(urv - lrv), r_h: isNaN(ma) ? '—' : formatSig(hIst, 4) + ' m', r_p: isNaN(ma) ? '—' : p(druck(hIst)) });
             document.getElementById('punkte').innerHTML = !ok ? '<tr><td colspan="3">Erst alle Werte eingeben</td></tr>' : [0, 25, 50, 75, 100].map(x => {
                 const h = h0 + (h1 - h0) * x / 100;

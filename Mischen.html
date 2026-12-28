@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdünnen und Mischen – Techniker Berechnungstools</title>
+    <meta name="description" content="Konzentrat verdünnen, zwei Lösungen mischen und Kalibrierlösungen ansetzen.">
+    <meta property="og:title" content="Verdünnen und Mischen – Techniker Berechnungstools">
+    <meta property="og:description" content="Konzentrat verdünnen, zwei Lösungen mischen und Kalibrierlösungen ansetzen.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
+
+        .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+        .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
+        .status-bar.status-warn { background: var(--bg-attention); color: var(--text-attention); border-color: var(--text-attention); }
+        .status-bar.status-error { background: var(--bg-danger); color: var(--text-danger); border-color: var(--text-danger); }
+        .status-bar.status-idle { background: var(--bg-subtle); color: var(--text-tertiary); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-ok .status-dot { background: var(--text-success); }
+        .status-warn .status-dot { background: var(--text-attention); }
+        .status-error .status-dot { background: var(--text-danger); }
+        .status-idle .status-dot { background: var(--text-tertiary); }
+
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+        .result-card { background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+        .result-card-value { font-size: 18px; font-weight: 600; color: var(--text-success); font-family: var(--font-mono); }
+        .result-card-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .result-card-sub { font-size: 10px; color: var(--text-tertiary); }
+
+        .info-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .info-box strong { color: var(--text-primary); }
+
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="mischen" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="action-bar">
+                <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
+                <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+                <button class="action-btn" onclick="exportPagePDF('Verdünnen und Mischen')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+            </div>
+
+            <div class="description">Berechnet, wie viel Konzentrat und Wasser du für eine Lösung brauchst, und die Einwaage, wenn du Salz auflöst. Auch zum Mischen von zwei Lösungen.</div>
+
+        <section class="a-block">
+        <h2 class="a-kopf">Konzentrat verdünnen</h2>
+        <table>
+            <tr><td colspan="2">Konzentration angegeben in</td><td colspan="4"><select class="input-field" id="art"><option value="w" selected>Massenprozent (%)</option><option value="c">g/l oder mol/l</option></select></td></tr>
+            <tr><td colspan="2">Konzentrat</td><td colspan="4"><input class="input-field" type="number" id="k1" value="50" step="any"> <span class="field-hint">so wie auf dem Etikett</span></td></tr>
+            <tr><td colspan="2">Verdünnung mit</td><td colspan="4"><input class="input-field" type="number" id="k2" value="0" step="any"> <span class="field-hint">reines Wasser: 0</span></td></tr>
+            <tr><td colspan="2">Gewünscht</td><td colspan="4"><input class="input-field" type="number" id="ziel" value="5" step="any"></td></tr>
+            <tr><td colspan="2">Bekannt ist</td><td colspan="4"><select class="input-field" id="gegeben"><option value="end" selected>die fertige Menge</option><option value="konz">die Menge Konzentrat</option></select></td></tr>
+            <tr><td colspan="2">Menge</td><td colspan="4"><input class="input-field" type="number" id="menge" value="10" step="any"></td></tr>
+            <tr id="einheit_row"><td colspan="2">Menge in</td><td colspan="4"><select class="input-field" id="einheit"><option value="kg" selected>kg</option><option value="l">Liter</option></select></td></tr>
+            <tr id="rho1_row"><td colspan="2">Dichte Konzentrat</td><td colspan="4"><input class="input-field" type="number" id="rho1" value="1525" step="any"> kg/m³ <span class="field-hint">Natronlauge 50 %: 1525</span></td></tr>
+            <tr id="rho2_row"><td colspan="2">Dichte Verdünnung</td><td colspan="4"><input class="input-field" type="number" id="rho2" value="998" step="any"> kg/m³ <span class="field-hint">Wasser 998</span></td></tr>
+            <tr id="rho_row"><td colspan="2">Dichte der fertigen Lösung</td><td colspan="4"><input class="input-field" type="number" id="rho" value="1054" step="any"> kg/m³ <span class="field-hint">Natronlauge 5 %: 1054</span></td></tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_konz">—</div><div class="result-card-label">Konzentrat</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_was">—</div><div class="result-card-label">Wasser oder zweite Lösung</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_end">—</div><div class="result-card-label">Fertige Lösung</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_ver">—</div><div class="result-card-label">Verhältnis</div></div>
+        </div>
+        <p class="disp-empty">Konzentrationen und Menge eingeben. Der gewünschte Wert muss zwischen den beiden Lösungen liegen.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        </section>
+
+        <section class="a-block">
+        <h2 class="a-kopf">Salz auflösen</h2>
+        <table>
+            <tr><td colspan="2">Stoff</td><td colspan="4"><select class="input-field" id="salz"><option value="74.551" selected>Kaliumchlorid (KCl)</option><option value="58.443">Natriumchlorid (NaCl)</option><option value="39.997">Natriumhydroxid (NaOH)</option><option value="eigen">anderer Stoff</option></select></td></tr>
+            <tr id="molm_row"><td colspan="2">Molmasse</td><td colspan="4"><input class="input-field" type="number" id="molm" value="100" step="any"> g/mol</td></tr>
+            <tr><td colspan="2">Gewünscht</td><td colspan="4"><input class="input-field" type="number" id="s_ziel" value="0.01" step="any"></td></tr>
+            <tr><td colspan="2">Angegeben in</td><td colspan="4"><select class="input-field" id="s_einheit"><option value="mol" selected>mol/l</option><option value="g">g/l</option><option value="mg">mg/l</option></select></td></tr>
+            <tr><td colspan="2">Fertige Menge</td><td colspan="4"><input class="input-field" type="number" id="s_vol" value="1000" step="any"> ml</td></tr>
+            <tr><td colspan="2">Reinheit</td><td colspan="4"><input class="input-field" type="number" id="s_rein" value="100" step="any"> % <span class="field-hint">steht auf der Packung</span></td></tr>
+        </table>
+        <div class="result-grid" id="sgrid">
+            <div class="result-card is-main"><div class="result-card-value" id="s_mass">—</div><div class="result-card-label">Einwaage</div></div>
+            <div class="result-card"><div class="result-card-value" id="s_gl">—</div><div class="result-card-label">Konzentration in g/l</div></div>
+            <div class="result-card"><div class="result-card-value" id="s_mol">—</div><div class="result-card-label">Konzentration in mol/l</div></div>
+        </div>
+        <p class="disp-empty">Konzentration und Menge eingeben.</p>
+        <div class="status-bar status-idle" id="sstatus"><div class="status-dot"></div><span></span></div>
+        <table class="ref-table" data-breit><thead><tr><th>Kaliumchlorid-Lösung</th><th>Einwaage je Liter</th><th>Leitfähigkeit bei 25 °C</th></tr></thead><tbody><tr><td>0,01 mol/l</td><td>0,746 g</td><td>1,413 mS/cm</td></tr><tr><td>0,1 mol/l</td><td>7,455 g</td><td>12,88 mS/cm</td></tr></tbody></table>
+        </section>
+
+        <div class="info-box"><strong>Sicherheit:</strong> Erst das Wasser, dann langsam Säure oder Lauge zugeben, nie umgekehrt. Die Mischung kann sehr heiß werden und spritzen. Schutzbrille und Handschuhe tragen, Sicherheitsdatenblatt beachten.<br><br><strong>Massenprozent:</strong> Konzentrat = Endmenge × (Ziel − Verdünnung) ÷ (Konzentrat − Verdünnung), gerechnet in kg. Liter folgen aus den Dichten. Die einzelnen Liter ergeben zusammen nicht genau die Endmenge, weil sich Flüssigkeiten beim Mischen zusammenziehen können. Wiegen ist genauer.<br><strong>g/l oder mol/l:</strong> Konzentrat abmessen und auf das Endvolumen auffüllen.<br><strong>Auflösen:</strong> Salz erst in weniger Wasser lösen, dann bis zur fertigen Menge auffüllen, bei 20 °C.<br><br>Die Dichten zu vielen Konzentrationen findest du im Tool <a href="Konzentration.html">Konzentration aus Dichte</a>. Selbst angesetzte Lösungen ersetzen keine zertifizierte Kalibrierlösung.</div>
+
+            <div class="shortcuts-hint" style="margin-top:16px;">
+                <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
+                <span><kbd>Esc</kbd> Zurücksetzen</span>
+                <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        const feld = id => document.getElementById(id);
+
+        function verduennen() {
+            const masse = feld('art').value === 'w', konzBekannt = feld('gegeben').value === 'konz', liter = !masse || feld('einheit').value === 'l';
+            ['einheit_row', 'rho1_row', 'rho2_row', 'rho_row'].forEach(id => feld(id).classList.toggle('hidden-row', !masse));
+            const [k1, k2, z, menge] = ['k1', 'k2', 'ziel', 'menge'].map(feldZahl), [r1, r2, r] = ['rho1', 'rho2', 'rho'].map(id => masse ? feldZahl(id) / 1000 : 1);
+            const ok = k2 >= 0 && z > k2 && k1 > z && menge > 0 && r1 > 0 && r2 > 0 && r > 0 && (!masse || k1 <= 100);
+            const anteil = (z - k2) / (k1 - k2), roh = menge * (liter ? (konzBekannt ? r1 : r) : 1); // kg, bei g/l Liter
+            const ende = konzBekannt ? roh / anteil : roh, konz = ende * anteil, rest = ende - konz;
+            const text = (x, rho) => masse ? formatSig(x, 4) + ' kg / ' + formatSig(x / rho, 4) + ' l' : formatSig(x, 4) + ' l';
+            zeigeErgebnis('grid', !ok ? null : { r_konz: text(konz, r1), r_was: masse ? text(rest, r2) : 'auffüllen auf ' + text(ende), r_end: text(ende, r), r_ver: '1 : ' + formatSig(rest / konz, 3) });
+            if (!ok) statusZeigen('statusBar', 'idle', k1 <= z ? 'Das Konzentrat muss stärker sein als die gewünschte Lösung' : z <= k2 ? 'Die gewünschte Lösung muss stärker sein als die Verdünnung' : '');
+            else statusZeigen('statusBar', 'warn', 'Säure und Lauge immer langsam ins Wasser geben, nie umgekehrt');
+        }
+
+        function aufloesen() {
+            const eigen = feld('salz').value === 'eigen';
+            feld('molm_row').classList.toggle('hidden-row', !eigen);
+            const M = eigen ? feldZahl('molm') : +feld('salz').value, z = feldZahl('s_ziel'), vol = feldZahl('s_vol'), rein = feldZahl('s_rein');
+            const ok = M > 0 && z > 0 && vol > 0 && rein > 0 && rein <= 100, gl = z * { mol: M, g: 1, mg: 0.001 }[feld('s_einheit').value], g = gl * vol / 1000 / (rein / 100);
+            zeigeErgebnis('sgrid', !ok ? null : { s_mass: g < 0.1 ? formatSig(g * 1000, 4) + ' mg' : formatSig(g, 4) + ' g', s_gl: formatSig(gl, 4) + ' g/l', s_mol: formatSig(gl / M, 4) + ' mol/l' });
+            statusZeigen('sstatus', ok && g < 0.1 ? 'warn' : 'idle', ok && g < 0.1 ? 'Sehr kleine Einwaage: besser eine stärkere Lösung ansetzen und verdünnen' : '');
+        }
+
+        function calc() { verduennen(); aufloesen(); }
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
+        calc();
+    </script>
+
+</body>
+</html>

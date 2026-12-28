@@ -4,6 +4,9 @@
 // Wie belastbar sind die Werte? Neues Tool: hier eintragen, sonst fehlt die Zeile.
 // g = nachgerechnet, t = teilweise geprüft, r = Richtwerte
 const PRUEFSTAND = {
+    unsicherheit: ['g', 'Nach GUM von Hand nachgerechnet. Einbaufehler sind nicht enthalten.'],
+    radar: ['g', 'Strahldurchmesser und Regeln mit einem Datenblatt von Endress+Hauser verglichen. Für dein Gerät gilt dessen Datenblatt.'],
+    mischen: ['g', 'Mengen von Hand nachgerechnet. Die Dichten musst du für deinen Stoff eintragen.'],
     hydrostatik: ['g', 'Alle fünf Aufbauten von Hand nachgerechnet. Gewicht der Gassäule vernachlässigt.'],
     sps: ['g', 'Umrechnung von Hand nachgerechnet. Die Fehlersuche nennt mögliche Ursachen, keine Gewissheit.'],
     modbus: ['g', 'Umwandlung mit bekannten Float-Werten geprüft.'],
@@ -28,7 +31,7 @@ const PRUEFSTAND = {
     dichtetab: ['t', 'Auf Ausreißer geprüft, nicht Zeile für Zeile. Für Abrechnungen das Datenblatt des Stoffs nehmen.'],
     viskositaet: ['t', 'Umrechnung nachgerechnet. Die Stoffwerte sind Richtwerte.'],
     einheiten: ['g', 'Umrechnungsfaktoren nachgerechnet.'],
-    tank: ['g', 'Alle Tankformen geometrisch nachgerechnet. Einbauten und Stutzen sind nicht enthalten.'],
+    tank: ['g', 'Alle Formen nachgerechnet und mit der Zeichnung verglichen. Einbauten und Stutzen zählen nicht zum Volumen.'],
     dampf: ['g', 'Mit Werten nach IAPWS-IF97 verglichen.'],
     flansch: ['t', 'Maße nach EN 1092-1 überarbeitet. Vor einer Bestellung mit der Norm vergleichen.'],
     dkwerte: ['t', 'Zeile für Zeile mit dem DK-Kompendium von Endress+Hauser verglichen. Einzelne Temperaturen sind dort vermutlich °F.'],
@@ -111,6 +114,18 @@ function initTeilen(id) {
     leiste.appendChild(b);
 }
 
+// ---- Messbereich ins Kalibrierprotokoll übernehmen ----
+// Liefert die Felder des Protokolls; dort werden sie noch einmal geprüft.
+const _w = id => document.getElementById(id).value;
+const _AUSGANG = { '4-20mA': '420', '0-20mA': '020', '0-10V': '010' };
+const INS_PROTOKOLL = {
+    stromausgang: () => ({ f_lrv: _w('messbereich_min'), f_urv: _w('messbereich_max'), f_unit: _w('messbereich_einheit'), f_out: _AUSGANG[_w('signalbereich')] }),
+    kalibrier: () => ({ f_lrv: _w('messbereich_min'), f_urv: _w('messbereich_max'), f_unit: _w('messbereich_einheit'), f_out: _AUSGANG[_w('signalbereich')], f_tol: _w('grenzwert') }),
+    hydrostatik: () => fuerProtokoll,
+    sps: () => ({ f_lrv: _w('mb0'), f_urv: _w('mb1'), f_unit: _w('einheit') }),
+    druck: () => ({ f_lrv: _w('span_min'), f_urv: _w('span_max'), f_unit: _w('span_unit'), f_tol: _w('span_tol') }),
+};
+
 // ---- Messstellen: Eingaben unter einem Namen ablegen (nur auf diesem Gerät) ----
 function initMessstellen(id) {
     const leiste = document.querySelector('.container .action-bar');
@@ -128,27 +143,32 @@ function initMessstellen(id) {
     const form = _neu('form', { className: 'stelle-neu', hidden: true }, name, ok, abbruch);
     const meldung = _neu('p', { className: 'stelle-meldung' });
     meldung.setAttribute('role', 'status');
-    const zeile = _neu('div', { className: 'stelle-zeile' }, wahl, speichern, loeschen);
-    const feld = _neu('div', { className: 'messstellen' }, zeile, form, meldung);
+    const qrKnopf = _neu('button', { type: 'button', className: 'action-btn', textContent: 'QR-Code' });
+    const qrFeld = _neu('div', { className: 'stelle-qr', hidden: true });
+    const zeile = _neu('div', { className: 'stelle-zeile' }, wahl, speichern, qrKnopf, loeschen);
+    const feld = _neu('div', { className: 'messstellen' }, zeile, form, meldung, qrFeld);
+    const ausLink = (new URLSearchParams(location.search).get('_n') || '').slice(0, 40);
+    if (ausLink) meldung.textContent = 'Werte für „' + ausLink + '“ aus dem Link geladen.';
 
     const zeigen = (aktiv = '') => {
         const namen = Object.keys(laden()).sort((a, b) => a.localeCompare(b, 'de', { numeric: true }));
         wahl.replaceChildren(new Option(namen.length ? 'Messstelle laden' : 'Keine gespeichert', ''), ...namen.map(n => new Option(n, n)));
         wahl.value = aktiv;
         wahl.disabled = !namen.length;
-        loeschen.hidden = !aktiv;
+        knoepfe(!!aktiv);
     };
+    const knoepfe = an => { loeschen.hidden = !an; qrKnopf.hidden = !an || id === 'kalibrierprotokoll'; qrFeld.hidden = true; };
     const ablegen = (stellen) => {
         try { localStorage.setItem(KEY, JSON.stringify(stellen)); return true; }
         catch (e) { meldung.textContent = 'Speichern nicht möglich: Der Browser lässt hier keine Daten zu.'; return false; }
     };
-    const offen = (an) => { form.hidden = !an; zeile.hidden = an; if (an) { name.value = wahl.value; name.focus(); name.select(); } };
+    const offen = (an) => { form.hidden = !an; zeile.hidden = an; if (an) { name.value = wahl.value || ausLink; qrFeld.hidden = true; name.focus(); name.select(); } };
 
     // Eigene Bedienung: nicht als Eingabe des Rechners zählen
     ['input', 'change'].forEach(t => feld.addEventListener(t, e => e.stopPropagation()));
     wahl.addEventListener('change', () => {
         const daten = laden()[wahl.value];
-        loeschen.hidden = !daten;
+        knoepfe(!!daten);
         meldung.textContent = '';
         if (!daten) return;
         eingabenSetzen(daten);
@@ -165,7 +185,7 @@ function initMessstellen(id) {
         if (!ablegen(Object.fromEntries([...Object.entries(stellen).filter(([k]) => k !== n), [n, eingabenLesen()]]))) return;
         zeigen(n);
         offen(false);
-        meldung.textContent = '„' + n + '“ gespeichert, nur auf diesem Gerät.';
+        meldung.textContent = '„' + n + '“ gespeichert, nur auf diesem Gerät. Sichern kannst du auf der Startseite ganz unten.';
     });
     loeschen.addEventListener('click', () => {
         const n = wahl.value;
@@ -174,8 +194,56 @@ function initMessstellen(id) {
         zeigen();
         meldung.textContent = '„' + n + '“ gelöscht.';
     });
+    qrKnopf.addEventListener('click', async () => {
+        meldung.textContent = '';
+        if (!qrFeld.hidden) { qrFeld.hidden = true; return; }
+        const n = wahl.value;
+        try { qrFeld.replaceChildren(...await qrEtikett(n, laden()[n])); qrFeld.hidden = false; }
+        catch (e) { meldung.textContent = 'Der QR-Code lässt sich nicht erstellen: zu viele Eingaben oder keine Verbindung.'; }
+    });
+    if (INS_PROTOKOLL[id]) {
+        const k = _neu('button', { type: 'button', className: 'action-btn ins-protokoll', textContent: 'Ins Kalibrierprotokoll übernehmen' });
+        k.addEventListener('click', () => {
+            const w = INS_PROTOKOLL[id]();
+            if (!w || w.f_lrv === '' || w.f_urv === '' || +w.f_lrv === +w.f_urv) { meldung.textContent = 'Erst einen gültigen Messbereich eingeben.'; return; }
+            location.href = 'Kalibrierprotokoll.html?' + new URLSearchParams({ neu: 1, f_tag: wahl.value, ...w });
+        });
+        meldung.before(k);
+    }
     zeigen();
     leiste.after(feld);
+}
+
+// Etikett mit QR-Code: öffnet dieses Tool mit den gespeicherten Werten
+async function qrEtikett(name, daten) {
+    if (!window.qrcode) {
+        const s = _neu('script', { src: 'lib/qrcode.js' });
+        await new Promise((ok, nein) => { s.onload = ok; s.onerror = nein; document.head.append(s); });
+    }
+    eingabenSetzen(daten); // gespeicherter Stand, nicht was gerade verändert wurde
+    const qr = qrcode(0, 'M');
+    qr.addData(teilenLink(name));
+    qr.make();
+    const n = qr.getModuleCount(), p = Math.max(4, Math.floor(720 / (n + 8))), breite = p * (n + 8);
+    const c = _neu('canvas', { width: breite, height: breite + 130 }), s = c.getContext('2d');
+    s.fillStyle = '#fff'; s.fillRect(0, 0, c.width, c.height);
+    s.fillStyle = '#000';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) s.fillRect((x + 4) * p, (y + 4) * p, p, p);
+    s.textAlign = 'center';
+    const titel = _TOOL_META[document.body.dataset.toolId]?.title || '';
+    [[name, 600, 58, 45], [titel, 400, 34, 100]].forEach(([t, dicke, px, y]) => { s.font = dicke + ' ' + px + 'px sans-serif'; s.fillText(t, breite / 2, breite + y, breite - 40); });
+    const daten64 = c.toDataURL('image/png'), bild = _neu('img', { src: daten64, alt: 'QR-Code für ' + name });
+    const drucken = _neu('button', { type: 'button', className: 'action-btn', textContent: 'Etikett drucken' });
+    drucken.addEventListener('click', async () => {
+        const blatt = _neu('img', { src: daten64, className: 'etikett', alt: '' });
+        document.body.append(blatt);
+        document.body.classList.add('druck-etikett');
+        addEventListener('afterprint', () => { blatt.remove(); document.body.classList.remove('druck-etikett'); }, { once: true });
+        await blatt.decode();
+        print();
+    });
+    const sichern = _neu('a', { className: 'action-btn', href: daten64, download: 'QR ' + name.replace(/[^\p{L}\p{N} ._-]/gu, '_') + '.png', textContent: 'Bild speichern' });
+    return [bild, _neu('div', {}, _neu('p', { textContent: 'Scannen öffnet dieses Tool mit den Werten von „' + name + '“. Änderst du die Werte, brauchst du ein neues Etikett.' }), drucken, sichern)];
 }
 
 document.addEventListener('DOMContentLoaded', () => {

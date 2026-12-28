@@ -2,6 +2,26 @@
 // Sollwerte sind von Hand oder aus der genannten Quelle berechnet, nicht aus dem Tool abgelesen.
 const pi = Math.PI;
 module.exports = {
+    Messunsicherheit: [
+        [{}, { r_u: [0.356, 0.0005], r_max: [0.6, 0.0005], r_gross: ['Genauigkeit'] }], // Grenzen 0,25 0,1 0,1 0,05 0,1: 2 · √(0,095/3)
+        [{ abw: 0.3 }, { statusBar: ['normal'] }], [{ abw: -0.5 }, { statusBar: ['Grenzfall'] }], [{ abw: 0.7 }, { statusBar: ['Nicht normal'] }],
+        [{ g_basis: 'span', t_wert: 0, d_wert: 0, ao: 0, ai: 0 }, { r_u: [1 / Math.sqrt(3), 0.001], r_max: [0.5, 0] }],
+        [{ g_wert: 0, t_wert: 0, d_wert: 0, ao: 0, ai: 0, ref: 0.2 }, { r_u: [0.2, 0], r_gross: ['Vergleichsgerät'] }],
+    ],
+    Radar_Einbau: [ // Kegelweiten und Mediengruppen: Endress+Hauser TI01683F
+        [{}, { r_w: [0.7, 0.005], r_erg: ['Passt'], r_gr: ['D'], r_echo: [64, 0.5] }],
+        [{ leer: 20, dk: 5 }, { r_w: [2.79, 0.01], r_erg: ['Vorbehalt'], r_frei: [7.15, 0.01], r_gr: ['C'] }],
+        [{ winkel: 6 }, { r_w: [0.52, 0.005] }], [{ wand: 100 }, { r_erg: ['Passt nicht'] }],
+        [{ einb: 'ja', e_seite: 200 }, { r_erg: ['Passt nicht'], statusBar: ['Einbauten'] }], [{ einb: 'ja', e_seite: 400 }, { r_erg: ['Passt'] }],
+        [{ dk: 4 }, { r_echo: [11, 0.5] }], [{ dk: 1.5 }, { statusBar: ['Schwaches Echo'] }], [{ voll: 0.05 }, { r_erg: ['Passt nicht'] }],
+    ],
+    Mischen: [
+        [{}, { r_konz: ['1 kg / 0,6557 l'], r_was: ['9 kg / 9,018 l'], r_ver: ['1 : 9'], s_mass: [0.7455, 0.0001] }],
+        [{ gegeben: 'konz', menge: 2 }, { r_end: ['20 kg'] }], [{ einheit: 'l' }, { r_konz: ['1,054 kg'] }],
+        [{ k1: 30, k2: 10, ziel: 15, menge: 8 }, { r_konz: ['2 kg'], r_was: ['6 kg'] }],
+        [{ art: 'c', k1: 1, ziel: 0.1, menge: 1 }, { r_konz: ['0,1 l'], r_was: ['auf 1 l'] }], [{ ziel: 60 }, { statusBar: ['stärker'] }],
+        [{ salz: '58.443', s_ziel: 9, s_einheit: 'g', s_vol: 500, s_rein: 90 }, { s_mass: [5, 0], s_mol: [0.154, 0.0001] }],
+    ],
     Fuellstand_Druck: [
         [{ rho: 1000, h0: 0, h1: 3, ma: 12 }, { r_lrv: [0, 0], r_urv: [294.2, 0.01], r_h: [1.5, 0] }],
         [{ rho: 850, h0: 0.5, h1: 2.5, tief: 1 }, { r_lrv: [850 * 9.80665 * 1.5 / 100, 0.01], r_urv: [850 * 9.80665 * 3.5 / 100, 0.02] }],
@@ -146,5 +166,10 @@ module.exports = {
         [{ cone_level: 1.5 }, { res_vol_m3: [pi * 1.5 / 12 * (1 + 1.5 + 2.25), 0.002] }, "document.querySelector('[onclick*=cone]').click()"],
         [{ rect_level: 2000 }, { res_vol_m3: [1.99 * 1.49 * 2, 0.002] }, "document.querySelector('[onclick*=rect]').click()"],
         [{ device_sel: 'fmr60b', cfg_urv: 4000 }, { f_calib: [4500, 4500] }],
+        // Füllstand in den Böden, geometrisch von Hand
+        [{ vCyl_level: 100 }, { res_vol_m3: [pi * 0.01 * (6 - 0.1) / 3, 0.0006] }], // Klöpper: Kugelkappe mit R = Da = 2 m
+        [{ vCyl_botHead: 'flat', vCyl_topHead: 'hemisphere', vCyl_h1_top: 0, vCyl_level: 4495 }, { res_vol_m3: [pi * 0.9801 * 4 + pi * (0.9801 * 0.495 - 0.495 ** 3 / 3), 0.002] }],
+        [{ vCyl_botHead: 'schraegBoden', vCyl_H_bot: 510, vCyl_level: 250 }, { res_vol_m3: [0.5 * 0.9801 / 3, 0.001] }], // halbe Schräge: H · r² / 3
+        [{ rect_botType: 'sloped', rect_Hbot: 505, rect_level: 250 }, { res_vol_m3: [1.99 * 1.49 * 0.5 / 8, 0.001] }, "document.querySelector('[onclick*=rect]').click()"],
     ],
 };

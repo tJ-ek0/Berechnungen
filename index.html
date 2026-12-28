@@ -136,6 +136,17 @@
         <h2 class="section-label all-label">Alle Tools</h2>
         <div id="toolArea"></div>
         <p class="no-results" id="noResults" role="status" hidden></p>
+
+        <section class="sicherung" aria-labelledby="sicherungTitel">
+            <h2 class="section-label" id="sicherungTitel">Gespeicherte Messstellen</h2>
+            <p id="sicherungText"></p>
+            <div class="sicherung-tasten">
+                <button type="button" class="action-btn" id="sichernBtn">Als Datei sichern</button>
+                <button type="button" class="action-btn" id="einlesenBtn">Datei einlesen</button>
+                <input type="file" id="sicherungDatei" accept=".json,application/json" aria-label="Datei mit Messstellen" hidden>
+            </div>
+            <p class="stelle-meldung" id="sicherungMeldung" role="status"></p>
+        </section>
     </main>
 
     <footer class="bottom-header">
@@ -151,6 +162,7 @@
 
     <script src="shared.js"></script>
     <script src="design.js"></script>
+    <script src="sicherung.js"></script>
     <script>
         const DEFAULT_TOOLS = [
             { id: 'stromausgang', title: 'Stromausgangsberechnung', desc: 'Signal ↔ Messwert berechnen (4–20 mA / 0–20 mA / 0–10 V) mit NAMUR NE43 Bewertung.', icon: '⚡', href: 'Stromausgang.html', tags: ['Kalibrierung', 'Signal'] },
@@ -210,14 +222,17 @@
             { id: 'exi', title: 'Ex-i-Nachweis', desc: 'Eigensicherheit nachweisen: Trennbarriere, Kabel und Feldgerät vergleichen, zulässige Kabellänge, mit Ausdruck.', icon: '🛡️', href: 'Ex_i_Nachweis.html', tags: ['Ex', 'ATEX', 'Eigensicher', 'Signal'] },
             { id: 'kv', title: 'Kv-Wert (Regelventil)', desc: 'Kv-Wert oder Durchfluss für Flüssigkeit, Gas und Sattdampf. Passender Kvs-Wert, Kavitation und überkritische Strömung.', icon: '🔧', href: 'Kv_Wert.html', tags: ['Durchfluss', 'Ventil', 'Cv'] },
             { id: 'gerinne', title: 'Offene Gerinne', desc: 'Durchfluss aus der Stauhöhe: Dreieckswehr, Rechteckwehr, Parshall und Khafagi-Venturi. Mit Linearisierungstabelle.', icon: '🌊', href: 'Offene_Gerinne.html', tags: ['Durchfluss', 'Abwasser', 'Venturi', 'Wehr'] },
+            { id: 'unsicherheit', title: 'Messunsicherheit', desc: 'Fehler von Messgerät, Temperatur, Drift, Stromausgang und Analogkarte zusammenrechnen. Zeigt, ob eine Abweichung noch normal ist.', icon: '🎯', href: 'Messunsicherheit.html', tags: ['Kalibrierung', 'Genauigkeit', 'Messkette'] },
+            { id: 'radar', title: 'Radar-Einbau', desc: 'Trifft der Radarstrahl Wand oder Rührwerk? Mit Strahldurchmesser, Wandabstand und Echo nach DK-Wert.', icon: '📡', href: 'Radar_Einbau.html', tags: ['Füllstand', 'Radar', 'Einbau', 'DK-Wert'] },
+            { id: 'mischen', title: 'Verdünnen und Mischen', desc: 'Wie viel Konzentrat und Wasser? Lösungen verdünnen, mischen und Kalibrierlösungen aus Salz ansetzen.', icon: '🧪', href: 'Mischen.html', tags: ['Analytik', 'Lösung', 'Säure', 'Lauge'] },
         ];
 
         // Jedes Tool steht in genau einer Kategorie
         const KATEGORIEN = {
-            'Kalibrierung & Signal': ['stromausgang', 'kalibrier', 'abweichung', 'burden', 'druck', 'loop_diagnose', 'sps', 'modbus'],
+            'Kalibrierung & Signal': ['stromausgang', 'kalibrier', 'abweichung', 'burden', 'druck', 'loop_diagnose', 'sps', 'modbus', 'unsicherheit'],
             'Durchfluss': ['fliess', 'impuls', 'normdurchfluss', 'blende', 'dp_durchfluss', 'einbau', 'kv', 'gerinne'],
-            'Analytik': ['ph', 'leitfaehigkeit', 'sauerstoff', 'tempsensor', 'dichte', 'dichtetab', 'konzentration', 'mid_lf', 'schallgeschwindigkeit'],
-            'Umrechnung & Füllstand': ['einheiten', 'volmasse', 'tank', 'viskositaet', 'taupunkt', 'hydrostatik'],
+            'Analytik': ['ph', 'leitfaehigkeit', 'sauerstoff', 'tempsensor', 'dichte', 'dichtetab', 'konzentration', 'mid_lf', 'schallgeschwindigkeit', 'mischen'],
+            'Umrechnung & Füllstand': ['einheiten', 'volmasse', 'tank', 'viskositaet', 'taupunkt', 'hydrostatik', 'radar'],
             'Wärmetechnik': ['dampf', 'waerme'],
             'Nachschlagewerke': ['eh_fehlercodes', 'dkwerte', 'flansch', 'prozessanschluesse', 'rohrklassen', 'schutzart'],
             'Strahlenschutz': ['dosisleistung', 'abstandsquadrat', 'abschirmung', 'aufenthaltszeit', 'zerfall', 'isotopdaten'],
