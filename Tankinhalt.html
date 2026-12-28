@@ -383,11 +383,11 @@
             <!-- Berechnete Abgleich-Werte -->
             <div class="calib-box" id="calibBox" style="display:none">
                 <div class="calib-row">
-                    <span class="calib-label">E – Leerabgleich (4 mA-Abstand)</span>
+                    <span class="calib-label">E: Leerabgleich (Sensor bis 0 %)</span>
                     <span class="calib-val" id="e_calib">—</span>
                 </div>
                 <div class="calib-row">
-                    <span class="calib-label">F – Vollabgleich (20 mA-Abstand)</span>
+                    <span class="calib-label">F: Vollabgleich (Messspanne 0 bis 100 %)</span>
                     <span class="calib-val" id="f_calib">—</span>
                 </div>
                 <div class="calib-row">
@@ -733,7 +733,8 @@
             const effLRV = Math.round(hSensor - E_mm);
             const effURV = Math.round(hSensor - F_mm);
             const E_corr = formatDE(E_mm * cosCorr, 0);
-            const F_corr = formatDE(F_mm * cosCorr, 0);
+            // E+H: F ist die Strecke von 0 % bis 100 %, nicht der Abstand zum Sensor
+            const F_corr = formatDE(Math.max(0, E_mm - F_mm) * cosCorr, 0);
 
             document.getElementById('e_calib').textContent = E_corr + ' mm';
             document.getElementById('f_calib').textContent = F_corr + ' mm';
@@ -815,7 +816,7 @@
             // --- Sperrbereich / Vollabgleich vs. Stutzen und Tankdecke ---
             const maxLevel = hSensor - bdt; // höchster messbarer Füllstand (mm ab Boden)
             if (maxLevel > totalH_mm + 0.5) {
-                add('warn', 'Sperrbereich endet im Stutzen: max. messbarer Füllstand ' + fmtMM(maxLevel) + ' mm > Tankdecke ' + fmtMM(totalH_mm) + ' mm — Vollabgleich F ≥ ' + fmtMM(hSensor - totalH_mm + 10) + ' mm wählen (Stutzen + 10 mm).');
+                add('warn', 'Sperrbereich endet im Stutzen: max. messbarer Füllstand ' + fmtMM(maxLevel) + ' mm > Tankdecke ' + fmtMM(totalH_mm) + ' mm. 100 % höchstens auf ' + fmtMM(totalH_mm - 10) + ' mm legen, sonst liegt der Messbereich im Stutzen.');
             } else if (urv > maxLevel + 0.5) {
                 add('err', 'URV (' + fmtMM(urv) + ' mm) liegt über dem max. messbaren Füllstand (' + fmtMM(maxLevel) + ' mm = Sensor − Sperrbereich).');
             } else {
@@ -1052,9 +1053,14 @@
             let Vheads = 0;
             if (headType !== 'flat' && hb > 0) {
                 const N = 80, dx = hb / N;
-                let prevA = circleSegArea(headRadiusAtY(0, D, headType), lv);
+                // Jede Scheibe liegt mit ihrer Mitte auf der Tankachse, ihr tiefster Punkt also um (r − a) höher
+                const scheibe = x => {
+                    const a = headRadiusAtY(x, D, headType);
+                    return circleSegArea(a, Math.max(0, Math.min(2 * a, lv - (r - a))));
+                };
+                let prevA = scheibe(0);
                 for (let i = 1; i <= N; i++) {
-                    const a = circleSegArea(headRadiusAtY(i * dx, D, headType), lv);
+                    const a = scheibe(i * dx);
                     Vheads += (prevA + a) * 0.5 * dx;
                     prevA = a;
                 }

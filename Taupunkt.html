@@ -53,37 +53,34 @@
 
         <div class="description">Taupunkt, absolute Feuchte und Sättigungsdampfdruck aus Lufttemperatur und relativer Feuchte (Magnus-Formel). Kondensationswarnung für Instrumentierung und Kabeleinführungen.</div>
 
-        <p class="section-title">Eingabe</p>
         <table>
-            <tr><td colspan="2">Lufttemperatur T</td>
-                <td colspan="4"><input class="input-field" type="number" id="inp_t" value="20" step="0.1" oninput="calc()"> °C</td></tr>
-            <tr><td colspan="2">Relative Feuchte φ</td>
-                <td colspan="4"><input class="input-field" type="number" id="inp_rh" value="65" min="1" max="100" step="1" oninput="calc()"> %</td></tr>
-            <tr><td colspan="2">Oberflächentemperatur (opt.)</td>
-                <td colspan="4"><input class="input-field" type="number" id="inp_surf" value="" step="0.1" placeholder="z.B. Gehäuse, Rohr…" oninput="calc()"> °C</td></tr>
+            <tr>
+                <td colspan="2">Lufttemperatur</td>
+                <td colspan="4"><input class="input-field" type="number" id="inp_t" value="20" step="any"> °C</td>
+            </tr>
+            <tr>
+                <td colspan="2">Relative Feuchte</td>
+                <td colspan="4"><input class="input-field" type="number" id="inp_rh" value="65" step="any"> %</td>
+            </tr>
+            <tr>
+                <td colspan="2">Temperatur der Oberfläche</td>
+                <td colspan="4"><input class="input-field" type="number" id="inp_surf" value="" step="any" placeholder="z. B. Gehäuse"> °C <span class="field-hint">freiwillig, prüft auf Kondenswasser</span></td>
+            </tr>
         </table>
-
-        <div class="result-grid">
-            <div class="result-card"><div class="result-card-value" id="r_td">—</div><div class="result-card-label">Taupunkt T<sub>d</sub> (°C)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_abs">—</div><div class="result-card-label">Abs. Feuchte (g/m³)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_psat">—</div><div class="result-card-label">Sättigungsdampfdruck (hPa)</div></div>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_td">—</div><div class="result-card-label">Taupunkt (°C)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_abs">—</div><div class="result-card-label">Absolute Feuchte (g/m³)</div></div>
             <div class="result-card"><div class="result-card-value" id="r_pact">—</div><div class="result-card-label">Dampfdruck (hPa)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_psat">—</div><div class="result-card-label">Sättigungsdampfdruck (hPa)</div></div>
         </div>
-
-        <div id="surf_status" class="status-line" style="display:none"></div>
-
+        <p class="disp-empty">Lufttemperatur und relative Feuchte eingeben.</p>
+        <div class="status-bar status-idle" id="surf_status"><div class="status-dot"></div><span></span></div>
         <hr class="section-divider">
-        <p class="section-title">Feuchtetabelle – Sättigungsdampfdruck</p>
-        <div style="overflow-x:auto;border:1px solid var(--border-default);border-radius:var(--radius-md)">
-            <table style="width:100%;border-collapse:collapse;font-size:12px">
-                <thead><tr>
-                    <th style="background:var(--bg-subtle);padding:6px 10px;text-align:left;border-bottom:1px solid var(--border-default);font-size:11px;color:var(--text-secondary)">T (°C)</th>
-                    <th style="background:var(--bg-subtle);padding:6px 10px;text-align:right;border-bottom:1px solid var(--border-default);font-size:11px;color:var(--text-secondary)">p<sub>sat</sub> (hPa)</th>
-                    <th style="background:var(--bg-subtle);padding:6px 10px;text-align:right;border-bottom:1px solid var(--border-default);font-size:11px;color:var(--text-secondary)">Max. Feuchte (g/m³)</th>
-                </tr></thead>
-                <tbody id="ref_tbody"></tbody>
-            </table>
-        </div>
+        <h2 class="section-title">Wie viel Wasser Luft höchstens aufnimmt</h2>
+        <table class="ref-table" data-toolbar="off">
+            <thead><tr><th>Temperatur (°C)</th><th>Sättigungsdampfdruck (hPa)</th><th>Höchste Feuchte (g/m³)</th></tr></thead>
+            <tbody id="ref_tbody"></tbody>
+        </table>
 
         <div class="info-box" style="margin-top:14px">
             <strong>Anwendung Messtechnik:</strong> Taupunkt relevant für Kabeleinführungen (Kondensation im Gehäuse), Gasprobenahmesysteme (Feuchtigkeit verfälscht Messung), Ultraschall-Durchflussmesser (Kondensat im Messrohr) und Drucktransmitter mit trockenen Messzellen. Oberfläche ≥ T<sub>d</sub> + 2 K Sicherheitsabstand empfohlen.
@@ -94,69 +91,24 @@
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script>
-        // Magnus-Formel (über Wasser, -40…+60°C)
-        const a = 17.625, b = 243.04;
-
-        function pSat(T) { return 6.1078 * Math.exp(a * T / (b + T)); } // hPa
-
-        function tdPoint(T, rh) {
-            const lnRH = Math.log(rh / 100);
-            return b * (lnRH + a * T / (b + T)) / (a - lnRH - a * T / (b + T));
-        }
-
-        function absHumidity(T, rh) {
-            // g/m³ = 216.7 * (rh/100 * psat) / (T+273.15)
-            return 216.7 * (rh / 100 * pSat(T)) / (T + 273.15);
-        }
+        // Magnus-Formel über Wasser nach Alduchov & Eskridge (1996), -40 bis +50 °C
+        const A = 17.625, B = 243.04;
+        const pSat = T => 6.1094 * Math.exp(A * T / (B + T)); // hPa
+        const absFeuchte = (T, p) => 216.68 * p / (T + 273.15); // g/m³
 
         function calc() {
-            const T  = parseFloat(document.getElementById('inp_t').value);
-            const rh = parseFloat(document.getElementById('inp_rh').value);
-            if (isNaN(T) || isNaN(rh) || rh <= 0) return;
-
-            const td   = tdPoint(T, rh);
-            const abs  = absHumidity(T, rh);
-            const psat = pSat(T);
-            const pact = psat * rh / 100;
-
-            document.getElementById('r_td').textContent   = formatDE(td, 1);
-            document.getElementById('r_abs').textContent  = formatDE(abs, 2);
-            document.getElementById('r_psat').textContent = formatDE(psat, 2);
-            document.getElementById('r_pact').textContent = formatDE(pact, 2);
-
-            const surfVal = document.getElementById('inp_surf').value.trim();
-            const statusEl = document.getElementById('surf_status');
-            if (surfVal !== '') {
-                const Ts = parseFloat(surfVal);
-                statusEl.style.display = 'flex';
-                const diff = Ts - td;
-                if (diff < 0) {
-                    statusEl.className = 'status-line error';
-                    statusEl.textContent = '✗ Kondensation: Oberfläche ' + formatDE(Ts, 1) + ' °C liegt ' + formatDE(Math.abs(diff), 1) + ' K UNTER dem Taupunkt → Feuchtigkeit kondensiert!';
-                } else if (diff < 2) {
-                    statusEl.className = 'status-line warn';
-                    statusEl.textContent = '⚠ Grenzbereich: Oberfläche ' + formatDE(Ts, 1) + ' °C ist nur ' + formatDE(diff, 1) + ' K über dem Taupunkt (< 2 K Sicherheitsabstand).';
-                } else {
-                    statusEl.className = 'status-line ok';
-                    statusEl.textContent = '✓ Keine Kondensation: Oberfläche ' + formatDE(Ts, 1) + ' °C liegt ' + formatDE(diff, 1) + ' K über dem Taupunkt (' + formatDE(td, 1) + ' °C).';
-                }
-            } else {
-                statusEl.style.display = 'none';
-            }
+            const T = feldZahl('inp_t'), rh = feldZahl('inp_rh'), Ts = feldZahl('inp_surf');
+            const bereich = T >= -40 && T <= 80, ok = bereich && rh > 0 && rh <= 100;
+            const p = pSat(T) * rh / 100, x = Math.log(p / 6.1094), td = B * x / (A - x);
+            zeigeErgebnis('grid', ok ? { r_td: formatDE(td, 1), r_abs: formatSig(absFeuchte(T, p), 3), r_pact: formatSig(p, 4), r_psat: formatSig(pSat(T), 4) } : null);
+            if (!ok) statusZeigen('surf_status', isNaN(T) || isNaN(rh) ? 'idle' : 'warn', isNaN(T) || isNaN(rh) ? '' : bereich ? 'Die relative Feuchte liegt zwischen 0 und 100 %' : 'Die Formel gilt von −40 bis 80 °C');
+            else if (isNaN(Ts)) statusZeigen('surf_status', 'idle', '');
+            else if (Ts <= td) statusZeigen('surf_status', 'error', 'Kondenswasser: Die Oberfläche ist ' + formatDE(td - Ts, 1) + ' K kälter als der Taupunkt');
+            else if (Ts < td + 2) statusZeigen('surf_status', 'warn', 'Knapp: Die Oberfläche ist nur ' + formatDE(Ts - td, 1) + ' K wärmer als der Taupunkt');
+            else statusZeigen('surf_status', 'ok', '✓ Trocken: Die Oberfläche ist ' + formatDE(Ts - td, 1) + ' K wärmer als der Taupunkt');
         }
-
-        // Build reference table
-        const tbody = document.getElementById('ref_tbody');
-        for (let t = -20; t <= 60; t += 5) {
-            const ps = pSat(t);
-            const maxH = 216.7 * ps / (t + 273.15);
-            const tr = document.createElement('tr');
-            tr.innerHTML = '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default)">' + t + '</td>' +
-                '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default);text-align:right;font-family:var(--font-mono)">' + formatDE(ps, 2) + '</td>' +
-                '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default);text-align:right;font-family:var(--font-mono)">' + formatDE(maxH, 2) + '</td>';
-            tbody.appendChild(tr);
-        }
-
+        document.getElementById('ref_tbody').innerHTML = Array.from({ length: 17 }, (_, i) => i * 5 - 20).map(t => '<tr><td>' + formatDE(t, 0) + '</td><td>' + formatSig(pSat(t), 4) + '</td><td>' + formatSig(absFeuchte(t, pSat(t)), 3) + '</td></tr>').join('');
+        document.querySelectorAll('.container input').forEach(el => el.addEventListener('input', calc));
         calc();
     </script>
 </body>

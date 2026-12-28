@@ -18,7 +18,7 @@
         .section-divider{border:none;border-top:1px solid var(--border-default);margin:24px 0}
         .section-title{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px 0}
         .symptom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:16px}
-        .symptom-card{border:2px solid var(--border-default);border-radius:var(--radius-md);padding:12px;cursor:pointer;transition:all .15s;background:var(--bg-default)}
+        .symptom-card{text-align:left;font:inherit;color:inherit;border:2px solid var(--border-default);border-radius:var(--radius-md);padding:12px;cursor:pointer;transition:all .15s;background:var(--bg-default)}
         .symptom-card:hover{border-color:var(--accent-fg);background:var(--bg-subtle)}
         .symptom-card.active{border-color:var(--accent-fg);background:var(--bg-accent)}
         .symptom-card.active .sc-title{color:var(--accent-fg)}
@@ -79,7 +79,7 @@
                 signal: '0 mA', title: 'Kein Strom', badge: 'badge-err', badgeText: 'Kein Signal',
                 cause: 'Keine Stromversorgung, Kabelbruch, falsche Polarität oder Transmitter defekt.',
                 steps: [
-                    { text: 'Versorgungsspannung an Transmitterklemmen messen', sub: 'Soll: 12–32 VDC (2-Draht). Bei < 10 V: Netzteil, Sicherung, Kaberwiderstand prüfen.' },
+                    { text: 'Versorgungsspannung an Transmitterklemmen messen', sub: 'Soll: 12–32 VDC (2-Draht). Bei < 10 V: Netzteil, Sicherung, Kabelwiderstand prüfen.' },
                     { text: 'Polarität der Versorgung prüfen', sub: '+ und – vertauscht → Transmitter erhält keinen Strom und gibt 0 mA aus.' },
                     { text: 'Kabelkontinuität prüfen (Durchgang)', sub: 'Kabel unterbrechen und mit Ohmmeter Durchgang messen. Aderbruch, Wackelkontakt?' },
                     { text: 'Schleifenwiderstand prüfen', sub: '2-Draht: R_max = (U_sp – 12 V) / 22 mA. Bei 24 V: max. ~545 Ω. Zu hoher Widerstand → Transmitter kann nicht 4 mA liefern.' },
@@ -87,7 +87,7 @@
                 ]
             },
             {
-                signal: '1–3,5 mA', title: 'Zu niedrig (kein NAMUR)', badge: 'badge-err', badgeText: 'Wiring-Fehler',
+                signal: '1 bis 3,5 mA', title: 'Zu niedrig (kein NAMUR)', badge: 'badge-err', badgeText: 'Verdrahtung',
                 cause: 'Versorgungsspannung zu gering oder Schleifenwiderstand zu hoch. Transmitter kommt nicht auf 4 mA.',
                 steps: [
                     { text: 'Spannung direkt an Transmitterklemmen messen', sub: 'Spannungsabfall über Kabel und Bürde reduziert die verfügbare Klemmenspannung.' },
@@ -97,7 +97,7 @@
                 ]
             },
             {
-                signal: '3,6 mA', title: 'NAMUR Low Alarm', badge: 'badge-err', badgeText: 'Störalarm',
+                signal: '≤ 3,6 mA', title: 'NAMUR Low Alarm', badge: 'badge-err', badgeText: 'Störalarm',
                 cause: 'Gerät signalisiert einen Fehler (NAMUR NE 43, Unterer Störalarm). Sensor- oder Elektronikfehler.',
                 steps: [
                     { text: 'Display am Transmitter ablesen', sub: 'Fehlercode / Diagnosemeldung notieren (z.B. E001, F123 …).' },
@@ -138,7 +138,7 @@
                 ]
             },
             {
-                signal: '21,0 mA', title: 'NAMUR High Alarm', badge: 'badge-err', badgeText: 'Störalarm',
+                signal: '≥ 21 mA', title: 'NAMUR High Alarm', badge: 'badge-err', badgeText: 'Störalarm',
                 cause: 'Gerät signalisiert einen Fehler (NAMUR NE 43, Oberer Störalarm). Sensor oder Elektronik defekt.',
                 steps: [
                     { text: 'Display am Transmitter ablesen', sub: 'Fehlercode notieren.' },
@@ -148,7 +148,7 @@
                 ]
             },
             {
-                signal: '22 mA', title: 'Gerätefehler / Anlauf', badge: 'badge-err', badgeText: 'Device Error',
+                signal: '22 mA', title: 'Gerätefehler / Anlauf', badge: 'badge-err', badgeText: 'Gerätefehler',
                 cause: 'Interne Gerätediagnose hat schwerwiegenden Fehler erkannt, oder Transmitter befindet sich im Anlauf.',
                 steps: [
                     { text: 'Warten bis Anlaufphase abgeschlossen', sub: 'Manche Transmitter zeigen beim Start kurz 22 mA (Selbsttest). Nach 10–30 s prüfen.' },
@@ -178,10 +178,12 @@
             const grid = document.getElementById('symptom_grid');
             grid.innerHTML = '';
             SYMPTOMS.forEach((s, i) => {
-                const card = document.createElement('div');
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.setAttribute('aria-pressed', activeIdx === i);
                 card.className = 'symptom-card' + (activeIdx === i ? ' active' : '');
                 card.innerHTML = '<div class="sc-signal">' + s.signal + '</div><div class="sc-title">' + s.title + '</div><div><span class="sc-badge ' + s.badge + '">' + s.badgeText + '</span></div>';
-                card.onclick = () => { activeIdx = i; if (!checked[i]) checked[i] = {}; render(); renderDiag(); };
+                card.onclick = () => { activeIdx = i; if (!checked[i]) checked[i] = {}; render(); renderDiag(); document.getElementById('diag_panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
                 grid.appendChild(card);
             });
         }
@@ -194,7 +196,7 @@
             const c = checked[activeIdx] || {};
             let stepsHtml = s.steps.map((step, si) => {
                 const done = c[si];
-                return '<li class="check-item' + (done ? ' done' : '') + '" onclick="toggleCheck(' + activeIdx + ',' + si + ')">' +
+                return '<li class="check-item' + (done ? ' done' : '') + '" role="checkbox" tabindex="0" aria-checked="' + !!done + '" onkeydown="if(event.key===\' \'||event.key===\'Enter\'){event.preventDefault();this.click()}" onclick="toggleCheck(' + activeIdx + ',' + si + ')">' +
                     '<div class="check-box">' + (done ? '✓' : '') + '</div>' +
                     '<div class="ci-num">' + (si + 1) + '.</div>' +
                     '<div><div class="ci-text">' + step.text + '</div>' + (step.sub ? '<div class="ci-sub">' + step.sub + '</div>' : '') + '</div>' +
@@ -203,7 +205,7 @@
             panel.innerHTML = '<div class="diag-panel"><div class="diag-title">Diagnose: ' + s.signal + ' – ' + s.title + '</div>' +
                 '<div class="diag-cause"><strong>Mögliche Ursache:</strong> ' + s.cause + '</div>' +
                 '<ul class="check-list">' + stepsHtml + '</ul>' +
-                '<span class="reset-checks" onclick="resetChecks(' + activeIdx + ')">Alle zurücksetzen</span></div>';
+                '<button type="button" class="action-btn" style="margin-top:12px" onclick="resetChecks(' + activeIdx + ')">Haken entfernen</button></div>';
         }
 
         function toggleCheck(idx, si) {

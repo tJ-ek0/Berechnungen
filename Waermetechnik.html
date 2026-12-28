@@ -53,118 +53,83 @@
     <div class="page-container"><div class="container">
         <div class="action-bar">
             <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
-            <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+            <button class="action-btn" onclick="resetAll()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
             <button class="action-btn" onclick="exportPagePDF('Wärmetechnik')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
 
         <div class="description">Wärmemenge (Q = m·c·ΔT), Wärmestrom, Wärmeleitung und U-Wert mehrschichtiger Bauteile.</div>
 
         <!-- Wärmemenge -->
-        <p class="section-title">Wärmemenge Q = m · c · ΔT</p>
+        <section class="a-block">
+        <h2 class="a-kopf">Wärmemenge und Leistung</h2>
         <table>
             <tr>
                 <td colspan="2">Medium</td>
-                <td colspan="4">
-                    <select class="input-field" id="wm_medium" onchange="onMediumChange()" style="width:auto">
-                        <option value="4186">Wasser (4186 J/kg·K)</option>
-                        <option value="2400">Heizöl (2400 J/kg·K)</option>
-                        <option value="2000">Ethylenglykol 50% (3600 J/kg·K)</option>
-                        <option value="3600">Glykol-Wasser 50/50 (3600 J/kg·K)</option>
-                        <option value="1005">Luft (1005 J/kg·K)</option>
-                        <option value="2010">Dampf (2010 J/kg·K)</option>
-                        <option value="460">Stahl (460 J/kg·K)</option>
-                        <option value="900">Aluminium (900 J/kg·K)</option>
-                        <option value="0">Benutzerdefiniert</option>
-                    </select>
-                </td>
+                <td colspan="4"><select class="input-field" id="wm_medium"><option value="4186">Wasser</option><option value="3300">Wasser mit 50 % Glykol</option><option value="2000">Heizöl</option><option value="1005">Luft</option><option value="2010">Dampf</option><option value="480">Stahl</option><option value="900">Aluminium</option><option value="">eigener Wert</option></select></td>
             </tr>
             <tr>
-                <td colspan="2">Spez. Wärmekapazität c</td>
-                <td colspan="4"><input class="input-field" type="number" id="wm_c" value="4186" min="0" step="1" oninput="calcWM()"> J/(kg·K)</td>
+                <td colspan="2">Wärmekapazität c</td>
+                <td colspan="4"><input class="input-field" type="number" id="wm_c" value="4186" step="any"> J/(kg·K)</td>
             </tr>
             <tr>
-                <td colspan="2">Masse m</td>
-                <td colspan="4"><input class="input-field" type="number" id="wm_m" value="100" min="0" step="any" oninput="calcWM()">
-                    <select class="input-field" id="wm_m_unit" onchange="calcWM()" style="width:auto">
-                        <option value="1">kg</option>
-                        <option value="0.001">g</option>
-                        <option value="1000">t</option>
-                    </select>
-                </td>
+                <td colspan="2">Masse</td>
+                <td colspan="4"><input class="input-field" type="number" id="wm_m" value="100" step="any"><select class="input-field" id="wm_m_unit"><option value="1">kg</option><option value="0.001">g</option><option value="1000">t</option></select></td>
             </tr>
             <tr>
-                <td colspan="2">Temperaturänderung ΔT</td>
-                <td colspan="4"><input class="input-field" type="number" id="wm_dt" value="20" step="any" oninput="calcWM()"> K (oder °C)</td>
+                <td colspan="2">Temperaturänderung</td>
+                <td colspan="4"><input class="input-field" type="number" id="wm_dt" value="20" step="any"> K</td>
             </tr>
             <tr>
-                <td colspan="2">Zeit t (für Leistung)</td>
-                <td colspan="4"><input class="input-field" type="number" id="wm_t" value="3600" min="0" step="1" oninput="calcWM()">
-                    <select class="input-field" id="wm_t_unit" onchange="calcWM()" style="width:auto">
-                        <option value="1">s</option>
-                        <option value="60">min</option>
-                        <option value="3600" selected>h</option>
-                    </select>
-                </td>
+                <td colspan="2">In der Zeit</td>
+                <td colspan="4"><input class="input-field" type="number" id="wm_t" value="1" step="any"><select class="input-field" id="wm_t_unit"><option value="1">s</option><option value="60">min</option><option value="3600" selected>h</option></select></td>
             </tr>
         </table>
-        <div class="result-grid">
-            <div class="result-card"><div class="result-card-value" id="wm_q_j">—</div><div class="result-card-label">Wärmemenge Q (J)</div></div>
-            <div class="result-card"><div class="result-card-value" id="wm_q_kj">—</div><div class="result-card-label">Wärmemenge Q (kJ)</div></div>
-            <div class="result-card"><div class="result-card-value" id="wm_q_kwh">—</div><div class="result-card-label">Wärmemenge Q (kWh)</div></div>
-            <div class="result-card"><div class="result-card-value" id="wm_phi">—</div><div class="result-card-label">Wärmestrom Φ (W)</div></div>
-            <div class="result-card"><div class="result-card-value" id="wm_phi_kw">—</div><div class="result-card-label">Wärmestrom Φ (kW)</div></div>
+        <div class="result-grid" id="wm_grid">
+            <div class="result-card is-main"><div class="result-card-value" id="wm_phi_kw">—</div><div class="result-card-label">Leistung (kW)</div></div>
+            <div class="result-card"><div class="result-card-value" id="wm_q_kwh">—</div><div class="result-card-label">Wärmemenge (kWh)</div></div>
+            <div class="result-card"><div class="result-card-value" id="wm_q_kj">—</div><div class="result-card-label">Wärmemenge (kJ)</div></div>
         </div>
+        <p class="disp-empty">Wärmekapazität, Masse, Temperaturänderung und Zeit eingeben.</p>
+        <div class="info-box"><strong>Formel:</strong> Q = m · c · ΔT, Leistung = Q / t. Verdampfen, Schmelzen und Verluste sind nicht enthalten.</div>
+        </section>
 
-        <!-- U-Wert -->
-        <hr class="section-divider">
-        <p class="section-title">U-Wert / Wärmedurchgangskoeffizient (mehrschichtig)</p>
-        <table style="margin-bottom:8px">
+        <section class="a-block">
+        <h2 class="a-kopf">U-Wert mehrerer Schichten</h2>
+        <table>
             <tr>
-                <td colspan="2">Wärmeübergangswiderstand innen R<sub>si</sub></td>
-                <td colspan="4">
-                    <select class="input-field" id="uval_rsi" onchange="calcU()" style="width:auto">
-                        <option value="0.13" selected>0,13 m²K/W (Wand, horizontal)</option>
-                        <option value="0.10">0,10 m²K/W (Decke, Wärme aufwärts)</option>
-                        <option value="0.17">0,17 m²K/W (Boden, Wärme abwärts)</option>
-                        <option value="0">0 (vernachlässigen)</option>
-                    </select>
-                </td>
+                <td colspan="2">Übergang innen R<sub>si</sub> (m²K/W)</td>
+                <td colspan="4"><select class="input-field" id="uval_rsi"> <option value="0.13" selected>0,13 (Wand)</option> <option value="0.10">0,10 (Wärme nach oben)</option> <option value="0.17">0,17 (Wärme nach unten)</option> <option value="0">0 (vernachlässigen)</option> </select></td>
             </tr>
             <tr>
-                <td colspan="2">Wärmeübergangswiderstand außen R<sub>se</sub></td>
-                <td colspan="4">
-                    <select class="input-field" id="uval_rse" onchange="calcU()" style="width:auto">
-                        <option value="0.04" selected>0,04 m²K/W (außen, wind)</option>
-                        <option value="0.13">0,13 m²K/W (innen, ruhig)</option>
-                        <option value="0">0 (vernachlässigen)</option>
-                    </select>
-                </td>
+                <td colspan="2">Übergang außen R<sub>se</sub> (m²K/W)</td>
+                <td colspan="4"><select class="input-field" id="uval_rse"> <option value="0.04" selected>0,04 (Außenluft)</option> <option value="0.13">0,13 (Innenraum)</option> <option value="0">0 (vernachlässigen)</option> </select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Temperaturunterschied</td>
+                <td colspan="4"><input class="input-field" type="number" id="u_dt" value="20" step="any"> K</td>
+            </tr>
+            <tr>
+                <td colspan="2">Fläche</td>
+                <td colspan="4"><input class="input-field" type="number" id="u_a" value="1" step="any"> m²</td>
             </tr>
         </table>
-
-        <table class="layer-table">
-            <thead><tr><th>Schicht</th><th>Material / Bezeichnung</th><th>Dicke d (m)</th><th>λ (W/m·K)</th><th>R (m²K/W)</th><th></th></tr></thead>
+        <table class="layer-table" data-toolbar="off">
+            <thead><tr><th>Schicht</th><th>Dicke (mm)</th><th>λ (W/mK)</th><th>R</th><th></th></tr></thead>
             <tbody id="layer_body"></tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="4">Σ R<sub>T</sub> = R<sub>si</sub> + R<sub>Schichten</sub> + R<sub>se</sub></td>
-                    <td id="layer_rt">—</td><td></td>
-                </tr>
-            </tfoot>
         </table>
-        <button class="action-btn" style="margin-top:8px" onclick="addLayer()">+ Schicht</button>
-
-        <div class="result-grid" style="margin-top:14px">
-            <div class="result-card"><div class="result-card-value" id="u_val">—</div><div class="result-card-label">U-Wert (W/m²·K)</div></div>
-            <div class="result-card"><div class="result-card-value" id="u_phi_m2">—</div><div class="result-card-label">Wärmestrom pro m² (W/m²) bei ΔT =
-                <input type="number" id="u_dt" value="20" style="width:40px;border:none;background:transparent;font-family:var(--font-mono);font-size:11px;color:var(--text-tertiary)" oninput="calcU()"> K</div></div>
+        <button type="button" class="action-btn" style="margin-top:12px" onclick="addLayer()">Schicht hinzufügen</button>
+        <div class="result-grid" id="u_grid">
+            <div class="result-card is-main"><div class="result-card-value" id="u_val">—</div><div class="result-card-label">U-Wert (W/(m²·K))</div></div>
+            <div class="result-card"><div class="result-card-value" id="u_phi">—</div><div class="result-card-label">Wärmestrom (W)</div></div>
+            <div class="result-card"><div class="result-card-value" id="layer_rt">—</div><div class="result-card-label">Widerstand gesamt (m²·K/W)</div></div>
         </div>
+        <p class="disp-empty">Jede Schicht braucht eine Dicke und ein λ über 0.</p>
+        </section>
 
-        <!-- Materialreferenz -->
         <hr class="section-divider">
-        <p class="section-title">Wärmeleitfähigkeit λ – Referenz (klicken zum Einfügen)</p>
+        <h2 class="section-title">Wärmeleitfähigkeit λ: Zeile antippen, um sie als Schicht einzufügen</h2>
         <table class="ref-table" id="ref_lambda">
-            <thead><tr><th>Material</th><th>λ (W/m·K)</th><th>Typische Anwendung</th></tr></thead>
+            <thead><tr><th>Material</th><th>λ (W/(m·K))</th><th>Typische Anwendung</th></tr></thead>
             <tbody></tbody>
         </table>
 
@@ -183,35 +148,21 @@
     <script src="design.js"></script>
     <script>
         // ======= WÄRMEMENGE =======
-        function onMediumChange() {
-            const sel = document.getElementById('wm_medium');
-            const c = parseFloat(sel.value);
-            if (c > 0) document.getElementById('wm_c').value = c;
-            calcWM();
-        }
-
         function calcWM() {
-            const c = parseFloat(document.getElementById('wm_c').value) || 0;
-            const m_raw = parseFloat(document.getElementById('wm_m').value) || 0;
-            const m_unit = parseFloat(document.getElementById('wm_m_unit').value) || 1;
-            const m = m_raw * m_unit;
-            const dt = parseFloat(document.getElementById('wm_dt').value) || 0;
-            const t_raw = parseFloat(document.getElementById('wm_t').value) || 1;
-            const t_unit = parseFloat(document.getElementById('wm_t_unit').value) || 3600;
-            const t = t_raw * t_unit;
-
-            const Q = m * c * dt;
-            const phi = t > 0 ? Q / t : 0;
-
-            document.getElementById('wm_q_j').textContent   = formatDE(Q, 0);
-            document.getElementById('wm_q_kj').textContent  = formatDE(Q/1000, 2);
-            document.getElementById('wm_q_kwh').textContent = formatDE(Q/3600000, 4);
-            document.getElementById('wm_phi').textContent   = formatDE(phi, 1);
-            document.getElementById('wm_phi_kw').textContent= formatDE(phi/1000, 3);
+            const c = feldZahl('wm_c'), m = feldZahl('wm_m') * feldZahl('wm_m_unit'), t = feldZahl('wm_t') * feldZahl('wm_t_unit');
+            const Q = m * c * feldZahl('wm_dt'); // J
+            zeigeErgebnis('wm_grid', c > 0 && m >= 0 && t > 0 && !isNaN(Q) ? { wm_phi_kw: formatSig(Q / t / 1000, 4), wm_q_kwh: formatSig(Q / 3.6e6, 4), wm_q_kj: formatSig(Q / 1000, 4) } : null);
         }
-
-        // ======= U-WERT =======
-        let layerId = 0;
+        document.getElementById('wm_medium').addEventListener('change', e => {
+            if (e.target.value) document.getElementById('wm_c').value = e.target.value;
+            calcWM();
+        });
+        document.getElementById('wm_c').addEventListener('input', e => {
+            const wahl = document.getElementById('wm_medium');
+            if (wahl.value !== e.target.value) wahl.value = '';
+            calcWM();
+        });
+        ['wm_m', 'wm_m_unit', 'wm_dt', 'wm_t', 'wm_t_unit'].forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, calcWM)));
         // [name, lambda, typical_d]
         const LAMBDA_REF = [
             ['Mineralwolle (Dämmung)',   0.035, 0.12,  'Wärmedämmung'],
@@ -237,55 +188,47 @@
         const refTbody = document.querySelector('#ref_lambda tbody');
         LAMBDA_REF.forEach(([name, lam, d, app]) => {
             const tr = document.createElement('tr');
-            tr.innerHTML = '<td>' + name + '</td><td style="font-family:var(--font-mono)">' + dezimalKomma(lam) + '</td><td style="color:var(--text-tertiary);font-size:11px">' + app + '</td>';
-            tr.title = 'Klicken: λ = ' + dezimalKomma(lam) + ' W/m·K, d = ' + dezimalKomma(d) + ' m einfügen';
+            tr.innerHTML = '<td>' + name + '</td><td>' + dezimalKomma(lam) + '</td><td>' + app + '</td>';
+            tr.tabIndex = 0;
+            tr.style.cursor = 'pointer';
+            tr.addEventListener('keydown', e => { if (e.key === 'Enter') addLayer(name, d, lam); });
             tr.addEventListener('click', () => addLayer(name, d, lam));
             refTbody.appendChild(tr);
         });
 
-        function addLayer(name, d, lam) {
-            layerId++;
-            const id = layerId;
+        function addLayer(name = 'Schicht', d = 0.1, lam = 0.04) {
             const tr = document.createElement('tr');
-            tr.id = 'layer_' + id;
-            tr.innerHTML =
-                '<td style="color:var(--text-tertiary);font-size:11px">' + id + '</td>' +
-                '<td><input class="input-field" type="text" value="' + (name || 'Schicht ' + id) + '" style="width:120px" oninput="calcU()"></td>' +
-                '<td><input class="input-field" type="number" value="' + (d || 0.1) + '" min="0" step="0.001" id="ld_' + id + '" style="width:75px" oninput="calcU()"></td>' +
-                '<td><input class="input-field" type="number" value="' + (lam || 0.04) + '" min="0" step="0.001" id="ll_' + id + '" style="width:75px" oninput="calcU()"></td>' +
-                '<td id="lr_' + id + '" style="font-family:var(--font-mono)">—</td>' +
-                '<td><button class="del-btn" onclick="document.getElementById(\'layer_' + id + '\').remove();calcU()">✕</button></td>';
+            const zahl = (cls, wert, label) => '<td><input class="input-field ' + cls + '" type="number" min="0" step="any" value="' + wert + '" aria-label="' + label + '"></td>';
+            tr.innerHTML = '<td><input class="input-field" type="text" value="' + name + '" aria-label="Material"></td>' + zahl('ld', +(d * 1000).toFixed(3), 'Dicke in mm') + zahl('ll', lam, 'Wärmeleitfähigkeit') +
+                '<td class="lr"></td><td><button type="button" class="del-btn" aria-label="Schicht löschen" onclick="this.closest(\'tr\').remove();calcU()">✕</button></td>';
+            tr.querySelectorAll('input').forEach(i => i.addEventListener('input', calcU));
             document.getElementById('layer_body').appendChild(tr);
             calcU();
         }
 
         function calcU() {
-            const rsi = parseFloat(document.getElementById('uval_rsi').value) || 0;
-            const rse = parseFloat(document.getElementById('uval_rse').value) || 0;
-            let rSum = rsi + rse;
-
+            let rt = feldZahl('uval_rsi') + feldZahl('uval_rse');
             document.querySelectorAll('#layer_body tr').forEach(tr => {
-                const id = tr.id.replace('layer_', '');
-                const d = parseFloat(document.getElementById('ld_' + id)?.value) || 0;
-                const lam = parseFloat(document.getElementById('ll_' + id)?.value) || 1;
-                const r = lam > 0 ? d / lam : 0;
-                const el = document.getElementById('lr_' + id);
-                if (el) el.textContent = formatDE(r, 4);
-                rSum += r;
+                const d = parseFloat(tr.querySelector('.ld').value) / 1000, lam = parseFloat(tr.querySelector('.ll').value);
+                const r = d > 0 && lam > 0 ? d / lam : NaN;
+                tr.querySelector('.lr').textContent = formatSig(r, 3);
+                rt += r;
             });
-
-            document.getElementById('layer_rt').textContent = formatDE(rSum, 4) + ' m²K/W';
-            const U = rSum > 0 ? 1 / rSum : 0;
-            const dt = parseFloat(document.getElementById('u_dt').value) || 20;
-            document.getElementById('u_val').textContent = formatDE(U, 3);
-            document.getElementById('u_phi_m2').textContent = formatDE(U * dt, 1);
+            const phi = feldZahl('u_dt') * feldZahl('u_a') / rt;
+            zeigeErgebnis('u_grid', rt > 0 ? { u_val: formatSig(1 / rt, 3), u_phi: formatSig(phi, 4), layer_rt: formatSig(rt, 4) } : null);
         }
+        ['uval_rsi', 'uval_rse', 'u_dt', 'u_a'].forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, calcU)));
 
-        // Init
+        function startSchichten() {
+            document.getElementById('layer_body').innerHTML = '';
+            addLayer('Mauerwerk', 0.24, 0.8);
+            addLayer('Dämmung EPS', 0.12, 0.04);
+            addLayer('Außenputz', 0.015, 1.0);
+        }
+        function resetAll() { resetFields(); startSchichten(); }
+
         calcWM();
-        addLayer('Mauerwerk', 0.24, 0.8);
-        addLayer('Wärmedämmung EPS', 0.12, 0.04);
-        addLayer('Außenputz', 0.015, 1.0);
+        startSchichten();
     </script>
 </body>
 </html>

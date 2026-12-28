@@ -204,7 +204,7 @@
         document.getElementById('rtd_tf').textContent=formatDE(toF(t), 2);
         document.getElementById('rtd_tk').textContent=formatDE(toK(t), 2);
         document.getElementById('rtd_tol').textContent='±'+formatDE(tol, 2);
-        document.getElementById('rtd_tol_lbl').textContent='Toleranz Klasse '+cls+' (°C)';
+        document.getElementById('rtd_tol_lbl').textContent='Toleranz Klasse '+cls;
         document.getElementById('rtd_results').style.display='grid';
         const [von,bis]={AA:[-50,250],A:[-100,450],B:[-196,600],C:[-196,600]}[cls];
             if(t<von||t>bis)statusZeigen('rtd_status','warn','Klasse '+cls+' gilt nur von '+von+' bis '+bis+' °C (drahtgewickelte Sensoren)');
@@ -298,7 +298,7 @@
         document.getElementById('tc_tf').textContent=formatDE(toF(t), 1);
         document.getElementById('tc_tk').textContent=formatDE(toK(t), 1);
         document.getElementById('tc_tol').textContent='±'+formatDE(tol, 1);
-        document.getElementById('tc_tol_lbl').textContent='Toleranz Klasse '+cls+' (°C)';
+        document.getElementById('tc_tol_lbl').textContent='Toleranz Klasse '+cls;
         document.getElementById('tc_results').style.display='grid';
         statusZeigen('tc_status','ok',tc.nm+' bei '+formatDE(ref,1)+' °C Vergleichsstelle');
     }

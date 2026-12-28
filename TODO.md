@@ -1,5 +1,13 @@
 # TODO — Stand 12.06.2026 (nach Fix-Runde 2 + UI-Runde + globale Grundlagen)
 
+## ✅ Alle Tools: neues Design, Funktionstest, Plausibilität (28.12.2026)
+
+- [x] Alle Seiten im Design „Gerätedisplay" (`design.css`, `design.js`); Korrekturen je Tool in `AUDIT_BERICHT.md`, Abschnitt „Prüfrunde 28.12.2026"
+- [x] **Tests**: `node tests/tools_test.js [Seite ...]` öffnet jede Seite im Browser (braucht Playwright) und prüft Laden, unsinnige Eingaben, Zurücksetzen, Überbreite und Referenzwerte. Sollwerte stehen in `tests/referenzwerte.js`. Ersetzt `verify_fixes.js`, das nur Kopien des Codes geprüft hat
+- [x] Nuklidwerte und Zonengrenzen gemeinsam in `isotope.js`
+- Neues Tool? Referenzwerte eintragen; Ergebnisse mit `zeigeErgebnis`, `statusZeigen`, `formatSig`, `feldZahl` (shared.js) ausgeben, damit nie ein altes Ergebnis stehen bleibt
+- [ ] Gegen die gekaufte Norm bzw. das Datenblatt prüfen: Strombelastbarkeit (VDE 0298-4), Γ und Halbwertschichten für Se-75, Yb-169, Am-241, Tm-170, Einlaufstrecken je Gerät, DK-Tabelle (Quellen unbekannt)
+
 ## ✅ UI- und Usability-Paket (28.12.2026)
 
 - [x] **Zahlenformat**: Anzeigen durchgehend mit Dezimalkomma. Neue Anzeigen immer mit `formatDE(zahl, stellen)` bzw. `dezimalKomma(text)` bauen; **nie** für Werte in Zahlenfeldern oder URLs verwenden. Die alte Punkt→Komma-Automatik ist entfernt (machte aus 12.000 → 12,000)

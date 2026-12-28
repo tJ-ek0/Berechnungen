@@ -111,150 +111,50 @@
                 Berechnet die Dichte eines Stoffes über Mehrfachwägung und Volumen. Flexible Anzahl Messungen, optionales Tara-Gewicht, Streuungsanalyse und Ergebnis in mehreren Einheiten. Die Ampel bewertet Messqualität und Plausibilität.
             </div>
 
-            <!-- Qualitäts-Ampel -->
-            <div class="status-bar status-idle" id="statusBar">
-                <div class="status-dot"></div>
-                <span id="statusText">Messwerte und Volumen eingeben</span>
-            </div>
+        <section class="a-block">
+        <h2 class="a-kopf">Dichte aus Wägungen</h2>
+        <table>
+            <tr>
+                <td colspan="2">Behälter leer (Tara)</td>
+                <td colspan="4"><input class="input-field" type="number" id="tara" value="0" step="any"><select class="input-field" id="gewicht_einheit"><option value="g">g</option><option value="kg">kg</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Volumen der Probe</td>
+                <td colspan="4"><input class="input-field" type="number" id="volumen" value="" step="any"><select class="input-field" id="volumen_einheit"><option value="ml">ml</option><option value="l">l</option></select></td>
+            </tr>
+        </table>
+        <h3 class="section-title">Behälter voll</h3>
+        <div id="messungen_container"></div>
+        <button type="button" class="action-btn" onclick="addMessung()">Wägung hinzufügen</button>
+        <div class="result-grid" id="resultGrid">
+            <div class="result-card is-main"><div class="result-card-value" id="dichte_kgm3">—</div><div class="result-card-label">Dichte (kg/m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="dichte_kgl">—</div><div class="result-card-label">Dichte (kg/l = g/ml)</div></div>
+            <div class="result-card"><div class="result-card-value" id="stat_mittelwert">—</div><div class="result-card-label">Mittleres Gewicht netto</div></div>
+            <div class="result-card"><div class="result-card-value" id="stat_stabw">—</div><div class="result-card-label">Standardabweichung</div></div>
+            <div class="result-card"><div class="result-card-value" id="stat_rel">—</div><div class="result-card-label">Streuung</div></div>
+        </div>
+        <p class="disp-empty">Volumen und mindestens eine Wägung eingeben.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <div id="chainRow" data-pane="results" class="is-hidden" style="margin-top:12px"><a class="action-btn" id="chainVM" href="VolumenMasse.html">Mit dieser Dichte weiterrechnen</a></div>
+        </section>
 
-            <!-- Eingabe -->
-            <table>
-                <tr><th colspan="6">Messparameter</th></tr>
-                <tr>
-                    <td colspan="2">Gewichtseinheit</td>
-                    <td colspan="4">
-                        <select class="input-field" id="gewicht_einheit">
-                            <option value="g">Gramm (g)</option>
-                            <option value="kg">Kilogramm (kg)</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Volumeneinheit</td>
-                    <td colspan="4">
-                        <select class="input-field" id="volumen_einheit">
-                            <option value="ml">Milliliter (ml)</option>
-                            <option value="l">Liter (l)</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Tara (Behältergewicht)</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="tara" value="0" step="any"> <span class="signal-label" id="taraEinheit">g</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Volumen</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="volumen" value="0" step="any"> <span class="signal-label" id="volEinheitLabel">ml</span>
-                    </td>
-                </tr>
-            </table>
-
-            <!-- Messungen -->
-            <table>
-                <tr><th colspan="6">Gewichtsmessungen</th></tr>
-                <tr>
-                    <td colspan="6">
-                        <div id="messungen_container"></div>
-                        <button class="add-btn" onclick="addMessung()">+ Messung hinzufügen</button>
-                    </td>
-                </tr>
-            </table>
-
-            <!-- Ergebnis: Dichte in allen Einheiten -->
-            <div class="result-grid" id="resultGrid" style="display:none;">
-                <div class="result-card">
-                    <div class="result-card-value" id="dichte_kgl">—</div>
-                    <div class="result-card-label">kg/l</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="dichte_gml">—</div>
-                    <div class="result-card-label">g/ml (= g/cm³)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="dichte_kgm3">—</div>
-                    <div class="result-card-label">kg/m³</div>
-                </div>
-            </div>
-
-            <!-- Weiterrechnen mit der ermittelten Dichte -->
-            <div id="chainRow" data-pane="results" style="display:none; margin-top:10px;">
-                <a class="chain-btn" id="chainVM" href="VolumenMasse.html">→ mit dieser Dichte in Volumen↔Masse weiterrechnen</a>
-            </div>
-
-            <!-- Statistik -->
-            <div class="stats-box" id="statsBox" data-pane="results" style="display:none;">
-                <h4>Messstatistik</h4>
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <div class="stat-value" id="stat_anzahl">—</div>
-                        <div class="stat-label">Messungen</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="stat_mittelwert">—</div>
-                        <div class="stat-label">Mittelwert (netto)</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="stat_min">—</div>
-                        <div class="stat-label">Min</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="stat_max">—</div>
-                        <div class="stat-label">Max</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="stat_spanne">—</div>
-                        <div class="stat-label">Spannweite</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="stat_stabw">—</div>
-                        <div class="stat-label">Standardabw.</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="stat_rel">—</div>
-                        <div class="stat-label">Rel. Streuung</div>
-                    </div>
-                    <div class="stat-item">
-                        <div id="stat_quality"></div>
-                        <div class="stat-label">Messqualität</div>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="section-divider">
-
-            <!-- Rückrechnung -->
-            <table>
-                <tr><th colspan="6">Rückrechnung: Dichte → erwartetes Gewicht</th></tr>
-                <tr>
-                    <td colspan="2">Bekannte Dichte</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="rev_dichte" value="0" step="any">
-                        <select class="input-field" id="rev_dichte_einheit">
-                            <option value="kgl">kg/l</option>
-                            <option value="gml">g/ml</option>
-                            <option value="kgm3">kg/m³</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Volumen</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="rev_volumen" value="0" step="any">
-                        <select class="input-field" id="rev_vol_einheit">
-                            <option value="ml">ml</option>
-                            <option value="l">l</option>
-                            <option value="m3">m³</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Erwartetes Gewicht</td>
-                    <td colspan="4" class="result-field"><span id="rev_gewicht"></span></td>
-                </tr>
-            </table>
+        <section class="a-block">
+        <h2 class="a-kopf">Gewicht aus Dichte</h2>
+        <table>
+            <tr>
+                <td colspan="2">Dichte</td>
+                <td colspan="4"><input class="input-field" type="number" id="rev_dichte" value="" step="any"><select class="input-field" id="rev_dichte_einheit"><option value="kgm3">kg/m³</option><option value="kgl">kg/l</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Volumen</td>
+                <td colspan="4"><input class="input-field" type="number" id="rev_volumen" value="" step="any"><select class="input-field" id="rev_vol_einheit"><option value="ml">ml</option><option value="l" selected>l</option><option value="m3">m³</option></select></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="rev_grid">
+            <div class="result-card is-main"><div class="result-card-value" id="rev_gewicht">—</div><div class="result-card-label">Gewicht</div></div>
+        </div>
+        <p class="disp-empty">Dichte und Volumen eingeben.</p>
+        </section>
 
             <div class="shortcuts-hint">
                 <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
@@ -275,291 +175,88 @@
     <script>
         let messungCount = 0;
 
-        // ============ MESSUNGEN VERWALTEN ============
-        // forcedId: beim Wiederherstellen aus Share-Links Zeilen mit exakt
-        // diesen IDs anlegen (messung_N-Parameter)
-        function addMessung(value, forcedId) {
-            const id = forcedId || (messungCount + 1);
-            if (document.getElementById('messung_' + id)) return; // ID existiert schon
+        // forcedId: Zeilen aus einem geteilten Link behalten ihre Nummer (messung_N)
+        function addMessung(value = '', forcedId) {
+            const id = forcedId || messungCount + 1;
+            if (document.getElementById('messung_' + id)) return;
             messungCount = Math.max(messungCount, id);
-            const container = document.getElementById('messungen_container');
             const row = document.createElement('div');
             row.className = 'mess-row';
-            row.dataset.id = id;
-            const einheit = document.getElementById('gewicht_einheit').value;
-            row.innerHTML =
-                '<span class="row-label">Messung ' + id + '</span>' +
-                '<input class="input-field messung-input" type="number" id="messung_' + id + '" aria-label="Messung ' + id + '" value="' + (value || 0) + '" step="any" data-nr="' + id + '">' +
-                '<span class="signal-label gewicht-einheit-label">' + einheit + '</span>' +
-                '<button class="remove-btn" title="Entfernen" aria-label="Messung entfernen" onclick="removeMessung(this)">×</button>';
-
-            container.appendChild(row);
+            row.innerHTML = '<span class="row-label"></span><input class="input-field messung-input" type="number" step="any" id="messung_' + id + '" value="' + value + '">' +
+                '<span class="gewicht-label"></span><button type="button" class="remove-btn" aria-label="Wägung entfernen" onclick="removeMessung(this)">×</button>';
+            document.getElementById('messungen_container').appendChild(row);
             row.querySelector('input').addEventListener('input', berechne);
             berechne();
         }
 
         function removeMessung(btn) {
-            const rows = document.querySelectorAll('.mess-row');
-            if (rows.length <= 1) return; // Mindestens 1 Messung
-            btn.closest('.mess-row').remove();
-            renumberMessungen();
+            if (document.querySelectorAll('.mess-row').length > 1) btn.closest('.mess-row').remove();
             berechne();
         }
 
-        function renumberMessungen() {
-            const rows = document.querySelectorAll('.mess-row');
-            rows.forEach((row, i) => {
-                row.querySelector('.row-label').textContent = 'Messung ' + (i + 1);
-            });
-        }
-
-        function getMesswerte() {
-            const tara = parseFloat(document.getElementById('tara').value) || 0;
-            const inputs = document.querySelectorAll('.messung-input');
-            const werte = [];
-            inputs.forEach(inp => {
-                const v = parseFloat(inp.value);
-                if (!isNaN(v) && v !== 0) {
-                    werte.push(v - tara);
-                }
-            });
-            return werte;
-        }
-
-        // ============ AMPEL ============
-        function setAmpel(state, text) {
-            document.getElementById('statusBar').className = 'status-bar status-' + state;
-            document.getElementById('statusText').textContent = text;
-        }
-
-        // ============ HAUPTBERECHNUNG ============
         function berechne() {
-            const werte = getMesswerte();
-            const vol = parseFloat(document.getElementById('volumen').value) || 0;
-            const gewEinheit = document.getElementById('gewicht_einheit').value;
-            const volEinheit = document.getElementById('volumen_einheit').value;
+            const einheit = document.getElementById('gewicht_einheit').value, tara = feldZahl('tara') || 0;
+            document.querySelectorAll('.mess-row').forEach((row, i) => {
+                row.querySelector('.row-label').textContent = 'Wägung ' + (i + 1);
+                row.querySelector('.messung-input').setAttribute('aria-label', 'Wägung ' + (i + 1));
+                row.querySelector('.gewicht-label').textContent = einheit;
+            });
+            const netto = Array.from(document.querySelectorAll('.messung-input'), e => parseFloat(e.value)).filter(v => !isNaN(v)).map(v => v - tara);
+            const vol = feldZahl('volumen') * (document.getElementById('volumen_einheit').value === 'l' ? 1000 : 1); // ml
+            const n = netto.length, mw = netto.reduce((a, b) => a + b, 0) / n;
+            const rho = mw * (einheit === 'kg' ? 1000 : 1) / vol; // g/ml
+            const zuLeicht = netto.some(v => v <= 0), ok = n > 0 && vol > 0 && !zuLeicht;
+            const s = n > 1 ? Math.sqrt(netto.reduce((a, v) => a + (v - mw) ** 2, 0) / (n - 1)) : NaN, rel = s / mw * 100;
 
-            if (werte.length === 0 || vol === 0) {
-                document.getElementById('resultGrid').style.display = 'none';
-                document.getElementById('statsBox').style.display = 'none';
-                document.getElementById('chainRow').style.display = 'none';
-                setAmpel('idle', 'Messwerte und Volumen eingeben');
-                return;
-            }
-
-            // Mittelwert (netto, nach Tara-Abzug)
-            const sum = werte.reduce((a, b) => a + b, 0);
-            const mw = sum / werte.length;
-
-            // Gewicht in Gramm umrechnen
-            const mw_g = gewEinheit === 'kg' ? mw * 1000 : mw;
-
-            // Volumen in ml umrechnen
-            const vol_ml = volEinheit === 'l' ? vol * 1000 : vol;
-
-            // Dichte in g/ml
-            const dichte_gml = mw_g / vol_ml;
-            const dichte_kgl = dichte_gml; // g/ml = kg/l
-            const dichte_kgm3 = dichte_gml * 1000;
-
-            // Ergebnisse anzeigen
-            document.getElementById('resultGrid').style.display = 'grid';
-            document.getElementById('dichte_kgl').textContent = formatDE(dichte_kgl, 4);
-            document.getElementById('dichte_gml').textContent = formatDE(dichte_gml, 4);
-            document.getElementById('dichte_kgm3').textContent = formatDE(dichte_kgm3, 2);
-
-            // Verkettung: ermittelte Dichte in Volumen↔Masse übernehmen
-            const chain = document.getElementById('chainVM');
-            chain.href = 'VolumenMasse.html?dichte=' + dichte_kgm3.toFixed(1) + '&dichte_einheit=kgm3';
-            document.getElementById('chainRow').style.display = dichte_kgl > 0 ? '' : 'none';
-
-            // Statistik (liefert relative Streuung für die Ampel)
-            const stats = updateStatistik(werte, gewEinheit);
-
-            // Ampel: Plausibilität vor Qualität
-            const negNetto = werte.some(v => v <= 0);
-            const fmt = v => v.toFixed(4).replace('.', ',');
-            if (dichte_kgl <= 0) {
-                setAmpel('error', '✕ Netto-Gewicht ≤ 0 — Tara (' + document.getElementById('tara').value + ' ' + gewEinheit + ') größer als die Messung? Dichte nicht berechenbar.');
-            } else if (negNetto) {
-                setAmpel('warn', '⚠ Mindestens eine Messung liegt unter dem Tara-Gewicht — Ausreißer prüfen.');
-            } else if (dichte_kgl > 25) {
-                setAmpel('warn', '⚠ ρ = ' + fmt(dichte_kgl) + ' kg/l ist unplausibel hoch (dichtester Stoff ≈ 22,6) — Einheiten prüfen.');
-            } else if (stats && stats.rel >= 2) {
-                setAmpel('warn', '⚠ ρ = ' + fmt(dichte_kgl) + ' kg/l — hohe Streuung (' + stats.rel.toFixed(2).replace('.', ',') + '%), Messungen prüfen.');
-            } else if (stats) {
-                const quali = stats.rel < 0.5 ? 'sehr gut' : 'akzeptabel';
-                setAmpel('ok', '✓ ρ = ' + fmt(dichte_kgl) + ' kg/l — Streuung ' + stats.rel.toFixed(2).replace('.', ',') + '% (' + quali + ', n=' + stats.n + ')');
-            } else {
-                setAmpel('ok', '✓ ρ = ' + fmt(dichte_kgl) + ' kg/l — nur 1 Messung, keine Streuungsbewertung möglich');
-            }
+            zeigeErgebnis('resultGrid', !ok ? null : {
+                dichte_kgm3: formatSig(rho * 1000, 5), dichte_kgl: formatSig(rho, 5), stat_mittelwert: formatSig(mw, 6) + ' ' + einheit,
+                stat_stabw: n > 1 ? formatSig(s, 3) + ' ' + einheit : '—', stat_rel: n > 1 ? formatDE(rel, 2) + ' %' : '—',
+            });
+            document.getElementById('chainRow').classList.toggle('is-hidden', !ok);
+            if (ok) document.getElementById('chainVM').href = 'VolumenMasse.html?dichte=' + (rho * 1000).toFixed(1) + '&dichte_einheit=kgm3';
+            if (zuLeicht) statusZeigen('statusBar', 'error', 'Eine Wägung ist nicht schwerer als der leere Behälter');
+            else if (!ok) statusZeigen('statusBar', 'idle', '');
+            else if (rho > 23) statusZeigen('statusBar', 'error', 'So dicht ist kein Stoff. Einheiten prüfen.');
+            else if (rho < 0.01) statusZeigen('statusBar', 'warn', 'Sehr geringe Dichte, wie bei einem Gas. Einheiten prüfen.');
+            else if (n < 2) statusZeigen('statusBar', 'warn', 'Nur eine Wägung, die Streuung ist unbekannt');
+            else if (rel >= 2) statusZeigen('statusBar', 'warn', 'Die Wägungen streuen stark, bitte wiederholen');
+            else statusZeigen('statusBar', 'ok', rel < 0.5 ? '✓ Wägungen stimmen sehr gut überein' : '✓ Wägungen stimmen ausreichend überein');
         }
 
-        // ============ STATISTIK ============
-        function updateStatistik(werte, einheit) {
-            const box = document.getElementById('statsBox');
-            if (werte.length < 2) {
-                box.style.display = 'none';
-                return null;
-            }
-            box.style.display = 'block';
-
-            const n = werte.length;
-            const mw = werte.reduce((a, b) => a + b, 0) / n;
-            const min = Math.min(...werte);
-            const max = Math.max(...werte);
-            const spanne = max - min;
-
-            // Standardabweichung (Stichprobe)
-            const varianz = werte.reduce((sum, v) => sum + Math.pow(v - mw, 2), 0) / (n - 1);
-            const stabw = Math.sqrt(varianz);
-            const relStreuung = mw !== 0 ? (stabw / Math.abs(mw)) * 100 : 0;
-
-            document.getElementById('stat_anzahl').textContent = n;
-            document.getElementById('stat_mittelwert').textContent = formatDE(mw, 2) + ' ' + einheit;
-            document.getElementById('stat_min').textContent = formatDE(min, 2) + ' ' + einheit;
-            document.getElementById('stat_max').textContent = formatDE(max, 2) + ' ' + einheit;
-            document.getElementById('stat_spanne').textContent = formatDE(spanne, 2) + ' ' + einheit;
-            document.getElementById('stat_stabw').textContent = formatDE(stabw, 3) + ' ' + einheit;
-            document.getElementById('stat_rel').textContent = formatDE(relStreuung, 2) + '%';
-
-            // Qualitätsbewertung
-            const qEl = document.getElementById('stat_quality');
-            if (relStreuung < 0.5) {
-                qEl.innerHTML = '<span class="quality-indicator quality-good">Sehr gut</span>';
-            } else if (relStreuung < 2) {
-                qEl.innerHTML = '<span class="quality-indicator quality-ok">Akzeptabel</span>';
-            } else {
-                qEl.innerHTML = '<span class="quality-indicator quality-bad">Hohe Streuung</span>';
-            }
-            return { rel: relStreuung, n };
-        }
-
-        // ============ RÜCKRECHNUNG ============
         function berechneRueck() {
-            const d = parseFloat(document.getElementById('rev_dichte').value) || 0;
-            const dEinheit = document.getElementById('rev_dichte_einheit').value;
-            const v = parseFloat(document.getElementById('rev_volumen').value) || 0;
-            const vEinheit = document.getElementById('rev_vol_einheit').value;
-
-            if (d === 0 || v === 0) {
-                document.getElementById('rev_gewicht').textContent = '';
-                return;
-            }
-
-            // Dichte in kg/l umrechnen
-            let d_kgl;
-            switch (dEinheit) {
-                case 'kgl': d_kgl = d; break;
-                case 'gml': d_kgl = d; break; // g/ml = kg/l
-                case 'kgm3': d_kgl = d / 1000; break;
-                default: d_kgl = d;
-            }
-
-            // Volumen in Liter umrechnen
-            let v_l;
-            switch (vEinheit) {
-                case 'ml': v_l = v / 1000; break;
-                case 'l': v_l = v; break;
-                case 'm3': v_l = v * 1000; break;
-                default: v_l = v;
-            }
-
-            // Gewicht in kg
-            const gewicht_kg = d_kgl * v_l;
-
-            // Sinnvolle Einheit
-            if (gewicht_kg >= 1) {
-                document.getElementById('rev_gewicht').textContent = formatDE(gewicht_kg, 3) + ' kg';
-            } else {
-                document.getElementById('rev_gewicht').textContent = formatDE(gewicht_kg * 1000, 2) + ' g';
-            }
+            const kg = feldZahl('rev_dichte') * { kgl: 1, kgm3: 0.001 }[document.getElementById('rev_dichte_einheit').value] *
+                feldZahl('rev_volumen') * { ml: 0.001, l: 1, m3: 1000 }[document.getElementById('rev_vol_einheit').value];
+            zeigeErgebnis('rev_grid', kg > 0 ? { rev_gewicht: kg >= 1 ? formatSig(kg, 5) + ' kg' : formatSig(kg * 1000, 5) + ' g' } : null);
         }
 
-        // ============ EINHEITEN-LABELS UPDATE ============
-        function updateEinheitLabels() {
-            const ge = document.getElementById('gewicht_einheit').value;
-            const ve = document.getElementById('volumen_einheit').value;
-            document.getElementById('taraEinheit').textContent = ge;
-            document.getElementById('volEinheitLabel').textContent = ve;
-            document.querySelectorAll('.gewicht-einheit-label').forEach(el => el.textContent = ge);
-        }
-
-        // ============ RESET ============
-        function resetAll() {
-            document.getElementById('tara').value = '0';
-            document.getElementById('volumen').value = '0';
-            document.getElementById('gewicht_einheit').selectedIndex = 0;
-            document.getElementById('volumen_einheit').selectedIndex = 0;
-            document.getElementById('rev_dichte').value = '0';
-            document.getElementById('rev_volumen').value = '0';
-            document.getElementById('rev_dichte_einheit').selectedIndex = 0;
-            document.getElementById('rev_vol_einheit').selectedIndex = 0;
-
-            const container = document.getElementById('messungen_container');
-            container.innerHTML = '';
+        function leeren(werte) {
+            document.getElementById('messungen_container').innerHTML = '';
             messungCount = 0;
-            addMessung(0);
-            addMessung(0);
-            addMessung(0);
-
-            document.getElementById('resultGrid').style.display = 'none';
-            document.getElementById('statsBox').style.display = 'none';
-            document.getElementById('chainRow').style.display = 'none';
-            document.getElementById('rev_gewicht').textContent = '';
-            setAmpel('idle', 'Messwerte und Volumen eingeben');
-            updateEinheitLabels();
+            werte.forEach(w => addMessung(w));
         }
 
-        // ============ BEISPIEL ============
-        // Wasser bei Raumtemperatur: 100-ml-Kolben (Tara 50 g), drei Wägungen
+        function resetAll() {
+            resetFields();
+            leeren(['', '', '']);
+            berechneRueck();
+        }
+
+        // Wasser bei Raumtemperatur: 100-ml-Kolben (leer 50 g), drei Wägungen
         function loadExample() {
             resetAll();
             document.getElementById('tara').value = 50;
             document.getElementById('volumen').value = 100;
-            const vals = [149.8, 150.1, 149.9];
-            document.querySelectorAll('.messung-input').forEach((inp, i) => {
-                if (vals[i] !== undefined) inp.value = vals[i];
-            });
-            berechne();
+            leeren([149.8, 150.1, 149.9]);
             showBtnFeedback('exampleBtn', 'Beispiel geladen', 'var(--accent-fg)');
         }
 
-        // ============ EVENT LISTENERS ============
-        document.querySelectorAll('#volumen, #tara').forEach(el => {
-            el.addEventListener('input', berechne);
-        });
+        ['volumen', 'tara', 'gewicht_einheit', 'volumen_einheit'].forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, berechne)));
+        ['rev_dichte', 'rev_dichte_einheit', 'rev_volumen', 'rev_vol_einheit'].forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, berechneRueck)));
 
-        document.getElementById('gewicht_einheit').addEventListener('change', () => {
-            updateEinheitLabels();
-            berechne();
-        });
-
-        document.getElementById('volumen_einheit').addEventListener('change', () => {
-            updateEinheitLabels();
-            berechne();
-        });
-
-        document.querySelectorAll('#rev_dichte, #rev_dichte_einheit, #rev_volumen, #rev_vol_einheit').forEach(el => {
-            el.addEventListener('input', berechneRueck);
-            el.addEventListener('change', berechneRueck);
-        });
-
-        // ============ INIT ============
-        // Share-Link enthält messung_N-Parameter → Zeilen mit exakt diesen IDs
-        // anlegen, damit loadFromShareLink (shared.js) sie befüllen kann
-        const _urlMess = [...new URLSearchParams(window.location.search).keys()]
-            .filter(k => /^messung_\d+$/.test(k))
-            .map(k => parseInt(k.split('_')[1], 10))
-            .sort((a, b) => a - b);
-        if (_urlMess.length) {
-            _urlMess.forEach(n => addMessung(0, n));
-        } else {
-            addMessung(0);
-            addMessung(0);
-            addMessung(0);
-        }
-        updateEinheitLabels();
+        const geteilt = [...new URLSearchParams(location.search).keys()].map(k => +(k.match(/^messung_(\d{1,3})$/) || [])[1]).filter(Boolean).sort((a, b) => a - b);
+        if (geteilt.length) geteilt.forEach(n => addMessung('', n));
+        else leeren(['', '', '']);
+        berechneRueck();
     </script>
 
 </body>

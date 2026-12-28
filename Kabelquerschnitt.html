@@ -58,103 +58,70 @@
     </div>
 
     <div class="page-container"><div class="container">
-        <div class="action-btn-bar" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        <div class="action-bar">
             <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
             <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
             <button class="action-btn" onclick="exportPagePDF('Kabelquerschnitt')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
 
-        <div class="description">Kabelquerschnitt nach VDE 0298-4 berechnen: Spannungsfall-Methode und Strombelastbarkeit. Nächsten Normquerschnitt ermitteln.</div>
+        <div class="description">Kleinster Normquerschnitt, der beides einhält: den zulässigen Spannungsfall und die Strombelastbarkeit des Kabels.</div>
 
         <table>
-            <tr><th colspan="6">Eingabe</th></tr>
             <tr>
-                <td colspan="2">Betriebsstrom I</td>
-                <td colspan="4"><input class="input-field" type="number" id="inp_i" value="16" min="0" step="0.1" oninput="calc()"> A</td>
+                <td colspan="2">Betriebsstrom</td>
+                <td colspan="4"><input class="input-field" type="number" id="inp_i" value="16" step="any"> A</td>
             </tr>
             <tr>
                 <td colspan="2">Leitungslänge (einfach)</td>
-                <td colspan="4"><input class="input-field" type="number" id="inp_l" value="30" min="0" step="1" oninput="calc()"> m</td>
+                <td colspan="4"><input class="input-field" type="number" id="inp_l" value="30" step="any"> m</td>
             </tr>
             <tr>
-                <td colspan="2">Nennspannung</td>
-                <td colspan="4">
-                    <select class="input-field" id="inp_u" onchange="calc()" style="width:auto">
-                        <option value="230">230 V (1-phasig AC)</option>
-                        <option value="400" selected>400 V (3-phasig AC)</option>
-                        <option value="24">24 V DC</option>
-                        <option value="48">48 V DC</option>
-                        <option value="110">110 V DC</option>
-                    </select>
-                </td>
+                <td colspan="2">Netz</td>
+                <td colspan="4"><select class="input-field" id="inp_u"><option value="400">400 V Drehstrom</option><option value="230">230 V Wechselstrom</option><option value="24">24 V DC</option><option value="48">48 V DC</option><option value="110">110 V DC</option></select></td>
+            </tr>
+            <tr id="zeile_cos">
+                <td colspan="2">Leistungsfaktor cos φ</td>
+                <td colspan="4"><input class="input-field" type="number" id="inp_cos" value="1" step="any"> <span class="field-hint">nur bei Wechsel- und Drehstrom</span></td>
             </tr>
             <tr>
-                <td colspan="2">System</td>
-                <td colspan="4">
-                    <select class="input-field" id="inp_sys" onchange="calc()" style="width:auto">
-                        <option value="3ph" selected>3-phasig (√3 × L × I)</option>
-                        <option value="1ph">1-phasig / DC (2 × L × I)</option>
-                    </select>
-                </td>
+                <td colspan="2">Zulässiger Spannungsfall</td>
+                <td colspan="4"><select class="input-field" id="inp_du"><option value="1">1 %</option><option value="2">2 %</option><option value="3" selected>3 % (Beleuchtung)</option><option value="5">5 % (andere Verbraucher)</option></select></td>
             </tr>
             <tr>
-                <td colspan="2">Leitermaterial</td>
-                <td colspan="4">
-                    <select class="input-field" id="inp_mat" onchange="calc()" style="width:auto">
-                        <option value="cu">Kupfer (Cu) — ρ = 0,0178 Ω·mm²/m</option>
-                        <option value="al">Aluminium (Al) — ρ = 0,0282 Ω·mm²/m</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">Max. zul. Spannungsfall</td>
-                <td colspan="4">
-                    <select class="input-field" id="inp_du" onchange="calc()" style="width:auto">
-                        <option value="3" selected>3 % (VDE 0100-520, Endstromkreis)</option>
-                        <option value="5">5 % (Motorzuleitungen)</option>
-                        <option value="1">1 % (Präzisionsanwendungen)</option>
-                        <option value="2">2 %</option>
-                    </select>
-                </td>
+                <td colspan="2">Leiter</td>
+                <td colspan="4"><select class="input-field" id="inp_mat"><option value="cu">Kupfer</option><option value="al">Aluminium</option></select></td>
             </tr>
             <tr>
                 <td colspan="2">Verlegeart</td>
-                <td colspan="4">
-                    <select class="input-field" id="inp_verlege" onchange="calc()" style="width:auto">
-                        <option value="B2" selected>B2 – Kabel in Rohr / Kabelkanal</option>
-                        <option value="C">C – Kabel auf Wand / Kabelpritschen</option>
-                        <option value="E">E/F – Kabel in Luft (Mehrere Lagen)</option>
-                    </select>
-                </td>
+                <td colspan="4"><select class="input-field" id="inp_verlege"><option value="0">B2: im Rohr oder Kanal</option><option value="1">C: direkt auf der Wand</option><option value="2">E: frei in Luft</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Umgebungstemperatur</td>
+                <td colspan="4"><select class="input-field" id="inp_temp"><option value="1.12">20 °C</option><option value="1.06">25 °C</option><option value="1" selected>30 °C</option><option value="0.94">35 °C</option><option value="0.87">40 °C</option><option value="0.79">45 °C</option><option value="0.71">50 °C</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Faktor für Häufung</td>
+                <td colspan="4"><input class="input-field" type="number" id="inp_h" value="1" step="any"> <span class="field-hint">mehrere Kabel nebeneinander: 2 Kabel 0,8, 3 Kabel 0,7</span></td>
             </tr>
         </table>
-
-        <div class="result-grid" id="result_grid">
-            <div class="result-card"><div class="result-card-value" id="r_amin">—</div><div class="result-card-label">Min. Querschnitt Spg.-fall (mm²)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_anorm">—</div><div class="result-card-label">Empfohlener Normquerschnitt (mm²)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_du_actual">—</div><div class="result-card-label">Spannungsfall mit Normquerschnitt (%)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_du_v">—</div><div class="result-card-label">Spannungsfall (V)</div></div>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_anorm">—</div><div class="result-card-label">Empfohlener Querschnitt (mm²)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_du_actual">—</div><div class="result-card-label">Spannungsfall damit</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_iz">—</div><div class="result-card-label">Belastbarkeit damit (A)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_amin">—</div><div class="result-card-label">Nötig wegen Spannungsfall (mm²)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_atherm">—</div><div class="result-card-label">Nötig wegen Erwärmung (mm²)</div></div>
         </div>
-        <div id="status_line" class="status-line" style="display:none"></div>
-
-        <!-- Belastbarkeits-Tabelle -->
+        <p class="disp-empty">Alle Werte eingeben, größer als 0.</p>
+        <div class="status-bar status-idle" id="status"><div class="status-dot"></div><span></span></div>
         <hr class="section-divider">
-        <p class="section-title">Strombelastbarkeit nach VDE 0298-4 (Cu, 3-adrig, 40°C Umgebung)</p>
-        <table class="amp-table" id="amp_table">
-            <thead>
-                <tr>
-                    <th>Querschnitt (mm²)</th>
-                    <th>Verlegeart B2 (A)</th>
-                    <th>Verlegeart C (A)</th>
-                    <th>Verlegeart E/F (A)</th>
-                </tr>
-            </thead>
+        <h2 class="section-title">Strombelastbarkeit in A bei 30 °C, <span id="amp_mat">Kupfer</span></h2>
+        <table class="ref-table" id="amp_table" data-toolbar="off">
+            <thead><tr><th>Querschnitt (mm²)</th><th>B2: im Rohr</th><th>C: auf der Wand</th><th>E: frei in Luft</th></tr></thead>
             <tbody id="amp_body"></tbody>
         </table>
-
-        <div style="background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:12px 16px;margin-top:16px;font-size:12px;color:var(--text-tertiary);line-height:1.6;">
-            <strong style="color:var(--text-secondary);">Hinweis:</strong> Belastbarkeitswerte nach VDE 0298-4 für Cu-Leiter, PVC-isoliert, 3-adrig, 40°C Umgebungstemperatur, Häufungsfaktor 1,0. Bei Abweichungen (Al, höhere Temperatur, mehrere Kabel gebündelt) Korrekturfaktoren anwenden.
-        </div>
+        <div class="info-box"><strong>Grundlage:</strong> Kabel mit PVC-Isolierung (70 °C), drei belastete Adern, 30 °C, Werte nach IEC 60364-5-52 / DIN VDE 0298-4.<br>
+            <strong>Formel:</strong> A = k · ρ · L · I · cos φ / ΔU, mit k = √3 bei Drehstrom und 2 sonst. ρ = 0,0178 (Cu) und 0,0282 (Al) Ω·mm²/m bei 20 °C. Der induktive Anteil ist nicht enthalten.<br>
+            Eine Hilfe zur Vorauswahl. Absicherung, Abschaltbedingung und Kurzschluss gehören zusätzlich geprüft, maßgeblich ist die gültige Norm.</div>
 
         <div class="shortcuts-hint" style="margin-top:16px;">
             <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
@@ -170,95 +137,39 @@
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script>
-        // [mm², B2, C, E/F] — VDE 0298-4 Cu PVC 3-adrig
-        const AMP = [
-            [1.5,  13.5, 15.5, 17.5],
-            [2.5,  18,   21,   24  ],
-            [4,    24,   28,   32  ],
-            [6,    31,   36,   41  ],
-            [10,   42,   50,   57  ],
-            [16,   56,   66,   76  ],
-            [25,   73,   84,   96  ],
-            [35,   89,   104,  119 ],
-            [50,   108,  125,  144 ],
-            [70,   136,  160,  184 ],
-            [95,   164,  194,  223 ],
-            [120,  188,  225,  259 ],
-            [150,  216,  260,  299 ],
-            [185,  245,  299,  341 ],
-            [240,  286,  352,  403 ],
-        ];
-        const VERLEGE_IDX = { B2: 1, C: 2, E: 3 };
-
-        // Build amp table
-        const ampBody = document.getElementById('amp_body');
-        AMP.forEach(row => {
-            const tr = document.createElement('tr');
-            tr.id = 'amp_' + row[0];
-            tr.innerHTML = row.map(v => '<td>' + dezimalKomma(v) + '</td>').join('');
-            ampBody.appendChild(tr);
-        });
-
-        function getNextStandard(amin) {
-            for (const row of AMP) { if (row[0] >= amin) return row[0]; }
-            return null;
-        }
-
-        function getAmpacity(a_mm2, verlege) {
-            const idx = VERLEGE_IDX[verlege] || 1;
-            const row = AMP.find(r => r[0] === a_mm2);
-            return row ? row[idx] : null;
-        }
+        // [mm², B2, C, E] in A: PVC, 3 belastete Adern, 30 °C
+        const AMP = {
+            cu: [[1.5, 15, 17.5, 18.5], [2.5, 20, 24, 25], [4, 27, 32, 34], [6, 34, 41, 43], [10, 46, 57, 60], [16, 62, 76, 80], [25, 80, 96, 101], [35, 99, 119, 126],
+                [50, 118, 144, 153], [70, 149, 184, 196], [95, 179, 223, 238], [120, 206, 259, 276], [150, 225, 299, 319], [185, 255, 341, 364], [240, 297, 403, 430]],
+            al: [[2.5, 15.5, 18.5, 19.5], [4, 21, 25, 26], [6, 27, 32, 33], [10, 36, 44, 46], [16, 48, 59, 61], [25, 62, 73, 78], [35, 77, 90, 96],
+                [50, 92, 110, 117], [70, 116, 140, 150], [95, 139, 170, 183], [120, 160, 197, 212], [150, 176, 227, 245], [185, 199, 259, 280], [240, 232, 305, 330]],
+        };
 
         function calc() {
-            const I   = parseFloat(document.getElementById('inp_i').value) || 0;
-            const L   = parseFloat(document.getElementById('inp_l').value) || 0;
-            const U   = parseFloat(document.getElementById('inp_u').value) || 400;
-            const sys = document.getElementById('inp_sys').value;
-            const mat = document.getElementById('inp_mat').value;
-            const du_pct = parseFloat(document.getElementById('inp_du').value) || 3;
-            const verlege = document.getElementById('inp_verlege').value;
+            const I = feldZahl('inp_i'), L = feldZahl('inp_l'), U = feldZahl('inp_u'), h = feldZahl('inp_h');
+            const mat = document.getElementById('inp_mat').value, art = +document.getElementById('inp_verlege').value + 1;
+            const wechsel = U === 230 || U === 400, cos = wechsel ? feldZahl('inp_cos') : 1;
+            document.getElementById('zeile_cos').style.display = wechsel ? '' : 'none';
+            const ok = I > 0 && L > 0 && cos > 0 && cos <= 1 && h > 0 && h <= 1;
 
-            const rho = mat === 'cu' ? 0.0178 : 0.0282;
-            const k   = sys === '3ph' ? Math.sqrt(3) : 2;
-            const du_V = U * du_pct / 100;
+            const faktor = feldZahl('inp_temp') * h, duMax = feldZahl('inp_du');
+            const du = A => (U === 400 ? Math.sqrt(3) : 2) * (mat === 'cu' ? 0.0178 : 0.0282) * L * I * cos / A / U * 100; // % bei Querschnitt A
+            const aMin = du(1) / duMax;
+            const warm = AMP[mat].find(r => r[art] * faktor >= I);
+            const wahl = AMP[mat].find(r => r[0] >= aMin && r[art] * faktor >= I);
 
-            // A_min = ρ × k × L × I / ΔU
-            const a_min = (rho * k * L * I) / du_V;
-            const a_norm = getNextStandard(a_min);
+            zeigeErgebnis('grid', !ok ? null : {
+                r_anorm: wahl ? formatSig(wahl[0]) : 'über 240', r_du_actual: wahl ? formatDE(du(wahl[0]), 2) + ' % (' + formatSig(du(wahl[0]) * U / 100, 3) + ' V)' : '—',
+                r_iz: wahl ? formatSig(wahl[art] * faktor, 3) : '—', r_amin: formatSig(aMin, 3), r_atherm: warm ? formatSig(warm[0]) : 'über 240',
+            });
+            if (!ok) statusZeigen('status', 'idle', cos > 1 || h > 1 ? 'cos φ und Häufungsfaktor liegen zwischen 0 und 1' : '');
+            else if (!wahl) statusZeigen('status', 'error', 'Kein Querschnitt bis 240 mm² reicht. Leitungen parallel legen oder Spannung erhöhen.');
+            else statusZeigen('status', 'ok', 'Maßgeblich ist ' + (warm[0] >= wahl[0] ? 'die Erwärmung' : 'der Spannungsfall'));
 
-            document.getElementById('r_amin').textContent = a_min > 0 ? formatDE(a_min, 2) : '—';
-            document.getElementById('r_anorm').textContent = a_norm !== null ? dezimalKomma(a_norm) : '> 240 mm²';
-
-            if (a_norm !== null) {
-                const du_actual_V = (rho * k * L * I) / a_norm;
-                const du_actual_pct = (du_actual_V / U) * 100;
-                document.getElementById('r_du_actual').textContent = formatDE(du_actual_pct, 2) + ' %';
-                document.getElementById('r_du_v').textContent = formatDE(du_actual_V, 2) + ' V';
-
-                // Highlight selected row
-                AMP.forEach(row => {
-                    const tr = document.getElementById('amp_' + row[0]);
-                    tr.classList.toggle('highlight', row[0] === a_norm);
-                });
-
-                // Ampacity check
-                const amp = getAmpacity(a_norm, verlege === 'E' ? 'E' : verlege);
-                const statusEl = document.getElementById('status_line');
-                statusEl.style.display = 'flex';
-                if (amp && I > amp) {
-                    statusEl.className = 'status-line error';
-                    statusEl.textContent = '✗ Thermisch überlastet! ' + dezimalKomma(a_norm) + ' mm² trägt max. ' + dezimalKomma(amp) + ' A (Betriebsstrom: ' + dezimalKomma(I) + ' A). Größeren Querschnitt wählen.';
-                } else if (amp) {
-                    statusEl.className = 'status-line ok';
-                    statusEl.textContent = '✓ ' + dezimalKomma(a_norm) + ' mm² — Spannungsfall: ' + formatDE(du_actual_pct, 2) + '% ≤ ' + dezimalKomma(du_pct) + '%  |  Belastbarkeit: ' + formatDE(I, 1) + ' A / ' + dezimalKomma(amp) + ' A (' + Math.round(I/amp*100) + '%)';
-                }
-            } else {
-                document.getElementById('r_du_actual').textContent = '–';
-                document.getElementById('r_du_v').textContent = '–';
-            }
+            document.getElementById('amp_mat').textContent = mat === 'cu' ? 'Kupfer' : 'Aluminium';
+            document.getElementById('amp_body').innerHTML = AMP[mat].map(r => '<tr' + (ok && r === wahl ? ' class="highlight"' : '') + '>' + r.map(v => '<td>' + dezimalKomma(v) + '</td>').join('') + '</tr>').join('');
         }
-
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
         calc();
     </script>
 </body>

@@ -72,165 +72,65 @@
                 <strong>Gültigkeit:</strong> Die Geometrie-Berechnung rechnet ohne Expansionszahl ε (inkompressibel) — exakt für Flüssigkeiten. Bei Gasen/Dampf mit nennenswertem ΔP/p₁ ist ε &lt; 1 zu berücksichtigen (ISO 5167-2); der Durchfluss wird sonst leicht überschätzt.
             </div>
 
-            <!-- Ampel -->
-            <div class="status-bar status-idle" id="statusBar">
-                <div class="status-dot"></div>
-                <span id="statusText">Werte eingeben</span>
-            </div>
-
-            <!-- Berechnungsmodus -->
-            <table>
-                <tr><th colspan="6">Berechnungsmodus</th></tr>
-                <tr>
-                    <td colspan="2">Richtung</td>
-                    <td colspan="4">
-                        <select class="input-field" id="calcDir" onchange="toggleDir()">
-                            <option value="dp2q">Differenzdruck → Durchfluss</option>
-                            <option value="q2dp">Durchfluss → Differenzdruck</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Methode</td>
-                    <td colspan="4">
-                        <select class="input-field" id="calcMethod" onchange="toggleMethod()">
-                            <option value="kfactor">Bekannter K-Faktor (vom Hersteller)</option>
-                            <option value="geometry">Blendengeometrie berechnen</option>
-                        </select>
-                    </td>
-                </tr>
-            </table>
-
-            <!-- K-Faktor Methode -->
-            <div id="sec_kfactor">
-                <table>
-                    <tr><th colspan="6">K-Faktor Methode</th></tr>
-                    <tr>
-                        <td colspan="2">K-Faktor</td>
-                        <td colspan="4">
-                            <input class="input-field" type="number" id="kFactor" value="100" step="any" style="max-width:160px">
-                            <select class="input-field" id="kUnit" style="max-width:200px">
-                                <option value="m3h_mbar">m³/h bei √mbar</option>
-                                <option value="m3h_bar">m³/h bei √bar</option>
-                                <option value="lmin_mbar">l/min bei √mbar</option>
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="6" style="font-size:11px;color:var(--text-tertiary);padding:2px 16px;">
-                            K-Faktor = Q_max / √ΔP_max (steht auf dem Typenschild oder im Datenblatt)
-                        </td>
-                    </tr>
-                </table>
-            </div>
-
-            <!-- Geometrie Methode -->
-            <div id="sec_geometry" style="display:none;">
-                <table>
-                    <tr><th colspan="6">Blendengeometrie (ISO 5167)</th></tr>
-                    <tr>
-                        <td colspan="2">Rohrdurchmesser (D)</td>
-                        <td colspan="4"><input class="input-field" type="number" id="pipeD" value="100" step="0.1" style="max-width:120px"> mm</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">Blendendurchmesser (d)</td>
-                        <td colspan="4"><input class="input-field" type="number" id="orificeD" value="60" step="0.1" style="max-width:120px"> mm</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">Durchflusskoeffizient (C)</td>
-                        <td colspan="4">
-                            <input class="input-field" type="number" id="cCoeff" value="0.61" step="0.001" style="max-width:120px">
-                            <span style="font-size:11px;color:var(--text-tertiary);margin-left:6px;">typisch 0,59–0,65</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">Dichte des Mediums</td>
-                        <td colspan="4">
-                            <input class="input-field" type="number" id="density" value="998" step="0.1" style="max-width:120px"> kg/m³
-                            <span style="font-size:11px;color:var(--text-tertiary);margin-left:6px;">(Wasser ≈ 998, Luft ≈ 1,2)</span>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-
-            <!-- DP Eingabe -->
-            <table id="dpInputTable">
-                <tr><th colspan="6">Differenzdruck</th></tr>
-                <tr>
-                    <td colspan="2">Differenzdruck (ΔP)</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="dpValue" value="500" step="any" style="max-width:140px">
-                        <select class="input-field" id="dpUnit" style="max-width:100px">
-                            <option value="mbar" selected>mbar</option>
-                            <option value="bar">bar</option>
-                            <option value="Pa">Pa</option>
-                            <option value="kPa">kPa</option>
-                            <option value="psi">psi</option>
-                            <option value="mmWS">mmWS</option>
-                        </select>
-                    </td>
-                </tr>
-            </table>
-
-            <!-- Flow Eingabe (für Rückrechnung) -->
-            <table id="flowInputTable" style="display:none;">
-                <tr><th colspan="6">Durchfluss</th></tr>
-                <tr>
-                    <td colspan="2">Durchfluss (Q)</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="flowValue" value="50" step="any" style="max-width:140px">
-                        <select class="input-field" id="flowUnit" style="max-width:100px">
-                            <option value="m3h" selected>m³/h</option>
-                            <option value="lmin">l/min</option>
-                            <option value="ls">l/s</option>
-                        </select>
-                    </td>
-                </tr>
-            </table>
-
-            <!-- DP-Messbereich (für beide Richtungen) -->
-            <table>
-                <tr><th colspan="6">Messbereich DP-Sensor (optional)</th></tr>
-                <tr>
-                    <td colspan="2">Max. ΔP des Sensors</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="dpMax" value="1000" step="any" style="max-width:140px">
-                        <span style="font-size:12px;color:var(--text-tertiary);margin-left:4px;">mbar</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Durchfluss bei max. ΔP</td>
-                    <td colspan="4" class="result-field"><span id="qAtMaxDP"></span></td>
-                </tr>
-            </table>
-
-            <!-- Ergebnisse -->
-            <div class="result-grid" id="resultGrid" style="display:none;">
-                <div class="result-card">
-                    <div class="result-card-value" id="res_q">—</div>
-                    <div class="result-card-label" id="res_q_label">Durchfluss</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_dp">—</div>
-                    <div class="result-card-label" id="res_dp_label">Differenzdruck</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_beta">—</div>
-                    <div class="result-card-label">Beta-Verhältnis (d/D)</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_pct">—</div>
-                    <div class="result-card-label">ΔP in % vom Messbereich</div>
-                </div>
-            </div>
-
-            <hr class="section-divider">
+        <table>
+            <tr>
+                <td colspan="2">Gesucht</td>
+                <td colspan="4"><select class="input-field" id="calcDir"><option value="dp2q">Durchfluss</option><option value="q2dp">Differenzdruck</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Rechnen mit</td>
+                <td colspan="4"><select class="input-field" id="calcMethod"><option value="kfactor">K-Faktor</option><option value="geometry">Blendenmaßen</option></select></td>
+            </tr>
+            <tr id="z_dp">
+                <td colspan="2">Differenzdruck</td>
+                <td colspan="4"><input class="input-field" type="number" id="dpValue" value="500" step="any"><select class="input-field" id="dpUnit"><option value="mbar">mbar</option><option value="bar">bar</option><option value="Pa">Pa</option><option value="kPa">kPa</option><option value="psi">psi</option><option value="mmWS">mmWS</option></select></td>
+            </tr>
+            <tr id="z_q">
+                <td colspan="2">Durchfluss</td>
+                <td colspan="4"><input class="input-field" type="number" id="flowValue" value="50" step="any"><select class="input-field" id="flowUnit"><option value="m3h">m³/h</option><option value="lmin">l/min</option><option value="ls">l/s</option></select></td>
+            </tr>
+            <tr id="z_k">
+                <td colspan="2">K-Faktor</td>
+                <td colspan="4"><input class="input-field" type="number" id="kFactor" value="100" step="any"> <span class="field-hint">K = Q<sub>max</sub> / √ΔP<sub>max</sub>, steht im Datenblatt</span></td>
+            </tr>
+            <tr id="z_ku">
+                <td colspan="2">Einheit des K-Faktors</td>
+                <td colspan="4"><select class="input-field" id="kUnit"><option value="m3h_mbar">m³/h je √mbar</option><option value="m3h_bar">m³/h je √bar</option><option value="lmin_mbar">l/min je √mbar</option></select></td>
+            </tr>
+            <tr id="z_D">
+                <td colspan="2">Rohr innen D</td>
+                <td colspan="4"><input class="input-field" type="number" id="pipeD" value="100" step="any"> mm</td>
+            </tr>
+            <tr id="z_d">
+                <td colspan="2">Blendenbohrung d</td>
+                <td colspan="4"><input class="input-field" type="number" id="orificeD" value="60" step="any"> mm</td>
+            </tr>
+            <tr id="z_c">
+                <td colspan="2">Durchflusskoeffizient C</td>
+                <td colspan="4"><input class="input-field" type="number" id="cCoeff" value="0.61" step="any"> <span class="field-hint">typisch 0,59 bis 0,62</span></td>
+            </tr>
+            <tr id="z_rho">
+                <td colspan="2">Dichte im Betrieb</td>
+                <td colspan="4"><input class="input-field" type="number" id="density" value="998" step="any"> kg/m³</td>
+            </tr>
+            <tr>
+                <td colspan="2">Messbereich des Sensors</td>
+                <td colspan="4"><input class="input-field" type="number" id="dpMax" value="1000" step="any"> mbar <span class="field-hint">freiwillig</span></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="resultGrid">
+            <div class="result-card is-main"><div class="result-card-value" id="res_q">—</div><div class="result-card-label">Durchfluss</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_dp">—</div><div class="result-card-label">Differenzdruck</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_beta">—</div><div class="result-card-label">Verhältnis β = d/D</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_pct">—</div><div class="result-card-label">Anteil am Messbereich</div></div>
+            <div class="result-card"><div class="result-card-value" id="qAtMaxDP">—</div><div class="result-card-label">Durchfluss bei 100 %</div></div>
+        </div>
+        <p class="disp-empty">Alle Werte eingeben, größer als 0.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <hr class="section-divider">
 
             <!-- Skalierungstabelle -->
-            <table>
-                <tr><th colspan="6">Wurzelbeziehung: ΔP ↔ Durchfluss</th></tr>
-            </table>
-            <div style="font-size:12px;color:var(--text-tertiary);margin-bottom:8px;">Q = K × √ΔP → bei doppeltem Durchfluss vervierfacht sich der Differenzdruck</div>
+            <h2 class="section-title">Skala: doppelter Durchfluss heißt vierfacher Differenzdruck</h2>
             <table class="ref-table" id="scaleTable">
                 <thead>
                     <tr>
@@ -248,7 +148,7 @@
                 Q = C × ε × (π/4) × d² × √(2 × ΔP / ρ) × 1/√(1 − β⁴)<br><br>
                 <strong>Vereinfacht mit K-Faktor:</strong> Q = K × √ΔP<br><br>
                 <strong>Wobei:</strong> C = Durchflusskoeffizient, ε = Expansionszahl (≈1 für Flüssigkeiten), d = Blendenbohrungs-Ø, D = Rohr-Innen-Ø, β = d/D, ρ = Dichte, ΔP = Differenzdruck.<br><br>
-                <strong>Empfehlung:</strong> β sollte zwischen 0,2 und 0,75 liegen. Außerhalb dieses Bereichs steigt der Messfehler erheblich.<br><br>
+                <strong>Empfehlung:</strong> ISO 5167-2 gilt für β von 0,1 bis 0,75. Üblich sind 0,3 bis 0,7.<br><br>
                 <strong>Praxis-Tipp:</strong> DP-Durchflussmesser haben aufgrund der Wurzelbeziehung eine begrenzte Rangeability (typisch 1:3 bis 1:5). Unterhalb von 25% ΔP (= 50% Durchfluss) nimmt die Genauigkeit stark ab.
             </div>
 
@@ -269,241 +169,48 @@
     <script src="design.js"></script>
     <script>
         // ============ UNIT CONVERSIONS ============
-        function dpToMbar(val, unit) {
-            switch (unit) {
-                case 'mbar': return val;
-                case 'bar': return val * 1000;
-                case 'Pa': return val / 100;
-                case 'kPa': return val * 10;
-                case 'psi': return val * 68.9476;
-                case 'mmWS': return val * 0.0980665;
-                default: return val;
-            }
+        const DP_MBAR = { mbar: 1, bar: 1000, Pa: 0.01, kPa: 10, psi: 68.9476, mmWS: 0.0980665 };
+        const Q_M3H = { m3h: 1, lmin: 0.06, ls: 3.6 };
+        const wert = id => document.getElementById(id).value;
+
+        // K in m³/h je √mbar. Bei Blendenmaßen: Q = C · π/4 · d² · √(2ΔP/ρ) / √(1 − β⁴), ΔP in Pa (1 mbar = 100 Pa)
+        function kFaktor(beta) {
+            if (wert('calcMethod') === 'kfactor') return feldZahl('kFactor') * { m3h_mbar: 1, m3h_bar: 1 / Math.sqrt(1000), lmin_mbar: 0.06 }[wert('kUnit')];
+            const d = feldZahl('orificeD') / 1000, rho = feldZahl('density');
+            return beta > 0 && beta < 1 && rho > 0 ? feldZahl('cCoeff') * Math.PI / 4 * d * d * Math.sqrt(200 / rho) / Math.sqrt(1 - beta ** 4) * 3600 : NaN;
         }
 
-        function mbarToDP(mbar, unit) {
-            switch (unit) {
-                case 'mbar': return mbar;
-                case 'bar': return mbar / 1000;
-                case 'Pa': return mbar * 100;
-                case 'kPa': return mbar / 10;
-                case 'psi': return mbar / 68.9476;
-                case 'mmWS': return mbar / 0.0980665;
-                default: return mbar;
-            }
-        }
-
-        function flowToM3h(val, unit) {
-            switch (unit) {
-                case 'm3h': return val;
-                case 'lmin': return val * 0.06;
-                case 'ls': return val * 3.6;
-                default: return val;
-            }
-        }
-
-        function m3hToFlow(m3h, unit) {
-            switch (unit) {
-                case 'm3h': return m3h;
-                case 'lmin': return m3h / 0.06;
-                case 'ls': return m3h / 3.6;
-                default: return m3h;
-            }
-        }
-
-        function fmt(n) {
-            if (n === 0) return '0';
-            const a = Math.abs(n);
-            if (a >= 10000) return n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-            if (a >= 100) return formatDE(n, 1);
-            if (a >= 1) return formatDE(n, 2);
-            if (a >= 0.01) return formatDE(n, 3);
-            return formatDE(n, 4);
-        }
-
-        // ============ TOGGLE UI ============
-        function toggleDir() {
-            const dir = document.getElementById('calcDir').value;
-            document.getElementById('dpInputTable').style.display = dir === 'dp2q' ? '' : 'none';
-            document.getElementById('flowInputTable').style.display = dir === 'q2dp' ? '' : 'none';
-            calc();
-        }
-
-        function toggleMethod() {
-            const method = document.getElementById('calcMethod').value;
-            document.getElementById('sec_kfactor').style.display = method === 'kfactor' ? '' : 'none';
-            document.getElementById('sec_geometry').style.display = method === 'geometry' ? '' : 'none';
-            calc();
-        }
-
-        // ============ K-FACTOR FROM GEOMETRY ============
-        // Q [m³/s] = C × (π/4) × d² × √(2×ΔP_Pa / ρ) / √(1-β⁴)
-        // K [m³/h per √mbar] = Q_m3s × 3600 / √(ΔP_mbar)
-        // Since ΔP_Pa = ΔP_mbar × 100:
-        // K = C × (π/4) × d² × √(2×100/ρ) / √(1-β⁴) × 3600
-
-        function calcKFromGeometry() {
-            const D = parseFloat(document.getElementById('pipeD').value) / 1000; // m
-            const d = parseFloat(document.getElementById('orificeD').value) / 1000; // m
-            const C = parseFloat(document.getElementById('cCoeff').value);
-            const rho = parseFloat(document.getElementById('density').value);
-            if (!D || !d || !C || !rho || D <= 0 || d <= 0 || d >= D) return null;
-
-            const beta = d / D;
-            const A = (Math.PI / 4) * d * d;
-            const factor = C * A * Math.sqrt(200 / rho) / Math.sqrt(1 - Math.pow(beta, 4));
-            const K = factor * 3600; // m³/h per √mbar
-            return { K, beta };
-        }
-
-        // ============ MAIN CALC ============
         function calc() {
-            const dir = document.getElementById('calcDir').value;
-            const method = document.getElementById('calcMethod').value;
+            const sucheQ = wert('calcDir') === 'dp2q', geo = wert('calcMethod') === 'geometry';
+            const zeigen = (ids, an) => ids.forEach(id => { document.getElementById(id).style.display = an ? '' : 'none'; });
+            zeigen(['z_dp'], sucheQ); zeigen(['z_q'], !sucheQ); zeigen(['z_k', 'z_ku'], !geo); zeigen(['z_D', 'z_d', 'z_c', 'z_rho'], geo);
 
-            let K_m3h_mbar; // K in m³/h per √mbar
-            let beta = null;
+            const beta = geo ? feldZahl('orificeD') / feldZahl('pipeD') : null, K = kFaktor(beta);
+            const dp = sucheQ ? feldZahl('dpValue') * DP_MBAR[wert('dpUnit')] : (feldZahl('flowValue') * Q_M3H[wert('flowUnit')] / K) ** 2;
+            const q = sucheQ ? K * Math.sqrt(dp) : feldZahl('flowValue') * Q_M3H[wert('flowUnit')];
+            const ok = K > 0 && dp >= 0 && q >= 0 && isFinite(dp);
+            const max = feldZahl('dpMax'), pct = max > 0 ? dp / max * 100 : NaN;
 
-            if (method === 'kfactor') {
-                let kVal = parseFloat(document.getElementById('kFactor').value);
-                const kUnit = document.getElementById('kUnit').value;
-                if (isNaN(kVal) || kVal <= 0) return hideResults();
-
-                // Convert K to m³/h per √mbar
-                switch (kUnit) {
-                    case 'm3h_mbar': K_m3h_mbar = kVal; break;
-                    case 'm3h_bar': K_m3h_mbar = kVal / Math.sqrt(1000); break; // √bar → √mbar
-                    case 'lmin_mbar': K_m3h_mbar = kVal * 0.06; break; // l/min → m³/h
-                }
-            } else {
-                const geoResult = calcKFromGeometry();
-                if (!geoResult) return hideResults();
-                K_m3h_mbar = geoResult.K;
-                beta = geoResult.beta;
-            }
-
-            let q_m3h, dp_mbar;
-
-            if (dir === 'dp2q') {
-                const dpVal = parseFloat(document.getElementById('dpValue').value);
-                const dpUnit = document.getElementById('dpUnit').value;
-                if (isNaN(dpVal) || dpVal < 0) return hideResults();
-                dp_mbar = dpToMbar(dpVal, dpUnit);
-                q_m3h = K_m3h_mbar * Math.sqrt(dp_mbar);
-            } else {
-                const flowVal = parseFloat(document.getElementById('flowValue').value);
-                const flowUnit = document.getElementById('flowUnit').value;
-                if (isNaN(flowVal) || flowVal < 0) return hideResults();
-                q_m3h = flowToM3h(flowVal, flowUnit);
-                dp_mbar = K_m3h_mbar > 0 ? Math.pow(q_m3h / K_m3h_mbar, 2) : 0;
-            }
-
-            // DP max and percentage
-            const dpMax = parseFloat(document.getElementById('dpMax').value) || 0;
-            const dpPct = dpMax > 0 ? (dp_mbar / dpMax) * 100 : 0;
-            const qAtMax = K_m3h_mbar * Math.sqrt(dpMax);
-
-            // Display
-            document.getElementById('resultGrid').style.display = 'grid';
-
-            const flowUnit = document.getElementById('flowUnit').value;
-            const dpUnit = document.getElementById('dpUnit').value;
-
-            if (dir === 'dp2q') {
-                document.getElementById('res_q').textContent = fmt(q_m3h) + ' m³/h';
-                document.getElementById('res_q_label').textContent = 'Durchfluss (berechnet)';
-                document.getElementById('res_dp').textContent = fmt(dp_mbar) + ' mbar';
-                document.getElementById('res_dp_label').textContent = 'Differenzdruck (Eingabe)';
-            } else {
-                document.getElementById('res_q').textContent = fmt(q_m3h) + ' m³/h';
-                document.getElementById('res_q_label').textContent = 'Durchfluss (Eingabe)';
-                document.getElementById('res_dp').textContent = fmt(dp_mbar) + ' mbar';
-                document.getElementById('res_dp_label').textContent = 'Differenzdruck (berechnet)';
-            }
-
-            if (beta !== null) {
-                document.getElementById('res_beta').textContent = formatDE(beta, 3);
-            } else {
-                document.getElementById('res_beta').textContent = '—';
-            }
-
-            document.getElementById('res_pct').textContent = dpMax > 0 ? fmt(dpPct) + '%' : '—';
-            document.getElementById('qAtMaxDP').textContent = dpMax > 0 ? fmt(qAtMax) + ' m³/h' : '—';
-
-            // Color pct
-            const pctEl = document.getElementById('res_pct');
-            if (dpPct > 100) pctEl.style.color = 'var(--text-danger)';
-            else if (dpPct > 80) pctEl.style.color = 'var(--text-attention)';
-            else pctEl.style.color = 'var(--text-success)';
-
-            // Ampel
-            updateAmpel(beta, dpPct, dp_mbar);
-
-            // Scale table
-            buildScaleTable(K_m3h_mbar, dpMax, qAtMax);
-        }
-
-        function hideResults() {
-            document.getElementById('resultGrid').style.display = 'none';
-            document.getElementById('statusBar').className = 'status-bar status-idle';
-            document.getElementById('statusText').textContent = 'Werte eingeben';
-        }
-
-        function updateAmpel(beta, dpPct, dp_mbar) {
-            const bar = document.getElementById('statusBar');
-            const txt = document.getElementById('statusText');
-            const warnings = [];
-
-            if (beta !== null) {
-                if (beta < 0.2) warnings.push('β zu klein (' + formatDE(beta, 3) + ' < 0,2)');
-                else if (beta > 0.75) warnings.push('β zu groß (' + formatDE(beta, 3) + ' > 0,75)');
-            }
-            if (dpPct > 100) warnings.push('ΔP überschreitet Messbereich (' + formatDE(dpPct, 0) + '%)');
-            if (dpPct > 0 && dpPct < 4) warnings.push('ΔP unter 4% — sehr ungenaue Messung');
-
-            if (warnings.length === 0) {
-                bar.className = 'status-bar status-ok';
-                txt.textContent = '✓ Berechnung OK';
-                if (dpPct > 0) txt.textContent += ' — ' + formatDE(dpPct, 1) + '% des Messbereichs';
-            } else if (dpPct > 100 || (beta !== null && (beta < 0.15 || beta > 0.8))) {
-                bar.className = 'status-bar status-error';
-                txt.textContent = '✕ ' + warnings.join(' | ');
-            } else {
-                bar.className = 'status-bar status-warn';
-                txt.textContent = '⚠ ' + warnings.join(' | ');
-            }
-        }
-
-        // ============ SCALE TABLE ============
-        function buildScaleTable(K, dpMax, qMax) {
-            const tbody = document.getElementById('scaleBody');
-            tbody.innerHTML = '';
-            if (!K || K <= 0 || !dpMax || dpMax <= 0) return;
-
-            const pcts = [10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100];
-            pcts.forEach(pct => {
-                const qPct = pct;
-                const q = qMax * (pct / 100);
-                const dpPct = (pct / 100) * (pct / 100) * 100; // square relationship
-                const dp = dpMax * dpPct / 100;
-                tbody.innerHTML += '<tr>' +
-                    '<td>' + qPct + '%</td>' +
-                    '<td>' + fmt(q) + ' m³/h</td>' +
-                    '<td>' + fmt(dpPct) + '%</td>' +
-                    '<td>' + fmt(dp) + ' mbar</td>' +
-                    '</tr>';
+            zeigeErgebnis('resultGrid', !ok ? null : {
+                res_q: formatSig(q, 4) + ' m³/h', res_dp: formatSig(dp, 4) + ' mbar', res_beta: geo ? formatDE(beta, 3) : '—',
+                res_pct: isNaN(pct) ? '—' : formatDE(pct, 1) + ' %', qAtMaxDP: max > 0 ? formatSig(K * Math.sqrt(max), 4) + ' m³/h' : '—',
             });
+            document.getElementById('res_beta').parentElement.classList.toggle('is-hidden', !geo);
+            // Das Gesuchte steht groß oben
+            const g = document.getElementById('resultGrid'), [qK, dpK] = ['res_q', 'res_dp'].map(id => document.getElementById(id).parentElement);
+            qK.classList.toggle('is-main', sucheQ); dpK.classList.toggle('is-main', !sucheQ);
+            g.prepend(sucheQ ? qK : dpK);
+
+            if (!ok) statusZeigen('statusBar', 'idle', geo && beta >= 1 ? 'Die Bohrung muss kleiner sein als das Rohr' : '');
+            else if (pct > 100) statusZeigen('statusBar', 'error', 'Differenzdruck liegt über dem Messbereich des Sensors');
+            else if (geo && (beta < 0.1 || beta > 0.75)) statusZeigen('statusBar', 'warn', 'β liegt außerhalb von 0,1 bis 0,75, ISO 5167 gilt hier nicht');
+            else if (pct < 4) statusZeigen('statusBar', 'warn', 'Unter 4 % des Messbereichs (20 % Durchfluss) wird die Messung sehr ungenau');
+            else statusZeigen('statusBar', isNaN(pct) ? 'idle' : 'ok', isNaN(pct) ? '' : '✓ Im Messbereich des Sensors');
+
+            document.getElementById('scaleBody').innerHTML = !(K > 0 && max > 0) ? '<tr><td colspan="4">Messbereich des Sensors eingeben</td></tr>'
+                : [10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(p => '<tr><td>' + p + ' %</td><td>' + formatSig(K * Math.sqrt(max) * p / 100, 4) + ' m³/h</td><td>' + formatDE(p * p / 100, 0) + ' %</td><td>' + formatSig(max * p * p / 1e4, 4) + ' mbar</td></tr>').join('');
         }
-
-        // ============ EVENTS ============
-        document.querySelectorAll('#kFactor, #kUnit, #pipeD, #orificeD, #cCoeff, #density, #dpValue, #dpUnit, #flowValue, #flowUnit, #dpMax').forEach(el => {
-            el.addEventListener('input', calc);
-            el.addEventListener('change', calc);
-        });
-
-        // Init
-        toggleDir();
-        toggleMethod();
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
         calc();
     </script>
 

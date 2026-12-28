@@ -1,7 +1,7 @@
 // Service Worker — macht die Tools offline nutzbar (PWA)
 // Strategie: Stale-While-Revalidate für alle Same-Origin-GETs,
 // Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v5';
+const CACHE = 'techtools-v6';
 
 const CORE = [
     './',
@@ -10,6 +10,7 @@ const CORE = [
     'shared.js',
     'design.css',
     'design.js',
+    'isotope.js',
     'fonts/geologica-latin-wght-normal.woff2',
     'fonts/geologica-greek-wght-normal.woff2',
     'manifest.json',

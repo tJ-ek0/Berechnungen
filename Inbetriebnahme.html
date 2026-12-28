@@ -49,7 +49,7 @@
             <button class="action-btn" onclick="resetCurrent()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
             <button class="action-btn" onclick="exportPagePDF('Inbetriebnahme-Checkliste')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
-        <div class="description">Inbetriebnahme-Checklisten für E+H Messgeräte. Schritt für Schritt durch die Inbetriebnahme — abhaken und als PDF exportieren.</div>
+        <div class="description">Inbetriebnahme-Checklisten für E+H Messgeräte. Schritt für Schritt durch die Inbetriebnahme — abhaken und als PDF exportieren. Die Menüwege sind Beispiele und heißen je nach Gerätegeneration anders.</div>
 
         <p class="section-title">Gerät wählen</p>
         <div class="dev-row" id="dev_row"></div>
@@ -69,7 +69,7 @@
             name: 'Promag (MID)',
             steps: [
                 ['Typenschild & Freigabe', 'DN, Druckstufe (PN), Ex-Zulassung, Elektrodenwerkstoff und Auskleidung prüfen. Mindestleitfähigkeit: ≥5 µS/cm (Standard), ≥20 µS/cm (Promag 10H). Für Reinstwasser: Promag W/P.'],
-                ['Einbaulage & Einlaufstrecken', 'Strömungsrichtungspfeil am Gehäuse beachten. Aufwärts-Einbau empfohlen (verhindert Entgasung). Einlaufstrecke min. 5×DN, Auslauf min. 3×DN.'],
+                ['Einbaulage & Einlaufstrecken', 'Strömungsrichtungspfeil am Gehäuse beachten. Aufwärts-Einbau empfohlen (verhindert Entgasung). Einlaufstrecke min. 5×DN, Auslauf min. 2×DN.'],
                 ['Erdungskonzept (kritisch)', 'Für Kunststoff- oder Auskleidungsrohre: Erdungsringe oder -elektroden montiert? Potenzialausgleichsleiter (min. 4 mm²) von Flansch zu Anlagenerde. Ohne Erdung: Messfehler oder kein Signal.'],
                 ['Elektrischer Anschluss', 'Klemmenplan aus BA prüfen. PE-Klemme anschließen. Schirmung einseitig auf Schaltraumseite erden. 2-Draht: 10,5–32 VDC; 4-Draht: 85–253 VAC je nach Typ.'],
                 ['Quick Setup ausführen', 'Menü → Inbetriebnahme → Quick Setup. Sprache, Systemeinheiten, TAG-Nummer eingeben. Rohrnennweite DN einstellen (muss physischem Einbau entsprechen).'],
@@ -103,7 +103,7 @@
             name: 'Prowirl (Vortex)',
             steps: [
                 ['Typenschild & Mindestdurchfluss', 'DN, Druckstufe, Medium (Flüssigkeit/Gas/Dampf) prüfen. Betriebsdurchfluss mit Mindestdurchfluss (Reynolds Re > 20 000) vergleichen. Bei zu kleinem Durchfluss: kein stabiles Vortex-Signal.'],
-                ['Einlauf- & Auslaufstrecken', 'Einlauf: min. 15×DN (nach 90°-Bögen: 25×DN, nach Pumpe/Regelventil: 50×DN). Auslauf: min. 5×DN. Strömungsrichtungspfeil beachten.'],
+                ['Einlauf- & Auslaufstrecken', 'Einlauf: min. 15×DN (nach einem 90°-Bogen: 20×DN, nach zwei Bögen: 25 bis 40×DN, nach Pumpe/Regelventil: 50×DN). Auslauf: min. 5×DN. Strömungsrichtungspfeil beachten.'],
                 ['Elektrischer Anschluss', 'Versorgung, 4–20 mA, Frequenz-/Pulsausgang, Schirmung. Kompensiertes Modell: PT100/PT1000-Eingang und ggf. Druckeingang prüfen.'],
                 ['Quick Setup – Medium & Geometrie', 'Menü → Inbetriebnahme → Quick Setup. TAG-Nummer, Einheiten, DN und Rohrwanddicke eingeben. Mediumstyp wählen: Flüssigkeit, Gas oder Dampf (Satt-/Heißdampf).'],
                 ['Mediumseigenschaften konfigurieren', 'Flüssigkeit: Dichte + Viskosität. Gas: Referenzdichte oder Gastyp + Molmasse. Dampf: Sattdampf → Betriebsdruck eingeben; Heißdampf → Druck + Temperatur.'],
@@ -140,7 +140,7 @@
                 ['Elektrischer Anschluss', '2-Draht 4–20 mA HART: Versorgung 10,5–35 VDC. Schirmung: abgeschirmte Leitung oder Metallschutzrohr. SIL-Anwendung: Verdrahtung gemäß SIL-BA prüfen.'],
                 ['Quick Setup – TAG & Mediengruppe', 'Menü → Inbetriebnahme → Quick Setup oder SmartBlue App. TAG-Nummer, Einheiten, Anwendung: Flüssigkeit (Gruppe 1–3) oder Schüttgut (Gruppe 4–7) wählen.'],
                 ['Leerabgleich E (Empty)', 'Menü → Inbetriebnahme → Leerabgleich E. Abstand von Sensor-Referenzpunkt (Flansch-Unterkante) bis Behälterboden bei leerem Behälter in Meter eingeben.'],
-                ['Vollabgleich F (Full)', 'Menü → Inbetriebnahme → Vollabgleich F. Abstand von Referenzpunkt bis maximalem Füllstand eingeben. Achtung: F muss größer als Blockdistanz sein!'],
+                ['Vollabgleich F (Full)', 'Menü → Inbetriebnahme → Vollabgleich F. Höhe vom Nullpunkt (Leerabgleich) bis zum maximalen Füllstand eingeben. Der maximale Füllstand muss unterhalb der Blockdistanz des Sensors bleiben.'],
                 ['Blockdistanz prüfen', 'Totbereich direkt unter der Antenne (kein Messsignal). Typisch 0,1–0,5 m (je nach Antennentyp). Maximaler Füllstand muss unterhalb der Blockdistanz bleiben.'],
                 ['Dielektrizitätskonstante (DK)', 'Menü → Erweitertes Setup → DK-Wert. Wasser ≈ 80, Ethanol ≈ 24, Kohlenwasserstoffe ≈ 1,8–2,5. Bei DK < 2,5: Hochgewinn-Antenne erforderlich, Echoqualität prüfen.'],
                 ['Störechoausblendung (Mapping)', 'Behälter auf Minimum-Niveau fahren. Menü → Inbetriebnahme → Störechoausblendung → Einlernen bis Abstand X m. Einbauten (Rührer, Stutzen, Schweißnähte) werden ausgeblendet.'],
@@ -158,7 +158,7 @@
                 ['Quick Setup – Anwendung & TAG', 'Menü → Inbetriebnahme → Quick Setup oder SmartBlue App. TAG-Nummer, Einheiten. Anwendung wählen: Flüssigkeit, Feststoff (Schüttgut) oder Trennschicht.'],
                 ['Sondenende-Position', 'Menü → Inbetriebnahme → Sondenende-Position. Abstand von Prozessanschluss (Referenzpunkt) bis physischem Sondenende eingeben. Entspricht der tatsächlichen Sondenlänge.'],
                 ['Leerabgleich E (Empty)', 'Menü → Inbetriebnahme → Leerabgleich E. Abstand von Referenzpunkt bis Minimum-Füllstand (unteres Messende) in Meter eingeben.'],
-                ['Vollabgleich F (Full)', 'Menü → Inbetriebnahme → Vollabgleich F. Abstand von Referenzpunkt bis maximalem Füllstand. F muss kleiner als Blockdistanz oben sein (kein Signal im Totbereich am Sondenkopf).'],
+                ['Vollabgleich F (Full)', 'Menü → Inbetriebnahme → Vollabgleich F. Höhe vom Nullpunkt (Leerabgleich) bis zum maximalen Füllstand. Der maximale Füllstand muss unterhalb der Blockdistanz am Sondenkopf bleiben.'],
                 ['DK-Wert & Mediengruppe', 'Menü → Erweitertes Setup → DK-Wert. Leitfähige Flüssigkeiten: Gruppe A (DK ≥ 10). Kohlenwasserstoffe DK 1,9–4: Gruppe B+Koaxsonde. DK < 1,9: Koaxsonde erforderlich, Gruppe C.'],
                 ['Störechoausblendung (Mapping)', 'Behälter auf bekanntes Referenzniveau (z.B. 20%). Menü → Inbetriebnahme → Störechoausblendung → Einlernen bis Abstand X. Stutzenreflexe, Schweißnähte, Befestigungen werden ausgeblendet.'],
                 ['Trennschicht-Konfiguration (optional)', 'Menü → Inbetriebnahme → Trennschicht. Obere Phase (DK) und untere Phase (DK) eingeben. Kalibrierung mit bekannten Trennschicht-Positionen. Koaxsonde empfohlen.'],

@@ -157,3 +157,12 @@ Berechnungsgrundlagen beziehen sich auf öffentlich zugängliche Normen (IEC, IS
 ## Lizenz
 
 MIT License — siehe [LICENSE](LICENSE)
+
+## Tests
+
+```bash
+node tests/shared_test.js
+node tests/syntax_check.js
+node tests/tools_test.js            # alle Seiten im Browser, braucht Playwright
+node tests/tools_test.js Tankinhalt # nur eine Seite
+```

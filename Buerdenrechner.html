@@ -78,146 +78,69 @@
                 Berechnet den maximalen Schleifenwiderstand und die maximale Kabellänge für 4–20 mA Stromschleifen. Berücksichtigt Spannungsversorgung, Transmitter-Mindestspannung, Bürde (Eingangswiderstand) und Kabelquerschnitt. HART-Kommunikation erfordert mindestens 250 Ω.
             </div>
 
-            <!-- Ampel -->
-            <div class="status-bar status-idle" id="statusBar">
-                <div class="status-dot"></div>
-                <span id="statusText">Werte eingeben</span>
-            </div>
-
-            <!-- Eingabe: Spannungsversorgung -->
-            <table>
-                <tr><th colspan="6">Stromschleife</th></tr>
-                <tr>
-                    <td colspan="2">Versorgungsspannung</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="vSupply" value="24" step="0.1" style="max-width:100px"> V DC
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Mindestspannung Transmitter</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="vMin" value="12" step="0.1" style="max-width:100px"> V DC
-                        <span style="font-size:11px;color:var(--text-tertiary);margin-left:6px;">(typisch 11,5–15 V je nach Gerät)</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Max. Schleifenstrom</td>
-                    <td colspan="4">
-                        <select class="input-field" id="iMax" style="max-width:160px">
-                            <option value="20">20 mA (Normalbetrieb)</option>
-                            <option value="22">22 mA (NAMUR-Fehler)</option>
-                            <option value="24">24 mA (Sicherheitsreserve)</option>
-                        </select>
-                    </td>
-                </tr>
-            </table>
-
-            <table>
-                <tr><th colspan="6">Verbraucher (Bürde)</th></tr>
-                <tr>
-                    <td colspan="2">Eingangswiderstand SPS/Anzeige</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="rBurden" value="250" step="1" style="max-width:120px"> Ω
-                        <span style="font-size:11px;color:var(--text-tertiary);margin-left:6px;">(HART: min. 250 Ω)</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Zusätzliche Verbraucher</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="rExtra" value="0" step="1" style="max-width:120px"> Ω
-                        <span style="font-size:11px;color:var(--text-tertiary);margin-left:6px;">(z.B. Anzeiger, Trennverstärker)</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <label><input type="checkbox" id="hartCheck" checked onchange="calc()"> HART-Kommunikation</label>
-                    </td>
-                    <td colspan="4" style="font-size:12px;color:var(--text-tertiary);">
-                        Wenn aktiv: Gesamtbürde muss ≥ 250 Ω sein
-                    </td>
-                </tr>
-            </table>
-
-            <table>
-                <tr><th colspan="6">Kabel</th></tr>
-                <tr>
-                    <td colspan="2">Kabelquerschnitt</td>
-                    <td colspan="4">
-                        <select class="input-field" id="cableSize">
-                            <option value="0.5">0,5 mm²</option>
-                            <option value="0.75">0,75 mm²</option>
-                            <option value="1.0">1,0 mm²</option>
-                            <option value="1.5" selected>1,5 mm²</option>
-                            <option value="2.5">2,5 mm²</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Tatsächliche Kabellänge</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="cableLength" value="100" step="1" style="max-width:120px"> m (einfach)
-                    </td>
-                </tr>
-            </table>
-
-            <!-- Ergebnisse -->
-            <div class="result-grid" id="resultGrid">
-                <div class="result-card">
-                    <div class="result-card-value" id="res_rMax">—</div>
-                    <div class="result-card-label">Max. Schleifenwiderstand</div>
-                    <div class="result-card-sub">bei gegebener Versorgung</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_rCable">—</div>
-                    <div class="result-card-label">Kabelwiderstand (Hin+Rück)</div>
-                    <div class="result-card-sub" id="res_rCable_sub">—</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_rTotal">—</div>
-                    <div class="result-card-label">Gesamtwiderstand Schleife</div>
-                    <div class="result-card-sub">Bürde + Kabel + Extras</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_rReserve">—</div>
-                    <div class="result-card-label">Reserve</div>
-                    <div class="result-card-sub">verfügbar für weitere Geräte</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_maxLen">—</div>
-                    <div class="result-card-label">Max. Kabellänge (einfach)</div>
-                    <div class="result-card-sub" id="res_maxLen_sub">—</div>
-                </div>
-                <div class="result-card">
-                    <div class="result-card-value" id="res_vDrop">—</div>
-                    <div class="result-card-label">Spannungsabfall Kabel</div>
-                    <div class="result-card-sub">bei 20 mA</div>
-                </div>
-            </div>
-
-            <!-- Auslastungsbalken -->
-            <div class="fill-bar">
-                <div class="fill-bar-label"><span>Schleifenauslastung</span><span id="loadPctLabel">0%</span></div>
-                <div class="fill-bar-track"><div class="fill-bar-fill" id="loadBarFill" style="width:0%;background:var(--text-success)"></div></div>
-            </div>
-
+        <table>
+            <tr>
+                <td colspan="2">Versorgungsspannung</td>
+                <td colspan="4"><input class="input-field" type="number" id="vSupply" value="24" step="any"> V</td>
+            </tr>
+            <tr>
+                <td colspan="2">Mindestspannung Messumformer</td>
+                <td colspan="4"><input class="input-field" type="number" id="vMin" value="12" step="any"> V <span class="field-hint">je nach Gerät 10,5 bis 18 V</span></td>
+            </tr>
+            <tr>
+                <td colspan="2">Größter Schleifenstrom</td>
+                <td colspan="4"><select class="input-field" id="iMax"><option value="20">20 mA (Messbereich)</option><option value="22" selected>22 mA (mit Fehlersignal)</option><option value="24">24 mA (mit Reserve)</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Bürde SPS oder Anzeige</td>
+                <td colspan="4"><input class="input-field" type="number" id="rBurden" value="250" step="any"> Ω</td>
+            </tr>
+            <tr>
+                <td colspan="2">Weitere Widerstände</td>
+                <td colspan="4"><input class="input-field" type="number" id="rExtra" value="0" step="any"> Ω <span class="field-hint">Anzeiger, Ex-Barriere</span></td>
+            </tr>
+            <tr>
+                <td colspan="2">Kabelquerschnitt</td>
+                <td colspan="4"><select class="input-field" id="cableSize"><option value="0.5">0,5 mm²</option><option value="0.75">0,75 mm²</option><option value="1.0">1,0 mm²</option><option value="1.5" selected>1,5 mm²</option><option value="2.5">2,5 mm²</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Kabellänge (einfach)</td>
+                <td colspan="4"><input class="input-field" type="number" id="cableLength" value="100" step="any"> m</td>
+            </tr>
+            <tr>
+                <td colspan="2">HART</td>
+                <td colspan="4"><label><input type="checkbox" id="hartCheck" checked> wird benutzt</label></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="resultGrid">
+            <div class="result-card is-main"><div class="result-card-value" id="res_rReserve">—</div><div class="result-card-label">Reserve in der Schleife</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_rMax">—</div><div class="result-card-label">Erlaubt sind höchstens</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_rTotal">—</div><div class="result-card-label">Widerstand gesamt</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_rCable">—</div><div class="result-card-label">davon Kabel</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_maxLen">—</div><div class="result-card-label">Größte Kabellänge</div></div>
+            <div class="result-card"><div class="result-card-value" id="res_uKlemme">—</div><div class="result-card-label">Spannung am Messumformer</div></div>
+        </div>
+        <p class="disp-empty">Spannungen, Widerstände und Länge eingeben.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
             <!-- Visuelle Schleife -->
             <div class="visual-loop" id="loopVisual" data-pane="results"></div>
 
             <hr class="section-divider">
 
             <!-- Kabeltabelle -->
-            <table class="ref-table">
-                <tr><th colspan="4">Kabelwiderstand pro Meter (Kupfer, 20°C)</th></tr>
-                <thead><tr><th>Querschnitt</th><th>Ω/m (einfach)</th><th>Ω/m (Hin+Rück)</th><th>Max. Kabellänge *</th></tr></thead>
+            <h2 class="section-title">Kabelwiderstand Kupfer bei 20 °C</h2>
+        <table class="ref-table">
+                
+                <thead><tr><th>Querschnitt</th><th>Eine Ader (Ω/km)</th><th>Hin und zurück (Ω/km)</th><th>Größte Länge *</th></tr></thead>
                 <tbody id="cableRefBody"></tbody>
             </table>
-            <p style="font-size:11px;color:var(--text-tertiary);margin-top:4px;">* Bei 24 V, 12 V Transmitter-Min., 250 Ω Bürde, 20 mA</p>
+            <p class="field-hint">* bei 24 V Versorgung, 12 V Mindestspannung, 250 Ω Bürde und 22 mA</p>
 
             <div class="info-box" style="margin-top:16px;">
                 <strong>Formel:</strong> R_max = (V_Versorgung − V_min_Transmitter) / I_max<br>
                 <strong>Kabellänge max:</strong> L = (R_max − R_Bürde − R_Extra) / (2 × ρ / A)<br>
                 wobei ρ(Cu) = 0,0175 Ω·mm²/m (bei 20°C), Faktor 2 für Hin- und Rückleitung.<br><br>
-                <strong>HART-Kommunikation:</strong> Für HART muss die Gesamtbürde (ohne Kabel) mindestens 250 Ω betragen. Falls die SPS-Eingangsimpedanz zu gering ist, kann ein 250 Ω Widerstand in Reihe geschaltet werden.<br><br>
+                <strong>HART-Kommunikation:</strong> Für HART muss die Gesamtbürde (ohne Kabel) mindestens 230 Ω betragen, üblich sind 250 Ω. Falls die SPS-Eingangsimpedanz zu gering ist, kann ein 250 Ω Widerstand in Reihe geschaltet werden.<br><br>
                 <strong>Tipp:</strong> Bei Ex-Barrieren (Zener-Barriere oder Trennverstärker) deren Eigenwiderstand unter "Zusätzliche Verbraucher" eintragen (typisch 10–300 Ω).
             </div>
 
@@ -237,197 +160,47 @@
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script>
-        // Copper resistivity at 20°C: 0.0175 Ω·mm²/m
-        const RHO_CU = 0.0175;
-
-        function cableResPerMeter(crossSection) {
-            return RHO_CU / crossSection; // Ω/m for single conductor
-        }
+        const RHO_CU = 0.0175; // Ω·mm²/m bei 20 °C
 
         function calc() {
-            const vSupply = parseFloat(document.getElementById('vSupply').value) || 0;
-            const vMin = parseFloat(document.getElementById('vMin').value) || 0;
-            const iMax = parseFloat(document.getElementById('iMax').value) / 1000; // to Ampere
-            const rBurden = parseFloat(document.getElementById('rBurden').value) || 0;
-            const rExtra = parseFloat(document.getElementById('rExtra').value) || 0;
-            const cableSize = parseFloat(document.getElementById('cableSize').value);
-            const cableLen = parseFloat(document.getElementById('cableLength').value) || 0;
-            const hartRequired = document.getElementById('hartCheck').checked;
+            const u = feldZahl('vSupply'), uMin = feldZahl('vMin'), i = feldZahl('iMax') / 1000, len = feldZahl('cableLength');
+            const buerde = feldZahl('rBurden') + (feldZahl('rExtra') || 0), proM = 2 * RHO_CU / feldZahl('cableSize');
+            const rMax = (u - uMin) / i, kabel = proM * len, gesamt = buerde + kabel, reserve = rMax - gesamt;
+            const ok = u > 0 && uMin >= 0 && buerde >= 0 && len >= 0;
+            const hart = document.getElementById('hartCheck').checked, mA = formatDE(i * 1000, 0) + ' mA';
 
-            if (!(vSupply > 0) || !(iMax > 0)) return; // fängt auch NaN (leeres Feld) ab
-
-            // Max loop resistance
-            const vAvailable = vSupply - vMin;
-            const rMax = vAvailable / iMax;
-
-            // Cable resistance (Hin + Rück = 2× length)
-            const rPerM = cableResPerMeter(cableSize);
-            const rCable = 2 * cableLen * rPerM;
-
-            // Total loop resistance
-            const rTotal = rBurden + rExtra + rCable;
-
-            // Reserve
-            const rReserve = rMax - rTotal;
-
-            // Max cable length
-            const rAvailForCable = rMax - rBurden - rExtra;
-            const maxLen = rAvailForCable > 0 ? rAvailForCable / (2 * rPerM) : 0;
-
-            // Voltage drop across cable at 20mA
-            const vDropCable = rCable * 0.020;
-
-            // Display results
-            document.getElementById('res_rMax').textContent = formatDE(rMax, 1) + ' Ω';
-            document.getElementById('res_rCable').textContent = formatDE(rCable, 1) + ' Ω';
-            document.getElementById('res_rCable_sub').textContent = cableLen + ' m × 2 × ' + formatDE(rPerM, 4) + ' Ω/m';
-            document.getElementById('res_rTotal').textContent = formatDE(rTotal, 1) + ' Ω';
-            document.getElementById('res_rReserve').textContent = formatDE(rReserve, 1) + ' Ω';
-            document.getElementById('res_maxLen').textContent = Math.floor(maxLen) + ' m';
-            document.getElementById('res_maxLen_sub').textContent = 'bei ' + dezimalKomma(cableSize) + ' mm² Kupfer';
-            document.getElementById('res_vDrop').textContent = formatDE(vDropCable, 2) + ' V';
-
-            // Color reserve
-            const resEl = document.getElementById('res_rReserve');
-            if (rReserve > 50) resEl.style.color = 'var(--text-success)';
-            else if (rReserve > 0) resEl.style.color = 'var(--text-attention)';
-            else resEl.style.color = 'var(--text-danger)';
-
-            // Load bar
-            const loadPct = rMax > 0 ? (rTotal / rMax) * 100 : 0;
-            const clampPct = Math.min(loadPct, 100);
-            document.getElementById('loadBarFill').style.width = clampPct + '%';
-            document.getElementById('loadBarFill').style.background = loadPct > 100 ? 'var(--text-danger)' : loadPct > 85 ? 'var(--text-attention)' : 'var(--text-success)';
-            document.getElementById('loadPctLabel').textContent = formatDE(loadPct, 1) + '%';
-
-            // Ampel
-            updateAmpel(rTotal, rMax, rBurden + rExtra, hartRequired);
-
-            // Visual
-            drawLoop(rBurden, rExtra, rCable, rMax, vSupply, vMin, hartRequired);
-        }
-
-        function updateAmpel(rTotal, rMax, rBurdenTotal, hartRequired) {
-            const bar = document.getElementById('statusBar');
-            const txt = document.getElementById('statusText');
-
-            const hartOk = !hartRequired || rBurdenTotal >= 250;
-            const loopOk = rTotal <= rMax;
-
-            if (loopOk && hartOk && (rMax - rTotal) > 50) {
-                bar.className = 'status-bar status-ok';
-                txt.textContent = '✓ Schleife OK — ' + formatDE(rMax - rTotal, 0) + ' Ω Reserve' + (hartRequired ? ', HART möglich' : '');
-            } else if (loopOk && hartOk) {
-                bar.className = 'status-bar status-warn';
-                txt.textContent = '⚠ Schleife knapp — nur ' + formatDE(rMax - rTotal, 0) + ' Ω Reserve';
-            } else if (!loopOk) {
-                bar.className = 'status-bar status-error';
-                txt.textContent = '✕ Schleifenwiderstand zu hoch! ' + formatDE(rTotal - rMax, 0) + ' Ω über dem Maximum. Kabel kürzen oder Querschnitt erhöhen.';
-            } else if (!hartOk) {
-                bar.className = 'status-bar status-error';
-                txt.textContent = '✕ HART nicht möglich — Gesamtbürde ' + formatDE(rBurdenTotal, 0) + ' Ω < 250 Ω Minimum. Widerstand in Reihe schalten.';
-            }
-        }
-
-        function drawLoop(rBurden, rExtra, rCable, rMax, vSupply, vMin, hartReq) {
-            const wrap = document.getElementById('loopVisual');
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            const bgCol = isDark ? '#2d333b' : '#f6f8fa';
-            const lineCol = isDark ? '#58a6ff' : '#0969da';
-            const textCol = isDark ? '#8b949e' : '#57606a';
-            const okCol = isDark ? '#3fb950' : '#1a7f37';
-            const warnCol = isDark ? '#f0883e' : '#bf5600';
-            const errCol = isDark ? '#f85149' : '#cf222e';
-            const rTotal = rBurden + rExtra + rCable;
-            const loopOk = rTotal <= rMax;
-
-            const W = 560, H = 160;
-            let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">';
-
-            // Power supply
-            svg += '<rect x="10" y="20" width="70" height="40" rx="5" fill="' + (loopOk ? okCol : errCol) + '" opacity="0.15" stroke="' + (loopOk ? okCol : errCol) + '" stroke-width="1.5"/>';
-            svg += '<text x="45" y="37" text-anchor="middle" font-size="9" font-weight="600" fill="' + textCol + '">Netzteil</text>';
-            svg += '<text x="45" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="' + (loopOk ? okCol : errCol) + '">' + formatDE(vSupply, 0) + ' V DC</text>';
-
-            // Top wire (supply +)
-            svg += '<line x1="80" y1="30" x2="480" y2="30" stroke="' + lineCol + '" stroke-width="2"/>';
-            svg += '<text x="280" y="22" text-anchor="middle" font-size="8" fill="' + textCol + '">+ Versorgung</text>';
-
-            // Transmitter
-            svg += '<rect x="480" y="15" width="65" height="45" rx="5" fill="' + lineCol + '" opacity="0.1" stroke="' + lineCol + '" stroke-width="1.5"/>';
-            svg += '<text x="512" y="33" text-anchor="middle" font-size="8" font-weight="600" fill="' + textCol + '">Transmitter</text>';
-            svg += '<text x="512" y="48" text-anchor="middle" font-size="9" font-weight="600" fill="' + lineCol + '">≥' + formatDE(vMin, 0) + ' V</text>';
-
-            // Bottom wire (return)
-            svg += '<line x1="480" y1="85" x2="80" y2="85" stroke="' + lineCol + '" stroke-width="2"/>';
-            svg += '<line x1="512" y1="60" x2="512" y2="85" stroke="' + lineCol + '" stroke-width="2"/>';
-            svg += '<line x1="45" y1="60" x2="45" y2="85" stroke="' + lineCol + '" stroke-width="2"/>';
-            svg += '<line x1="45" y1="85" x2="80" y2="85" stroke="' + lineCol + '" stroke-width="2"/>';
-            svg += '<line x1="45" y1="20" x2="45" y2="30" stroke="' + lineCol + '" stroke-width="2"/>';
-            svg += '<text x="280" y="80" text-anchor="middle" font-size="8" fill="' + textCol + '">− Rückleitung</text>';
-
-            // Burden resistor on bottom wire
-            const bx = 140;
-            svg += '<rect x="' + bx + '" y="90" width="80" height="30" rx="4" fill="' + warnCol + '" opacity="0.12" stroke="' + warnCol + '" stroke-width="1"/>';
-            svg += '<text x="' + (bx + 40) + '" y="104" text-anchor="middle" font-size="8" fill="' + textCol + '">Bürde</text>';
-            svg += '<text x="' + (bx + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + warnCol + '">' + formatDE(rBurden, 0) + ' Ω</text>';
-
-            // Extra burden
-            if (rExtra > 0) {
-                const ex = 260;
-                svg += '<rect x="' + ex + '" y="90" width="80" height="30" rx="4" fill="' + warnCol + '" opacity="0.12" stroke="' + warnCol + '" stroke-width="1"/>';
-                svg += '<text x="' + (ex + 40) + '" y="104" text-anchor="middle" font-size="8" fill="' + textCol + '">Extras</text>';
-                svg += '<text x="' + (ex + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + warnCol + '">' + formatDE(rExtra, 0) + ' Ω</text>';
-            }
-
-            // Cable resistance
-            const cx = rExtra > 0 ? 380 : 260;
-            svg += '<rect x="' + cx + '" y="90" width="80" height="30" rx="4" fill="' + lineCol + '" opacity="0.1" stroke="' + lineCol + '" stroke-width="1"/>';
-            svg += '<text x="' + (cx + 40) + '" y="104" text-anchor="middle" font-size="8" fill="' + textCol + '">Kabel</text>';
-            svg += '<text x="' + (cx + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + lineCol + '">' + formatDE(rCable, 1) + ' Ω</text>';
-
-            // Total
-            svg += '<text x="280" y="145" text-anchor="middle" font-size="10" font-weight="600" fill="' + (loopOk ? okCol : errCol) + '">Σ = ' + formatDE(rTotal, 1) + ' Ω von max. ' + formatDE(rMax, 1) + ' Ω' + (hartReq ? '  |  HART: ' + (rBurden + rExtra >= 250 ? '✓' : '✕ < 250 Ω') : '') + '</text>';
-
-            // Arrow showing current direction
-            svg += '<defs><marker id="arr" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><polygon points="0 0,6 2,0 4" fill="' + lineCol + '"/></marker></defs>';
-            svg += '<line x1="440" y1="26" x2="470" y2="26" stroke="' + lineCol + '" stroke-width="1" marker-end="url(#arr)"/>';
-            svg += '<line x1="120" y1="89" x2="90" y2="89" stroke="' + lineCol + '" stroke-width="1" marker-end="url(#arr)"/>';
-
-            svg += '</svg>';
-            wrap.innerHTML = svg;
-        }
-
-        // ============ CABLE REF TABLE ============
-        function buildCableRef() {
-            const tbody = document.getElementById('cableRefBody');
-            tbody.innerHTML = '';
-            const sizes = [0.5, 0.75, 1.0, 1.5, 2.5];
-            sizes.forEach(s => {
-                const rpm = cableResPerMeter(s);
-                const rpm2 = 2 * rpm;
-                // Max length at 24V, 12V min, 250Ω burden, 20mA
-                const rMax = (24 - 12) / 0.020;
-                const maxL = (rMax - 250) / (2 * rpm);
-                tbody.innerHTML += '<tr>' +
-                    '<td>' + formatDE(s, s < 1 ? 2 : 1) + ' mm²</td>' +
-                    '<td>' + formatDE(rpm, 4) + '</td>' +
-                    '<td>' + formatDE(rpm2, 4) + '</td>' +
-                    '<td>' + Math.floor(maxL) + ' m</td>' +
-                    '</tr>';
+            zeigeErgebnis('resultGrid', !ok ? null : {
+                res_rReserve: formatSig(reserve, 3) + ' Ω', res_rMax: formatSig(Math.max(0, rMax), 4) + ' Ω', res_rTotal: formatSig(gesamt, 4) + ' Ω', res_rCable: formatSig(kabel, 3) + ' Ω',
+                res_maxLen: formatSig(Math.max(0, Math.floor((rMax - buerde) / proM)), 6) + ' m', res_uKlemme: formatDE(u - gesamt * i, 1) + ' V',
             });
+            document.getElementById('res_uKlemme').nextElementSibling.textContent = 'Spannung am Messumformer bei ' + mA;
+            if (!ok) statusZeigen('statusBar', 'idle', '');
+            else if (u <= uMin) statusZeigen('statusBar', 'error', 'Die Versorgung ist kleiner als die Mindestspannung des Messumformers');
+            else if (reserve < 0) statusZeigen('statusBar', 'error', 'Widerstand zu hoch, der Messumformer schafft ' + mA + ' nicht. Dickeres oder kürzeres Kabel, kleinere Bürde oder höhere Spannung.');
+            else if (hart && buerde < 230) statusZeigen('statusBar', 'warn', 'Strom passt, aber HART braucht mindestens 230 Ω Bürde. Einen 250-Ω-Widerstand in Reihe schalten.');
+            else if (reserve < 50) statusZeigen('statusBar', 'warn', 'Schleife funktioniert, aber die Reserve ist knapp');
+            else statusZeigen('statusBar', 'ok', '✓ Schleife funktioniert' + (hart ? ', HART möglich' : ''));
+            document.getElementById('loopVisual').style.display = ok ? '' : 'none';
+            if (ok) drawLoop(u, uMin, feldZahl('rBurden'), feldZahl('rExtra') || 0, kabel, reserve >= 0 && u > uMin);
         }
 
-        // ============ EVENTS ============
-        document.querySelectorAll('#vSupply, #vMin, #iMax, #rBurden, #rExtra, #cableSize, #cableLength').forEach(el => {
-            el.addEventListener('input', calc);
-            el.addEventListener('change', calc);
-        });
+        function drawLoop(u, uMin, rBurden, rExtra, kabel, gut) {
+            const linie = 'stroke="var(--text-secondary)" stroke-width="1.5" fill="none"';
+            const kasten = (x, y, b, name, wert) => '<rect x="' + x + '" y="' + y + '" width="' + b + '" height="44" rx="8" fill="var(--bg-default)" stroke="var(--border-default)"/>' +
+                '<text x="' + (x + b / 2) + '" y="' + (y + 18) + '" text-anchor="middle" font-size="11" fill="var(--text-secondary)">' + name + '</text>' +
+                '<text x="' + (x + b / 2) + '" y="' + (y + 34) + '" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-primary)">' + wert + '</text>';
+            const unten = [['Bürde', formatSig(rBurden, 4) + ' Ω'], ...(rExtra > 0 ? [['Weitere', formatSig(rExtra, 4) + ' Ω']] : []), ['Kabel', formatSig(kabel, 3) + ' Ω']];
+            document.getElementById('loopVisual').innerHTML = '<svg viewBox="0 0 560 170" role="img" aria-label="Stromschleife" style="width:100%;height:auto">' +
+                '<path d="M60 85V28H490V85 M490 85V140H60V85" ' + linie + '/>' +
+                '<text x="275" y="20" text-anchor="middle" font-size="11" fill="var(--text-secondary)">4–20 mA</text>' +
+                kasten(5, 62, 110, 'Netzteil', formatSig(u, 4) + ' V') + kasten(430, 62, 120, 'Messumformer', 'braucht ' + formatSig(uMin, 4) + ' V') +
+                unten.map(([n, w], i) => kasten(125 + i * 105, 118, 95, n, w)).join('') +
+                '<text x="275" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(' + (gut ? '--text-success' : '--text-danger') + ')">' + (gut ? 'funktioniert' : 'Widerstand zu hoch') + '</text></svg>';
+        }
 
-        onThemeChanged(calc);
-
-        // Init
-        buildCableRef();
+        document.getElementById('cableRefBody').innerHTML = [0.5, 0.75, 1, 1.5, 2.5].map(a => '<tr><td>' + formatSig(a) + ' mm²</td><td>' + formatSig(RHO_CU / a * 1000, 3) + '</td><td>' + formatSig(2 * RHO_CU / a * 1000, 3) +
+            '</td><td>' + formatSig(Math.floor((12 / 0.022 - 250) / (2 * RHO_CU / a)), 6) + ' m</td></tr>').join('');
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
         calc();
     </script>
 

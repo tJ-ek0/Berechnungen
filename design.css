@@ -284,4 +284,15 @@ a:focus-visible, button:focus-visible, .cat-head:focus-visible { outline: 3px so
 .puffer-btns { margin-top: 6px !important; }
 .puffer-btn { padding: 5px 11px; font: 500 12.5px var(--font-sans); border: 1px solid var(--border-default); border-radius: 20px; background: var(--bg-default); color: var(--text-primary); cursor: pointer; box-shadow: none; }
 @media (max-width: 768px) { .puffer-btn { padding: 9px 14px; } }
-.a-voll > .a-right { margin-bottom: 22px; }
+.a-voll > .a-right > :last-child { margin-bottom: 22px !important; }
+.is-hidden { display: none !important; }
+.puffer-btn[aria-pressed="true"] { background: var(--accent-emphasis); color: var(--bg-default); border-color: transparent; }
+.a-disp .result-card-value, .a-disp .result-card-label { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 420px) { .a-disp .is-main .result-card-value, .a-disp .result-card:first-child .result-card-value { font-size: 44px; } .wgk-filter-btns { flex-wrap: wrap; } }
+/* Handy: Filterknöpfe nebeneinander, Stoffnamen in normaler Schreibweise */
+@media (max-width: 768px) {
+    .container button { width: auto; }
+    .container table td:first-child { text-transform: none; letter-spacing: 0; }
+    .a-disp .result-card:not(.is-main) .result-card-value { white-space: normal; }
+    .a-form td:first-child { overflow-wrap: anywhere; hyphens: auto; }
+}
