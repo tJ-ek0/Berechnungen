@@ -238,7 +238,11 @@ function loadUnitPresets(toolId) {
         Object.entries(presets).forEach(([id, value]) => {
             if (urlParams.has(id)) return; // Share-Link/Verkettung hat Vorrang vor gemerkter Einheit
             const el = document.getElementById(id);
-            if (el?.tagName === 'SELECT' && el.querySelector('option[value="' + value + '"]')) el.value = value;
+            if (el?.tagName !== 'SELECT' || el.value === value || !Array.from(el.options).some(o => o.value === value)) return;
+            el.value = value;
+            // Sonst zeigt das Feld die gemerkte Einheit, gerechnet wird aber noch mit der alten
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
         });
     } catch(e) {}
 }

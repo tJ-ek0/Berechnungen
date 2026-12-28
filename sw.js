@@ -1,7 +1,7 @@
 // Service Worker — macht die Tools offline nutzbar (PWA)
 // Strategie: Stale-While-Revalidate für alle Same-Origin-GETs,
 // Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v3';
+const CACHE = 'techtools-v4';
 
 const CORE = [
     './',
