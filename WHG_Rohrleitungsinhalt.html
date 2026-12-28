@@ -164,10 +164,10 @@
             const tr = document.createElement('tr');
             tr.innerHTML =
                 '<td>DN ' + dn + '</td>' +
-                '<td>' + da.toFixed(1) + '</td>' +
-                '<td>' + w.toFixed(1) + '</td>' +
-                '<td>' + di.toFixed(1) + '</td>' +
-                '<td>' + volPerM.toFixed(3) + '</td>';
+                '<td>' + formatDE(da, 1) + '</td>' +
+                '<td>' + formatDE(w, 1) + '</td>' +
+                '<td>' + formatDE(di, 1) + '</td>' +
+                '<td>' + formatDE(volPerM, 3) + '</td>';
             refBody.appendChild(tr);
         });
 
@@ -238,14 +238,14 @@
                 const id = tr.id.replace('pr_', '');
                 const vl = document.getElementById('vl_' + id);
                 const vm = document.getElementById('vm_' + id);
-                if (vl) vl.textContent = volL.toFixed(3);
-                if (vm) vm.textContent = volM3.toFixed(5);
+                if (vl) vl.textContent = formatDE(volL, 3);
+                if (vm) vm.textContent = formatDE(volM3, 5);
             });
             const totalM3 = totalL / 1000;
-            document.getElementById('total_l').textContent = totalL.toFixed(3);
-            document.getElementById('total_m3').textContent = totalM3.toFixed(5);
-            document.getElementById('res_l').textContent = totalL.toFixed(2);
-            document.getElementById('res_m3').textContent = totalM3.toFixed(4);
+            document.getElementById('total_l').textContent = formatDE(totalL, 3);
+            document.getElementById('total_m3').textContent = formatDE(totalM3, 5);
+            document.getElementById('res_l').textContent = formatDE(totalL, 2);
+            document.getElementById('res_m3').textContent = formatDE(totalM3, 4);
             document.getElementById('res_abschnitte').textContent = rows.length;
         }
 

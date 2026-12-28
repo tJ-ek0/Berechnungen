@@ -276,14 +276,14 @@
             const vDropCable = rCable * 0.020;
 
             // Display results
-            document.getElementById('res_rMax').textContent = rMax.toFixed(1) + ' Ω';
-            document.getElementById('res_rCable').textContent = rCable.toFixed(1) + ' Ω';
-            document.getElementById('res_rCable_sub').textContent = cableLen + ' m × 2 × ' + rPerM.toFixed(4) + ' Ω/m';
-            document.getElementById('res_rTotal').textContent = rTotal.toFixed(1) + ' Ω';
-            document.getElementById('res_rReserve').textContent = rReserve.toFixed(1) + ' Ω';
+            document.getElementById('res_rMax').textContent = formatDE(rMax, 1) + ' Ω';
+            document.getElementById('res_rCable').textContent = formatDE(rCable, 1) + ' Ω';
+            document.getElementById('res_rCable_sub').textContent = cableLen + ' m × 2 × ' + formatDE(rPerM, 4) + ' Ω/m';
+            document.getElementById('res_rTotal').textContent = formatDE(rTotal, 1) + ' Ω';
+            document.getElementById('res_rReserve').textContent = formatDE(rReserve, 1) + ' Ω';
             document.getElementById('res_maxLen').textContent = Math.floor(maxLen) + ' m';
-            document.getElementById('res_maxLen_sub').textContent = 'bei ' + cableSize + ' mm² Kupfer';
-            document.getElementById('res_vDrop').textContent = vDropCable.toFixed(2) + ' V';
+            document.getElementById('res_maxLen_sub').textContent = 'bei ' + dezimalKomma(cableSize) + ' mm² Kupfer';
+            document.getElementById('res_vDrop').textContent = formatDE(vDropCable, 2) + ' V';
 
             // Color reserve
             const resEl = document.getElementById('res_rReserve');
@@ -296,7 +296,7 @@
             const clampPct = Math.min(loadPct, 100);
             document.getElementById('loadBarFill').style.width = clampPct + '%';
             document.getElementById('loadBarFill').style.background = loadPct > 100 ? 'var(--text-danger)' : loadPct > 85 ? 'var(--text-attention)' : 'var(--text-success)';
-            document.getElementById('loadPctLabel').textContent = loadPct.toFixed(1) + '%';
+            document.getElementById('loadPctLabel').textContent = formatDE(loadPct, 1) + '%';
 
             // Ampel
             updateAmpel(rTotal, rMax, rBurden + rExtra, hartRequired);
@@ -314,16 +314,16 @@
 
             if (loopOk && hartOk && (rMax - rTotal) > 50) {
                 bar.className = 'status-bar status-ok';
-                txt.textContent = '✓ Schleife OK — ' + (rMax - rTotal).toFixed(0) + ' Ω Reserve' + (hartRequired ? ', HART möglich' : '');
+                txt.textContent = '✓ Schleife OK — ' + formatDE(rMax - rTotal, 0) + ' Ω Reserve' + (hartRequired ? ', HART möglich' : '');
             } else if (loopOk && hartOk) {
                 bar.className = 'status-bar status-warn';
-                txt.textContent = '⚠ Schleife knapp — nur ' + (rMax - rTotal).toFixed(0) + ' Ω Reserve';
+                txt.textContent = '⚠ Schleife knapp — nur ' + formatDE(rMax - rTotal, 0) + ' Ω Reserve';
             } else if (!loopOk) {
                 bar.className = 'status-bar status-error';
-                txt.textContent = '✕ Schleifenwiderstand zu hoch! ' + (rTotal - rMax).toFixed(0) + ' Ω über dem Maximum. Kabel kürzen oder Querschnitt erhöhen.';
+                txt.textContent = '✕ Schleifenwiderstand zu hoch! ' + formatDE(rTotal - rMax, 0) + ' Ω über dem Maximum. Kabel kürzen oder Querschnitt erhöhen.';
             } else if (!hartOk) {
                 bar.className = 'status-bar status-error';
-                txt.textContent = '✕ HART nicht möglich — Gesamtbürde ' + rBurdenTotal.toFixed(0) + ' Ω < 250 Ω Minimum. Widerstand in Reihe schalten.';
+                txt.textContent = '✕ HART nicht möglich — Gesamtbürde ' + formatDE(rBurdenTotal, 0) + ' Ω < 250 Ω Minimum. Widerstand in Reihe schalten.';
             }
         }
 
@@ -345,7 +345,7 @@
             // Power supply
             svg += '<rect x="10" y="20" width="70" height="40" rx="5" fill="' + (loopOk ? okCol : errCol) + '" opacity="0.15" stroke="' + (loopOk ? okCol : errCol) + '" stroke-width="1.5"/>';
             svg += '<text x="45" y="37" text-anchor="middle" font-size="9" font-weight="600" fill="' + textCol + '">Netzteil</text>';
-            svg += '<text x="45" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="' + (loopOk ? okCol : errCol) + '">' + vSupply.toFixed(0) + ' V DC</text>';
+            svg += '<text x="45" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="' + (loopOk ? okCol : errCol) + '">' + formatDE(vSupply, 0) + ' V DC</text>';
 
             // Top wire (supply +)
             svg += '<line x1="80" y1="30" x2="480" y2="30" stroke="' + lineCol + '" stroke-width="2"/>';
@@ -354,7 +354,7 @@
             // Transmitter
             svg += '<rect x="480" y="15" width="65" height="45" rx="5" fill="' + lineCol + '" opacity="0.1" stroke="' + lineCol + '" stroke-width="1.5"/>';
             svg += '<text x="512" y="33" text-anchor="middle" font-size="8" font-weight="600" fill="' + textCol + '">Transmitter</text>';
-            svg += '<text x="512" y="48" text-anchor="middle" font-size="9" font-weight="600" fill="' + lineCol + '">≥' + vMin.toFixed(0) + ' V</text>';
+            svg += '<text x="512" y="48" text-anchor="middle" font-size="9" font-weight="600" fill="' + lineCol + '">≥' + formatDE(vMin, 0) + ' V</text>';
 
             // Bottom wire (return)
             svg += '<line x1="480" y1="85" x2="80" y2="85" stroke="' + lineCol + '" stroke-width="2"/>';
@@ -368,24 +368,24 @@
             const bx = 140;
             svg += '<rect x="' + bx + '" y="90" width="80" height="30" rx="4" fill="' + warnCol + '" opacity="0.12" stroke="' + warnCol + '" stroke-width="1"/>';
             svg += '<text x="' + (bx + 40) + '" y="104" text-anchor="middle" font-size="8" fill="' + textCol + '">Bürde</text>';
-            svg += '<text x="' + (bx + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + warnCol + '">' + rBurden.toFixed(0) + ' Ω</text>';
+            svg += '<text x="' + (bx + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + warnCol + '">' + formatDE(rBurden, 0) + ' Ω</text>';
 
             // Extra burden
             if (rExtra > 0) {
                 const ex = 260;
                 svg += '<rect x="' + ex + '" y="90" width="80" height="30" rx="4" fill="' + warnCol + '" opacity="0.12" stroke="' + warnCol + '" stroke-width="1"/>';
                 svg += '<text x="' + (ex + 40) + '" y="104" text-anchor="middle" font-size="8" fill="' + textCol + '">Extras</text>';
-                svg += '<text x="' + (ex + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + warnCol + '">' + rExtra.toFixed(0) + ' Ω</text>';
+                svg += '<text x="' + (ex + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + warnCol + '">' + formatDE(rExtra, 0) + ' Ω</text>';
             }
 
             // Cable resistance
             const cx = rExtra > 0 ? 380 : 260;
             svg += '<rect x="' + cx + '" y="90" width="80" height="30" rx="4" fill="' + lineCol + '" opacity="0.1" stroke="' + lineCol + '" stroke-width="1"/>';
             svg += '<text x="' + (cx + 40) + '" y="104" text-anchor="middle" font-size="8" fill="' + textCol + '">Kabel</text>';
-            svg += '<text x="' + (cx + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + lineCol + '">' + rCable.toFixed(1) + ' Ω</text>';
+            svg += '<text x="' + (cx + 40) + '" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="' + lineCol + '">' + formatDE(rCable, 1) + ' Ω</text>';
 
             // Total
-            svg += '<text x="280" y="145" text-anchor="middle" font-size="10" font-weight="600" fill="' + (loopOk ? okCol : errCol) + '">Σ = ' + rTotal.toFixed(1) + ' Ω von max. ' + rMax.toFixed(1) + ' Ω' + (hartReq ? '  |  HART: ' + (rBurden + rExtra >= 250 ? '✓' : '✕ < 250 Ω') : '') + '</text>';
+            svg += '<text x="280" y="145" text-anchor="middle" font-size="10" font-weight="600" fill="' + (loopOk ? okCol : errCol) + '">Σ = ' + formatDE(rTotal, 1) + ' Ω von max. ' + formatDE(rMax, 1) + ' Ω' + (hartReq ? '  |  HART: ' + (rBurden + rExtra >= 250 ? '✓' : '✕ < 250 Ω') : '') + '</text>';
 
             // Arrow showing current direction
             svg += '<defs><marker id="arr" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><polygon points="0 0,6 2,0 4" fill="' + lineCol + '"/></marker></defs>';
@@ -408,9 +408,9 @@
                 const rMax = (24 - 12) / 0.020;
                 const maxL = (rMax - 250) / (2 * rpm);
                 tbody.innerHTML += '<tr>' +
-                    '<td>' + s.toFixed(s < 1 ? 2 : 1) + ' mm²</td>' +
-                    '<td>' + rpm.toFixed(4) + '</td>' +
-                    '<td>' + rpm2.toFixed(4) + '</td>' +
+                    '<td>' + formatDE(s, s < 1 ? 2 : 1) + ' mm²</td>' +
+                    '<td>' + formatDE(rpm, 4) + '</td>' +
+                    '<td>' + formatDE(rpm2, 4) + '</td>' +
                     '<td>' + Math.floor(maxL) + ' m</td>' +
                     '</tr>';
             });

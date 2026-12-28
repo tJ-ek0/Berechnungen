@@ -117,10 +117,10 @@
             const psat = pSat(T);
             const pact = psat * rh / 100;
 
-            document.getElementById('r_td').textContent   = td.toFixed(1);
-            document.getElementById('r_abs').textContent  = abs.toFixed(2);
-            document.getElementById('r_psat').textContent = psat.toFixed(2);
-            document.getElementById('r_pact').textContent = pact.toFixed(2);
+            document.getElementById('r_td').textContent   = formatDE(td, 1);
+            document.getElementById('r_abs').textContent  = formatDE(abs, 2);
+            document.getElementById('r_psat').textContent = formatDE(psat, 2);
+            document.getElementById('r_pact').textContent = formatDE(pact, 2);
 
             const surfVal = document.getElementById('inp_surf').value.trim();
             const statusEl = document.getElementById('surf_status');
@@ -130,13 +130,13 @@
                 const diff = Ts - td;
                 if (diff < 0) {
                     statusEl.className = 'status-line error';
-                    statusEl.textContent = '✗ Kondensation: Oberfläche ' + Ts.toFixed(1) + ' °C liegt ' + Math.abs(diff).toFixed(1) + ' K UNTER dem Taupunkt → Feuchtigkeit kondensiert!';
+                    statusEl.textContent = '✗ Kondensation: Oberfläche ' + formatDE(Ts, 1) + ' °C liegt ' + formatDE(Math.abs(diff), 1) + ' K UNTER dem Taupunkt → Feuchtigkeit kondensiert!';
                 } else if (diff < 2) {
                     statusEl.className = 'status-line warn';
-                    statusEl.textContent = '⚠ Grenzbereich: Oberfläche ' + Ts.toFixed(1) + ' °C ist nur ' + diff.toFixed(1) + ' K über dem Taupunkt (< 2 K Sicherheitsabstand).';
+                    statusEl.textContent = '⚠ Grenzbereich: Oberfläche ' + formatDE(Ts, 1) + ' °C ist nur ' + formatDE(diff, 1) + ' K über dem Taupunkt (< 2 K Sicherheitsabstand).';
                 } else {
                     statusEl.className = 'status-line ok';
-                    statusEl.textContent = '✓ Keine Kondensation: Oberfläche ' + Ts.toFixed(1) + ' °C liegt ' + diff.toFixed(1) + ' K über dem Taupunkt (' + td.toFixed(1) + ' °C).';
+                    statusEl.textContent = '✓ Keine Kondensation: Oberfläche ' + formatDE(Ts, 1) + ' °C liegt ' + formatDE(diff, 1) + ' K über dem Taupunkt (' + formatDE(td, 1) + ' °C).';
                 }
             } else {
                 statusEl.style.display = 'none';
@@ -150,8 +150,8 @@
             const maxH = 216.7 * ps / (t + 273.15);
             const tr = document.createElement('tr');
             tr.innerHTML = '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default)">' + t + '</td>' +
-                '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default);text-align:right;font-family:var(--font-mono)">' + ps.toFixed(2) + '</td>' +
-                '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default);text-align:right;font-family:var(--font-mono)">' + maxH.toFixed(2) + '</td>';
+                '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default);text-align:right;font-family:var(--font-mono)">' + formatDE(ps, 2) + '</td>' +
+                '<td style="padding:4px 10px;border-bottom:1px solid var(--border-default);text-align:right;font-family:var(--font-mono)">' + formatDE(maxH, 2) + '</td>';
             tbody.appendChild(tr);
         }
 

@@ -233,11 +233,11 @@
         function fmt(n) {
             if (n === 0) return '0';
             const a = Math.abs(n);
-            if (a >= 1e9 || a < 1e-6) return n.toExponential(4);
+            if (a >= 1e9 || a < 1e-6) return dezimalKomma(n.toExponential(4));
             if (a >= 1000) return n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
-            if (a >= 1) return n.toFixed(4);
-            if (a >= 0.001) return n.toFixed(5);
-            return n.toFixed(6);
+            if (a >= 1) return formatDE(n, 4);
+            if (a >= 0.001) return formatDE(n, 5);
+            return formatDE(n, 6);
         }
 
         // ============ DYNAMIC VISCOSITY ============
@@ -381,9 +381,9 @@
                 tr.innerHTML =
                     '<td class="medium-col">' + m.name + '</td>' +
                     '<td class="mono">' + m.temp + '</td>' +
-                    '<td class="mono">' + (m.eta >= 100 ? m.eta.toFixed(0) : m.eta >= 1 ? m.eta.toFixed(2) : m.eta.toFixed(4)) + '</td>' +
-                    '<td class="mono">' + (m.nu >= 100 ? m.nu.toFixed(0) : m.nu >= 1 ? m.nu.toFixed(2) : m.nu.toFixed(4)) + '</td>' +
-                    '<td class="mono">' + m.rho.toFixed(1) + '</td>';
+                    '<td class="mono">' + (m.eta >= 100 ? formatDE(m.eta, 0) : m.eta >= 1 ? formatDE(m.eta, 2) : formatDE(m.eta, 4)) + '</td>' +
+                    '<td class="mono">' + (m.nu >= 100 ? formatDE(m.nu, 0) : m.nu >= 1 ? formatDE(m.nu, 2) : formatDE(m.nu, 4)) + '</td>' +
+                    '<td class="mono">' + formatDE(m.rho, 1) + '</td>';
                 tbody.appendChild(tr);
             });
         }

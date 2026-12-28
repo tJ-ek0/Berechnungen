@@ -156,10 +156,10 @@
                     const dpPct = ratio * 100;
                     const signal = 4 + 16 * (qb / qmax);
                     currentDPPct = dpPct;
-                    html += '<div class="result-card"><div class="result-card-value">' + qb.toFixed(2) + '</div><div class="result-card-label">Q (' + unit + ')</div></div>';
-                    html += '<div class="result-card"><div class="result-card-value">' + qPct.toFixed(1) + ' %</div><div class="result-card-label">Q / Q<sub>max</sub></div></div>';
-                    html += '<div class="result-card"><div class="result-card-value">' + dpPct.toFixed(1) + ' %</div><div class="result-card-label">DP / DP<sub>max</sub></div></div>';
-                    html += '<div class="result-card"><div class="result-card-value">' + signal.toFixed(2) + ' mA</div><div class="result-card-label">4-20 mA Signal</div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(qb, 2) + '</div><div class="result-card-label">Q (' + unit + ')</div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(qPct, 1) + ' %</div><div class="result-card-label">Q / Q<sub>max</sub></div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(dpPct, 1) + ' %</div><div class="result-card-label">DP / DP<sub>max</sub></div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(signal, 2) + ' mA</div><div class="result-card-label">4-20 mA Signal</div></div>';
                 }
             } else {
                 const qb = parseFloat(document.getElementById('inp_qb').value);
@@ -170,10 +170,10 @@
                     const dpPct = ratio * 100;
                     const signal = 4 + 16 * (qb / qmax);
                     currentDPPct = dpPct;
-                    html += '<div class="result-card"><div class="result-card-value">' + dpb.toFixed(1) + '</div><div class="result-card-label">DP (mbar)</div></div>';
-                    html += '<div class="result-card"><div class="result-card-value">' + dpPct.toFixed(1) + ' %</div><div class="result-card-label">DP / DP<sub>max</sub></div></div>';
-                    html += '<div class="result-card"><div class="result-card-value">' + qPct.toFixed(1) + ' %</div><div class="result-card-label">Q / Q<sub>max</sub></div></div>';
-                    html += '<div class="result-card"><div class="result-card-value">' + signal.toFixed(2) + ' mA</div><div class="result-card-label">4-20 mA Signal</div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(dpb, 1) + '</div><div class="result-card-label">DP (mbar)</div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(dpPct, 1) + ' %</div><div class="result-card-label">DP / DP<sub>max</sub></div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(qPct, 1) + ' %</div><div class="result-card-label">Q / Q<sub>max</sub></div></div>';
+                    html += '<div class="result-card"><div class="result-card-value">' + formatDE(signal, 2) + ' mA</div><div class="result-card-label">4-20 mA Signal</div></div>';
                 }
             }
             document.getElementById('result_grid').innerHTML = html;
@@ -190,7 +190,7 @@
                 const tr = document.createElement('tr');
                 const highlight = !isNaN(currentDPPct) && Math.abs(dpPct - currentDPPct) < (currentDPPct < 10 ? 3 : 6);
                 if (highlight) tr.className = 'current';
-                tr.innerHTML = '<td>' + dpPct + ' %</td><td>' + dp.toFixed(1) + '</td><td>' + qPct.toFixed(1) + ' %</td><td>' + q.toFixed(2) + '</td><td>' + signal.toFixed(2) + ' mA</td>';
+                tr.innerHTML = '<td>' + dpPct + ' %</td><td>' + formatDE(dp, 1) + '</td><td>' + formatDE(qPct, 1) + ' %</td><td>' + formatDE(q, 2) + '</td><td>' + formatDE(signal, 2) + ' mA</td>';
                 tbody.appendChild(tr);
             });
         }

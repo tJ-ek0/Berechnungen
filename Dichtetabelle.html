@@ -111,7 +111,7 @@
 ['Wasser (60°C)','Flüssigkeit',983.2,60,'—','998.2','H2O'],
 ['Wasser (80°C)','Flüssigkeit',971.8,80,'—','998.2','H2O'],
 ['Wasser (100°C, Siedepunkt)','Flüssigkeit',958.4,100,'—','998.2','H2O'],
-['Meerwasser','Flüssigkeit',1025,15,'1025','1024','NaCl ~3.5%'],
+['Meerwasser','Flüssigkeit',1025,15,'1025','1024','NaCl ~3,5%'],
 ['Salzwasser 5%','Flüssigkeit',1034,20,'—','1034','NaCl'],
 ['Salzwasser 10%','Flüssigkeit',1071,20,'—','1071','NaCl'],
 ['Salzwasser 20%','Flüssigkeit',1148,20,'—','1148','NaCl'],
@@ -165,7 +165,7 @@
 ['Wasserstoffperoxid 30%','Flüssigkeit',1110,20,'—','1110','H2O2'],
 ['Wasserstoffperoxid 50%','Flüssigkeit',1196,20,'—','1196','H2O2'],
 ['Natriumhypochlorit 12%','Flüssigkeit',1170,20,'—','1170','NaClO'],
-['Natriumchlorid-Lösung 0.9% (physiol.)','Flüssigkeit',1005,20,'—','1005','NaCl'],
+['Natriumchlorid-Lösung 0,9% (physiol.)','Flüssigkeit',1005,20,'—','1005','NaCl'],
 ['Calciumchlorid-Lösung 20%','Flüssigkeit',1180,20,'—','1180','CaCl2'],
 ['Calciumchlorid-Lösung 30%','Flüssigkeit',1282,20,'—','1282','CaCl2'],
 ['Magnesiumchlorid-Lösung 20%','Flüssigkeit',1170,20,'—','1170','MgCl2'],
@@ -190,7 +190,7 @@
 ['Bier','Flüssigkeit',1010,15,'1010','1009','—'],
 ['Wein (Weißwein)','Flüssigkeit',993,15,'993','992','—'],
 ['Wein (Rotwein)','Flüssigkeit',996,15,'996','995','—'],
-['Milch (Vollmilch 3.5%)','Flüssigkeit',1030,20,'—','1030','—'],
+['Milch (Vollmilch 3,5%)','Flüssigkeit',1030,20,'—','1030','—'],
 ['Milch (Magermilch)','Flüssigkeit',1036,20,'—','1036','—'],
 ['Sahne (30%)','Flüssigkeit',994,20,'—','994','—'],
 ['Fruchtsaft (Apfel)','Flüssigkeit',1050,20,'—','1050','—'],
@@ -374,7 +374,7 @@
 ['Oxalsäure-Lösung 5%','Flüssigkeit',1025,20,'—','1025','C2H2O4'],
 ['Weinsäure-Lösung 10%','Flüssigkeit',1046,20,'—','1046','C4H6O6'],
 ['Benzoesäure (geschmolzen)','Flüssigkeit',1075,130,'—','—','C7H6O2'],
-['Harnstoff-Lösung 32.5% (AdBlue)','Flüssigkeit',1090,20,'—','1090','CH4N2O'],
+['Harnstoff-Lösung 32,5% (AdBlue)','Flüssigkeit',1090,20,'—','1090','CH4N2O'],
 ['Natriumsilicat (Wasserglas)','Flüssigkeit',1370,20,'—','1370','Na2SiO3'],
 ['Rohöl (leicht, API>35)','Öl',830,15,'830','828','—'],
 ['Rohöl (mittel, API 25-35)','Öl',875,15,'875','873','—'],
@@ -572,7 +572,8 @@
             va=String(va).toLowerCase();vb=String(vb).toLowerCase();
             return dir==='asc'?va.localeCompare(vb,'de'):vb.localeCompare(va,'de');
         });
-        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html?dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">→ V↔M</a>`:''}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${typeof r[2]==='number'?(r[2]<10?r[2].toFixed(3):r[2]<100?r[2].toFixed(1):Math.round(r[2])):r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('');
+        const zahlText=v=>/^-?\d+\.\d+$/.test(v)?dezimalKomma(v):v; // nur reine Zahlen, keine Formeln
+        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html?dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">→ V↔M</a>`:''}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${typeof r[2]==='number'?(r[2]<10?formatDE(r[2], 3):r[2]<100?formatDE(r[2], 1):Math.round(r[2])):r[2]}</td><td>${zahlText(r[3])}</td><td>${zahlText(r[4])}</td><td>${zahlText(r[5])}</td><td>${r[6]}</td></tr>`).join('');
         document.getElementById('countBadge').textContent=filtered.length+' von '+DATA.length+' Medien';
     }
 

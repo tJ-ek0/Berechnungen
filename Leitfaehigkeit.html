@@ -182,15 +182,15 @@
             // K[cm⁻¹] = R[Ω] · κ[S/cm]; κ in µS/cm → Faktor 1e6
             if (!isNaN(R) && !isNaN(kappa)) {
                 const K_calc = R * (kappa / 1e6);
-                parts.push('Kₓₑₗₗ = ' + K_calc.toFixed(4) + ' cm⁻¹  (aus R\xD7κ)');
+                parts.push('Kₓₑₗₗ = ' + formatDE(K_calc, 4) + ' cm⁻¹  (aus R\xD7κ)');
             }
             if (!isNaN(R) && !isNaN(K)) {
                 const kappa_calc = (K / R) * 1e6;
-                parts.push('κ = ' + kappa_calc.toFixed(2) + ' µS/cm  (aus Kₓₑₗₗ/R)');
+                parts.push('κ = ' + formatDE(kappa_calc, 2) + ' µS/cm  (aus Kₓₑₗₗ/R)');
             }
             if (!isNaN(kappa) && !isNaN(K)) {
                 const R_calc = (K / kappa) * 1e6;
-                parts.push('R = ' + R_calc.toFixed(2) + ' Ω  (aus Kₓₑₗₗ/κ)');
+                parts.push('R = ' + formatDE(R_calc, 2) + ' Ω  (aus Kₓₑₗₗ/κ)');
             }
             el.textContent = parts.length ? parts.join('   │   ') : 'Mindestens zwei Werte eingeben';
         }
@@ -206,7 +206,7 @@
             if (denom === 0) { el.textContent = 'Ungültige Werte'; return; }
             const k25 = kT / denom;
             const unitLabel = unit === 'us' ? ' µS/cm' : ' mS/cm';
-            el.textContent = 'κ₂₅ = ' + k25.toFixed(4) + unitLabel + '  (bei T = ' + T + ' °C, α = ' + (alpha*100).toFixed(1) + ' %/°C)';
+            el.textContent = 'κ₂₅ = ' + formatDE(k25, 4) + unitLabel + '  (bei T = ' + dezimalKomma(T) + ' °C, α = ' + formatDE(alpha*100, 1) + ' %/°C)';
         }
 
         function calcTDS() {
@@ -215,7 +215,7 @@
             const el = document.getElementById('tds_result');
             if (isNaN(kappa) || isNaN(f)) { el.textContent = 'Werte eingeben'; return; }
             const tds = kappa * f;
-            el.textContent = 'TDS ≈ ' + tds.toFixed(1) + ' mg/l  (f = ' + f.toFixed(2) + ')';
+            el.textContent = 'TDS ≈ ' + formatDE(tds, 1) + ' mg/l  (f = ' + formatDE(f, 2) + ')';
         }
 
         ['cell_R','cell_kappa','cell_K'].forEach(id => document.getElementById(id).addEventListener('input', calcCell));

@@ -216,7 +216,7 @@
             const cSatCorr = cSatP(cSatSal(T, S), P);
 
             document.getElementById('csat_display').textContent =
-                cSatCorr.toFixed(3) + ' mg/l' +
+                formatDE(cSatCorr, 3) + ' mg/l' +
                 (S > 0 ? '  (inkl. Salzgehaltskorrektion)' : '') +
                 (Math.abs(P - 1.01325) > 0.001 ? '  (inkl. Druckkorrektion)' : '');
 
@@ -225,21 +225,21 @@
 
             if (!isNaN(pctVal)) {
                 const mgl = (pctVal / 100) * cSatCorr;
-                document.getElementById('sat_to_mgl').textContent = mgl.toFixed(3) + ' mg/l';
+                document.getElementById('sat_to_mgl').textContent = formatDE(mgl, 3) + ' mg/l';
             } else {
                 document.getElementById('sat_to_mgl').textContent = '—';
             }
 
             if (!isNaN(mglVal)) {
                 const pct = (mglVal / cSatCorr) * 100;
-                document.getElementById('mgl_to_sat').textContent = pct.toFixed(2) + ' %';
+                document.getElementById('mgl_to_sat').textContent = formatDE(pct, 2) + ' %';
             } else {
                 document.getElementById('mgl_to_sat').textContent = '—';
             }
 
             document.getElementById('sat_result').textContent =
-                'Cₛₐₜ (' + T.toFixed(1) + '°C, ' + P.toFixed(4) + ' bar, ' + S.toFixed(1) + '‰) = ' +
-                cSatCorr.toFixed(3) + ' mg/l';
+                'Cₛₐₜ (' + formatDE(T, 1) + '°C, ' + formatDE(P, 4) + ' bar, ' + formatDE(S, 1) + '‰) = ' +
+                formatDE(cSatCorr, 3) + ' mg/l';
 
             highlightSatTable(T);
         }
@@ -260,30 +260,30 @@
             }
 
             const slopeAbs = span - zero;
-            slopeCell.textContent = slopeAbs.toFixed(4) + ' (100% − 0%)';
+            slopeCell.textContent = formatDE(slopeAbs, 4) + ' (100% − 0%)';
 
             if (!isNaN(refSpan)) {
                 const refSlopeAbs = refSpan - zero;
                 const slopePct = refSlopeAbs !== 0 ? (slopeAbs / refSlopeAbs) * 100 : NaN;
                 if (!isNaN(slopePct)) {
-                    slopeCell.textContent += '   |   Steilheit vs. Referenz: ' + slopePct.toFixed(1) + '%';
+                    slopeCell.textContent += '   |   Steilheit vs. Referenz: ' + formatDE(slopePct, 1) + '%';
 
                     if (slopePct >= 80) {
                         bar.className = 'status-bar status-ok';
-                        text.textContent = '✓ Membran OK — Steilheit ' + slopePct.toFixed(1) + '% der Referenz';
+                        text.textContent = '✓ Membran OK — Steilheit ' + formatDE(slopePct, 1) + '% der Referenz';
                     } else if (slopePct >= 60) {
                         bar.className = 'status-bar status-warn';
-                        text.textContent = '⚠ Membran abgenutzt — Steilheit ' + slopePct.toFixed(1) + '% (Grenze ≥80%)';
+                        text.textContent = '⚠ Membran abgenutzt — Steilheit ' + formatDE(slopePct, 1) + '% (Grenze ≥80%)';
                     } else {
                         bar.className = 'status-bar status-error';
-                        text.textContent = '✕ Membran austauschen — Steilheit nur ' + slopePct.toFixed(1) + '%';
+                        text.textContent = '✕ Membran austauschen — Steilheit nur ' + formatDE(slopePct, 1) + '%';
                     }
                     return;
                 }
             }
 
             bar.className = 'status-bar status-ok';
-            text.textContent = '✓ Kalibrierung erfasst — Steigung: ' + slopeAbs.toFixed(4) + ' (Referenzsteigung eingeben für Bewertung)';
+            text.textContent = '✓ Kalibrierung erfasst — Steigung: ' + formatDE(slopeAbs, 4) + ' (Referenzsteigung eingeben für Bewertung)';
         }
 
         function buildSatTable() {
@@ -292,8 +292,8 @@
             let html = '';
             for (let i = 0; i < temps.length; i += 2) {
                 const t1 = temps[i], t2 = temps[i+1];
-                const c1 = cSatFresh(t1).toFixed(2);
-                const c2 = t2 !== undefined ? cSatFresh(t2).toFixed(2) : '';
+                const c1 = formatDE(cSatFresh(t1), 2);
+                const c2 = t2 !== undefined ? formatDE(cSatFresh(t2), 2) : '';
                 html += '<tr>' +
                     '<td id="stRow_' + t1 + '">' + t1 + '</td>' +
                     '<td id="stVal_' + t1 + '">' + c1 + '</td>' +

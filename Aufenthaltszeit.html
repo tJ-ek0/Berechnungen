@@ -177,12 +177,12 @@
 
         function fmtTime(hours) {
             if (!isFinite(hours) || hours <= 0) return '—';
-            if (hours < 1/60) return (hours * 3600).toFixed(0) + ' Sek.';
-            if (hours < 1) return (hours * 60).toFixed(0) + ' Min.';
-            if (hours < 24) return hours.toFixed(2) + ' Std.';
+            if (hours < 1/60) return formatDE(hours * 3600, 0) + ' Sek.';
+            if (hours < 1) return formatDE(hours * 60, 0) + ' Min.';
+            if (hours < 24) return formatDE(hours, 2) + ' Std.';
             const d = hours / 24;
-            if (d < 365) return d.toFixed(1) + ' Tage';
-            return (d / 365.25).toFixed(2) + ' Jahre';
+            if (d < 365) return formatDE(d, 1) + ' Tage';
+            return formatDE(d / 365.25, 2) + ' Jahre';
         }
 
         function calc() {
@@ -224,13 +224,13 @@
             const fill = document.getElementById('budgetBarFill');
             fill.style.width = pct + '%';
             fill.style.background = pct > 80 ? 'var(--text-danger)' : pct > 50 ? 'var(--text-attention)' : 'var(--text-success)';
-            document.getElementById('budgetPctLabel').textContent = pct.toFixed(1) + ' %';
+            document.getElementById('budgetPctLabel').textContent = formatDE(pct, 1) + ' %';
 
             const statusTxt = `→ Noch ${fmtTime(tmaxH)} erlaubt (${fmtTime(tmaxWoche)}/Woche, ${fmtTime(tmaxTag)}/Tag)`;
             setStatus(tmaxTag < 1 ? 'warn' : 'ok', statusTxt);
 
             // Reference table
-            const hdotStr = hdot >= 1000 ? (hdot/1000).toFixed(3) + ' mSv/h' : hdot.toFixed(2) + ' µSv/h';
+            const hdotStr = hdot >= 1000 ? formatDE(hdot/1000, 3) + ' mSv/h' : formatDE(hdot, 2) + ' µSv/h';
             document.getElementById('refHdot').textContent = hdotStr;
             document.getElementById('limitRefBody').innerHTML = LIMITS.map(l => {
                 const t = l.val / hdot;

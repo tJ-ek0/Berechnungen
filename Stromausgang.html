@@ -348,8 +348,8 @@
             const pct = (sv - cfg.min) / (cfg.max - cfg.min) * 100;
             const mw = mb.min + (mb.spanne * pct / 100);
 
-            document.getElementById('messwert_calc').innerText = mw.toFixed(2);
-            document.getElementById('prozent_mb_signal').innerText = pct.toFixed(2) + '%';
+            document.getElementById('messwert_calc').innerText = formatDE(mw, 2);
+            document.getElementById('prozent_mb_signal').innerText = formatDE(pct, 2) + '%';
         }
 
         // Messwert → Signal
@@ -367,8 +367,8 @@
             const pct = (mw - mb.min) / mb.spanne * 100;
             const signal = cfg.min + ((cfg.max - cfg.min) * pct / 100);
 
-            document.getElementById('signal_calc').innerText = signal.toFixed(2);
-            document.getElementById('prozent_mb_messwert').innerText = pct.toFixed(2) + '%';
+            document.getElementById('signal_calc').innerText = formatDE(signal, 2);
+            document.getElementById('prozent_mb_messwert').innerText = formatDE(pct, 2) + '%';
             document.getElementById('signalSatHint').textContent = satText(signal, cfg);
         }
 
@@ -387,8 +387,8 @@
             const signal = cfg.min + ((cfg.max - cfg.min) * pct / 100);
             const mw = mb.min + (mb.spanne * pct / 100);
 
-            document.getElementById('pct_signal_calc').innerText = signal.toFixed(2);
-            document.getElementById('pct_messwert_calc').innerText = mw.toFixed(2);
+            document.getElementById('pct_signal_calc').innerText = formatDE(signal, 2);
+            document.getElementById('pct_messwert_calc').innerText = formatDE(mw, 2);
             document.getElementById('pctSatHint').textContent = satText(signal, cfg);
         }
 
@@ -412,23 +412,23 @@
 
             if (signalwert < 3.6 || signalwert > 21.0) {
                 bar.className = 'status-bar status-error';
-                text.textContent = '✕ NAMUR NE43: Gerätefehler — Signal (' + signalwert.toFixed(2) + ' mA) außerhalb des gültigen Bereichs (3,6–21,0 mA)';
+                text.textContent = '✕ NAMUR NE43: Gerätefehler — Signal (' + formatDE(signalwert, 2) + ' mA) außerhalb des gültigen Bereichs (3,6–21,0 mA)';
             } else if (signalwert < 3.8) {
                 bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ NAMUR NE43: Unterer Warnbereich — Signal (' + signalwert.toFixed(2) + ' mA) zwischen 3,6–3,8 mA';
+                text.textContent = '⚠ NAMUR NE43: Unterer Warnbereich — Signal (' + formatDE(signalwert, 2) + ' mA) zwischen 3,6–3,8 mA';
             } else if (signalwert > 20.5) {
                 bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ NAMUR NE43: Oberer Warnbereich — Signal (' + signalwert.toFixed(2) + ' mA) zwischen 20,5–21,0 mA';
+                text.textContent = '⚠ NAMUR NE43: Oberer Warnbereich — Signal (' + formatDE(signalwert, 2) + ' mA) zwischen 20,5–21,0 mA';
             } else if (signalwert < 4.0) {
                 bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ Signal (' + signalwert.toFixed(2) + ' mA) unterhalb des Messbereichs (< 4 mA) — Messwert unter 0%';
+                text.textContent = '⚠ Signal (' + formatDE(signalwert, 2) + ' mA) unterhalb des Messbereichs (< 4 mA) — Messwert unter 0%';
             } else if (signalwert > 20.0) {
                 bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ Signal (' + signalwert.toFixed(2) + ' mA) oberhalb des Messbereichs (> 20 mA) — Messwert über 100%';
+                text.textContent = '⚠ Signal (' + formatDE(signalwert, 2) + ' mA) oberhalb des Messbereichs (> 20 mA) — Messwert über 100%';
             } else {
                 bar.className = 'status-bar status-ok';
                 const pct = ((signalwert - 4) / 16 * 100);
-                text.textContent = '✓ NAMUR NE43: Signal OK — ' + signalwert.toFixed(2) + ' mA (' + pct.toFixed(1) + '% vom MB)';
+                text.textContent = '✓ NAMUR NE43: Signal OK — ' + formatDE(signalwert, 2) + ' mA (' + formatDE(pct, 1) + '% vom MB)';
             }
         }
 
@@ -447,8 +447,8 @@
                 const mw = mb.min + (mb.spanne * pct / 100);
                 tbody.innerHTML += '<tr>' +
                     '<td>' + pct + '%</td>' +
-                    '<td>' + signal.toFixed(2) + ' ' + cfg.einheit + '</td>' +
-                    '<td>' + mw.toFixed(2) + (einheit ? ' ' + einheit : '') + '</td>' +
+                    '<td>' + formatDE(signal, 2) + ' ' + cfg.einheit + '</td>' +
+                    '<td>' + formatDE(mw, 2) + (einheit ? ' ' + einheit : '') + '</td>' +
                     '</tr>';
             });
         }

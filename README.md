@@ -108,14 +108,14 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ## Features
 
 - **Design** — GitHub-inspiriertes Design mit Dark/Light Mode und Kategorie-Farbkodierung
-- **Mobil** — Optimiert für Smartphone-Nutzung (kollabierbare Info-Box, gestapelte Tabellen, Touch-optimiert)
+- **Mobil** — Optimiert für Smartphone-Nutzung (Ergebnisleiste beim Tippen, einklappbarer Infotext, gestapelte Tabellen)
 - **Live-Berechnung** — Ergebnisse aktualisieren sich bei jeder Eingabe
 - **Verwandte Tools** — Kontextuelle Empfehlungen am Ende jeder Seite
-- **Tastenkürzel** — `Ctrl+C` (Kopieren), `Esc` (Zurücksetzen), `Ctrl+P` (PDF), `Ctrl+L` (Teilen)
+- **Tastenkürzel** — `Ctrl+C` (Kopieren), `Esc` (Zurücksetzen, mit Rückfrage), `Ctrl+P` (PDF), `Ctrl+L` (Teilen)
 - **Teilen** — URL-Parameter für vorausgefüllte Werte
 - **PDF-Export** — Auf allen Tools verfügbar
 - **Numerische Tastatur** — Automatisch auf Mobilgeräten bei Zahleneingaben
-- **Kategoriefilter & Suche** — Schnellzugriff auf der Startseite
+- **Suche & Kategorien** — findet Tools auch über Fachbegriffe wie „Pegel“ oder „psi“; `/` springt in die Suche, `Strg+K` öffnet sie auf jeder Seite
 - **Favoriten** — Persönliche Favoritenliste mit Drag & Drop
 
 ---

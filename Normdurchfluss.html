@@ -70,7 +70,7 @@
                 <td colspan="4"><input class="input-field" type="number" id="tb" value="20" step="any" oninput="calc()"> °C</td></tr>
             <tr><td colspan="2">Kompressibilitätsfaktor Z</td>
                 <td colspan="4"><input class="input-field" type="number" id="z_factor" value="1.0" step="0.001" oninput="calc()">
-                <span style="font-size:11px;color:var(--text-tertiary)"> (1.0 = ideales Gas)</span></td></tr>
+                <span style="font-size:11px;color:var(--text-tertiary)"> (1,0 = ideales Gas)</span></td></tr>
         </table>
 
         <hr class="section-divider">
@@ -152,10 +152,10 @@
             const qn = qb * (pb / pn) * (tn / tb) * (1 / z);
             const faktor = qn / qb;
 
-            document.getElementById('r_qn_m3h').textContent  = qn.toFixed(3);
-            document.getElementById('r_qn_m3s').textContent  = (qn / 3600).toFixed(5);
-            document.getElementById('r_qb_show').textContent = qb.toFixed(3);
-            document.getElementById('r_faktor').textContent  = faktor.toFixed(4);
+            document.getElementById('r_qn_m3h').textContent  = formatDE(qn, 3);
+            document.getElementById('r_qn_m3s').textContent  = formatDE(qn / 3600, 5);
+            document.getElementById('r_qb_show').textContent = formatDE(qb, 3);
+            document.getElementById('r_faktor').textContent  = formatDE(faktor, 4);
 
             calcRev();
         }
@@ -175,7 +175,7 @@
             const z  = parseFloat(document.getElementById('z_factor').value) || 1;
 
             const qb = qn_in / (pb / pn) / (tn / tb) * z;
-            document.getElementById('r_qb_rev').textContent = qb.toFixed(3) + ' m³/h';
+            document.getElementById('r_qb_rev').textContent = formatDE(qb, 3) + ' m³/h';
         }
 
         calc();

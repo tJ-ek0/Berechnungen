@@ -193,7 +193,7 @@
         AMP.forEach(row => {
             const tr = document.createElement('tr');
             tr.id = 'amp_' + row[0];
-            tr.innerHTML = '<td>' + row[0] + '</td><td>' + row[1] + '</td><td>' + row[2] + '</td><td>' + row[3] + '</td>';
+            tr.innerHTML = row.map(v => '<td>' + dezimalKomma(v) + '</td>').join('');
             ampBody.appendChild(tr);
         });
 
@@ -225,14 +225,14 @@
             const a_min = (rho * k * L * I) / du_V;
             const a_norm = getNextStandard(a_min);
 
-            document.getElementById('r_amin').textContent = a_min > 0 ? a_min.toFixed(2) : '—';
-            document.getElementById('r_anorm').textContent = a_norm !== null ? a_norm : '> 240 mm²';
+            document.getElementById('r_amin').textContent = a_min > 0 ? formatDE(a_min, 2) : '—';
+            document.getElementById('r_anorm').textContent = a_norm !== null ? dezimalKomma(a_norm) : '> 240 mm²';
 
             if (a_norm !== null) {
                 const du_actual_V = (rho * k * L * I) / a_norm;
                 const du_actual_pct = (du_actual_V / U) * 100;
-                document.getElementById('r_du_actual').textContent = du_actual_pct.toFixed(2) + ' %';
-                document.getElementById('r_du_v').textContent = du_actual_V.toFixed(2) + ' V';
+                document.getElementById('r_du_actual').textContent = formatDE(du_actual_pct, 2) + ' %';
+                document.getElementById('r_du_v').textContent = formatDE(du_actual_V, 2) + ' V';
 
                 // Highlight selected row
                 AMP.forEach(row => {
@@ -246,10 +246,10 @@
                 statusEl.style.display = 'flex';
                 if (amp && I > amp) {
                     statusEl.className = 'status-line error';
-                    statusEl.textContent = '✗ Thermisch überlastet! ' + a_norm + ' mm² trägt max. ' + amp + ' A (Betriebsstrom: ' + I + ' A). Größeren Querschnitt wählen.';
+                    statusEl.textContent = '✗ Thermisch überlastet! ' + dezimalKomma(a_norm) + ' mm² trägt max. ' + dezimalKomma(amp) + ' A (Betriebsstrom: ' + dezimalKomma(I) + ' A). Größeren Querschnitt wählen.';
                 } else if (amp) {
                     statusEl.className = 'status-line ok';
-                    statusEl.textContent = '✓ ' + a_norm + ' mm² — Spannungsfall: ' + du_actual_pct.toFixed(2) + '% ≤ ' + du_pct + '%  |  Belastbarkeit: ' + I.toFixed(1) + ' A / ' + amp + ' A (' + Math.round(I/amp*100) + '%)';
+                    statusEl.textContent = '✓ ' + dezimalKomma(a_norm) + ' mm² — Spannungsfall: ' + formatDE(du_actual_pct, 2) + '% ≤ ' + dezimalKomma(du_pct) + '%  |  Belastbarkeit: ' + formatDE(I, 1) + ' A / ' + dezimalKomma(amp) + ' A (' + Math.round(I/amp*100) + '%)';
                 }
             } else {
                 document.getElementById('r_du_actual').textContent = '–';

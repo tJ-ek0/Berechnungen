@@ -1,5 +1,15 @@
 # TODO — Stand 12.06.2026 (nach Fix-Runde 2 + UI-Runde + globale Grundlagen)
 
+## ✅ UI- und Usability-Paket (28.12.2026)
+
+- [x] **Zahlenformat**: Anzeigen durchgehend mit Dezimalkomma. Neue Anzeigen immer mit `formatDE(zahl, stellen)` bzw. `dezimalKomma(text)` bauen; **nie** für Werte in Zahlenfeldern oder URLs verwenden. Die alte Punkt→Komma-Automatik ist entfernt (machte aus 12.000 → 12,000)
+- [x] **Suche** (`toolSuche` in shared.js) für Startseite und Strg+K; Fachbegriffe in `TOOL_STICHWORTE` pflegen
+- [x] **Startseite** nach Kategorien (`KATEGORIEN` in index.html, jedes Tool genau einmal)
+- [x] **Kopieren/PDF** erfassen jetzt auch Ergebniskarten (`RESULT_SELECTOR`)
+- [x] **Handy**: Ergebnisleiste beim Tippen, kompakte Knöpfe, keine Überbreiten, 16px-Eingabefelder
+- [x] **Offline**: Links mit Werten; Strg+C respektiert Markierungen; Esc fragt nach
+- Neues Tool? `node tests/shared_test.js` meldet fehlende Kategorie, Stichwörter oder Cache-Einträge
+
 ## ✅ Globale Grundlagen (12.06.2026, vor der Tool-für-Tool-Runde)
 
 - [x] **Command Palette (Strg+K)**: von jeder Seite Tool suchen & öffnen (`initCommandPalette` in shared.js war schon geschrieben — jetzt verkabelt + CSS ergänzt)

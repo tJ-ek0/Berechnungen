@@ -185,7 +185,7 @@
 
             const toleranzAbsVal = Math.abs(mbSpanne) * grenz / 100;
             document.getElementById('toleranzAbs').textContent =
-                '= ±' + toleranzAbsVal.toFixed(4) + (einheit ? ' ' + einheit : '');
+                '= ±' + formatDE(toleranzAbsVal, 4) + (einheit ? ' ' + einheit : '');
 
             const prev = Array.from(document.querySelectorAll('.ist-kp-input')).map(el => el.value);
             const tbody = document.getElementById('kalibrierpunkte_body');
@@ -206,9 +206,9 @@
                 tr.dataset.grenz = grenz;
                 tr.innerHTML =
                     '<td style="text-align:center">' + (i + 1) + '</td>' +
-                    '<td style="font-family:var(--font-mono)">' + pct.toFixed(1) + '%' + dirHtml + '</td>' +
-                    '<td style="font-family:var(--font-mono)">' + signal.toFixed(3) + ' ' + cfg.einheit + '</td>' +
-                    '<td style="font-family:var(--font-mono)">' + soll.toFixed(4) + '</td>' +
+                    '<td style="font-family:var(--font-mono)">' + formatDE(pct, 1) + '%' + dirHtml + '</td>' +
+                    '<td style="font-family:var(--font-mono)">' + formatDE(signal, 3) + ' ' + cfg.einheit + '</td>' +
+                    '<td style="font-family:var(--font-mono)">' + formatDE(soll, 4) + '</td>' +
                     '<td><input class="input-field ist-kp-input" type="number" step="any" placeholder="—" style="max-width:130px" oninput="pruefAbw(this)"></td>' +
                     '<td class="abw-cell abw-leer">—</td>';
                 tbody.appendChild(tr);
@@ -235,7 +235,7 @@
                 cell.className = 'abw-cell abw-leer';
             } else {
                 const abw = mb !== 0 ? ((ist - soll) / Math.abs(mb)) * 100 : 0;
-                cell.textContent = (abw >= 0 ? '+' : '') + abw.toFixed(3) + '%';
+                cell.textContent = (abw >= 0 ? '+' : '') + formatDE(abw, 3) + '%';
                 if (Math.abs(abw) <= grenz) {
                     cell.className = 'abw-cell abw-ok';
                 } else {

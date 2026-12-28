@@ -134,7 +134,7 @@
         DEVICES.forEach((d, idx) => {
             const btn = document.createElement('button');
             btn.className = 'dev-btn' + (idx === 0 ? ' active' : '');
-            btn.textContent = d.name + ' (≥ ' + d.min + ' µS/cm)';
+            btn.textContent = d.name + ' (≥ ' + dezimalKomma(d.min) + ' µS/cm)';
             btn.title = d.desc;
             btn.onclick = () => {
                 activeDevice = d;
@@ -153,13 +153,13 @@
             box.style.display = 'flex';
             if (lf < min) {
                 box.className = 'status-line error';
-                box.textContent = '✗ Nicht geeignet: ' + lf + ' µS/cm liegt unter der Mindestleitfähigkeit von ' + min + ' µS/cm (' + activeDevice.name + ')';
+                box.textContent = '✗ Nicht geeignet: ' + dezimalKomma(lf) + ' µS/cm liegt unter der Mindestleitfähigkeit von ' + dezimalKomma(min) + ' µS/cm (' + activeDevice.name + ')';
             } else if (lf < min * 3) {
                 box.className = 'status-line warn';
                 box.textContent = '⚠ Grenzbereich: ' + lf + ' µS/cm ist nah an der Mindestleitfähigkeit (' + min + ' µS/cm). Elektrodenbelag kann Probleme verursachen.';
             } else {
                 box.className = 'status-line ok';
-                box.textContent = '✓ Geeignet: ' + lf + ' µS/cm überschreitet die Mindestleitfähigkeit von ' + min + ' µS/cm ausreichend.';
+                box.textContent = '✓ Geeignet: ' + dezimalKomma(lf) + ' µS/cm überschreitet die Mindestleitfähigkeit von ' + dezimalKomma(min) + ' µS/cm ausreichend.';
             }
             renderTable(lf);
         }
@@ -183,8 +183,8 @@
                 }
                 if (inputLf !== undefined && inputLf >= lo && inputLf <= hi) rowClass = 'ok-row';
                 tr.className = rowClass;
-                const loStr = lo < 1 ? lo.toFixed(3) : lo.toFixed(0);
-                const hiStr = hi < 1 ? hi.toFixed(3) : hi.toFixed(0);
+                const loStr = lo < 1 ? formatDE(lo, 3) : formatDE(lo, 0);
+                const hiStr = hi < 1 ? formatDE(hi, 3) : formatDE(hi, 0);
                 tr.innerHTML = '<td>' + name + '</td><td>' + loStr + '</td><td>' + hiStr + '</td><td>' + badge + '</td>';
                 tbody.appendChild(tr);
             });

@@ -262,10 +262,10 @@
         };
 
         function fmtNum(v) {
-            if (Math.abs(v) >= 1e6) return v.toExponential(4);
-            if (Math.abs(v) >= 100) return v.toFixed(3);
-            if (Math.abs(v) >= 1) return v.toFixed(5);
-            return v.toExponential(4);
+            if (Math.abs(v) >= 1e6) return dezimalKomma(v.toExponential(4));
+            if (Math.abs(v) >= 100) return formatDE(v, 3);
+            if (Math.abs(v) >= 1) return formatDE(v, 5);
+            return dezimalKomma(v.toExponential(4));
         }
 
         function calcConv() {
@@ -289,12 +289,12 @@
                 return;
             }
             if (!isNaN(pabs)) {
-                document.getElementById('prel_from_abs').textContent = (pabs - patm).toFixed(5) + ' bar';
+                document.getElementById('prel_from_abs').textContent = formatDE(pabs - patm, 5) + ' bar';
             } else {
                 document.getElementById('prel_from_abs').textContent = '—';
             }
             if (!isNaN(prel)) {
-                document.getElementById('pabs_from_rel').textContent = (prel + patm).toFixed(5) + ' bar';
+                document.getElementById('pabs_from_rel').textContent = formatDE(prel + patm, 5) + ' bar';
             } else {
                 document.getElementById('pabs_from_rel').textContent = '—';
             }
@@ -310,10 +310,10 @@
             const p_mbar = p_pa / 100;
             const p_mmH2O = p_pa / 9.80665;
             document.getElementById('hydro_result').textContent =
-                p_bar.toFixed(5) + ' bar  |  ' +
-                p_mbar.toFixed(3) + ' mbar  |  ' +
-                p_mmH2O.toFixed(1) + ' mmH₂O  |  ' +
-                (p_pa / 6894.757).toFixed(4) + ' psi';
+                formatDE(p_bar, 5) + ' bar  |  ' +
+                formatDE(p_mbar, 3) + ' mbar  |  ' +
+                formatDE(p_mmH2O, 1) + ' mmH₂O  |  ' +
+                formatDE(p_pa / 6894.757, 4) + ' psi';
         }
 
         function calcSpan() {
@@ -334,17 +334,17 @@
             const span = sMax - sMin;
             if (!isNaN(soll)) {
                 const sollMa = 4 + ((soll - sMin) / span) * 16;
-                document.getElementById('span_soll_ma').textContent = sollMa.toFixed(3) + ' mA';
+                document.getElementById('span_soll_ma').textContent = formatDE(sollMa, 3) + ' mA';
 
                 if (!isNaN(istMa)) {
                     const istDruck = sMin + ((istMa - 4) / 16) * span;
-                    document.getElementById('span_ist_druck').textContent = istDruck.toFixed(4) + ' ' + unit;
+                    document.getElementById('span_ist_druck').textContent = formatDE(istDruck, 4) + ' ' + unit;
                     const abwPct = ((istDruck - soll) / span) * 100;
                     const abwAbs = istDruck - soll;
                     const cell = document.getElementById('span_abw_cell');
                     const isOk = Math.abs(abwPct) <= 1;
-                    cell.textContent = (abwPct >= 0 ? '+' : '') + abwPct.toFixed(3) + '% vom Messbereich  |  ' +
-                        (abwAbs >= 0 ? '+' : '') + abwAbs.toFixed(4) + ' ' + unit;
+                    cell.textContent = (abwPct >= 0 ? '+' : '') + formatDE(abwPct, 3) + '% vom Messbereich  |  ' +
+                        (abwAbs >= 0 ? '+' : '') + formatDE(abwAbs, 4) + ' ' + unit;
                     cell.style.color = isOk ? 'var(--text-success)' : 'var(--text-danger)';
                 }
             }

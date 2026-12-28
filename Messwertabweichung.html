@@ -325,7 +325,7 @@
         }
 
         function styleDisplay(el, abw, grenzwert) {
-            el.textContent = (abw >= 0 ? '+' : '') + abw.toFixed(3) + '%';
+            el.textContent = (abw >= 0 ? '+' : '') + formatDE(abw, 3) + '%';
             if (Math.abs(abw) > grenzwert) {
                 el.className = 'fehler-display outside-tolerance';
                 el.style.background = 'var(--bg-danger)';
@@ -408,9 +408,9 @@
             const absAbw = vals.map(a => Math.abs(a));
             const maxAbw = Math.max(...absAbw);
             const avgAbw = absAbw.reduce((a, b) => a + b, 0) / absAbw.length;
-            document.getElementById('stat_max_abw').textContent = maxAbw.toFixed(2) + '%';
+            document.getElementById('stat_max_abw').textContent = formatDE(maxAbw, 2) + '%';
             document.getElementById('stat_max_abw').style.color = maxAbw > grenzwert ? 'var(--text-danger)' : 'var(--text-success)';
-            document.getElementById('stat_avg_abw').textContent = avgAbw.toFixed(2) + '%';
+            document.getElementById('stat_avg_abw').textContent = formatDE(avgAbw, 2) + '%';
             document.getElementById('stat_avg_abw').style.color = avgAbw > grenzwert ? 'var(--text-danger)' : 'var(--text-success)';
             document.getElementById('stat_punkte_ok').textContent = ok + ' / ' + (ok + nio);
             document.getElementById('stat_punkte_ok').style.color = 'var(--text-success)';
@@ -427,9 +427,9 @@
             const maxAF = Math.max(...valsAF.map(a => Math.abs(a)));
             const maxAL = valsAL.length > 0 ? Math.max(...valsAL.map(a => Math.abs(a))) : 0;
             const total = okAF + nioAF;
-            document.getElementById('stat_max_abw').textContent = 'AF ' + maxAF.toFixed(2) + '% / AL ' + maxAL.toFixed(2) + '%';
+            document.getElementById('stat_max_abw').textContent = 'AF ' + formatDE(maxAF, 2) + '% / AL ' + formatDE(maxAL, 2) + '%';
             document.getElementById('stat_max_abw').style.color = maxAL > grenzwert ? 'var(--text-danger)' : 'var(--text-success)';
-            document.getElementById('stat_avg_abw').textContent = 'Ø AF ' + (valsAF.reduce((a,b)=>a+Math.abs(b),0)/valsAF.length).toFixed(2) + '%';
+            document.getElementById('stat_avg_abw').textContent = 'Ø AF ' + formatDE(valsAF.reduce((a,b)=>a+Math.abs(b),0)/valsAF.length, 2) + '%';
             document.getElementById('stat_avg_abw').style.color = 'var(--text-secondary)';
             document.getElementById('stat_punkte_ok').textContent = 'AF ' + okAF + '/' + total + ' → AL ' + okAL + '/' + total;
             document.getElementById('stat_punkte_ok').style.color = okAL === total ? 'var(--text-success)' : 'var(--text-attention)';

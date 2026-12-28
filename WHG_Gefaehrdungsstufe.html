@@ -349,9 +349,9 @@
 
             document.getElementById('behaelter_results').style.display = 'grid';
             document.getElementById('wanne_table').style.display = '';
-            document.getElementById('r_gesamt').textContent = total.toFixed(3);
-            document.getElementById('r_groesster').textContent = maxVol.toFixed(3);
-            document.getElementById('r_erforderlich').textContent = maxVol.toFixed(3);
+            document.getElementById('r_gesamt').textContent = formatDE(total, 3);
+            document.getElementById('r_groesster').textContent = formatDE(maxVol, 3);
+            document.getElementById('r_erforderlich').textContent = formatDE(maxVol, 3);
             document.getElementById('r_gesamt_stufe').textContent = maxStufe;
 
             const wanneVol = parseFloat(document.getElementById('wanne_vol').value) || 0;
@@ -362,10 +362,10 @@
                 statusEl.textContent = '⚠ Kein Rückhaltevolumen eingegeben.';
             } else if (wanneVol >= maxVol) {
                 statusEl.className = 'status-line ok';
-                statusEl.textContent = '✓ Rückhaltewanne ausreichend: ' + wanneVol.toFixed(2) + ' m³ ≥ ' + maxVol.toFixed(2) + ' m³ (erforderlich).';
+                statusEl.textContent = '✓ Rückhaltewanne ausreichend: ' + formatDE(wanneVol, 2) + ' m³ ≥ ' + formatDE(maxVol, 2) + ' m³ (erforderlich).';
             } else {
                 statusEl.className = 'status-line error';
-                statusEl.textContent = '✗ Rückhaltewanne zu klein: ' + wanneVol.toFixed(2) + ' m³ < ' + maxVol.toFixed(2) + ' m³ (Fehlvolumen: ' + (maxVol - wanneVol).toFixed(2) + ' m³).';
+                statusEl.textContent = '✗ Rückhaltewanne zu klein: ' + formatDE(wanneVol, 2) + ' m³ < ' + formatDE(maxVol, 2) + ' m³ (Fehlvolumen: ' + formatDE(maxVol - wanneVol, 2) + ' m³).';
             }
         }
 

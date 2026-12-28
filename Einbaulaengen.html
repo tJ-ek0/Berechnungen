@@ -257,11 +257,11 @@
             const totalMM = upstreamMM + downstreamMM;
 
             document.getElementById('res_upstream_dn').textContent = upstreamDN + '× DN';
-            document.getElementById('res_upstream_mm').textContent = upstreamMM + ' mm (' + (upstreamMM / 1000).toFixed(2) + ' m)';
+            document.getElementById('res_upstream_mm').textContent = upstreamMM + ' mm (' + formatDE(upstreamMM / 1000, 2) + ' m)';
             document.getElementById('res_downstream_dn').textContent = downstreamDN + '× DN';
-            document.getElementById('res_downstream_mm').textContent = downstreamMM + ' mm (' + (downstreamMM / 1000).toFixed(2) + ' m)';
-            document.getElementById('res_total_mm').textContent = (totalMM / 1000).toFixed(2) + ' m';
-            document.getElementById('res_total_desc').textContent = (upstreamMM / 1000).toFixed(2) + ' + Messgerät + ' + (downstreamMM / 1000).toFixed(2) + ' m';
+            document.getElementById('res_downstream_mm').textContent = downstreamMM + ' mm (' + formatDE(downstreamMM / 1000, 2) + ' m)';
+            document.getElementById('res_total_mm').textContent = formatDE(totalMM / 1000, 2) + ' m';
+            document.getElementById('res_total_desc').textContent = formatDE(upstreamMM / 1000, 2) + ' + Messgerät + ' + formatDE(downstreamMM / 1000, 2) + ' m';
 
             drawPipe(upstreamDN, downstreamDN, dn, meterType, disturbance);
             highlightTable(meterType);
@@ -316,7 +316,7 @@
             const upStart = distX + distBoxW + 5;
             svg += '<rect x="' + upStart + '" y="40" width="' + upW + '" height="10" fill="' + pipeColor + '" rx="2"/>';
             if (upDN > 0) {
-                svg += '<text x="' + (upStart + upW / 2) + '" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="' + fillColor + '">' + upDN + '× DN = ' + (upMM / 1000).toFixed(2) + ' m</text>';
+                svg += '<text x="' + (upStart + upW / 2) + '" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="' + fillColor + '">' + upDN + '× DN = ' + formatDE(upMM / 1000, 2) + ' m</text>';
                 svg += '<line x1="' + upStart + '" y1="56" x2="' + (upStart + upW) + '" y2="56" stroke="' + fillColor + '" stroke-width="1" marker-end="url(#arrow)"/>';
                 svg += '<text x="' + (upStart + upW / 2) + '" y="66" text-anchor="middle" font-size="7" fill="' + textColor + '">Einlauf</text>';
             }
@@ -330,7 +330,7 @@
             const downStart = meterStart + meterW + 5;
             svg += '<rect x="' + downStart + '" y="40" width="' + downW + '" height="10" fill="' + pipeColor + '" rx="2"/>';
             if (downDN > 0) {
-                svg += '<text x="' + (downStart + downW / 2) + '" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="' + fillColor + '">' + downDN + '× DN = ' + (downMM / 1000).toFixed(2) + ' m</text>';
+                svg += '<text x="' + (downStart + downW / 2) + '" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="' + fillColor + '">' + downDN + '× DN = ' + formatDE(downMM / 1000, 2) + ' m</text>';
                 svg += '<line x1="' + downStart + '" y1="56" x2="' + (downStart + downW) + '" y2="56" stroke="' + fillColor + '" stroke-width="1" marker-end="url(#arrow)"/>';
                 svg += '<text x="' + (downStart + downW / 2) + '" y="66" text-anchor="middle" font-size="7" fill="' + textColor + '">Auslauf</text>';
             }

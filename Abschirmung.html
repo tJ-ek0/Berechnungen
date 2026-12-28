@@ -197,8 +197,8 @@
             const n = Math.log2(h0 / hziel);
             const reduktion = h0 / hziel;
 
-            document.getElementById('resN').textContent = n.toFixed(3);
-            document.getElementById('resReduktion').textContent = reduktion.toFixed(1) + '×';
+            document.getElementById('resN').textContent = formatDE(n, 3);
+            document.getElementById('resReduktion').textContent = formatDE(reduktion, 1) + '×';
             document.getElementById('resultGrid').style.display = 'grid';
 
             const hvls = HVL_DATA[nuklid];
@@ -208,9 +208,9 @@
                 const pct = Math.min(100, (thick / (n * hvls.Wasser)) * 100);
                 return `<div class="mat-card">
                     <div class="mat-card-name">${MAT_ICONS[mat]} ${mat}</div>
-                    <div class="mat-card-thick">${thick >= 10 ? thick.toFixed(0) : thick.toFixed(1)} mm</div>
-                    <div class="mat-card-sub">${thick >= 100 ? (thick / 10).toFixed(1) + ' cm' : ''}</div>
-                    <div class="mat-card-hvl">HVL = ${hvl} mm</div>
+                    <div class="mat-card-thick">${thick >= 10 ? formatDE(thick, 0) : formatDE(thick, 1)} mm</div>
+                    <div class="mat-card-sub">${thick >= 100 ? formatDE(thick / 10, 1) + ' cm' : ''}</div>
+                    <div class="mat-card-hvl">HVL = ${dezimalKomma(hvl)} mm</div>
                     <div class="fill-bar">
                         <div class="fill-bar-track"><div class="fill-bar-fill" style="width:${pct}%"></div></div>
                     </div>
@@ -218,17 +218,17 @@
             }).join('');
             matGrid.style.display = 'grid';
 
-            setStatus('ok', `✓ ${n.toFixed(2)} Halbwertschichten erforderlich — Blei: ${(n * hvls.Blei).toFixed(1)} mm, Beton: ${(n * hvls.Beton).toFixed(0)} mm`);
+            setStatus('ok', `✓ ${formatDE(n, 2)} Halbwertschichten erforderlich — Blei: ${formatDE(n * hvls.Blei, 1)} mm, Beton: ${formatDE(n * hvls.Beton, 0)} mm`);
 
             // Reference table for all nuclides
             const tbody = document.getElementById('hvlBody');
             tbody.innerHTML = Object.entries(HVL_DATA).map(([nuk, h]) =>
                 `<tr style="${nuk === nuklid ? 'background:var(--bg-accent);font-weight:600' : ''}">
                     <td style="padding:5px 10px;font-size:12px">${nuk}</td>
-                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${h.Blei}</td>
-                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${h.Beton}</td>
-                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${h.Eisen}</td>
-                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${h.Wasser}</td>
+                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${dezimalKomma(h.Blei)}</td>
+                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${dezimalKomma(h.Beton)}</td>
+                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${dezimalKomma(h.Eisen)}</td>
+                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono);text-align:center">${dezimalKomma(h.Wasser)}</td>
                 </tr>`
             ).join('');
             document.getElementById('hvlRefTable').style.display = '';

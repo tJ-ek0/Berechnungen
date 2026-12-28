@@ -177,7 +177,20 @@ header {
 .back-bar {
     background: var(--bg-default);
     border-bottom: 1px solid var(--border-default);
-    padding: 12px 24px;
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tool-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    padding-left: 16px;
+    border-left: 1px solid var(--border-default);
 }
 
 .back-link {
@@ -271,34 +284,40 @@ p {
     border: 1px solid var(--border-default);
     border-left: 3px solid var(--accent-fg);
     border-radius: var(--radius-md);
-    padding: 16px 20px;
-    margin-bottom: 24px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
     font-size: 14px;
     line-height: 1.7;
     color: var(--text-secondary);
+}
+
+/* Eingeklappt: eine Zeile, daneben "Mehr Info" (initDescription in shared.js) */
+.desc-wrap { position: relative; margin-bottom: 20px; }
+.desc-wrap .description { margin-bottom: 0; padding-bottom: 40px; }
+.description.desc-collapsed,
+.desc-wrap .description.desc-collapsed {
+    white-space: nowrap;
     overflow: hidden;
-    max-height: 400px;         /* baseline needed for CSS transition to work */
-    transition: max-height 0.35s ease;
+    text-overflow: ellipsis;
+    padding: 8px 110px 8px 14px;
 }
+.description.desc-collapsed br { display: none; }
 
-.description.desc-collapsed {
-    max-height: 72px;          /* approx. 2 lines + padding */
-    cursor: pointer;
-    margin-bottom: 4px;
-}
-
-.desc-expand-hint {
-    display: none;
-    font-size: 11px;
-    color: var(--accent-fg);
+.desc-wrap .desc-toggle {
+    position: absolute;
+    right: 4px;
+    bottom: 3px;
+    width: auto;
+    min-height: 34px;
+    padding: 4px 12px;
+    background: var(--bg-accent);
+    border: none;
+    box-shadow: none;
+    color: var(--text-link);
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    margin-bottom: 20px;
-    cursor: pointer;
-    padding: 2px 0;
 }
-
-.desc-expand-hint.visible { display: block; }
+.desc-wrap .desc-toggle:hover { text-decoration: underline; filter: none; }
 
 /* ---- TABLES ---- */
 table {
@@ -319,7 +338,7 @@ table tr:last-child td:last-child   { border-bottom-right-radius: var(--radius-m
 
 /* Sticky Tabellenköpfe (Desktop) — bleiben beim Scrollen langer Tabellen sichtbar */
 @media (min-width: 601px) {
-    th { position: sticky; top: 64px; z-index: 5; }
+    th { position: sticky; top: var(--header-h, 64px); z-index: 5; }
 }
 
 /* Zebra-Streifen — wird per JS automatisch auf Tabellen mit >15 Zeilen gesetzt */
@@ -596,6 +615,10 @@ footer.bottom-header {
 
     .container table th { display: block; }
 
+    /* Ohne das bestimmt die längste Auswahloption die Tabellenbreite */
+    .container > table, .container > table > tbody, .container > table > thead,
+    .col-inputs > table, .col-inputs > table > tbody { display: block; }
+
     /* Result cells: much more prominent on small screens */
     .container table td.result-field {
         font-size: 20px;
@@ -770,13 +793,13 @@ footer.bottom-header {
 @media (max-width: 768px) {
     .is-tool-page .status-bar {
         position: sticky;
-        top: 44px;
+        top: var(--header-h, 56px);
         z-index: 40;
         box-shadow: var(--shadow-md);
     }
 }
 @media (max-width: 480px) {
-    .is-tool-page .status-bar { top: 40px; padding: 10px 14px; font-size: 13px; }
+    .is-tool-page .status-bar { padding: 10px 14px; font-size: 13px; }
 }
 
 /* ---- MOBILE TOOL PAGE HEADER ---- */
@@ -1127,10 +1150,71 @@ th.sortable.sort-desc::after { content: ' ↓'; opacity: 1; }
 
 .chain-link:hover { border-bottom-style: solid; text-decoration: none; }
 
+/* ---- TASTATURFOKUS ---- */
+a:focus-visible, button:focus-visible, th.sortable:focus-visible {
+    outline: 2px solid var(--accent-fg);
+    outline-offset: 2px;
+}
+
+/* ---- ERGEBNISLEISTE (Handy) ---- */
+#resultPeek {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: none;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--bg-success);
+    color: var(--text-success);
+    border-bottom: 1px solid var(--success-fg);
+    box-shadow: var(--shadow-md);
+}
+#resultPeek.visible { display: flex; }
+#resultPeek span { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#resultPeek strong { font-family: var(--font-mono); font-size: 18px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%; }
+
+/* ---- TOOL-SEITEN AM HANDY ---- */
+/* "body" davor, weil die Seiten eigene Styles für dieselben Klassen mitbringen */
+@media (max-width: 768px) {
+    /* Unter 16px zoomt iOS beim Antippen in das Feld hinein */
+    body input, body select, body textarea { font-size: 16px !important; }
+
+    /* Nichts darf breiter als der Bildschirm werden */
+    body .container select { max-width: 100%; }
+    body .container .input-group { max-width: 100%; }
+    body .container .input-group > select { min-width: 0; flex: 0 1 auto; }
+    body .related-card { flex: 1 1 100%; min-height: 44px; }
+
+    /* Knöpfe als eine Zeile: Symbol über kurzem Text */
+    body .action-bar { flex-wrap: nowrap; gap: 4px; margin-bottom: 12px; }
+    body .action-bar .action-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 48px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding: 5px 4px;
+        font-size: 11px;
+        line-height: 1.15;
+        text-align: center;
+    }
+    body .action-bar .action-btn svg { width: 16px; height: 16px; }
+
+    /* Tabs scrollen seitlich, statt die Seite zu verbreitern */
+    body .tab-bar { overflow-x: auto; overflow-y: hidden; }
+    body .tab-bar .tab-btn { flex: 0 0 auto; width: auto; padding: 12px 14px; margin-bottom: 0; }
+
+    body .shortcuts-hint { display: none; } /* ohne Tastatur nutzlos */
+}
+
 /* ---- DRUCK ---- */
 @media print {
     header, footer, .back-bar, .related-section, .history-panel, .shortcuts-hint,
-    .desc-expand-hint, #scrollTopBtn, #appBanner, #cmdOverlay, .skip-link, button {
+    .desc-toggle, #scrollTopBtn, #appBanner, #cmdOverlay, #resultPeek, .skip-link, button {
         display: none !important;
     }
     body { background: #ffffff; }

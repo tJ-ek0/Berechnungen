@@ -313,10 +313,10 @@
             if (n === 0) return '0';
             const a = Math.abs(n);
             if (a >= 10000) return n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-            if (a >= 100) return n.toFixed(1);
-            if (a >= 1) return n.toFixed(2);
-            if (a >= 0.01) return n.toFixed(3);
-            return n.toFixed(4);
+            if (a >= 100) return formatDE(n, 1);
+            if (a >= 1) return formatDE(n, 2);
+            if (a >= 0.01) return formatDE(n, 3);
+            return formatDE(n, 4);
         }
 
         // ============ TOGGLE UI ============
@@ -420,7 +420,7 @@
             }
 
             if (beta !== null) {
-                document.getElementById('res_beta').textContent = beta.toFixed(3);
+                document.getElementById('res_beta').textContent = formatDE(beta, 3);
             } else {
                 document.getElementById('res_beta').textContent = '—';
             }
@@ -453,16 +453,16 @@
             const warnings = [];
 
             if (beta !== null) {
-                if (beta < 0.2) warnings.push('β zu klein (' + beta.toFixed(3) + ' < 0,2)');
-                else if (beta > 0.75) warnings.push('β zu groß (' + beta.toFixed(3) + ' > 0,75)');
+                if (beta < 0.2) warnings.push('β zu klein (' + formatDE(beta, 3) + ' < 0,2)');
+                else if (beta > 0.75) warnings.push('β zu groß (' + formatDE(beta, 3) + ' > 0,75)');
             }
-            if (dpPct > 100) warnings.push('ΔP überschreitet Messbereich (' + dpPct.toFixed(0) + '%)');
+            if (dpPct > 100) warnings.push('ΔP überschreitet Messbereich (' + formatDE(dpPct, 0) + '%)');
             if (dpPct > 0 && dpPct < 4) warnings.push('ΔP unter 4% — sehr ungenaue Messung');
 
             if (warnings.length === 0) {
                 bar.className = 'status-bar status-ok';
                 txt.textContent = '✓ Berechnung OK';
-                if (dpPct > 0) txt.textContent += ' — ' + dpPct.toFixed(1) + '% des Messbereichs';
+                if (dpPct > 0) txt.textContent += ' — ' + formatDE(dpPct, 1) + '% des Messbereichs';
             } else if (dpPct > 100 || (beta !== null && (beta < 0.15 || beta > 0.8))) {
                 bar.className = 'status-bar status-error';
                 txt.textContent = '✕ ' + warnings.join(' | ');

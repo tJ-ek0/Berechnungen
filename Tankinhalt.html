@@ -735,19 +735,19 @@
 
             const effLRV = Math.round(hSensor - E_mm);
             const effURV = Math.round(hSensor - F_mm);
-            const E_corr = (E_mm * cosCorr).toFixed(0);
-            const F_corr = (F_mm * cosCorr).toFixed(0);
+            const E_corr = formatDE(E_mm * cosCorr, 0);
+            const F_corr = formatDE(F_mm * cosCorr, 0);
 
             document.getElementById('e_calib').textContent = E_corr + ' mm';
             document.getElementById('f_calib').textContent = F_corr + ' mm';
-            document.getElementById('eff_lrv').textContent = effLRV + ' mm';
-            document.getElementById('eff_urv').textContent = effURV + ' mm';
+            document.getElementById('eff_lrv').textContent = dezimalKomma(effLRV) + ' mm';
+            document.getElementById('eff_urv').textContent = dezimalKomma(effURV) + ' mm';
 
             const tiltHint = document.getElementById('tilt_hint');
             if (tilt > 0) {
                 tiltHint.style.display = '';
-                tiltHint.textContent = 'Neigungskorrektur ' + tilt.toFixed(1) + '° → Faktor '
-                    + cosCorr.toFixed(4) + '. E/F wurden um diesen Faktor verlängert.';
+                tiltHint.textContent = 'Neigungskorrektur ' + formatDE(tilt, 1) + '° → Faktor '
+                    + formatDE(cosCorr, 4) + '. E/F wurden um diesen Faktor verlängert.';
             } else {
                 tiltHint.style.display = 'none';
             }
@@ -1427,7 +1427,7 @@
                 const pct = res.total > 0 ? (res.fill / res.total * 100) : 0;
                 if (pct > 5) {
                     const yTxt = yFill + Math.min((yBotApex - yFill) / 2 + 6, (yBotApex - yFill) * 0.6);
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: yTxt.toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pct.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: yTxt.toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pct, 1) + ' %'));
                 }
 
                 // Maßpfeil links: Gesamthöhe
@@ -1449,7 +1449,7 @@
                 // Durchmesser unten (Di in mm)
                 const yDimLine = Math.min(SVG_H - 16, yBotApex + 14);
                 labelsGrp.appendChild(svgEl('line', { x1: (cx - r_px).toFixed(1), y1: yDimLine, x2: (cx + r_px).toFixed(1), y2: yDimLine, stroke: cStroke, 'stroke-width': '1' }));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: yDimLine + 11, class: 'svg-dim', 'text-anchor': 'middle' }, 'Di ' + g.Di_mm.toFixed(0) + ' mm'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: yDimLine + 11, class: 'svg-dim', 'text-anchor': 'middle' }, 'Di ' + formatDE(g.Di_mm, 0) + ' mm'));
 
                 // Stutzen zeichnen (inkl. Versatz von der Tankachse)
                 const pos   = document.getElementById('nozzle_pos').value;
@@ -1515,7 +1515,7 @@
                         else pts.push({ x: devX + (yBotApex - yRef) * tanH, y: yBotApex });
                         if (yHitL < yBotApex) { pts.push({ x: xWallL, y: yBotApex }); pts.push({ x: xWallL, y: yHitL }); }
                         else pts.push({ x: devX - (yBotApex - yRef) * tanH, y: yBotApex });
-                        deviceGrp.appendChild(svgEl('polygon', { points: pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '), fill: cBeam }));
+                        deviceGrp.appendChild(svgEl('polygon', { points: pts.map(p => `${formatDE(p.x, 1)},${formatDE(p.y, 1)}`).join(' '), fill: cBeam }));
 
                         // Wandkontakt rot markieren
                         if (yHitR < yBotApex) deviceGrp.appendChild(svgEl('circle', { cx: xWallR.toFixed(1), cy: yHitR.toFixed(1), r: '4', fill: '#ef4444' }));
@@ -1569,10 +1569,10 @@
                     labelsGrp.appendChild(svgEl('line', { x1: xLeft.toFixed(1), y1: yFill.toFixed(1), x2: xRight.toFixed(1), y2: yFill.toFixed(1), stroke: cFillB, 'stroke-width': '2' }));
                     const pct = res.total > 0 ? res.fill / res.total * 100 : 0;
                     if (pct > 5) {
-                        labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yMid + r_px - yFill) * 0.6 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pct.toFixed(1) + ' %'));
+                        labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yMid + r_px - yFill) * 0.6 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pct, 1) + ' %'));
                     }
                 }
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yMid + r_px + 18), class: 'svg-dim', 'text-anchor': 'middle' }, 'L = ' + totalL.toFixed(2) + ' m,  Ø ' + g.d.toFixed(2) + ' m'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yMid + r_px + 18), class: 'svg-dim', 'text-anchor': 'middle' }, 'L = ' + formatDE(totalL, 2) + ' m,  Ø ' + formatDE(g.d, 2) + ' m'));
 
             } else if (activeShape === 'sphere' && g.d > 0) {
                 const r = g.d / 2;
@@ -1590,11 +1590,11 @@
                 fillRect.setAttribute('y', yFill.toFixed(1));
                 fillRect.setAttribute('width', (2 * r_px + 4).toFixed(1));
                 fillRect.setAttribute('height', (g.level * scale + r_px + 5).toFixed(1));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: cy + r_px + 18, class: 'svg-dim', 'text-anchor': 'middle' }, 'Ø ' + g.d.toFixed(2) + ' m'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: cy + r_px + 18, class: 'svg-dim', 'text-anchor': 'middle' }, 'Ø ' + formatDE(g.d, 2) + ' m'));
                 const pctSph = res.total > 0 ? res.fill / res.total * 100 : 0;
                 if (pctSph > 5) {
                     const yFillSph = cy + r_px - g.level * scale;
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFillSph + (cy + r_px - yFillSph) * 0.55 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pctSph.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFillSph + (cy + r_px - yFillSph) * 0.55 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctSph, 1) + ' %'));
                 }
 
             } else if (activeShape === 'cone' && g.h > 0) {
@@ -1614,10 +1614,10 @@
                 fillRect.setAttribute('y', yFill.toFixed(1));
                 fillRect.setAttribute('width', '300');
                 fillRect.setAttribute('height', (g.level * scale + 5).toFixed(1));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yBot + 16), class: 'svg-dim', 'text-anchor': 'middle' }, 'H = ' + g.h.toFixed(2) + ' m'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yBot + 16), class: 'svg-dim', 'text-anchor': 'middle' }, 'H = ' + formatDE(g.h, 2) + ' m'));
                 const pctCone = res.total > 0 ? res.fill / res.total * 100 : 0;
                 if (pctCone > 3) {
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yBot - g.level * scale / 2).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pctCone.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yBot - g.level * scale / 2).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctCone, 1) + ' %'));
                 }
 
             } else if (activeShape === 'rect' && g.B > 0) {
@@ -1643,9 +1643,9 @@
                 }
                 const pctRect = res.total > 0 ? res.fill / res.total * 100 : 0;
                 if (pctRect > 3) {
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yBot-yFill)*0.55).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pctRect.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yBot-yFill)*0.55).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctRect, 1) + ' %'));
                 }
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H-4, yBot+16), class: 'svg-dim', 'text-anchor': 'middle' }, g.B.toFixed(0)+'×'+g.T.toFixed(0)+' mm'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H-4, yBot+16), class: 'svg-dim', 'text-anchor': 'middle' }, formatDE(g.B, 0)+'×'+formatDE(g.T, 0)+' mm'));
             }
         }
 
@@ -1658,25 +1658,25 @@
             const pct = res.total > 0 ? (res.fill / res.total) * 100 : 0;
             const massKg = res.fill * density;
 
-            document.getElementById('res_vol_m3').textContent = res.fill.toFixed(3);
-            document.getElementById('res_vol_l').textContent = (res.fill * 1000).toFixed(1);
-            document.getElementById('res_total_m3').textContent = res.total.toFixed(3);
-            document.getElementById('res_pct').textContent = pct.toFixed(1) + '%';
-            document.getElementById('res_mass_kg').textContent = massKg.toFixed(1);
-            document.getElementById('res_mass_t').textContent = (massKg / 1000).toFixed(3);
+            document.getElementById('res_vol_m3').textContent = formatDE(res.fill, 3);
+            document.getElementById('res_vol_l').textContent = formatDE(res.fill * 1000, 1);
+            document.getElementById('res_total_m3').textContent = formatDE(res.total, 3);
+            document.getElementById('res_pct').textContent = formatDE(pct, 1) + '%';
+            document.getElementById('res_mass_kg').textContent = formatDE(massKg, 1);
+            document.getElementById('res_mass_t').textContent = formatDE(massKg / 1000, 3);
 
             const cp = Math.max(0, Math.min(100, pct));
             document.getElementById('fillBarFill').style.width = cp + '%';
-            document.getElementById('fillPctLabel').textContent = cp.toFixed(1) + '%';
+            document.getElementById('fillPctLabel').textContent = formatDE(cp, 1) + '%';
 
             // vCyl: Di display, h2/h3 display, Gesamthöhe, warnings
             if (activeShape === 'vCyl') {
                 const diEl = document.getElementById('vCyl_Di_display');
-                if (diEl) diEl.textContent = g.Di_mm.toFixed(0) + ' mm';
+                if (diEl) diEl.textContent = formatDE(g.Di_mm, 0) + ' mm';
 
                 const totalH = getTotalHeight();
                 const thEl = document.getElementById('vCyl_totalH');
-                if (thEl) thEl.textContent = totalH > 0 ? (totalH * 1000).toFixed(0) + ' mm  (' + totalH.toFixed(3) + ' m)' : '—';
+                if (thEl) thEl.textContent = totalH > 0 ? formatDE(totalH * 1000, 0) + ' mm  (' + formatDE(totalH, 3) + ' m)' : '—';
 
                 // h2/h3 display for DIN heads
                 function showH2H3(which) {
@@ -1687,7 +1687,7 @@
                     const p = headParamsDIN_mm(g.Da_mm, g.S_mm, ht);
                     if (p.h2 > 0) {
                         const h3 = h1m * 1000 + p.h2;
-                        el.textContent = 'h2 = ' + p.h2.toFixed(1) + ' mm   h3 = ' + h3.toFixed(1) + ' mm';
+                        el.textContent = 'h2 = ' + formatDE(p.h2, 1) + ' mm   h3 = ' + formatDE(h3, 1) + ' mm';
                     } else {
                         el.textContent = '—';
                     }
@@ -1701,7 +1701,7 @@
                 const RSt = parseFloat(document.getElementById('nozzle_RSt').value) || 0;
                 if (RSt > 0) {
                     const a_halb = g.Di_mm / 2;  // Halbbreite = Di/2 for top nozzle
-                    if (RSt > a_halb) warns.push('RSt (' + RSt + ' mm) > Di/2 (' + a_halb.toFixed(0) + ' mm) — Stutzen passt nicht auf Deckel.');
+                    if (RSt > a_halb) warns.push('RSt (' + RSt + ' mm) > Di/2 (' + formatDE(a_halb, 0) + ' mm) — Stutzen passt nicht auf Deckel.');
                 }
                 const warnRow = document.getElementById('vCyl_warn_row');
                 const warnEl  = document.getElementById('vCyl_warnings');
@@ -1715,13 +1715,13 @@
                 if (thEl && activeShape !== 'vCyl') thEl.textContent = '—';
                 const totalH = getTotalHeight();
                 const rectEl = document.getElementById('rect_totalH');
-                if (rectEl && activeShape === 'rect') rectEl.textContent = totalH > 0 ? (totalH * 1000).toFixed(0) + ' mm' : '—';
+                if (rectEl && activeShape === 'rect') rectEl.textContent = totalH > 0 ? formatDE(totalH * 1000, 0) + ' mm' : '—';
             }
 
             // Sensor-Referenzhöhe anzeigen
             const hSensor = getSensorHeight();
             const hSensorEl = document.getElementById('h_sensor_display');
-            if (hSensorEl) hSensorEl.textContent = hSensor.toFixed(0) + ' mm';
+            if (hSensorEl) hSensorEl.textContent = formatDE(hSensor, 0) + ' mm';
 
             updateCalibBox();
             renderInstallation();
@@ -1749,7 +1749,7 @@
                 if (r.fill < vol) lo = mid; else hi = mid;
             }
             const level = (lo + hi) / 2;
-            el.textContent = level.toFixed(3) + ' m  (' + (level * 1000).toFixed(0) + ' mm)';
+            el.textContent = formatDE(level, 3) + ' m  (' + formatDE(level * 1000, 0) + ' mm)';
         }
 
         // ============ LINEARIZATION TABLE ============
@@ -1838,17 +1838,17 @@
                 if (isEdge) tr.classList.add('lin-row-edge');
                 if (totalH_mm > 0 && level_mm > totalH_mm + 0.5) {
                     tr.classList.add('lin-row-over');
-                    tr.title = 'Füllstand liegt über der Tankhöhe (' + totalH_mm.toFixed(0) + ' mm) — Punkt ist physikalisch nicht erreichbar';
+                    tr.title = 'Füllstand liegt über der Tankhöhe (' + formatDE(totalH_mm, 0) + ' mm) — Punkt ist physikalisch nicht erreichbar';
                 }
                 tr.innerHTML =
                     '<td>' + (i + 1) + '</td>' +
-                    '<td>' + level_mm.toFixed(0) + '</td>' +
-                    '<td>' + pctMB.toFixed(2) + '</td>' +
-                    '<td>' + pctVol.toFixed(2) + '</td>' +
-                    '<td>' + r.fill.toFixed(4) + '</td>' +
-                    '<td>' + (r.fill * 1000).toFixed(2) + '</td>' +
-                    '<td>' + massKg.toFixed(1) + '</td>' +
-                    '<td>' + (massKg / 1000).toFixed(4) + '</td>';
+                    '<td>' + formatDE(level_mm, 0) + '</td>' +
+                    '<td>' + formatDE(pctMB, 2) + '</td>' +
+                    '<td>' + formatDE(pctVol, 2) + '</td>' +
+                    '<td>' + formatDE(r.fill, 4) + '</td>' +
+                    '<td>' + formatDE(r.fill * 1000, 2) + '</td>' +
+                    '<td>' + formatDE(massKg, 1) + '</td>' +
+                    '<td>' + formatDE(massKg / 1000, 4) + '</td>';
                 tbody.appendChild(tr);
             });
         }
@@ -1877,7 +1877,7 @@
                 const pctMB  = span > 0 ? (level_mm - lrv) / span * 100 : 0;
                 const pctVol = r.total > 0 ? (r.fill / r.total) * 100 : 0;
                 const massKg = r.fill * density;
-                rows += (i+1) + ';' + level_mm.toFixed(0) + ';' +
+                rows += (i+1) + ';' + formatDE(level_mm, 0) + ';' +
                     pctMB.toFixed(2).replace('.',',') + ';' +
                     pctVol.toFixed(2).replace('.',',') + ';' +
                     r.fill.toFixed(4).replace('.',',') + ';' +

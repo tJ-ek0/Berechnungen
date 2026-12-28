@@ -201,11 +201,11 @@
             const Q = m * c * dt;
             const phi = t > 0 ? Q / t : 0;
 
-            document.getElementById('wm_q_j').textContent   = Q.toFixed(0);
-            document.getElementById('wm_q_kj').textContent  = (Q/1000).toFixed(2);
-            document.getElementById('wm_q_kwh').textContent = (Q/3600000).toFixed(4);
-            document.getElementById('wm_phi').textContent   = phi.toFixed(1);
-            document.getElementById('wm_phi_kw').textContent= (phi/1000).toFixed(3);
+            document.getElementById('wm_q_j').textContent   = formatDE(Q, 0);
+            document.getElementById('wm_q_kj').textContent  = formatDE(Q/1000, 2);
+            document.getElementById('wm_q_kwh').textContent = formatDE(Q/3600000, 4);
+            document.getElementById('wm_phi').textContent   = formatDE(phi, 1);
+            document.getElementById('wm_phi_kw').textContent= formatDE(phi/1000, 3);
         }
 
         // ======= U-WERT =======
@@ -235,8 +235,8 @@
         const refTbody = document.querySelector('#ref_lambda tbody');
         LAMBDA_REF.forEach(([name, lam, d, app]) => {
             const tr = document.createElement('tr');
-            tr.innerHTML = '<td>' + name + '</td><td style="font-family:var(--font-mono)">' + lam + '</td><td style="color:var(--text-tertiary);font-size:11px">' + app + '</td>';
-            tr.title = 'Klicken: λ = ' + lam + ' W/m·K, d = ' + d + ' m einfügen';
+            tr.innerHTML = '<td>' + name + '</td><td style="font-family:var(--font-mono)">' + dezimalKomma(lam) + '</td><td style="color:var(--text-tertiary);font-size:11px">' + app + '</td>';
+            tr.title = 'Klicken: λ = ' + dezimalKomma(lam) + ' W/m·K, d = ' + dezimalKomma(d) + ' m einfügen';
             tr.addEventListener('click', () => addLayer(name, d, lam));
             refTbody.appendChild(tr);
         });
@@ -268,15 +268,15 @@
                 const lam = parseFloat(document.getElementById('ll_' + id)?.value) || 1;
                 const r = lam > 0 ? d / lam : 0;
                 const el = document.getElementById('lr_' + id);
-                if (el) el.textContent = r.toFixed(4);
+                if (el) el.textContent = formatDE(r, 4);
                 rSum += r;
             });
 
-            document.getElementById('layer_rt').textContent = rSum.toFixed(4) + ' m²K/W';
+            document.getElementById('layer_rt').textContent = formatDE(rSum, 4) + ' m²K/W';
             const U = rSum > 0 ? 1 / rSum : 0;
             const dt = parseFloat(document.getElementById('u_dt').value) || 20;
-            document.getElementById('u_val').textContent = U.toFixed(3);
-            document.getElementById('u_phi_m2').textContent = (U * dt).toFixed(1);
+            document.getElementById('u_val').textContent = formatDE(U, 3);
+            document.getElementById('u_phi_m2').textContent = formatDE(U * dt, 1);
         }
 
         // Init

@@ -218,18 +218,18 @@
         }
 
         function fmtActivity(bq) {
-            if (bq >= 1e12) return (bq / 1e12).toFixed(4) + ' TBq';
-            if (bq >= 1e9)  return (bq / 1e9).toFixed(4) + ' GBq';
-            if (bq >= 1e6)  return (bq / 1e6).toFixed(4) + ' MBq';
-            if (bq >= 1e3)  return (bq / 1e3).toFixed(4) + ' kBq';
-            return bq.toFixed(2) + ' Bq';
+            if (bq >= 1e12) return formatDE(bq / 1e12, 4) + ' TBq';
+            if (bq >= 1e9)  return formatDE(bq / 1e9, 4) + ' GBq';
+            if (bq >= 1e6)  return formatDE(bq / 1e6, 4) + ' MBq';
+            if (bq >= 1e3)  return formatDE(bq / 1e3, 4) + ' kBq';
+            return formatDE(bq, 2) + ' Bq';
         }
 
         function fmtDays(d) {
             if (d < 0) return '— (in der Vergangenheit)';
-            if (d < 1) return (d * 24).toFixed(1) + ' Stunden';
-            if (d < 365) return d.toFixed(1) + ' Tage';
-            return (d / 365.25).toFixed(2) + ' Jahre';
+            if (d < 1) return formatDE(d * 24, 1) + ' Stunden';
+            if (d < 365) return formatDE(d, 1) + ' Tage';
+            return formatDE(d / 365.25, 2) + ' Jahre';
         }
 
         function addDays(dateStr, days) {
@@ -280,9 +280,9 @@
             const at = a0 * fraction;
 
             document.getElementById('resAkt').textContent = fmtActivity(at);
-            document.getElementById('resAktSub').textContent = fmtActivity(a0) + ' → ' + (fraction * 100).toFixed(4) + '%';
-            document.getElementById('resProzent').textContent = (fraction * 100).toFixed(4) + ' %';
-            document.getElementById('resHWZ').textContent = Math.abs(n).toFixed(3);
+            document.getElementById('resAktSub').textContent = fmtActivity(a0) + ' → ' + formatDE(fraction * 100, 4) + '%';
+            document.getElementById('resProzent').textContent = formatDE(fraction * 100, 4) + ' %';
+            document.getElementById('resHWZ').textContent = formatDE(Math.abs(n), 3);
             document.getElementById('resZeit').textContent = fmtDays(Math.abs(elapsedDays));
             document.getElementById('resZeitSub').textContent = elapsedDays < 0 ? '(Zukunft)' : '(vergangen)';
 
@@ -294,11 +294,11 @@
             const fill = document.getElementById('decayBarFill');
             fill.style.width = pct + '%';
             fill.style.background = pct > 50 ? 'var(--text-success)' : pct > 20 ? 'var(--text-attention)' : 'var(--text-danger)';
-            document.getElementById('barLabel').textContent = pct.toFixed(2) + ' %';
+            document.getElementById('barLabel').textContent = formatDE(pct, 2) + ' %';
 
             const statusMsg = elapsedDays < 0
                 ? '→ In ' + fmtDays(-elapsedDays) + ' beträgt die Aktivität ' + fmtActivity(at)
-                : '→ Nach ' + fmtDays(elapsedDays) + ' verbleiben ' + fmtActivity(at) + ' (' + (fraction*100).toFixed(2) + '%)';
+                : '→ Nach ' + fmtDays(elapsedDays) + ' verbleiben ' + fmtActivity(at) + ' (' + formatDE(fraction*100, 2) + '%)';
             setStatus(pct > 50 ? 'ok' : 'warn', statusMsg);
 
             // Threshold table: at what time falls below 50%, 10%, 1%, 0.1%?

@@ -166,11 +166,11 @@
             if (conc === null) {
                 box.className = 'result-big error';
                 rConc.textContent = 'Außerhalb';
-                rLabel.textContent = 'Dichte ' + dens.toFixed(4) + ' g/cm³ außerhalb Tabellenbereich';
+                rLabel.textContent = 'Dichte ' + formatDE(dens, 4) + ' g/cm³ außerhalb Tabellenbereich';
             } else {
                 box.className = 'result-big';
-                rConc.textContent = conc.toFixed(1) + ' ' + med.unit;
-                rLabel.textContent = 'bei Dichte ' + dens.toFixed(4) + ' g/cm³ (' + med.name + ', 20 °C)';
+                rConc.textContent = formatDE(conc, 1) + ' ' + med.unit;
+                rLabel.textContent = 'bei Dichte ' + formatDE(dens, 4) + ' g/cm³ (' + med.name + ', 20 °C)';
             }
             renderTable(dens);
         }
@@ -187,7 +187,7 @@
                 const tr = document.createElement('tr');
                 const isClose = highlightDens !== undefined && Math.abs(d - highlightDens) < 0.005;
                 if (isClose) tr.className = 'highlight';
-                tr.innerHTML = '<td>' + c + '</td><td>' + d.toFixed(4) + '</td>';
+                tr.innerHTML = '<td>' + c + '</td><td>' + formatDE(d, 4) + '</td>';
                 tbody.appendChild(tr);
             });
         }

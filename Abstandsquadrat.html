@@ -195,16 +195,16 @@
 
         function fmtDist(m) {
             if (!isFinite(m) || m <= 0) return '—';
-            if (m < 0.01) return (m * 100).toFixed(1) + ' cm';
-            if (m >= 1000) return (m / 1000).toFixed(2) + ' km';
-            if (m >= 10) return m.toFixed(1) + ' m';
-            return m.toFixed(2) + ' m';
+            if (m < 0.01) return formatDE(m * 100, 1) + ' cm';
+            if (m >= 1000) return formatDE(m / 1000, 2) + ' km';
+            if (m >= 10) return formatDE(m, 1) + ' m';
+            return formatDE(m, 2) + ' m';
         }
 
         function fmtDoseRate(usvh) {
-            if (usvh >= 1000000) return (usvh / 1000000).toFixed(3) + ' Sv/h';
-            if (usvh >= 1000) return (usvh / 1000).toFixed(3) + ' mSv/h';
-            return usvh.toFixed(2) + ' µSv/h';
+            if (usvh >= 1000000) return formatDE(usvh / 1000000, 3) + ' Sv/h';
+            if (usvh >= 1000) return formatDE(usvh / 1000, 3) + ' mSv/h';
+            return formatDE(usvh, 2) + ' µSv/h';
         }
 
         function zoneClass(usvh) {
@@ -244,7 +244,7 @@
                 const h2 = h1 * (r1 / r2) ** 2;
                 faktor = (r2 / r1) ** 2;
                 mainVal = fmtDoseRate(h2);
-                mainLabel = 'Dosisleistung bei ' + r2.toFixed(2) + ' m';
+                mainLabel = 'Dosisleistung bei ' + formatDE(r2, 2) + ' m';
                 mainSub = 'Ḣ₂ = Ḣ₁ × (r₁/r₂)²';
 
                 const zone = zoneClass(h2);
@@ -280,7 +280,7 @@
             document.getElementById('resMain').textContent = mainVal;
             document.getElementById('resMainLabel').textContent = mainLabel;
             document.getElementById('resMainSub').textContent = mainSub;
-            document.getElementById('resFaktor').textContent = faktor.toFixed(2) + '×';
+            document.getElementById('resFaktor').textContent = formatDE(faktor, 2) + '×';
             document.getElementById('resSperr').textContent = fmtDist(rSperr);
             document.getElementById('resKontroll').textContent = fmtDist(rKontroll);
             document.getElementById('resUeber').textContent = fmtDist(rUeber);
@@ -334,13 +334,13 @@
             const x1p = srcX + r1 * scale;
             if (x1p < W - 20) {
                 s += `<line x1="${x1p}" y1="${y - 20}" x2="${x1p}" y2="${y + 20}" stroke="${lc}" stroke-width="1.5" stroke-dasharray="3,2"/>`;
-                s += `<text x="${x1p}" y="${y - 24}" text-anchor="middle" font-size="9" fill="${lc}">r₁=${r1.toFixed(1)}m</text>`;
+                s += `<text x="${x1p}" y="${y - 24}" text-anchor="middle" font-size="9" fill="${lc}">r₁=${formatDE(r1, 1)}m</text>`;
             }
 
             // r2 / target marker
             const x2p = srcX + Math.min(r2, maxR) * scale;
             s += `<line x1="${x2p}" y1="${y - 20}" x2="${x2p}" y2="${y + 20}" stroke="${gc}" stroke-width="2"/>`;
-            s += `<text x="${x2p}" y="${y - 24}" text-anchor="middle" font-size="9" font-weight="600" fill="${gc}">r₂=${r2.toFixed(2)}m</text>`;
+            s += `<text x="${x2p}" y="${y - 24}" text-anchor="middle" font-size="9" font-weight="600" fill="${gc}">r₂=${formatDE(r2, 2)}m</text>`;
             s += `<text x="${x2p}" y="${y + 32}" text-anchor="middle" font-size="9" fill="${gc}">${fmtDoseRate(h2)}</text>`;
 
             // Zone labels

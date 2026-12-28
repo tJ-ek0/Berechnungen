@@ -119,9 +119,9 @@
 
             document.getElementById('result_grid').innerHTML =
                 '<div class="result-card ' + cls + '"><div class="result-card-value">' + silLevel + '</div><div class="result-card-label">SIL-Einstufung</div></div>' +
-                '<div class="result-card"><div class="result-card-value">' + pfd.toExponential(2) + '</div><div class="result-card-label">PFD<sub>avg</sub></div></div>' +
+                '<div class="result-card"><div class="result-card-value">' + dezimalKomma(pfd.toExponential(2)) + '</div><div class="result-card-label">PFD<sub>avg</sub></div></div>' +
                 '<div class="result-card"><div class="result-card-value">' + (rr < 1e8 ? Math.round(rr).toLocaleString('de') : '> 10⁸') + '×</div><div class="result-card-label">Risikominderung (1/PFD)</div></div>' +
-                '<div class="result-card"><div class="result-card-value">' + (ti_h).toFixed(0) + ' h</div><div class="result-card-label">TI in Stunden</div></div>';
+                '<div class="result-card"><div class="result-card-value">' + formatDE(ti_h, 0) + ' h</div><div class="result-card-label">TI in Stunden</div></div>';
 
             renderTable(pfd);
         }
@@ -133,7 +133,7 @@
                 const tr = document.createElement('tr');
                 const active = !isNaN(pfd) && pfd >= row.pfdMin && pfd < row.pfdMax;
                 if (active) tr.className = 'active-row';
-                tr.innerHTML = '<td>' + row.sil + (active ? ' ◀' : '') + '</td><td>' + row.pfdMin + '</td><td>' + row.pfdMax + '</td><td>' + row.rr + '</td><td style="text-align:left;font-family:var(--font-sans);font-weight:normal">' + row.app + '</td>';
+                tr.innerHTML = '<td>' + row.sil + (active ? ' ◀' : '') + '</td><td>' + dezimalKomma(row.pfdMin) + '</td><td>' + dezimalKomma(row.pfdMax) + '</td><td>' + row.rr + '</td><td style="text-align:left;font-family:var(--font-sans);font-weight:normal">' + row.app + '</td>';
                 tbody.appendChild(tr);
             });
         }

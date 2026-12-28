@@ -209,7 +209,7 @@
             FLANGE_DATA.forEach(f => {
                 const opt = document.createElement('option');
                 opt.value = f.dn;
-                opt.textContent = 'DN' + f.dn + ' (' + f.pipe + ' mm)';
+                opt.textContent = 'DN' + f.dn + ' (' + dezimalKomma(f.pipe) + ' mm)';
                 if (f.dn === activeDN) opt.selected = true;
                 sel.appendChild(opt);
             });
@@ -237,7 +237,7 @@
 
             const d = row[pn]; // [D, k, d4, n, bolt, b, d1, d3]
             res.style.display = 'block';
-            document.getElementById('lookupTitle').textContent = 'DN' + dn + ' ' + pn + ' (Rohr-Ø ' + row.pipe + ' mm)';
+            document.getElementById('lookupTitle').textContent = 'DN' + dn + ' ' + pn + ' (Rohr-Ø ' + dezimalKomma(row.pipe) + ' mm)';
             document.getElementById('lu_D').textContent = d[0] + ' mm';
             document.getElementById('lu_k').textContent = d[1] + ' mm';
             document.getElementById('lu_d4').textContent = d[2] + ' mm';
@@ -278,7 +278,7 @@
                 tr.className = (row.dn === activeDN) ? 'highlight' : '';
                 tr.innerHTML =
                     '<td class="dn-col">DN' + row.dn + '</td>' +
-                    '<td>' + row.pipe + '</td>' +
+                    '<td>' + dezimalKomma(row.pipe) + '</td>' +
                     '<td>' + d[0] + '</td>' +
                     '<td>' + d[1] + '</td>' +
                     '<td>' + d[2] + '</td>' +

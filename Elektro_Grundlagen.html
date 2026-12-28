@@ -151,7 +151,7 @@
     <script src="shared.js"></script>
     <script>
         function v(id) { const el = document.getElementById(id); const s = el.value.trim(); return s === '' ? null : parseFloat(s); }
-        function fmt(x) { if (x === null || isNaN(x) || !isFinite(x)) return '–'; if (Math.abs(x) >= 1e6) return (x/1e6).toPrecision(4) + ' M'; if (Math.abs(x) >= 1e3) return (x/1e3).toPrecision(4) + ' k'; return x.toPrecision(4); }
+        function fmt(x) { if (x === null || isNaN(x) || !isFinite(x)) return '–'; if (Math.abs(x) >= 1e6) return dezimalKomma((x/1e6).toPrecision(4)) + ' M'; if (Math.abs(x) >= 1e3) return dezimalKomma((x/1e3).toPrecision(4)) + ' k'; return dezimalKomma(x.toPrecision(4)); }
 
         // ======= OHM =======
         function calcOhm(changed) {
@@ -180,11 +180,11 @@
 
             const resR_kOhm = resR !== null ? resR / 1000 : null;
             grid.innerHTML =
-                '<div class="result-card' + (changed==='u'?' dim':'') + '"><div class="result-card-value">' + (resU !== null ? resU.toPrecision(5) : '–') + '</div><div class="result-card-label">Spannung U (V)</div></div>' +
-                '<div class="result-card' + (changed==='i'?' dim':'') + '"><div class="result-card-value">' + (resI !== null ? (resI*1000).toPrecision(5) : '–') + '</div><div class="result-card-label">Strom I (mA)</div></div>' +
-                '<div class="result-card' + (changed==='i'?' dim':'') + '"><div class="result-card-value">' + (resI !== null ? resI.toPrecision(5) : '–') + '</div><div class="result-card-label">Strom I (A)</div></div>' +
-                '<div class="result-card' + (changed==='r'?' dim':'') + '"><div class="result-card-value">' + (resR !== null ? resR.toPrecision(5) : '–') + '</div><div class="result-card-label">Widerstand (Ω)</div></div>' +
-                '<div class="result-card' + (changed==='r'?' dim':'') + '"><div class="result-card-value">' + (resR_kOhm !== null ? resR_kOhm.toPrecision(4) : '–') + '</div><div class="result-card-label">Widerstand (kΩ)</div></div>';
+                '<div class="result-card' + (changed==='u'?' dim':'') + '"><div class="result-card-value">' + (resU !== null ? dezimalKomma(resU.toPrecision(5)) : '–') + '</div><div class="result-card-label">Spannung U (V)</div></div>' +
+                '<div class="result-card' + (changed==='i'?' dim':'') + '"><div class="result-card-value">' + (resI !== null ? dezimalKomma((resI*1000).toPrecision(5)) : '–') + '</div><div class="result-card-label">Strom I (mA)</div></div>' +
+                '<div class="result-card' + (changed==='i'?' dim':'') + '"><div class="result-card-value">' + (resI !== null ? dezimalKomma(resI.toPrecision(5)) : '–') + '</div><div class="result-card-label">Strom I (A)</div></div>' +
+                '<div class="result-card' + (changed==='r'?' dim':'') + '"><div class="result-card-value">' + (resR !== null ? dezimalKomma(resR.toPrecision(5)) : '–') + '</div><div class="result-card-label">Widerstand (Ω)</div></div>' +
+                '<div class="result-card' + (changed==='r'?' dim':'') + '"><div class="result-card-value">' + (resR_kOhm !== null ? dezimalKomma(resR_kOhm.toPrecision(4)) : '–') + '</div><div class="result-card-label">Widerstand (kΩ)</div></div>';
         }
 
         // ======= POWER =======
@@ -214,11 +214,11 @@
             fEl.style.display = formula ? 'inline-block' : 'none';
             fEl.textContent = formula;
             grid.innerHTML =
-                '<div class="result-card' + (changed==='p'?' dim':'') + '"><div class="result-card-value">' + (rP !== null ? rP.toPrecision(5) : '–') + '</div><div class="result-card-label">Leistung P (W)</div></div>' +
-                '<div class="result-card' + (changed==='p'?' dim':'') + '"><div class="result-card-value">' + (rP !== null ? (rP/1000).toPrecision(4) : '–') + '</div><div class="result-card-label">Leistung P (kW)</div></div>' +
-                '<div class="result-card' + (changed==='u'?' dim':'') + '"><div class="result-card-value">' + (rU !== null ? rU.toPrecision(5) : '–') + '</div><div class="result-card-label">Spannung U (V)</div></div>' +
-                '<div class="result-card' + (changed==='i'?' dim':'') + '"><div class="result-card-value">' + (rI !== null ? rI.toPrecision(5) : '–') + '</div><div class="result-card-label">Strom I (A)</div></div>' +
-                '<div class="result-card' + (changed==='r'?' dim':'') + '"><div class="result-card-value">' + (rR !== null ? rR.toPrecision(4) : '–') + '</div><div class="result-card-label">Widerstand R (Ω)</div></div>';
+                '<div class="result-card' + (changed==='p'?' dim':'') + '"><div class="result-card-value">' + (rP !== null ? dezimalKomma(rP.toPrecision(5)) : '–') + '</div><div class="result-card-label">Leistung P (W)</div></div>' +
+                '<div class="result-card' + (changed==='p'?' dim':'') + '"><div class="result-card-value">' + (rP !== null ? dezimalKomma((rP/1000).toPrecision(4)) : '–') + '</div><div class="result-card-label">Leistung P (kW)</div></div>' +
+                '<div class="result-card' + (changed==='u'?' dim':'') + '"><div class="result-card-value">' + (rU !== null ? dezimalKomma(rU.toPrecision(5)) : '–') + '</div><div class="result-card-label">Spannung U (V)</div></div>' +
+                '<div class="result-card' + (changed==='i'?' dim':'') + '"><div class="result-card-value">' + (rI !== null ? dezimalKomma(rI.toPrecision(5)) : '–') + '</div><div class="result-card-label">Strom I (A)</div></div>' +
+                '<div class="result-card' + (changed==='r'?' dim':'') + '"><div class="result-card-value">' + (rR !== null ? dezimalKomma(rR.toPrecision(4)) : '–') + '</div><div class="result-card-label">Widerstand R (Ω)</div></div>';
         }
 
         // ======= REIHE / PARALLEL =======
@@ -249,7 +249,7 @@
                 let total = 0;
                 if (type === 'reihe') { total = vals.reduce((a,b) => a+b, 0); }
                 else { total = vals.length > 0 ? 1 / vals.reduce((s,r) => s + 1/r, 0) : 0; }
-                document.getElementById(type + '_total').textContent = vals.length > 0 ? total.toPrecision(5) + ' Ω' : '—';
+                document.getElementById(type + '_total').textContent = vals.length > 0 ? dezimalKomma(total.toPrecision(5)) + ' Ω' : '—';
             });
         }
 

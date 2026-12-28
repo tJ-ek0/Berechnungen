@@ -325,9 +325,9 @@
 
             if (mode === '2p') {
                 document.getElementById('resultGrid').style.display = 'grid';
-                document.getElementById('res_slope').textContent = slope.toFixed(2);
-                document.getElementById('res_pct').textContent = slopePct.toFixed(1) + '%';
-                document.getElementById('res_nullpunkt').textContent = nullpunkt.toFixed(1);
+                document.getElementById('res_slope').textContent = formatDE(slope, 2);
+                document.getElementById('res_pct').textContent = formatDE(slopePct, 1) + '%';
+                document.getElementById('res_nullpunkt').textContent = formatDE(nullpunkt, 1);
 
                 const npEl = document.getElementById('res_nullpunkt');
                 if (Math.abs(nullpunkt) <= 15) npEl.style.color = 'var(--text-success)';
@@ -369,11 +369,11 @@
                 else np = mv1 + slope * (7 - ph1);
 
                 document.getElementById('resultGrid3p').style.display = 'grid';
-                document.getElementById('res_slope1').textContent = slope.toFixed(2);
-                document.getElementById('res_pct1').textContent = slopePct.toFixed(1) + '%';
-                document.getElementById('res_slope2').textContent = slope2.toFixed(2);
-                document.getElementById('res_pct2').textContent = slopePct2.toFixed(1) + '%';
-                document.getElementById('res_nullpunkt3p').textContent = np.toFixed(1);
+                document.getElementById('res_slope1').textContent = formatDE(slope, 2);
+                document.getElementById('res_pct1').textContent = formatDE(slopePct, 1) + '%';
+                document.getElementById('res_slope2').textContent = formatDE(slope2, 2);
+                document.getElementById('res_pct2').textContent = formatDE(slopePct2, 1) + '%';
+                document.getElementById('res_nullpunkt3p').textContent = formatDE(np, 1);
 
                 [['res_pct1', slopePct], ['res_pct2', slopePct2]].forEach(([id, pct]) => {
                     const el = document.getElementById(id);
@@ -412,15 +412,15 @@
 
             if (slopeOk && npOk) {
                 bar.className = 'status-bar status-ok';
-                text.textContent = '✓ Sonde sehr gut — Steilheit ' + slopePct.toFixed(1) + '%, Nullpunkt ' + nullpunkt.toFixed(1) + ' mV';
+                text.textContent = '✓ Sonde sehr gut — Steilheit ' + formatDE(slopePct, 1) + '%, Nullpunkt ' + formatDE(nullpunkt, 1) + ' mV';
             } else if ((slopeOk || slopeWarn) && (npOk || npWarn)) {
                 bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ Sonde akzeptabel — Steilheit ' + slopePct.toFixed(1) + '%, Nullpunkt ' + nullpunkt.toFixed(1) + ' mV';
+                text.textContent = '⚠ Sonde akzeptabel — Steilheit ' + formatDE(slopePct, 1) + '%, Nullpunkt ' + formatDE(nullpunkt, 1) + ' mV';
             } else {
                 let reason = '';
-                if (slopePct < 85) reason += 'Steilheit zu niedrig (' + slopePct.toFixed(1) + '%)';
-                if (slopePct > 105) reason += 'Steilheit zu hoch (' + slopePct.toFixed(1) + '%)';
-                if (absNP > 30) { if (reason) reason += ', '; reason += 'Nullpunkt zu hoch (' + nullpunkt.toFixed(1) + ' mV)'; }
+                if (slopePct < 85) reason += 'Steilheit zu niedrig (' + formatDE(slopePct, 1) + '%)';
+                if (slopePct > 105) reason += 'Steilheit zu hoch (' + formatDE(slopePct, 1) + '%)';
+                if (absNP > 30) { if (reason) reason += ', '; reason += 'Nullpunkt zu hoch (' + formatDE(nullpunkt, 1) + ' mV)'; }
                 bar.className = 'status-bar status-error';
                 text.textContent = '✕ Sonde prüfen/austauschen — ' + reason;
             }
@@ -436,17 +436,17 @@
 
             if (bothGood && absNP <= 15) {
                 bar.className = 'status-bar status-ok';
-                text.textContent = '✓ Sonde sehr gut — S1: ' + slopePct1.toFixed(1) + '%, S2: ' + slopePct2.toFixed(1) + '%, NP: ' + nullpunkt.toFixed(1) + ' mV';
+                text.textContent = '✓ Sonde sehr gut — S1: ' + formatDE(slopePct1, 1) + '%, S2: ' + formatDE(slopePct2, 1) + '%, NP: ' + formatDE(nullpunkt, 1) + ' mV';
             } else if (bothAccept && absNP <= 30) {
                 bar.className = 'status-bar status-warn';
-                text.textContent = '⚠ Sonde akzeptabel — S1: ' + slopePct1.toFixed(1) + '%, S2: ' + slopePct2.toFixed(1) + '%, NP: ' + nullpunkt.toFixed(1) + ' mV';
+                text.textContent = '⚠ Sonde akzeptabel — S1: ' + formatDE(slopePct1, 1) + '%, S2: ' + formatDE(slopePct2, 1) + '%, NP: ' + formatDE(nullpunkt, 1) + ' mV';
             } else {
                 const reasons = [];
-                if (slopePct1 < 85) reasons.push('S1 zu niedrig (' + slopePct1.toFixed(1) + '%)');
-                if (slopePct1 > 105) reasons.push('S1 zu hoch (' + slopePct1.toFixed(1) + '%)');
-                if (slopePct2 < 85) reasons.push('S2 zu niedrig (' + slopePct2.toFixed(1) + '%)');
-                if (slopePct2 > 105) reasons.push('S2 zu hoch (' + slopePct2.toFixed(1) + '%)');
-                if (absNP > 30) reasons.push('NP zu hoch (' + nullpunkt.toFixed(1) + ' mV)');
+                if (slopePct1 < 85) reasons.push('S1 zu niedrig (' + formatDE(slopePct1, 1) + '%)');
+                if (slopePct1 > 105) reasons.push('S1 zu hoch (' + formatDE(slopePct1, 1) + '%)');
+                if (slopePct2 < 85) reasons.push('S2 zu niedrig (' + formatDE(slopePct2, 1) + '%)');
+                if (slopePct2 > 105) reasons.push('S2 zu hoch (' + formatDE(slopePct2, 1) + '%)');
+                if (absNP > 30) reasons.push('NP zu hoch (' + formatDE(nullpunkt, 1) + ' mV)');
                 bar.className = 'status-bar status-error';
                 text.textContent = '✕ Sonde prüfen/austauschen — ' + reasons.join(', ');
             }
@@ -484,7 +484,7 @@
                 data: {
                     datasets: [
                         {
-                            label: 'Ideale Kennlinie (' + idealSlope.toFixed(2) + ' mV/pH bei ' + tempC + '°C)',
+                            label: 'Ideale Kennlinie (' + formatDE(idealSlope, 2) + ' mV/pH bei ' + tempC + '°C)',
                             data: idealData,
                             showLine: true,
                             borderColor: colors.ideal,
@@ -495,8 +495,8 @@
                         },
                         {
                             label: has3p
-                                ? 'Gemessene Kennlinie (S1: ' + Math.abs(slope).toFixed(2) + ', S2: ' + Math.abs(slope2).toFixed(2) + ' mV/pH)'
-                                : 'Gemessene Kennlinie (' + Math.abs(slope).toFixed(2) + ' mV/pH)',
+                                ? 'Gemessene Kennlinie (S1: ' + formatDE(Math.abs(slope), 2) + ', S2: ' + formatDE(Math.abs(slope2), 2) + ' mV/pH)'
+                                : 'Gemessene Kennlinie (' + formatDE(Math.abs(slope), 2) + ' mV/pH)',
                             data: measuredData,
                             showLine: true,
                             borderColor: colors.measured,
@@ -540,7 +540,7 @@
                         tooltip: {
                             callbacks: {
                                 label: function(ctx) {
-                                    return ctx.dataset.label + ': pH ' + ctx.parsed.x.toFixed(2) + ' / ' + ctx.parsed.y.toFixed(1) + ' mV';
+                                    return ctx.dataset.label + ': pH ' + formatDE(ctx.parsed.x, 2) + ' / ' + formatDE(ctx.parsed.y, 1) + ' mV';
                                 }
                             }
                         }

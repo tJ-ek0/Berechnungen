@@ -188,8 +188,8 @@
 
         function formatBytes(b) {
             if (b < 1024) return b + ' B';
-            if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
-            return (b / (1024 * 1024)).toFixed(1) + ' MB';
+            if (b < 1024 * 1024) return formatDE(b / 1024, 1) + ' KB';
+            return formatDE(b / (1024 * 1024), 1) + ' MB';
         }
 
         // ============ THEME COLORS ============
@@ -273,11 +273,11 @@
                 box.innerHTML =
                     '<div class="stat-box-title">' + s.name + ' (' + s.unit + ')</div>' +
                     '<div class="stat-row"><span class="stat-label">Messpunkte</span><span class="stat-value">' + st.count + '</span></div>' +
-                    '<div class="stat-row"><span class="stat-label">Minimum</span><span class="stat-value">' + st.min.toFixed(4) + '</span></div>' +
-                    '<div class="stat-row"><span class="stat-label">Maximum</span><span class="stat-value">' + st.max.toFixed(4) + '</span></div>' +
-                    '<div class="stat-row"><span class="stat-label">Spannweite</span><span class="stat-value">' + st.span.toFixed(4) + '</span></div>' +
-                    '<div class="stat-row"><span class="stat-label">Mittelwert</span><span class="stat-value">' + st.avg.toFixed(4) + '</span></div>' +
-                    '<div class="stat-row"><span class="stat-label">Standardabw.</span><span class="stat-value">' + st.stdDev.toFixed(4) + '</span></div>';
+                    '<div class="stat-row"><span class="stat-label">Minimum</span><span class="stat-value">' + formatDE(st.min, 4) + '</span></div>' +
+                    '<div class="stat-row"><span class="stat-label">Maximum</span><span class="stat-value">' + formatDE(st.max, 4) + '</span></div>' +
+                    '<div class="stat-row"><span class="stat-label">Spannweite</span><span class="stat-value">' + formatDE(st.span, 4) + '</span></div>' +
+                    '<div class="stat-row"><span class="stat-label">Mittelwert</span><span class="stat-value">' + formatDE(st.avg, 4) + '</span></div>' +
+                    '<div class="stat-row"><span class="stat-label">Standardabw.</span><span class="stat-value">' + formatDE(st.stdDev, 4) + '</span></div>';
                 grid.appendChild(box);
             });
         }
@@ -337,7 +337,7 @@
                         tooltip: {
                             callbacks: {
                                 title: function(ctx) { return 'Zeit: ' + ctx[0].label; },
-                                label: function(ctx) { return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(4); }
+                                label: function(ctx) { return ctx.dataset.label + ': ' + formatDE(ctx.parsed.y, 4); }
                             }
                         },
                         zoom: {
@@ -404,7 +404,7 @@
                 pdf.setTextColor(60);
                 pdf.text(s.name + ' (' + s.unit + '):', 10, y);
                 pdf.setFont(undefined, 'normal');
-                pdf.text('Min: ' + st.min.toFixed(4) + '   Max: ' + st.max.toFixed(4) + '   Mittelwert: ' + st.avg.toFixed(4) + '   Stabw: ' + st.stdDev.toFixed(4), 65, y);
+                pdf.text('Min: ' + formatDE(st.min, 4) + '   Max: ' + formatDE(st.max, 4) + '   Mittelwert: ' + formatDE(st.avg, 4) + '   Stabw: ' + formatDE(st.stdDev, 4), 65, y);
                 y += 5;
             });
 

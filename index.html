@@ -11,103 +11,75 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
     <style>
-        .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-default); flex-wrap: wrap; gap: 8px; }
-        .page-header h2 { border: none; padding: 0; margin: 0; font-size: 20px; }
-        .tool-count { font-size: 12px; color: var(--text-tertiary); background: var(--bg-subtle); border: 1px solid var(--border-default); padding: 2px 10px; border-radius: 20px; font-weight: 500; }
+        /* Suche */
+        .home-title { font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 14px; }
+        .search-bar { position: relative; margin-bottom: 12px; }
+        .search-bar input { width: 100%; max-width: none; height: 56px; padding: 0 56px 0 50px; border: 2px solid var(--border-default); border-radius: var(--radius-lg); font-size: 18px !important; }
+        .search-bar input:focus { border-color: var(--accent-fg); }
+        .search-bar input::placeholder { color: var(--text-secondary); opacity: 1; }
+        .search-bar > svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: var(--text-secondary); pointer-events: none; }
+        .search-bar .search-clear { position: absolute; right: 7px; top: 7px; width: 42px; height: 42px; padding: 0; display: none; align-items: center; justify-content: center; border: none; border-radius: var(--radius-md); background: transparent; color: var(--text-secondary); font-size: 24px; line-height: 1; box-shadow: none; }
+        .search-bar .search-clear:hover { color: var(--text-primary); background: var(--bg-inset); filter: none; }
+        .search-bar .search-clear.visible { display: flex; }
+        mark { background: var(--bg-attention); color: inherit; border-radius: 2px; }
 
-        /* Search */
-        .search-bar { position: relative; margin-bottom: 16px; }
-        .search-bar input { width: 100%; padding: 10px 14px 10px 38px; border: 1px solid var(--border-default); border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 14px; color: var(--text-primary); background: var(--bg-default); outline: none; transition: all 0.2s ease; }
-        .search-bar input:focus { border-color: var(--accent-fg); box-shadow: 0 0 0 3px rgba(9,105,218,0.15); }
-        .search-bar input::placeholder { color: var(--text-tertiary); }
-        .search-bar svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; fill: var(--text-tertiary); pointer-events: none; }
-        .search-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; padding: 0; display: none; align-items: center; justify-content: center; border: none; border-radius: 50%; background: var(--bg-subtle); color: var(--text-tertiary); font-size: 16px; line-height: 1; cursor: pointer; box-shadow: none; }
-        .search-clear:hover { color: var(--text-primary); background: var(--bg-inset); filter: none; transform: translateY(-50%); }
-        .search-clear.visible { display: flex; }
-        mark { background: var(--bg-attention); color: inherit; border-radius: 2px; padding: 0 1px; }
+        /* Kategorien */
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+        .filter-bar .filter-tag { width: auto; flex: 0 0 auto; min-height: 34px; padding: 4px 13px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); box-shadow: none; white-space: nowrap; }
+        .filter-bar .filter-tag:hover { border-color: var(--accent-fg); color: var(--accent-fg); filter: none; }
+        .filter-bar .filter-tag.active { background: var(--accent-emphasis); color: var(--text-on-emphasis); border-color: var(--accent-emphasis); }
 
-        /* Zuletzt benutzt */
-        .recent-section { margin-bottom: 20px; }
-        .recent-row { display: flex; gap: 8px; flex-wrap: wrap; }
-        .recent-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px 7px 10px; border: 1px solid var(--border-default); border-radius: 20px; background: var(--bg-default); text-decoration: none; color: var(--text-primary); font-size: 13px; font-weight: 500; transition: border-color 0.15s, background 0.15s; }
-        .recent-pill:hover { border-color: var(--accent-fg); background: var(--bg-subtle); }
-        .recent-pill .pill-icon { display: flex; color: var(--accent-fg); }
-        .recent-pill .pill-icon svg { width: 14px; height: 14px; }
+        /* Favoriten und zuletzt benutzt */
+        .quick-section { margin-bottom: 24px; }
+        .quick-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .quick-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px 8px 12px; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--bg-default); color: var(--text-primary); font-size: 14px; font-weight: 500; line-height: 1.25; text-decoration: none; }
+        .quick-link:hover { border-color: var(--accent-fg); }
+        .quick-link svg { width: 16px; height: 16px; color: var(--accent-fg); flex-shrink: 0; }
+        #favoritesGrid .quick-link { background: var(--bg-accent); }
+        #favoritesGrid .quick-link.dragging { opacity: 0.4; }
+        #favoritesGrid .quick-link.drag-over { border-color: var(--accent-fg); box-shadow: 0 0 0 2px var(--accent-fg); }
 
-        /* Tool-Icons: einheitliche SVGs in Akzentfarbe */
-        .tool-icon { color: var(--accent-fg); }
-        .tool-icon svg { width: 18px; height: 18px; }
-
-        /* Category Filter */
-        .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-        .filter-tag { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease; }
-        .filter-tag:hover { border-color: var(--accent-fg); color: var(--accent-fg); }
-        .filter-tag.active { background: var(--accent-emphasis); color: var(--text-on-emphasis); border-color: var(--accent-emphasis); }
-
-        /* Filter toggle (mobile only) */
-        .filter-toggle { display: none; align-items: center; gap: 8px; margin-bottom: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; width: 100%; font-family: var(--font-sans); }
-        .filter-toggle:hover { background: var(--bg-subtle); color: var(--text-primary); }
-        .filter-toggle svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; transition: transform 0.2s; }
-        .filter-toggle.open svg { transform: rotate(180deg); }
-
-        /* Tool Grid */
-        .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-        .tool-card { background: var(--bg-default); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px; cursor: grab; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s, opacity 0.15s; position: relative; user-select: none; text-decoration: none; display: block; }
-        .tool-card:hover { border-color: var(--border-muted); box-shadow: var(--shadow-md); }
-        .tool-card.dragging { opacity: 0.4; transform: scale(0.97); border-style: dashed; border-color: var(--accent-fg); }
-        .tool-card.drag-over { border-color: var(--accent-fg); box-shadow: 0 0 0 2px var(--accent-fg); }
-        .tool-card.hidden { display: none; }
-        .tool-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-        .tool-card-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-        .tool-icon { width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: var(--bg-accent); }
-        .tool-card-title { font-size: 14px; font-weight: 600; color: var(--text-link); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .tool-card-desc { font-size: 12px; color: var(--text-tertiary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .tool-card-tags { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
-        .tool-tag { font-size: 11px; padding: 1px 8px; border-radius: 20px; background: var(--bg-subtle); color: var(--text-tertiary); border: 1px solid var(--border-subtle); }
-
-        /* Star */
-        .star-btn { background: none; border: none; cursor: pointer; padding: 4px; font-size: 16px; color: var(--text-tertiary); transition: all 0.2s; flex-shrink: 0; border-radius: var(--radius-sm); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; box-shadow: none; }
-        .star-btn:hover { background: var(--bg-subtle); color: var(--star-color); transform: none; box-shadow: none; filter: none; }
-        .star-btn.active { color: var(--star-color); }
+        /* Tool-Liste: eine Zeile je Tool, nach Kategorie */
+        .section-label { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0 0 8px; padding: 0; border: none; color: var(--text-primary); }
+        .section-count { font-weight: 400; color: var(--text-secondary); }
+        .group-columns { columns: 2; column-gap: 24px; }
+        .group-columns.single { columns: 1; }
+        .group-section { break-inside: avoid; padding-bottom: 24px; }
+        .tool-list { list-style: none; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--bg-default); overflow: hidden; }
+        .tool-row { display: flex; align-items: center; }
+        .tool-row + .tool-row { border-top: 1px solid var(--border-muted); }
+        .tool-row:hover, .tool-row.first-hit { background: var(--bg-accent); }
+        .tool-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 0 8px 14px; min-height: 52px; text-decoration: none; }
+        .tool-link:focus-visible { outline-offset: -2px; }
+        .tool-link > svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--accent-fg); }
+        .tool-text { min-width: 0; }
+        .tool-name { display: block; font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--text-primary); }
+        .tool-desc { display: block; font-size: 13px; line-height: 1.4; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tool-row .star-btn { width: 44px; height: 44px; padding: 0; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: none; border: none; box-shadow: none; color: var(--text-tertiary); }
+        .tool-row .star-btn:hover { color: var(--star-color); filter: none; }
+        .tool-row .star-btn.active { color: var(--star-color); }
+        .tool-row .star-btn:focus-visible { outline-offset: -4px; }
         .star-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-        /* Section */
-        .section-label { font-size: 12px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-        .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border-default); }
-        .favorites-section { margin-bottom: 20px; }
-        .favorites-section.hidden { display: none; }
-        .no-results { text-align: center; padding: 40px 20px; color: var(--text-tertiary); font-size: 14px; display: none; }
+        .no-results { padding: 32px 16px; text-align: center; color: var(--text-secondary); font-size: 15px; }
+        .no-results a { color: var(--text-link); }
+        .searching .quick-section, .searching .filter-bar { display: none; }
+        [hidden] { display: none !important; }
 
-        /* View toggle */
-        .view-toggle { display: flex; gap: 2px; background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 2px; }
-        .view-btn { display: flex; align-items: center; justify-content: center; padding: 5px 8px; border-radius: calc(var(--radius-md) - 2px); border: none; background: transparent; cursor: pointer; color: var(--text-tertiary); transition: all 0.15s; }
-        .view-btn:hover { color: var(--text-primary); }
-        .view-btn.active { background: var(--bg-default); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .view-btn svg { width: 15px; height: 15px; fill: currentColor; }
-
-        /* Grouped view */
-        .group-section { margin-bottom: 28px; }
-        .group-section .section-label { margin-bottom: 10px; }
-        .footer-links { margin-top: 8px; }
-        .footer-links a { color: var(--text-link); text-decoration: none; font-size: 12px; }
-        .footer-links a:hover { text-decoration: underline; }
-
-        @media (max-width: 600px) {
-            .tool-grid { grid-template-columns: 1fr; }
-            .page-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-            .search-bar input { font-size: 16px; padding: 12px 14px 12px 42px; }
-            .filter-toggle { display: flex; }
-            .filter-bar { display: none; }
-            .filter-bar.open { display: flex; }
-            /* Larger touch targets for glove/field use */
-            .filter-tag { padding: 8px 14px; font-size: 13px; min-height: 36px; }
-            .star-btn { width: 44px; height: 44px; }
+        @media (max-width: 768px) {
+            .group-columns { columns: 1; }
+            .home-title { font-size: 20px; margin-bottom: 10px; }
+            /* Kategorien und Schnellzugriff wischen statt umbrechen */
+            .filter-bar, .quick-row { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+            .filter-bar::-webkit-scrollbar, .quick-row::-webkit-scrollbar { display: none; }
+            .filter-bar { margin-bottom: 20px; }
+            .filter-bar .filter-tag { min-height: 40px; padding: 4px 15px; }
+            .quick-section { margin-bottom: 20px; }
+            .quick-link { flex: 0 0 auto; }
         }
         @media (max-width: 480px) {
-            /* Keep view-toggle buttons side-by-side, not full-width */
-            .view-btn { width: auto !important; padding: 8px 10px; }
+            .filter-bar, .quick-row { margin-inline: -12px; padding-inline: 12px; }
         }
-
     </style>
 </head>
 <body>
@@ -126,55 +98,29 @@
         </div>
     </header>
 
-    <div class="page-container">
-        <div class="page-header">
-            <h2>Berechnungstools</h2>
-            <div style="display:flex;align-items:center;gap:10px;">
-                <span class="tool-count" id="toolCount"></span>
-                <div class="view-toggle">
-                    <button class="view-btn active" id="viewBtnFlat" onclick="setView('flat')" title="Listenansicht">
-                        <svg viewBox="0 0 16 16"><path d="M2 3.75A.75.75 0 0 1 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75Zm0 4A.75.75 0 0 1 2.75 7h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 7.75Zm0 4a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z"/></svg>
-                    </button>
-                    <button class="view-btn" id="viewBtnGroup" onclick="setView('grouped')" title="Gruppenansicht">
-                        <svg viewBox="0 0 16 16"><path d="M1 2.75A.75.75 0 0 1 1.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h3.5a.75.75 0 0 1 0 1.5h-3.5A.75.75 0 0 1 1 7.75Zm0 5a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1-.75-.75ZM8.25 2h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1 0-1.5Zm0 5h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1 0-1.5Zm0 5h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1 0-1.5Z"/></svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="search-bar">
-            <svg viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
-            <input type="text" id="searchInput" placeholder="Tools durchsuchen...  (Enter öffnet ersten Treffer)">
+    <main class="page-container" id="home">
+        <h1 class="home-title">Was möchtest du berechnen?</h1>
+        <div class="search-bar" role="search">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+            <input type="text" id="searchInput" aria-label="Tools durchsuchen" placeholder="Tool suchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
             <button class="search-clear" id="searchClear" title="Suche leeren" aria-label="Suche leeren">×</button>
         </div>
 
-        <button class="filter-toggle" id="filterToggle" onclick="toggleFilter()">
-            <svg viewBox="0 0 16 16"><path d="M.75 3h14.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1 0-1.5ZM3 7.75A.75.75 0 0 1 3.75 7h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 7.75Zm3 4a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>
-            <span id="filterToggleLabel">Filter anzeigen</span>
-        </button>
-        <div class="filter-bar" id="filterBar">
-            <button class="filter-tag active" data-cat="all">Alle</button>
-        </div>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Kategorie wählen"></div>
 
-        <div class="recent-section" id="recentSection" style="display:none">
-            <div class="section-label">Zuletzt benutzt</div>
-            <div class="recent-row" id="recentRow"></div>
-        </div>
+        <section class="quick-section" id="favoritesSection" hidden>
+            <h2 class="section-label">Favoriten</h2>
+            <div class="quick-row" id="favoritesGrid"></div>
+        </section>
 
-        <div class="favorites-section" id="favoritesSection">
-            <div class="section-label">Favoriten</div>
-            <div class="tool-grid" id="favoritesGrid"></div>
-        </div>
+        <section class="quick-section" id="recentSection" hidden>
+            <h2 class="section-label">Zuletzt benutzt</h2>
+            <div class="quick-row" id="recentRow"></div>
+        </section>
 
-        <div id="flatView">
-            <div class="section-label" id="allToolsLabel">Alle Tools</div>
-            <div class="tool-grid" id="toolsGrid"></div>
-        </div>
-
-        <div id="groupedView" style="display:none"></div>
-
-        <div class="no-results" id="noResults">Kein Tool gefunden.</div>
-    </div>
+        <div id="toolArea"></div>
+        <p class="no-results" id="noResults" role="status" hidden></p>
+    </main>
 
     <footer class="bottom-header">
         <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
@@ -243,15 +189,26 @@
             { id: 'kalibrierprotokoll', title: 'Kalibrierprotokoll', desc: 'As-Found / As-Left Kalibrierprotokoll für 4-20 mA Transmitter. Toleranzprüfung, Gesamtergebnis und druckfertiges PDF.', icon: '📄', href: 'Kalibrierprotokoll.html', tags: ['Kalibrierung'] },
         ];
 
-        let toolOrder = [];
+        // Jedes Tool steht in genau einer Kategorie
+        const KATEGORIEN = {
+            'Kalibrierung & Signal': ['stromausgang', 'kalibrier', 'abweichung', 'burden', 'druck', 'loop_diagnose'],
+            'Durchfluss': ['fliess', 'impuls', 'normdurchfluss', 'blende', 'dp_durchfluss', 'einbau'],
+            'Analytik': ['ph', 'leitfaehigkeit', 'sauerstoff', 'tempsensor', 'dichte', 'dichtetab', 'konzentration', 'mid_lf', 'schallgeschwindigkeit'],
+            'Umrechnung & Füllstand': ['einheiten', 'volmasse', 'tank', 'viskositaet', 'taupunkt'],
+            'Wärmetechnik': ['dampf', 'waerme'],
+            'Nachschlagewerke': ['eh_fehlercodes', 'dkwerte', 'flansch', 'prozessanschluesse', 'rohrklassen', 'schutzart'],
+            'Strahlenschutz': ['dosisleistung', 'abstandsquadrat', 'abschirmung', 'aufenthaltszeit', 'zerfall', 'isotopdaten'],
+            'WHG': ['whg_gefaehrdung', 'whg_auffangwanne', 'whg_rohrleitung', 'whg_wgk'],
+            'Elektrotechnik': ['elektro', 'kabel'],
+            'Dokumentation': ['inbetriebnahme', 'kalibrierprotokoll', 'sil_pfd'],
+            'CSV': ['csv', 'csvvisu'],
+        };
+
+        let toolOrder = []; // Reihenfolge der Favoriten (per Ziehen änderbar)
         let favorites = new Set();
         let draggedId = null;
         let activeFilter = 'all';
         let searchQuery = '';
-        let viewMode = 'flat';
-
-        // All unique categories
-        const ALL_CATEGORIES = [...new Set(DEFAULT_TOOLS.flatMap(t => t.tags))].sort();
 
         function loadState() {
             try {
@@ -260,11 +217,6 @@
                     const state = JSON.parse(saved);
                     if (state.order) toolOrder = state.order;
                     if (state.favorites) favorites = new Set(state.favorites);
-                    if (state.viewMode) {
-                        viewMode = state.viewMode;
-                        document.getElementById('viewBtnFlat').classList.toggle('active', viewMode === 'flat');
-                        document.getElementById('viewBtnGroup').classList.toggle('active', viewMode === 'grouped');
-                    }
                 }
             } catch(e) {}
             const existing = new Set(toolOrder);
@@ -287,159 +239,121 @@
 
         function getToolById(id) { return DEFAULT_TOOLS.find(t => t.id === id); }
 
-        function matchesFilter(tool) {
-            const matchesCat = activeFilter === 'all' || tool.tags.includes(activeFilter);
-            const matchesSearch = searchQuery === '' ||
-                tool.title.toLowerCase().includes(searchQuery) ||
-                tool.desc.toLowerCase().includes(searchQuery) ||
-                tool.tags.some(t => t.toLowerCase().includes(searchQuery));
-            return matchesCat && matchesSearch;
-        }
-
         const starSvgEmpty = '<svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694z"/></svg>';
         const starSvgFilled = '<svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>';
 
-        function createCard(tool) {
-            // Echte <a>-Links: Mittelklick/„in neuem Tab öffnen" und Tastaturnavigation funktionieren
-            const card = document.createElement('a');
-            card.href = tool.href;
-            card.className = 'tool-card' + (matchesFilter(tool) ? '' : ' hidden');
-            card.draggable = true;
-            card.dataset.id = tool.id;
+        // Titel mit hervorgehobenen Suchwörtern
+        function appendHighlighted(el, text, query) {
+            const words = query.trim().split(/\s+/).filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            if (!words.length) { el.textContent = text; return; }
+            text.split(new RegExp('(' + words.join('|') + ')', 'gi')).forEach((part, i) => {
+                if (!part) return;
+                if (i % 2) { const m = document.createElement('mark'); m.textContent = part; el.appendChild(m); }
+                else el.appendChild(document.createTextNode(part));
+            });
+        }
 
+        function createRow(tool) {
+            const li = document.createElement('li');
+            li.className = 'tool-row';
+            const a = document.createElement('a');
+            a.className = 'tool-link';
+            a.href = tool.href;
+            a.innerHTML = toolIconSvg(tool.id) + '<span class="tool-text"><span class="tool-name"></span><span class="tool-desc"></span></span>';
+            appendHighlighted(a.querySelector('.tool-name'), tool.title, searchQuery);
+            a.querySelector('.tool-desc').textContent = tool.desc;
+            a.title = tool.desc;
             const isFav = favorites.has(tool.id);
-            const tagsHtml = tool.tags.map(t => '<span class="tool-tag">' + t + '</span>').join('');
+            const star = document.createElement('button');
+            star.className = 'star-btn' + (isFav ? ' active' : '');
+            star.dataset.id = tool.id;
+            star.innerHTML = isFav ? starSvgFilled : starSvgEmpty;
+            star.title = isFav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen';
+            star.setAttribute('aria-label', tool.title + ' als Favorit');
+            star.setAttribute('aria-pressed', String(isFav));
+            star.addEventListener('click', () => toggleFavorite(tool.id));
+            li.append(a, star);
+            return li;
+        }
 
-            // Suchtreffer im Titel hervorheben
-            let titleHtml = tool.title;
-            if (searchQuery) {
-                const safe = searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                titleHtml = tool.title.replace(new RegExp('(' + safe + ')', 'ig'), '<mark>$1</mark>');
-            }
+        function createSection(title, tools) {
+            const sec = document.createElement('section');
+            sec.className = 'group-section';
+            const h = document.createElement('h2');
+            h.className = 'section-label';
+            h.innerHTML = '<span></span> <span class="section-count"></span>';
+            h.firstChild.textContent = title;
+            h.lastChild.textContent = tools.length;
+            const ul = document.createElement('ul');
+            ul.className = 'tool-list';
+            tools.forEach(t => ul.appendChild(createRow(t)));
+            sec.append(h, ul);
+            return sec;
+        }
 
-            card.innerHTML =
-                '<div class="tool-card-top"><div class="tool-card-info"><div class="tool-icon">' + toolIconSvg(tool.id) + '</div><span class="tool-card-title">' + titleHtml + '</span></div>' +
-                '<button class="star-btn ' + (isFav ? 'active' : '') + '" data-id="' + tool.id + '" title="' + (isFav ? 'Favorit entfernen' : 'Als Favorit markieren') + '" aria-label="' + (isFav ? 'Favorit entfernen: ' : 'Als Favorit markieren: ') + tool.title + '">' + (isFav ? starSvgFilled : starSvgEmpty) + '</button></div>' +
-                '<div class="tool-card-desc">' + tool.desc + '</div>' +
-                '<div class="tool-card-tags">' + tagsHtml + '</div>';
-
-            card.querySelector('.star-btn').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(tool.id); });
-            card.addEventListener('click', (e) => { if (card.dataset.wasDragged === 'true') { card.dataset.wasDragged = 'false'; e.preventDefault(); } });
-            card.addEventListener('dragstart', (e) => { draggedId = tool.id; card.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', tool.id); });
-            card.addEventListener('dragend', () => { card.classList.remove('dragging'); card.dataset.wasDragged = 'true'; document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over')); draggedId = null; });
-            card.addEventListener('dragover', (e) => { e.preventDefault(); if (card.dataset.id !== draggedId) card.classList.add('drag-over'); });
-            card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
-            card.addEventListener('drop', (e) => { e.preventDefault(); card.classList.remove('drag-over'); if (draggedId && draggedId !== card.dataset.id) reorderTools(draggedId, card.dataset.id); });
-            return card;
+        function createQuickLink(tool) {
+            const a = document.createElement('a');
+            a.className = 'quick-link';
+            a.href = tool.href;
+            a.innerHTML = toolIconSvg(tool.id) + '<span></span>';
+            a.lastChild.textContent = tool.title;
+            return a;
         }
 
         function render() {
-            if (viewMode === 'grouped') { renderGrouped(); return; }
-
-            const favGrid = document.getElementById('favoritesGrid');
-            const toolsGrid = document.getElementById('toolsGrid');
-            const favSection = document.getElementById('favoritesSection');
-            const allLabel = document.getElementById('allToolsLabel');
+            const area = document.getElementById('toolArea');
             const noResults = document.getElementById('noResults');
+            const searching = searchQuery !== '';
+            document.getElementById('home').classList.toggle('searching', searching);
+            area.innerHTML = '';
+            noResults.hidden = true;
 
-            document.getElementById('flatView').style.display = '';
-            document.getElementById('groupedView').style.display = 'none';
-
-            favGrid.innerHTML = '';
-            toolsGrid.innerHTML = '';
-
-            const favTools = toolOrder.filter(id => favorites.has(id));
-            const otherTools = toolOrder.filter(id => !favorites.has(id));
-            let visibleCount = 0;
-
-            if (favTools.length > 0) {
-                favSection.classList.remove('hidden');
-                allLabel.textContent = 'Weitere Tools';
-                favTools.forEach(id => {
-                    const tool = getToolById(id);
-                    if (tool) {
-                        const card = createCard(tool);
-                        favGrid.appendChild(card);
-                        if (matchesFilter(tool)) visibleCount++;
-                    }
-                });
-            } else {
-                favSection.classList.add('hidden');
-                allLabel.textContent = 'Alle Tools';
-            }
-
-            otherTools.forEach(id => {
-                const tool = getToolById(id);
-                if (tool) {
-                    const card = createCard(tool);
-                    toolsGrid.appendChild(card);
-                    if (matchesFilter(tool)) visibleCount++;
+            if (searching) {
+                const hits = toolSuche(DEFAULT_TOOLS, searchQuery);
+                if (!hits.length) {
+                    noResults.innerHTML = 'Kein Tool für „<span></span>“ gefunden. Versuch einen kürzeren Begriff oder <a href="Kontakt.html">schlag ein Tool vor</a>.';
+                    noResults.querySelector('span').textContent = searchQuery;
+                    noResults.hidden = false;
+                    return;
                 }
-            });
-
-            document.getElementById('toolCount').textContent = DEFAULT_TOOLS.length + ' Tools';
-            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-
-        function renderGrouped() {
-            document.getElementById('flatView').style.display = 'none';
-            const gv = document.getElementById('groupedView');
-            gv.style.display = '';
-            gv.innerHTML = '';
-
-            // Favorites at top
-            const favSection = document.getElementById('favoritesSection');
-            const favTools = toolOrder.filter(id => favorites.has(id) && matchesFilter(getToolById(id)));
-            const favGrid = document.getElementById('favoritesGrid');
-            favGrid.innerHTML = '';
-            if (favTools.length > 0) {
-                favSection.classList.remove('hidden');
-                favTools.forEach(id => { const t = getToolById(id); if (t) favGrid.appendChild(createCard(t)); });
-            } else {
-                favSection.classList.add('hidden');
+                const sec = createSection('Treffer', hits);
+                sec.querySelector('.tool-row').classList.add('first-hit'); // diesen öffnet Enter
+                area.appendChild(sec);
+                return;
             }
 
-            // Group non-favorites by first tag
-            const nonFavIds = toolOrder.filter(id => !favorites.has(id));
-            const groups = {};
-            nonFavIds.forEach(id => {
-                const tool = getToolById(id);
-                if (!tool || !matchesFilter(tool)) return;
-                const cat = tool.tags[0];
-                if (!groups[cat]) groups[cat] = [];
-                groups[cat].push(tool);
+            const cols = document.createElement('div');
+            cols.className = 'group-columns' + (activeFilter === 'all' ? '' : ' single');
+            Object.entries(KATEGORIEN).forEach(([cat, ids]) => {
+                if (activeFilter === 'all' || activeFilter === cat) cols.appendChild(createSection(cat, ids.map(getToolById)));
             });
-
-            let totalVisible = favTools.length;
-            Object.keys(groups).sort().forEach(cat => {
-                const tools = groups[cat];
-                if (tools.length === 0) return;
-                totalVisible += tools.length;
-                const sec = document.createElement('div');
-                sec.className = 'group-section';
-                sec.innerHTML = '<div class="section-label">' + cat + ' <span style="color:var(--text-tertiary);font-weight:400;text-transform:none;letter-spacing:0">(' + tools.length + ')</span></div>';
-                const grid = document.createElement('div');
-                grid.className = 'tool-grid';
-                tools.forEach(tool => grid.appendChild(createCard(tool)));
-                sec.appendChild(grid);
-                gv.appendChild(sec);
-            });
-
-            document.getElementById('toolCount').textContent = DEFAULT_TOOLS.length + ' Tools';
-            document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+            area.appendChild(cols);
         }
 
-        function setView(mode) {
-            viewMode = mode;
-            document.getElementById('viewBtnFlat').classList.toggle('active', mode === 'flat');
-            document.getElementById('viewBtnGroup').classList.toggle('active', mode === 'grouped');
-            saveGlobalState({ viewMode: mode });
-            render();
+        function renderFavorites() {
+            const row = document.getElementById('favoritesGrid');
+            const favs = toolOrder.filter(id => favorites.has(id));
+            row.innerHTML = '';
+            document.getElementById('favoritesSection').hidden = favs.length === 0;
+            favs.forEach(id => {
+                const a = createQuickLink(getToolById(id));
+                a.draggable = true;
+                a.addEventListener('dragstart', (e) => { draggedId = id; a.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+                a.addEventListener('dragend', () => { draggedId = null; a.classList.remove('dragging'); });
+                a.addEventListener('dragover', (e) => { if (!draggedId) return; e.preventDefault(); a.classList.toggle('drag-over', draggedId !== id); });
+                a.addEventListener('dragleave', () => a.classList.remove('drag-over'));
+                a.addEventListener('drop', (e) => { e.preventDefault(); if (draggedId && draggedId !== id) reorderTools(draggedId, id); });
+                row.appendChild(a);
+            });
         }
 
         function toggleFavorite(id) {
             if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-            saveState(); render();
+            saveState();
+            renderFavorites();
+            renderRecent();
+            render();
+            document.querySelector('.star-btn[data-id="' + id + '"]')?.focus({ preventScroll: true });
         }
 
         function reorderTools(fromId, toId) {
@@ -448,81 +362,48 @@
             if (fromIdx === -1 || toIdx === -1) return;
             toolOrder.splice(fromIdx, 1);
             toolOrder.splice(toIdx, 0, fromId);
-            if (favorites.has(toId) && !favorites.has(fromId)) favorites.add(fromId);
-            if (!favorites.has(toId) && favorites.has(fromId)) favorites.delete(fromId);
-            saveState(); render();
+            saveState();
+            renderFavorites();
         }
 
-        // Build filter bar
         function buildFilterBar() {
             const bar = document.getElementById('filterBar');
-            ALL_CATEGORIES.forEach(cat => {
+            const setActive = (cat) => {
+                activeFilter = cat;
+                bar.querySelectorAll('.filter-tag').forEach(t => {
+                    t.classList.toggle('active', t.dataset.cat === cat);
+                    t.setAttribute('aria-pressed', String(t.dataset.cat === cat));
+                });
+            };
+            ['all', ...Object.keys(KATEGORIEN)].forEach(cat => {
                 const btn = document.createElement('button');
                 btn.className = 'filter-tag';
                 btn.dataset.cat = cat;
-                btn.textContent = cat;
+                btn.textContent = cat === 'all' ? 'Alle ' + DEFAULT_TOOLS.length + ' Tools' : cat;
+                btn.addEventListener('click', () => { setActive(cat); render(); });
                 bar.appendChild(btn);
             });
-            bar.addEventListener('click', (e) => {
-                const tag = e.target.closest('.filter-tag');
-                if (!tag) return;
-                activeFilter = tag.dataset.cat;
-                bar.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
-                tag.classList.add('active');
-                updateFilterToggleLabel();
-                render();
-            });
+            setActive('all');
         }
 
-        // Mobile filter toggle
-        function toggleFilter() {
-            const bar = document.getElementById('filterBar');
-            const btn = document.getElementById('filterToggle');
-            const isOpen = bar.classList.toggle('open');
-            btn.classList.toggle('open', isOpen);
-            updateFilterToggleLabel();
-        }
-
-        function updateFilterToggleLabel() {
-            const label = document.getElementById('filterToggleLabel');
-            if (!label) return;
-            const bar = document.getElementById('filterBar');
-            const isOpen = bar.classList.contains('open');
-            const activeTag = activeFilter === 'all' ? null : activeFilter;
-            label.textContent = isOpen
-                ? 'Filter ausblenden'
-                : (activeTag ? 'Filter: ' + activeTag : 'Filter anzeigen');
-        }
-
-        // Keyboard shortcut: "/" focuses search
+        // Taste "/" springt in die Suche
         document.addEventListener('keydown', (e) => {
-            if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-                e.preventDefault();
-                document.getElementById('searchInput').focus();
-            }
+            if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input, textarea, select')) return;
+            e.preventDefault();
+            searchInput.focus();
         });
 
         // ============ ZULETZT BENUTZT ============
+        // Favoriten stehen schon darüber und werden hier nicht wiederholt
         function renderRecent() {
-            const state = getGlobalState();
-            const lastUsed = state.lastUsed || {};
-            const section = document.getElementById('recentSection');
-            const row = document.getElementById('recentRow');
-            const entries = Object.entries(lastUsed)
-                .filter(([id]) => getToolById(id))
+            const recent = Object.entries(getGlobalState().lastUsed || {})
+                .filter(([id]) => getToolById(id) && !favorites.has(id))
                 .sort((a, b) => b[1].timestamp - a[1].timestamp)
                 .slice(0, 5);
-            if (entries.length === 0) { section.style.display = 'none'; return; }
-            section.style.display = '';
+            const row = document.getElementById('recentRow');
             row.innerHTML = '';
-            entries.forEach(([id]) => {
-                const tool = getToolById(id);
-                const a = document.createElement('a');
-                a.className = 'recent-pill';
-                a.href = tool.href;
-                a.innerHTML = '<span class="pill-icon">' + toolIconSvg(id) + '</span>' + tool.title;
-                row.appendChild(a);
-            });
+            document.getElementById('recentSection').hidden = recent.length === 0;
+            recent.forEach(([id]) => row.appendChild(createQuickLink(getToolById(id))));
         }
 
         // ============ SUCHE ============
@@ -530,19 +411,19 @@
         const searchClear = document.getElementById('searchClear');
 
         function applySearch() {
-            searchQuery = searchInput.value.toLowerCase().trim();
-            searchClear.classList.toggle('visible', searchQuery !== '');
+            searchQuery = searchInput.value.trim();
+            searchClear.classList.toggle('visible', searchInput.value !== '');
             render();
         }
 
         searchInput.addEventListener('input', applySearch);
 
-        // Enter öffnet den ersten Treffer
         searchInput.addEventListener('keydown', (e) => {
-            if (e.key !== 'Enter' || searchQuery === '') return;
-            const order = [...toolOrder.filter(id => favorites.has(id)), ...toolOrder.filter(id => !favorites.has(id))];
-            const firstId = order.find(id => { const t = getToolById(id); return t && matchesFilter(t); });
-            if (firstId) window.location.href = getToolById(firstId).href;
+            if (e.key === 'Enter' && searchQuery !== '') {
+                const first = toolSuche(DEFAULT_TOOLS, searchQuery)[0];
+                if (first) window.location.href = first.href;
+            }
+            if (e.key === 'Escape') { searchInput.value = ''; applySearch(); }
         });
 
         searchClear.addEventListener('click', () => {
@@ -553,6 +434,7 @@
 
         loadState();
         buildFilterBar();
+        renderFavorites();
         renderRecent();
         render();
     </script>

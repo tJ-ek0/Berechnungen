@@ -235,12 +235,12 @@
         function fmt(n) {
             if (n === 0) return '0';
             const abs = Math.abs(n);
-            if (abs >= 1e9 || abs < 1e-6) return n.toExponential(4);
+            if (abs >= 1e9 || abs < 1e-6) return dezimalKomma(n.toExponential(4));
             if (abs >= 1e6) return n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
-            if (abs >= 100) return n.toFixed(3);
-            if (abs >= 1) return n.toFixed(4);
-            if (abs >= 0.01) return n.toFixed(5);
-            return n.toFixed(6);
+            if (abs >= 100) return formatDE(n, 3);
+            if (abs >= 1) return formatDE(n, 4);
+            if (abs >= 0.01) return formatDE(n, 5);
+            return formatDE(n, 6);
         }
 
         // ============ UI ============

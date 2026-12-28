@@ -497,10 +497,10 @@
         // ============ FORMAT-HELPER ============
         function formatZahl(num) {
             if (Math.abs(num) >= 1000000) return Math.round(num).toLocaleString('de-DE');
-            if (Math.abs(num) >= 100) return num.toFixed(1);
-            if (Math.abs(num) >= 1) return num.toFixed(2);
-            if (Math.abs(num) >= 0.01) return num.toFixed(3);
-            return num.toFixed(4);
+            if (Math.abs(num) >= 100) return formatDE(num, 1);
+            if (Math.abs(num) >= 1) return formatDE(num, 2);
+            if (Math.abs(num) >= 0.01) return formatDE(num, 3);
+            return formatDE(num, 4);
         }
 
         // ============ HAUPTBERECHNUNG ============
@@ -851,9 +851,9 @@
             fill.style.width = w + '%';
             fill.className = 'freq-gauge-fill' + (freqPct > 100 ? ' error' : freqPct > 80 ? ' warn' : '');
             if (freqPct > 100) {
-                label.innerHTML = '<strong style="color:var(--text-danger)">⚠ LIMIT ÜBERSCHRITTEN (' + freqPct.toFixed(0) + '%)</strong>';
+                label.innerHTML = '<strong style="color:var(--text-danger)">⚠ LIMIT ÜBERSCHRITTEN (' + formatDE(freqPct, 0) + '%)</strong>';
             } else {
-                label.textContent = isFinite(freqPct) ? freqPct.toFixed(1) + '%' : '—';
+                label.textContent = isFinite(freqPct) ? formatDE(freqPct, 1) + '%' : '—';
             }
         }
 

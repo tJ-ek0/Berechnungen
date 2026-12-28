@@ -214,12 +214,12 @@
             const basisVol = Math.max(maxVol, pct10);
             const erforderlich = basisVol + rohr + nieder;
 
-            document.getElementById('r_gesamt').textContent = total.toFixed(3);
-            document.getElementById('r_groesster').textContent = maxVol.toFixed(3);
-            document.getElementById('r_10pct').textContent = pct10.toFixed(3);
-            document.getElementById('r_rohr').textContent = rohr.toFixed(3);
-            document.getElementById('r_nieder').textContent = nieder.toFixed(3);
-            document.getElementById('r_erforderlich').textContent = erforderlich.toFixed(3);
+            document.getElementById('r_gesamt').textContent = formatDE(total, 3);
+            document.getElementById('r_groesster').textContent = formatDE(maxVol, 3);
+            document.getElementById('r_10pct').textContent = formatDE(pct10, 3);
+            document.getElementById('r_rohr').textContent = formatDE(rohr, 3);
+            document.getElementById('r_nieder').textContent = formatDE(nieder, 3);
+            document.getElementById('r_erforderlich').textContent = formatDE(erforderlich, 3);
 
             const ruleBox = document.getElementById('rule_box');
             if (rows.length === 0) {
@@ -227,11 +227,11 @@
             } else {
                 const which = maxVol >= pct10 ? 'größter Einzelbehälter' : '10 % des Gesamtvolumens';
                 ruleBox.innerHTML =
-                    '<strong>Maßgebende Regel:</strong> max(<span class="rule-active">' + maxVol.toFixed(3) + ' m³</span> größter Behälter, ' +
-                    '<span class="rule-active">' + pct10.toFixed(3) + ' m³</span> 10% Gesamt) → <strong>' + which + '</strong> ist maßgebend.<br>' +
-                    '+ Rohrleitungsinhalt <strong>' + rohr.toFixed(3) + ' m³</strong>' +
-                    (nieder > 0 ? ' + Niederschlag <strong>' + nieder.toFixed(3) + ' m³</strong>' : '') +
-                    ' = <strong>' + erforderlich.toFixed(3) + ' m³</strong> erforderlich.';
+                    '<strong>Maßgebende Regel:</strong> max(<span class="rule-active">' + formatDE(maxVol, 3) + ' m³</span> größter Behälter, ' +
+                    '<span class="rule-active">' + formatDE(pct10, 3) + ' m³</span> 10% Gesamt) → <strong>' + which + '</strong> ist maßgebend.<br>' +
+                    '+ Rohrleitungsinhalt <strong>' + formatDE(rohr, 3) + ' m³</strong>' +
+                    (nieder > 0 ? ' + Niederschlag <strong>' + formatDE(nieder, 3) + ' m³</strong>' : '') +
+                    ' = <strong>' + formatDE(erforderlich, 3) + ' m³</strong> erforderlich.';
             }
 
             // Wanne
@@ -245,8 +245,8 @@
                 wanneVol = parseFloat(document.getElementById('wanne_vol_direct').value) || 0;
             }
             const diff = wanneVol - erforderlich;
-            document.getElementById('r_wanne_vol').textContent = wanneVol.toFixed(3);
-            document.getElementById('r_differenz').textContent = (diff >= 0 ? '+' : '') + diff.toFixed(3);
+            document.getElementById('r_wanne_vol').textContent = formatDE(wanneVol, 3);
+            document.getElementById('r_differenz').textContent = (diff >= 0 ? '+' : '') + formatDE(diff, 3);
 
             const statusEl = document.getElementById('status_line');
             statusEl.style.display = 'flex';
@@ -258,10 +258,10 @@
                 statusEl.textContent = '⚠ Wannenvolumen eingeben.';
             } else if (diff >= 0) {
                 statusEl.className = 'status-line ok';
-                statusEl.textContent = '✓ Auffangwanne ausreichend: ' + wanneVol.toFixed(2) + ' m³ ≥ ' + erforderlich.toFixed(2) + ' m³ (Überschuss: +' + diff.toFixed(2) + ' m³)';
+                statusEl.textContent = '✓ Auffangwanne ausreichend: ' + formatDE(wanneVol, 2) + ' m³ ≥ ' + formatDE(erforderlich, 2) + ' m³ (Überschuss: +' + formatDE(diff, 2) + ' m³)';
             } else {
                 statusEl.className = 'status-line error';
-                statusEl.textContent = '✗ Auffangwanne zu klein: ' + wanneVol.toFixed(2) + ' m³ < ' + erforderlich.toFixed(2) + ' m³ (Fehlvolumen: ' + Math.abs(diff).toFixed(2) + ' m³)';
+                statusEl.textContent = '✗ Auffangwanne zu klein: ' + formatDE(wanneVol, 2) + ' m³ < ' + formatDE(erforderlich, 2) + ' m³ (Fehlvolumen: ' + formatDE(Math.abs(diff), 2) + ' m³)';
             }
         }
 

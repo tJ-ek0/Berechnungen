@@ -181,8 +181,8 @@
                 const alVal = numOnly(istFields['al_' + i]);
 
                 tr.innerHTML = '<td>' + pct + ' %</td>' +
-                    '<td class="auto">' + soll.toFixed(2) + ' ' + unit + '</td>' +
-                    '<td class="auto">' + outSoll.toFixed(3) + ' ' + out.unit + '</td>' +
+                    '<td class="auto">' + formatDE(soll, 2) + ' ' + unit + '</td>' +
+                    '<td class="auto">' + formatDE(outSoll, 3) + ' ' + out.unit + '</td>' +
                     '<td><input type="number" step="0.001" id="af_' + i + '" placeholder="—" oninput="recalcRow(' + i + ')"></td>' +
                     '<td class="auto" id="af_dev_' + i + '">—</td>' +
                     '<td class="auto" id="af_ok_' + i + '">—</td>' +
@@ -215,7 +215,7 @@
                 if (isNaN(val)) { devEl.textContent = '—'; okEl.textContent = '—'; return; }
                 const dev = (val - outSoll) / span * 100;
                 const ok = Math.abs(dev) <= tol;
-                devEl.textContent = (dev >= 0 ? '+' : '') + dev.toFixed(2) + ' %';
+                devEl.textContent = (dev >= 0 ? '+' : '') + formatDE(dev, 2) + ' %';
                 okEl.innerHTML = ok ? '<span class="status-badge ok-badge">✓ OK</span>' : '<span class="status-badge nok-badge">✗ NOK</span>';
             });
 

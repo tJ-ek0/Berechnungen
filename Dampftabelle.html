@@ -316,14 +316,14 @@
             const vg = result.rhog > 0 ? 1 / result.rhog : 0;
 
             document.getElementById('resultGrid').style.display = 'grid';
-            document.getElementById('res_t').textContent = result.t.toFixed(2);
-            document.getElementById('res_p').textContent = result.p.toFixed(3);
-            document.getElementById('res_hf').textContent = result.hf.toFixed(1);
-            document.getElementById('res_hg').textContent = result.hg.toFixed(1);
-            document.getElementById('res_hfg').textContent = hfg.toFixed(1);
-            document.getElementById('res_rhof').textContent = result.rhof.toFixed(1);
-            document.getElementById('res_rhog').textContent = result.rhog.toFixed(3);
-            document.getElementById('res_vg').textContent = vg.toFixed(4);
+            document.getElementById('res_t').textContent = formatDE(result.t, 2);
+            document.getElementById('res_p').textContent = formatDE(result.p, 3);
+            document.getElementById('res_hf').textContent = formatDE(result.hf, 1);
+            document.getElementById('res_hg').textContent = formatDE(result.hg, 1);
+            document.getElementById('res_hfg').textContent = formatDE(hfg, 1);
+            document.getElementById('res_rhof').textContent = formatDE(result.rhof, 1);
+            document.getElementById('res_rhog').textContent = formatDE(result.rhog, 3);
+            document.getElementById('res_vg').textContent = formatDE(vg, 4);
         }
 
         function hideResults() {
@@ -339,14 +339,14 @@
                 const hfg = hg - hf;
                 const vg = rhog > 0 ? 1 / rhog : 0;
                 tbody.innerHTML += '<tr>' +
-                    '<td>' + p.toFixed(2) + '</td>' +
-                    '<td>' + t.toFixed(2) + '</td>' +
-                    '<td>' + hf.toFixed(1) + '</td>' +
-                    '<td>' + hg.toFixed(1) + '</td>' +
-                    '<td>' + hfg.toFixed(1) + '</td>' +
-                    '<td>' + rhof.toFixed(1) + '</td>' +
-                    '<td>' + rhog.toFixed(3) + '</td>' +
-                    '<td>' + vg.toFixed(4) + '</td>' +
+                    '<td>' + formatDE(p, 2) + '</td>' +
+                    '<td>' + formatDE(t, 2) + '</td>' +
+                    '<td>' + formatDE(hf, 1) + '</td>' +
+                    '<td>' + formatDE(hg, 1) + '</td>' +
+                    '<td>' + formatDE(hfg, 1) + '</td>' +
+                    '<td>' + formatDE(rhof, 1) + '</td>' +
+                    '<td>' + formatDE(rhog, 3) + '</td>' +
+                    '<td>' + formatDE(vg, 4) + '</td>' +
                     '</tr>';
             });
         }

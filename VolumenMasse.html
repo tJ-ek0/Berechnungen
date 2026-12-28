@@ -213,10 +213,10 @@
             if (num === 0) return '0';
             const abs = Math.abs(num);
             if (abs >= 1000000) return num.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-            if (abs >= 100) return num.toFixed(2);
-            if (abs >= 1) return num.toFixed(3);
-            if (abs >= 0.001) return num.toFixed(4);
-            return num.toExponential(2);
+            if (abs >= 100) return formatDE(num, 2);
+            if (abs >= 1) return formatDE(num, 3);
+            if (abs >= 0.001) return formatDE(num, 4);
+            return dezimalKomma(num.toExponential(2));
         }
 
         // ============ VOLUMEN → MASSE ============

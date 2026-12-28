@@ -195,17 +195,17 @@
         if(dir==='t2r'){t=parseFloat(document.getElementById('rtd_temp').value);if(isNaN(t))return hRTD();r=r2r(t,r0);}
         else{r=parseFloat(document.getElementById('rtd_res').value);if(isNaN(r)||r<=0)return hRTD();t=r2t(r,r0);}
         const tol=rTol(t,cls);
-        document.getElementById('rtd_r_val').textContent=r.toFixed(2);
-        document.getElementById('rtd_tc').textContent=t.toFixed(2);
-        document.getElementById('rtd_tf').textContent=toF(t).toFixed(2);
-        document.getElementById('rtd_tk').textContent=toK(t).toFixed(2);
-        document.getElementById('rtd_tol').textContent='±'+tol.toFixed(2);
+        document.getElementById('rtd_r_val').textContent=formatDE(r, 2);
+        document.getElementById('rtd_tc').textContent=formatDE(t, 2);
+        document.getElementById('rtd_tf').textContent=formatDE(toF(t), 2);
+        document.getElementById('rtd_tk').textContent=formatDE(toK(t), 2);
+        document.getElementById('rtd_tol').textContent='±'+formatDE(tol, 2);
         document.getElementById('rtd_tol_lbl').textContent='Toleranz '+cls+' (±°C)';
         document.getElementById('rtd_results').style.display='grid';
         const b=document.getElementById('rtd_status'),x=document.getElementById('rtd_status_text');
         if(t<-200||t>850){b.className='status-bar status-error';x.textContent='✕ Außerhalb Messbereich (−200…850°C)';}
         else if(t<-100||t>600){b.className='status-bar status-warn';x.textContent='⚠ Rand des Einsatzbereichs';}
-        else{b.className='status-bar status-ok';x.textContent='✓ '+(r0===100?'Pt100':'Pt1000')+': '+t.toFixed(2)+'°C = '+r.toFixed(2)+' Ω (±'+tol.toFixed(2)+'°C)';}
+        else{b.className='status-bar status-ok';x.textContent='✓ '+(r0===100?'Pt100':'Pt1000')+': '+formatDE(t, 2)+'°C = '+formatDE(r, 2)+' Ω (±'+formatDE(tol, 2)+'°C)';}
         if(typeof trackCalculation==='function')trackCalculation('tempsensor');
     }
     function hRTD(){document.getElementById('rtd_results').style.display='none';document.getElementById('rtd_status').className='status-bar status-idle';document.getElementById('rtd_status_text').textContent='Werte eingeben';}
@@ -217,13 +217,13 @@
         const rI=r2r(tR,r0),tM=r2t(rM,r0),dev=tM-tR,tol=rTol(tR,cls),ok=Math.abs(dev)<=tol;
         blk.className='check-block '+(ok?'check-ok':'check-fail');
         el.innerHTML=(ok?'<span style="color:var(--text-success);font-weight:600;">✓ IN TOLERANZ</span>':'<span style="color:var(--text-danger);font-weight:600;">✕ AUSSERHALB TOLERANZ</span>')+
-            '<br>Soll: '+rI.toFixed(2)+' Ω | Ist: '+rM.toFixed(2)+' Ω | Abweichung: '+(dev>0?'+':'')+dev.toFixed(3)+'°C | Toleranz '+cls+': ±'+tol.toFixed(2)+'°C';
+            '<br>Soll: '+formatDE(rI, 2)+' Ω | Ist: '+formatDE(rM, 2)+' Ω | Abweichung: '+(dev>0?'+':'')+formatDE(dev, 3)+'°C | Toleranz '+cls+': ±'+formatDE(tol, 2)+'°C';
     }
 
     function bRTDRef(){
         const tb=document.getElementById('rtd_ref_body');tb.innerHTML='';
         [-200,-100,-50,0,20,25,50,100,150,200,250,300,400,500,600,700,800,850].forEach(t=>{
-            tb.innerHTML+='<tr><td>'+t+'</td><td>'+r2r(t,100).toFixed(2)+'</td><td>'+r2r(t,1000).toFixed(1)+'</td><td>±'+rTol(t,'A').toFixed(2)+'</td><td>±'+rTol(t,'B').toFixed(2)+'</td></tr>';
+            tb.innerHTML+='<tr><td>'+t+'</td><td>'+formatDE(r2r(t,100), 2)+'</td><td>'+formatDE(r2r(t,1000), 1)+'</td><td>±'+formatDE(rTol(t,'A'), 2)+'</td><td>±'+formatDE(rTol(t,'B'), 2)+'</td></tr>';
         });
     }
 
@@ -265,17 +265,17 @@
         if(dir==='t2v'){t=parseFloat(document.getElementById('tc_temp').value);if(isNaN(t))return hTC();mv=t2mv(t,k)-t2mv(ref,k);}
         else{mv=parseFloat(document.getElementById('tc_mv').value);if(isNaN(mv))return hTC();t=mv2t(mv+t2mv(ref,k),k);}
         const tol=cls==='1'?tc.t1(t):tc.t2(t);
-        document.getElementById('tc_mv_val').textContent=mv.toFixed(3);
-        document.getElementById('tc_tc').textContent=t.toFixed(1);
-        document.getElementById('tc_tf').textContent=toF(t).toFixed(1);
-        document.getElementById('tc_tk').textContent=toK(t).toFixed(1);
-        document.getElementById('tc_tol').textContent='±'+tol.toFixed(1);
+        document.getElementById('tc_mv_val').textContent=formatDE(mv, 3);
+        document.getElementById('tc_tc').textContent=formatDE(t, 1);
+        document.getElementById('tc_tf').textContent=formatDE(toF(t), 1);
+        document.getElementById('tc_tk').textContent=formatDE(toK(t), 1);
+        document.getElementById('tc_tol').textContent='±'+formatDE(tol, 1);
         document.getElementById('tc_tol_lbl').textContent='Toleranz Kl. '+cls+' (±°C)';
         document.getElementById('tc_results').style.display='grid';
         const tMin=tc.rg[0].lo,tMax=tc.rg[tc.rg.length-1].hi;
         const b=document.getElementById('tc_status'),x=document.getElementById('tc_status_text');
         if(t<tMin||t>tMax){b.className='status-bar status-error';x.textContent='✕ Außerhalb Messbereich ('+tMin+'…'+tMax+'°C)';}
-        else{b.className='status-bar status-ok';x.textContent='✓ '+tc.nm+': '+t.toFixed(1)+'°C = '+mv.toFixed(3)+' mV (±'+tol.toFixed(1)+'°C, Kl.'+cls+')';}
+        else{b.className='status-bar status-ok';x.textContent='✓ '+tc.nm+': '+formatDE(t, 1)+'°C = '+formatDE(mv, 3)+' mV (±'+formatDE(tol, 1)+'°C, Kl.'+cls+')';}
         document.getElementById('tc_ref_title').textContent='Referenztabelle '+tc.nm;
         bTCRef(k);bClr();
     }
@@ -288,7 +288,7 @@
         const tc=TC[k],mvI=t2mv(tR,k),tM=mv2t(mvM,k),dev=tM-tR,tol=cls==='1'?tc.t1(tR):tc.t2(tR),ok=Math.abs(dev)<=tol;
         blk.className='check-block '+(ok?'check-ok':'check-fail');
         el.innerHTML=(ok?'<span style="color:var(--text-success);font-weight:600;">✓ IN TOLERANZ</span>':'<span style="color:var(--text-danger);font-weight:600;">✕ AUSSERHALB TOLERANZ</span>')+
-            '<br>Soll: '+mvI.toFixed(3)+' mV | Ist: '+mvM.toFixed(3)+' mV | Abweichung: '+(dev>0?'+':'')+dev.toFixed(2)+'°C | Toleranz Kl.'+cls+': ±'+tol.toFixed(1)+'°C';
+            '<br>Soll: '+formatDE(mvI, 3)+' mV | Ist: '+formatDE(mvM, 3)+' mV | Abweichung: '+(dev>0?'+':'')+formatDE(dev, 2)+'°C | Toleranz Kl.'+cls+': ±'+formatDE(tol, 1)+'°C';
     }
 
     function bTCRef(k){
@@ -298,7 +298,7 @@
         for(let t=Math.max(tMin,-200);t<=tMax;t+=step)temps.push(t);
         if(temps[temps.length-1]!==tMax)temps.push(tMax);
         const rows=Math.ceil(temps.length/3);
-        for(let i=0;i<rows;i++){let h='<tr>';for(let c=0;c<3;c++){const idx=i+c*rows;if(idx<temps.length){const t=temps[idx];h+='<td>'+t+'</td><td>'+t2mv(t,k).toFixed(3)+'</td>';}else h+='<td></td><td></td>';}h+='</tr>';tb.innerHTML+=h;}
+        for(let i=0;i<rows;i++){let h='<tr>';for(let c=0;c<3;c++){const idx=i+c*rows;if(idx<temps.length){const t=temps[idx];h+='<td>'+t+'</td><td>'+formatDE(t2mv(t,k), 3)+'</td>';}else h+='<td></td><td></td>';}h+='</tr>';tb.innerHTML+=h;}
     }
 
     function bClr(){

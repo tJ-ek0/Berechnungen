@@ -158,21 +158,21 @@
             let label = '';
             if (mode === 'water') {
                 const T = parseFloat(document.getElementById('inp_tw').value);
-                if (!isNaN(T) && T >= 0 && T <= 100) { c = cWater(T); label = 'Wasser bei ' + T + ' °C'; }
+                if (!isNaN(T) && T >= 0 && T <= 100) { c = cWater(T); label = 'Wasser bei ' + dezimalKomma(T) + ' °C'; }
             } else {
                 const T = parseFloat(document.getElementById('inp_tg').value);
                 const kappa = parseFloat(document.getElementById('inp_kappa').value);
                 const M = parseFloat(document.getElementById('inp_mol').value);
                 if (!isNaN(T) && !isNaN(kappa) && !isNaN(M) && kappa > 0 && M > 0) {
                     c = cGas(T, kappa, M);
-                    label = 'Gas bei ' + T + ' °C (κ=' + kappa + ', M=' + M + ' g/mol)';
+                    label = 'Gas bei ' + dezimalKomma(T) + ' °C (κ=' + dezimalKomma(kappa) + ', M=' + dezimalKomma(M) + ' g/mol)';
                 }
             }
             lastC = c;
 
             const grid = document.getElementById('result_grid');
             if (isNaN(c)) { grid.innerHTML = ''; } else {
-                grid.innerHTML = '<div class="result-card"><div class="result-card-value">' + c.toFixed(1) + ' m/s</div><div class="result-card-label">Schallgeschwindigkeit c<br>' + label + '</div></div>';
+                grid.innerHTML = '<div class="result-card"><div class="result-card-value">' + formatDE(c, 1) + ' m/s</div><div class="result-card-label">Schallgeschwindigkeit c<br>' + label + '</div></div>';
             }
 
             // Transit time for clamp-on
@@ -183,7 +183,7 @@
                 const pathLen = (di / 1000) / Math.sin(alpha * Math.PI / 180); // m
                 const t = pathLen / c * 1e6; // µs
                 box.style.display = '';
-                box.innerHTML = '<strong>Clamp-On Laufzeit:</strong> Schallpfadlänge L = <strong>' + (pathLen * 1000).toFixed(1) + ' mm</strong>, Transit-Zeit t = <strong>' + t.toFixed(2) + ' µs</strong> (einfach, di = ' + di + ' mm, α = ' + alpha + '°, c = ' + c.toFixed(0) + ' m/s)';
+                box.innerHTML = '<strong>Clamp-On Laufzeit:</strong> Schallpfadlänge L = <strong>' + formatDE(pathLen * 1000, 1) + ' mm</strong>, Transit-Zeit t = <strong>' + formatDE(t, 2) + ' µs</strong> (einfach, di = ' + dezimalKomma(di) + ' mm, α = ' + dezimalKomma(alpha) + '°, c = ' + formatDE(c, 0) + ' m/s)';
             } else {
                 box.style.display = 'none';
             }
@@ -200,7 +200,7 @@
                 const tr = document.createElement('tr');
                 const isClose = !isNaN(highlightC) && mode === 'water' && Math.abs(cw - highlightC) < 3;
                 if (isClose) tr.className = 'highlight';
-                tr.innerHTML = '<td>' + t + '</td><td>' + cw.toFixed(1) + '</td><td>' + ca.toFixed(1) + '</td>';
+                tr.innerHTML = '<td>' + t + '</td><td>' + formatDE(cw, 1) + '</td><td>' + formatDE(ca, 1) + '</td>';
                 tbody.appendChild(tr);
             }
         }

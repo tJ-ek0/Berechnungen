@@ -189,16 +189,16 @@
         }
 
         function fmtDoseRate(usvh) {
-            if (usvh >= 1000000) return (usvh / 1000000).toFixed(4) + ' Sv/h';
-            if (usvh >= 1000)    return (usvh / 1000).toFixed(4) + ' mSv/h';
-            return usvh.toFixed(3) + ' µSv/h';
+            if (usvh >= 1000000) return formatDE(usvh / 1000000, 4) + ' Sv/h';
+            if (usvh >= 1000)    return formatDE(usvh / 1000, 4) + ' mSv/h';
+            return formatDE(usvh, 3) + ' µSv/h';
         }
 
         function fmtDist(m) {
             if (!isFinite(m) || m <= 0) return '—';
-            if (m < 0.01) return (m * 100).toFixed(1) + ' cm';
-            if (m >= 1000) return (m / 1000).toFixed(2) + ' km';
-            return m.toFixed(2) + ' m';
+            if (m < 0.01) return formatDE(m * 100, 1) + ' cm';
+            if (m >= 1000) return formatDE(m / 1000, 2) + ' km';
+            return formatDE(m, 2) + ' m';
         }
 
         function calc() {
@@ -215,21 +215,21 @@
             }
 
             const A_mbq = aktraw * aktfactor; // in MBq
-            document.getElementById('aktInMBq').textContent = A_mbq >= 1e6 ? '= ' + (A_mbq/1e6).toFixed(3) + ' TBq'
-                : A_mbq >= 1e3 ? '= ' + (A_mbq/1e3).toFixed(3) + ' GBq'
-                : A_mbq < 1 ? '= ' + (A_mbq*1e3).toFixed(1) + ' kBq'
-                : '= ' + A_mbq.toFixed(3) + ' MBq';
+            document.getElementById('aktInMBq').textContent = A_mbq >= 1e6 ? '= ' + formatDE(A_mbq/1e6, 3) + ' TBq'
+                : A_mbq >= 1e3 ? '= ' + formatDE(A_mbq/1e3, 3) + ' GBq'
+                : A_mbq < 1 ? '= ' + formatDE(A_mbq*1e3, 1) + ' kBq'
+                : '= ' + formatDE(A_mbq, 3) + ' MBq';
 
             const hdot = gamma * A_mbq / (r * r); // µSv/h
 
             document.getElementById('resDosis').textContent = fmtDoseRate(hdot);
-            document.getElementById('resDosisSub').textContent = 'bei r = ' + r.toFixed(2) + ' m';
-            document.getElementById('resDosisMsv').textContent = (hdot / 1000).toFixed(4) + ' mSv/h';
-            document.getElementById('resGamma').textContent = gamma.toString();
+            document.getElementById('resDosisSub').textContent = 'bei r = ' + formatDE(r, 2) + ' m';
+            document.getElementById('resDosisMsv').textContent = formatDE(hdot / 1000, 4) + ' mSv/h';
+            document.getElementById('resGamma').textContent = dezimalKomma(gamma);
             document.getElementById('resultGrid').style.display = 'grid';
 
             // Zone table
-            document.getElementById('zoneAbstand').textContent = r.toFixed(2);
+            document.getElementById('zoneAbstand').textContent = formatDE(r, 2);
             const tbody = document.getElementById('zoneBody');
             tbody.innerHTML = ZONES.map(z => {
                 const rMin = Math.sqrt(gamma * A_mbq / z.limit_usvh);
@@ -243,10 +243,10 @@
             }).join('');
             document.getElementById('zoneTable').style.display = '';
 
-            if (hdot > 3000) setStatus('error', '⚠ SPERRBEREICH bei ' + r.toFixed(2) + ' m — Zutritt verboten!');
+            if (hdot > 3000) setStatus('error', '⚠ SPERRBEREICH bei ' + formatDE(r, 2) + ' m — Zutritt verboten!');
             else if (hdot > 300) setStatus('error', '⚠ Kontrollbereich — Dosimeter und Unterweisung erforderlich');
             else if (hdot > 10) setStatus('warn', '⚠ Überwachungsbereich — Kennzeichnung erforderlich');
-            else setStatus('ok', '✓ Normalbereich — ' + fmtDoseRate(hdot) + ' bei ' + r.toFixed(2) + ' m');
+            else setStatus('ok', '✓ Normalbereich — ' + fmtDoseRate(hdot) + ' bei ' + formatDE(r, 2) + ' m');
         }
 
         function setStatus(type, msg) {
