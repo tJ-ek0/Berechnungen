@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tankinhalt-Rechner – Techniker Berechnungstools</title>
+    <meta name="description" content="Füllvolumen, Masse und Linearisierungstabelle für Zylinder (Klöpperboden/Korbbogen), Kugel und Konus. Mit E+H Geräte-Konfiguration und Tank-Visualisierung.">
+    <meta property="og:title" content="Tankinhalt-Rechner – Techniker Berechnungstools">
+    <meta property="og:description" content="Füllvolumen, Masse und Linearisierungstabelle für Zylinder (Klöpperboden/Korbbogen), Kugel und Konus. Mit E+H Geräte-Konfiguration und Tank-Visualisierung.">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <style>
         .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
         .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
@@ -82,6 +85,7 @@
         .apply-btn:hover { background: var(--accent-fg); color: var(--text-on-emphasis); }
 
         .hidden-row { display: none; }
+        #statusBar[hidden], #installBox[hidden] { display: none; }
 
         /* Feld-Hinweise: eigene Zeile statt wildem Umbruch neben dem Input */
         .field-hint { display: block; font-size: 11px; color: var(--text-tertiary); margin-top: 3px; line-height: 1.4; }
@@ -102,7 +106,7 @@
 
     <header>
         <div class="header-left">
-            <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
@@ -128,9 +132,9 @@
             </div>
 
             <!-- Einbau-Ampel -->
-            <div class="status-bar status-idle" id="statusBar">
+            <div class="status-bar status-idle" id="statusBar" hidden>
                 <div class="status-dot"></div>
-                <span id="statusText">Messgerät wählen für die vollständige Einbau-Bewertung</span>
+                <span id="statusText"></span>
             </div>
 
             <!-- Tankform -->
@@ -164,8 +168,6 @@
                     <tr id="vCyl_R_bot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Radius R (Kugelkappe)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_R_bot" value="1500" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_da_bot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Außen-∅ Konus-Spitze da</td><td colspan="4"><input class="input-field" type="number" id="vCyl_da_bot" value="200" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_H_bot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Konus- / Schräghöhe H</td><td colspan="4"><input class="input-field" type="number" id="vCyl_H_bot" value="500" min="0" step="10"> mm</td></tr>
-                    <tr id="vCyl_h1_bot_row"><td colspan="2">h1 Bördel (Boden)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_h1_bot" value="35" min="0" step="1"> mm <button class="action-btn" onclick="setH1Default('bot')" style="margin-left:4px;padding:3px 8px;font-size:11px">↺ Standard</button></td></tr>
-                    <tr id="vCyl_h2_bot_row"><td colspan="2" style="color:var(--text-tertiary)">h2 (Bodentiefe) · h3=h1+h2</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_bot">—</span></td></tr>
                     <tr><td colspan="2">Deckelart (oben)</td><td colspan="4">
                         <select class="input-field" id="vCyl_topHead" onchange="onVCylHeadChange(); calc()">
                             <option value="kloepperboden" selected>Klöpperboden DIN 28011</option>
@@ -179,8 +181,16 @@
                     <tr id="vCyl_R_top_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Radius R (Kugelkappe)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_R_top" value="1500" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_da_top_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Außen-∅ Konus-Spitze da</td><td colspan="4"><input class="input-field" type="number" id="vCyl_da_top" value="200" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_H_top_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Konushöhe H</td><td colspan="4"><input class="input-field" type="number" id="vCyl_H_top" value="500" min="0" step="10"> mm</td></tr>
+                    <tr id="vCyl_warn_row" class="hidden-row"><td colspan="6" id="vCyl_warnings" style="color:#b45309;font-size:12px;padding:4px 8px;background:#fef3c7;border-radius:4px;"></td></tr>
+                    <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_totalH">—</span></td></tr>
+                </table>
+                <details class="mehr">
+                <summary>Bördel, Bodentiefe und Kammern</summary>
+                <table>
+                    <tr id="vCyl_h1_bot_row"><td colspan="2">h1 Bördel (Boden)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_h1_bot" value="35" min="0" step="1"> mm <button class="action-btn" onclick="setH1Default('bot')" style="margin-left:4px;padding:3px 8px;font-size:11px">↺ Standard</button></td></tr>
+                    <tr id="vCyl_h2_bot_row"><td colspan="2" style="color:var(--text-tertiary)">Tiefe des Bodens</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_bot">—</span></td></tr>
                     <tr id="vCyl_h1_top_row"><td colspan="2">h1 Bördel (Deckel)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_h1_top" value="35" min="0" step="1"> mm <button class="action-btn" onclick="setH1Default('top')" style="margin-left:4px;padding:3px 8px;font-size:11px">↺ Standard</button></td></tr>
-                    <tr id="vCyl_h2_top_row"><td colspan="2" style="color:var(--text-tertiary)">h2 (Decktiefe) · h3=h1+h2</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_top">—</span></td></tr>
+                    <tr id="vCyl_h2_top_row"><td colspan="2" style="color:var(--text-tertiary)">Tiefe des Deckels</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_top">—</span></td></tr>
                     <tr><td colspan="2">Kammerung</td><td colspan="4">
                         <select class="input-field" id="vCyl_kammerung" onchange="calc()">
                             <option value="1" selected>1 Kammer</option>
@@ -189,9 +199,8 @@
                             <option value="4">4 Kammern</option>
                         </select>
                     </td></tr>
-                    <tr id="vCyl_warn_row" class="hidden-row"><td colspan="6" id="vCyl_warnings" style="color:#b45309;font-size:12px;padding:4px 8px;background:#fef3c7;border-radius:4px;"></td></tr>
-                    <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_totalH">—</span></td></tr>
                 </table>
+                </details>
             </div>
 
             <!-- Liegender Zylinder -->
@@ -256,8 +265,16 @@
                 </table>
             </div>
 
+            <table>
+                <tr>
+                    <td colspan="2">Dichte des Mediums</td>
+                    <td colspan="4"><input class="input-field" type="number" id="cfg_density" value="1000" min="0" step="1"> kg/m³ <span class="field-hint">(Wasser = 1000)</span></td>
+                </tr>
+            </table>
+
+            <details class="mehr" id="einbau">
+            <summary>Messgerät, Stutzen und Messbereich</summary>
             <!-- Stutzen-Konfiguration -->
-            <hr class="section-divider">
             <p class="section-title">Stutzen &amp; Einbau</p>
             <table>
                 <tr>
@@ -276,7 +293,7 @@
                 </tr>
                 <tr>
                     <td colspan="2">Stutzen-Länge (über Tank)</td>
-                    <td colspan="4"><input class="input-field" type="number" id="nozzle_outside" value="150" min="0" step="1"> mm</td>
+                    <td colspan="4"><input class="input-field" type="number" id="nozzle_outside" value="150" min="0" step="1"> mm <span class="field-hint">oben: ab dem höchsten Punkt des Tanks</span></td>
                 </tr>
                 <tr>
                     <td colspan="2">Flanschdicke (oben)</td>
@@ -312,7 +329,6 @@
             </table>
 
             <!-- E+H Messgerät -->
-            <hr class="section-divider">
             <p class="section-title">Messgerät (E+H)</p>
             <table>
                 <tr>
@@ -405,13 +421,8 @@
             </div>
 
             <!-- Transmitter-Konfiguration -->
-            <hr class="section-divider">
-            <p class="section-title">Transmitter-Konfiguration</p>
+            <p class="section-title">Messbereich des Transmitters</p>
             <table>
-                <tr>
-                    <td colspan="2">Dichte des Mediums</td>
-                    <td colspan="4"><input class="input-field" type="number" id="cfg_density" value="1000" min="0" step="1"> kg/m³ <span class="field-hint">(Wasser = 1000)</span></td>
-                </tr>
                 <tr>
                     <td colspan="2">LRV – Unterer Messbereich</td>
                     <td colspan="4"><input class="input-field" type="number" id="cfg_lrv" value="0" min="0" step="1"> mm vom Tankboden</td>
@@ -421,9 +432,9 @@
                     <td colspan="4"><input class="input-field" type="number" id="cfg_urv" value="4500" min="0" step="1"> mm vom Tankboden <span class="field-hint">über „LRV/URV übernehmen" aus dem Gerät ableitbar</span></td>
                 </tr>
             </table>
+            </details>
 
             <!-- Ergebnisse -->
-            <hr class="section-divider">
             <div class="result-grid" id="resultGrid">
                 <div class="result-card"><div class="result-card-value" id="res_vol_m3">—</div><div class="result-card-label">Füllvolumen (m³)</div></div>
                 <div class="result-card"><div class="result-card-value" id="res_vol_l">—</div><div class="result-card-label">Füllvolumen (Liter)</div></div>
@@ -544,6 +555,7 @@
 
     <script src="shared.js"></script>
     <script src="design.js"></script>
+    <script src="extras.js"></script>
     <script>
         let activeShape = 'vCyl';
 
@@ -649,15 +661,6 @@
             calc();
         }
 
-        function headParamsDIN_mm(Da_mm, S_mm, headType) {
-            const Di_mm = Da_mm - 2 * S_mm;
-            if (headType === 'flat')          return { h2: 0, h1def: 0, Di: Di_mm };
-            if (headType === 'hemisphere')    return { h2: Di_mm / 2, h1def: S_mm, Di: Di_mm };
-            if (headType === 'kloepperboden') return { h2: Math.max(0, 0.1935*Da_mm - 0.455*S_mm), h1def: 3.5*S_mm, Di: Di_mm };
-            if (headType === 'korbbogen')     return { h2: Math.max(0, 0.255 *Da_mm - 0.635*S_mm), h1def: 3.0*S_mm, Di: Di_mm };
-            return { h2: 0, h1def: S_mm, Di: Di_mm }; // freierRadius, konisch, schraeg
-        }
-
         // Sensor-Referenzhöhe berechnen (mm über Tankboden-Innenfläche)
         function getSensorHeight() {
             const pos     = document.getElementById('nozzle_pos').value;
@@ -681,6 +684,7 @@
             const isLevelflex   = dev && dev.type === 'levelflex';
             const hasBeams      = !!(dev && Array.isArray(dev.beams) && dev.beams.length);
             const hasDevice     = !!dev;
+            if (hasDevice) document.getElementById('einbau').open = true;
 
             document.getElementById('probe_row').classList.toggle('hidden-row', !isLevelflex);
             document.getElementById('bdb_row').classList.toggle('hidden-row', !isLevelflex);
@@ -788,6 +792,8 @@
             const lrv = parseFloat(document.getElementById('cfg_lrv').value) || 0;
             const urv = parseFloat(document.getElementById('cfg_urv').value) || 0;
 
+            const pegel = (getGeom().level || 0) * 1000;
+            if (totalH_mm > 0 && pegel > totalH_mm + 0.5) add('err', 'Füllstand (' + fmtMM(pegel) + ' mm) liegt über der Tankhöhe (' + fmtMM(totalH_mm) + ' mm).');
             // --- Messbereich vs. Tankgeometrie ---
             if (urv <= lrv) {
                 add('err', 'URV ≤ LRV — Messspanne ungültig.');
@@ -906,7 +912,9 @@
             if (errs.length)       { bar.className = 'status-bar status-error'; txt.textContent = '✕ ' + errs[0].text + more(errs.length); }
             else if (warns.length) { bar.className = 'status-bar status-warn';  txt.textContent = '⚠ ' + warns[0].text + more(warns.length); }
             else if (dev)          { bar.className = 'status-bar status-ok';    txt.textContent = '✓ Einbausituation plausibel — alle Prüfungen bestanden'; }
-            else                   { bar.className = 'status-bar status-idle';  txt.textContent = 'Messgerät wählen für die vollständige Einbau-Bewertung'; }
+            else                   { bar.className = 'status-bar status-idle';  txt.textContent = ''; }
+            bar.hidden = !txt.textContent;
+            document.getElementById('installBox').hidden = !dev && !errs.length && !warns.length;
         }
 
         // ============ HANDY NEIGUNGSSENSOR ============
@@ -985,12 +993,13 @@
         // ============ HEAD / BODEN GEOMETRIE ============
         // headType: 'flat' | 'kloepperboden' | 'korbbogen' | 'hemisphere'
 
-        function headParams(D, headType) {
+        // Da: Außendurchmesser, falls bekannt (Wölbungs- und Krempenradius nach DIN 28011/28013 beziehen sich darauf)
+        function headParams(D, headType, Da = D) {
             if (headType === 'flat')       return { R: 0, r: 0, hb: 0 };
             if (headType === 'hemisphere') return { R: D / 2, r: 0, hb: D / 2 };
             let R, r;
-            if (headType === 'kloepperboden') { R = D;       r = 0.1   * D; } // DIN 28011
-            else                              { R = 0.8 * D; r = 0.154 * D; } // Korbbogen DIN 28013
+            if (headType === 'kloepperboden') { R = Da;       r = 0.1   * Da; } // DIN 28011
+            else                              { R = 0.8 * Da; r = 0.154 * Da; } // Korbbogen DIN 28013
             // Schulterhöhe (Tangente Krempe→Zylinder): hb = R − √((R−r)² − (D/2−r)²)
             // Klöpper: hb ≈ 0,1938·D (DIN 28011: h2 ≈ 0,1935·Da)
             const hb = R - Math.sqrt(Math.max(0, (R - r) * (R - r) - (D / 2 - r) * (D / 2 - r)));
@@ -998,9 +1007,9 @@
         }
 
         // Innenradius des Bodens bei Höhe y vom Tiefpunkt (Scheitel)
-        function headRadiusAtY(y, D, headType) {
+        function headRadiusAtY(y, D, headType, Da = D) {
             if (headType === 'flat') return D / 2;
-            const { R, r, hb } = headParams(D, headType);
+            const { R, r, hb } = headParams(D, headType, Da);
             if (hb <= 0 || y >= hb) return D / 2;
             if (headType === 'hemisphere') return Math.sqrt(Math.max(0, D * y - y * y));
             // Übergangshoehe Kalotte → Krempe (Krempenmittelpunkt liegt auf Schulterhöhe hb)
@@ -1014,15 +1023,15 @@
         }
 
         // Teilvolumen eines Bodens von 0 bis fillH (trapez-Integration)
-        function headPartialVol(fillH, D, headType) {
+        function headPartialVol(fillH, D, headType, Da = D) {
             if (headType === 'flat' || fillH <= 0) return 0;
-            const { hb } = headParams(D, headType);
+            const { hb } = headParams(D, headType, Da);
             const h = Math.min(fillH, hb);
             const N = 80;
             const dy = h / N;
-            let vol = 0, prevA = Math.PI * headRadiusAtY(0, D, headType) ** 2;
+            let vol = 0, prevA = Math.PI * headRadiusAtY(0, D, headType, Da) ** 2;
             for (let i = 1; i <= N; i++) {
-                const a = Math.PI * headRadiusAtY(i * dy, D, headType) ** 2;
+                const a = Math.PI * headRadiusAtY(i * dy, D, headType, Da) ** 2;
                 vol += (prevA + a) * 0.5 * dy;
                 prevA = a;
             }
@@ -1124,63 +1133,38 @@
             }
         }
 
-        // Append head zones for one side (bot or top) into zones array
-        // Bot: bördel first, then head (apex at top); Top: head first (apex at top), then bördel
+        // Innenradius der Konusspitze: Wand der Dicke S ist waagrecht gemessen S / cos(halber Kegelwinkel) dick
+        function konusSpitze(da, Da, H, S) {
+            const dr = (Da - da) / 2;
+            return Math.max(0, da / 2 - S * Math.hypot(dr, H) / H);
+        }
+
+        // Bereiche einer Tankseite in der Reihenfolge von unten nach oben.
+        // Unten: Wölbung (Scheitel zuerst), dann Bördel. Oben: Bördel, dann Wölbung (Scheitel zuletzt).
         function pushHeadZones(zones, g, side, Di, S, A) {
             const headType = side === 'bot' ? g.botHead : g.topHead;
-            const h1 = side === 'bot' ? g.h1_bot : g.h1_top;
             if (headType === 'flat') return;
-
-            // Conical head: frustum V(0→yc) = π·yc/3·(r1²+r1·r(yc)+r(yc)²)
+            const p = sideDrawProfile(g, side);
+            if (p.hb <= 0) return;
+            let ab; // Volumen ab Scheitel (Spitze) bis Höhe y
             if (headType === 'konischBoden' || headType === 'konischDeckel') {
-                const da_mm = (side === 'bot' ? g.da_bot : g.da_top) * 1000;
-                const H_mm  = (side === 'bot' ? g.H_bot  : g.H_top)  * 1000;
-                const H = H_mm / 1000;
-                if (H <= 0) return;
-                const sinA = Math.sin(Math.atan2(g.Da_mm/2 - da_mm/2, H_mm) || (Math.PI/2));
-                const SWkorr_mm = sinA > 0 ? g.S_mm / sinA : g.S_mm;
-                const da_i_mm   = Math.max(0, da_mm - 2 * SWkorr_mm);
-                // konischBoden: y=0 apex (da_i/2), y=H shoulder (Di/2)
-                // konischDeckel: y=0 shoulder (Di/2), y=H apex (da_i/2)
-                const r1 = side === 'bot' ? da_i_mm / 2000 : Di / 2;
-                const r2 = side === 'bot' ? Di / 2         : da_i_mm / 2000;
-                zones.push({ h: H, vol: y => {
-                    const yc = Math.min(y, H);
-                    const ry = r1 + (r2 - r1) * yc / H;
-                    return Math.PI * yc / 3 * (r1*r1 + r1*ry + ry*ry);
-                }});
-                return;
-            }
-
-            if (headType === 'schraegBoden') {
-                const h_eff = Math.max(0, g.H_bot - S);
-                if (h_eff > 0) zones.push({ h: h_eff, vol: y => A * Math.min(y, h_eff) / 2 });
-                return;
-            }
-
-            if (headType === 'freierRadius') {
-                const R = side === 'bot' ? g.R_bot : g.R_top;
-                const hb = (R > 0 && R >= Di/2) ? R - Math.sqrt(Math.max(0, R*R - Di*Di/4)) : Di/2;
-                const capVol = y => { const yc=Math.min(y,hb); return Math.PI*yc*yc*(3*R-yc)/3; };
-                if (side === 'bot') {
-                    if (h1 > 0) zones.push({ h: h1, vol: y => A*y });
-                    zones.push({ h: hb, vol: capVol });
-                } else {
-                    zones.push({ h: hb, vol: capVol });
-                    if (h1 > 0) zones.push({ h: h1, vol: y => A*y });
-                }
-                return;
-            }
-
-            // Standard DIN: kloepperboden, korbbogen, hemisphere
-            const hb = headParams(Di, headType).hb;
-            if (side === 'bot') {
-                if (h1 > 0) zones.push({ h: h1, vol: y => A*y });
-                zones.push({ h: hb, vol: y => headPartialVol(y, Di, headType) });
+                ab = y => { const ry = p.rAt(y); return Math.PI * y / 3 * (p.tipR * p.tipR + p.tipR * ry + ry * ry); };
+            } else if (headType === 'schraegBoden') {
+                // Schräg geschnittener Zylinder: Querschnitt ist ein Kreissegment, das mit der Höhe wächst
+                ab = y => {
+                    const N = 80, dy = y / N;
+                    let v = 0;
+                    for (let i = 1; i <= N; i++) v += circleSegArea(Di / 2, Di * (i - 0.5) * dy / p.hb) * dy;
+                    return v;
+                };
+            } else if (headType === 'freierRadius') {
+                ab = y => Math.PI * y * y * (3 * p.R - y) / 3;
             } else {
-                zones.push({ h: hb, vol: y => headPartialVol(y, Di, headType) });
-                if (h1 > 0) zones.push({ h: h1, vol: y => A*y });
+                ab = y => headPartialVol(y, Di, headType, g.Da_mm / 1000);
             }
+            const woelbung = { h: p.hb, vol: side === 'bot' ? ab : y => ab(p.hb) - ab(p.hb - y) };
+            const boerdel = p.h1 > 0 ? [{ h: p.h1, vol: y => A * y }] : [];
+            zones.push(...(side === 'bot' ? [woelbung, ...boerdel] : [...boerdel, woelbung]));
         }
 
         function volVCyl(g, levelM) {
@@ -1215,8 +1199,8 @@
             const Bi = Math.max(0, g.B - 2*g.S) / 1000;  // m
             const Ti = Math.max(0, g.T - 2*g.S) / 1000;
             const Ab = Bi * Ti;
-            // L = outer mantle height; inner mantle = L - S (bottom plate)
-            const Li = Math.max(0, g.L - g.S) / 1000;
+            // L = Mantelhöhe außen; bei flachem Boden geht die Bodenplatte ab
+            const Li = Math.max(0, g.L - (g.botType === 'flat' ? g.S : 0)) / 1000;
             const zones = [];
             // Bottom head
             if (g.botType === 'pyramid') {
@@ -1228,7 +1212,7 @@
                 }});
             } else if (g.botType === 'sloped') {
                 const Hb = Math.max(0, g.Hbot - g.S) / 1000;
-                if (Hb > 0) zones.push({ h: Hb, vol: y => Ab * Math.min(y, Hb) / 2 });
+                if (Hb > 0) zones.push({ h: Hb, vol: y => Ab * y * y / (2 * Hb) }); // Keil: Fläche wächst mit der Höhe
             }
             zones.push({ h: Li, vol: y => Ab * y });
             // Top head
@@ -1298,358 +1282,185 @@
                 const H  = side === 'bot' ? g.H_bot : g.H_top;
                 const da = side === 'bot' ? g.da_bot : g.da_top;
                 if (H <= 0) return { hb: 0, h1: 0, rAt: null, tipR: Di / 2 };
-                const tipR = Math.max(0, Math.min(Di / 2, da / 2 - S));
+                const tipR = Math.min(Di / 2, konusSpitze(da, g.Da_mm / 1000, H, S));
                 return { hb: H, h1: 0, tipR, rAt: y => tipR + (Di / 2 - tipR) * Math.min(1, y / H) };
             }
             if (type === 'schraegBoden') {
                 const H = Math.max(0, (side === 'bot' ? g.H_bot : 0) - S);
                 if (H <= 0) return { hb: 0, h1: 0, rAt: null, tipR: Di / 2 };
-                // vereinfachte symmetrische Keil-Darstellung (höhen-/volumengleich)
-                return { hb: H, h1: 0, tipR: 0, rAt: y => (Di / 2) * Math.min(1, y / H) };
+                return { hb: H, h1: 0, tipR: 0, schraeg: true, rAt: () => Di / 2 };
             }
             if (type === 'freierRadius') {
-                const R = side === 'bot' ? g.R_bot : g.R_top;
-                const hb = (R > 0 && R >= Di / 2) ? R - Math.sqrt(Math.max(0, R * R - Di * Di / 4)) : Di / 2;
+                const R = Math.max(Di / 2, side === 'bot' ? g.R_bot : g.R_top); // kleiner als die Halbkugel geht nicht
+                const hb = R - Math.sqrt(R * R - Di * Di / 4);
                 if (hb <= 0) return { hb: 0, h1: 0, rAt: null, tipR: Di / 2 };
-                return { hb, h1, tipR: 0, rAt: y => Math.sqrt(Math.max(0, 2 * R * y - y * y)) };
+                return { hb, h1, R, tipR: 0, rAt: y => Math.sqrt(Math.max(0, 2 * R * y - y * y)) };
             }
             // DIN-Böden: Klöpper, Korbbogen, Halbkugel
-            return { hb: headParams(Di, type).hb, h1, tipR: 0, rAt: y => headRadiusAtY(y, Di, type) };
+            const Da = g.Da_mm / 1000;
+            return { hb: headParams(Di, type, Da).hb, h1, tipR: 0, rAt: y => headRadiusAtY(y, Di, type, Da) };
         }
 
-        // Kompletter Umriss des stehenden Zylinders aus den Seitenprofilen —
-        // Höhe stimmt damit für ALLE Bodenarten mit der Volumenrechnung überein
-        function buildVerticalPath(g, scale, cx, yTopApex) {
-            const r_px = g.d / 2 * scale;
-            const pT = sideDrawProfile(g, 'top');
-            const pB = sideDrawProfile(g, 'bot');
-            const wallLen = pT.h1 + g.lcyl + pB.h1;
-            const yTopShoulder = yTopApex + pT.hb * scale;
-            const yBotShoulder = yTopShoulder + wallLen * scale;
-            const yBotApex     = yBotShoulder + pB.hb * scale;
-            const N = 20;
-
-            // Rechte Kontur von oben nach unten
-            const right = [];
-            if (pT.rAt) {
-                for (let i = 0; i <= N; i++) {
-                    const yLocal = pT.hb * (i / N); // 0 = Scheitel … hb = Schulter
-                    right.push({ x: cx + pT.rAt(yLocal) * scale, y: yTopApex + yLocal * scale });
-                }
-            } else {
-                right.push({ x: cx + r_px, y: yTopApex });
+        // Innenkontur des Tanks in Metern: x ab Tankachse, y ab tiefstem Punkt. Gleiche Geometrie wie in der
+        // Volumenrechnung. boden = Höhe, bis zu der die Kontur als Boden gilt (nicht als Wand).
+        function tankKontur() {
+            const g = getGeom(), N = 24, H = getTotalHeight();
+            const symm = rechts => [...rechts, ...rechts.slice().reverse().map(p => ({ x: -p.x, y: p.y }))];
+            const mm = v => formatDE(v * 1000, 0) + ' mm';
+            if (activeShape === 'vCyl' && g.d > 0 && H > 0) {
+                const b = sideDrawProfile(g, 'bot'), o = sideDrawProfile(g, 'top'), r = g.d / 2;
+                const y1 = b.hb + b.h1 + g.lcyl + o.h1, rechts = [];
+                if (b.hb > 0 && !b.schraeg) { rechts.push({ x: b.tipR, y: 0 }); for (let i = 1; i <= N; i++) rechts.push({ x: b.rAt(b.hb * i / N), y: b.hb * i / N }); }
+                else rechts.push({ x: r, y: b.hb });
+                rechts.push({ x: r, y: y1 });
+                if (o.hb > 0) { for (let i = N - 1; i >= 1; i--) rechts.push({ x: o.rAt(o.hb * i / N), y: y1 + o.hb * (1 - i / N) }); rechts.push({ x: o.tipR, y: H }); }
+                const punkte = symm(rechts);
+                if (b.schraeg) punkte[punkte.length - 1].y = 0; // links tief, rechts hoch
+                return { punkte, H, boden: b.hb, unten: 'Di ' + mm(g.d), tiefX: b.schraeg ? -r : 0 };
             }
-            right.push({ x: cx + r_px, y: yBotShoulder });
-            if (pB.rAt) {
-                for (let i = N; i >= 0; i--) {
-                    const yLocal = pB.hb * (i / N);
-                    right.push({ x: cx + pB.rAt(yLocal) * scale, y: yBotShoulder + (pB.hb - yLocal) * scale });
-                }
-            } else {
-                right.push({ x: cx + r_px, y: yBotApex });
+            if (activeShape === 'hCyl' && g.d > 0 && g.lcyl > 0) {
+                const r = g.d / 2, { hb } = headParams(g.d, g.headType), L = g.lcyl / 2, rechts = [];
+                if (hb > 0) for (let i = 0; i <= N; i++) { const a = headRadiusAtY(hb * i / N, g.d, g.headType); rechts.push({ x: L + hb * (1 - i / N), a }); }
+                else rechts.push({ x: L, a: r });
+                const halb = v => rechts.map(p => ({ x: p.x, y: r + v * p.a }));
+                const re = [...halb(-1).reverse(), ...halb(1)];
+                return { punkte: symm(re), H, boden: H, unten: 'Länge innen ' + mm(g.lcyl + 2 * hb), tiefX: 0 };
             }
+            if (activeShape === 'sphere' && g.d > 0) {
+                const r = g.d / 2;
+                return { punkte: symm(Array.from({ length: 49 }, (_, i) => ({ x: r * Math.sin(Math.PI * i / 48), y: r - r * Math.cos(Math.PI * i / 48) }))), H, boden: r, unten: 'Ø ' + mm(g.d), tiefX: 0 };
+            }
+            if (activeShape === 'cone' && g.h > 0 && Math.max(g.d1, g.d2) > 0)
+                return { punkte: symm([{ x: g.d1 / 2, y: 0 }, { x: g.d2 / 2, y: g.h }]), H, boden: 0, unten: 'Ø unten ' + mm(g.d1) + ', oben ' + mm(g.d2), tiefX: 0 };
+            if (activeShape === 'rect' && g.B > 2 * g.S && H > 0) {
+                const b = (g.B - 2 * g.S) / 2000, hoch = (typ, h) => typ === 'flat' ? 0 : Math.max(0, h - g.S) / 1000;
+                const hu = hoch(g.botType, g.Hbot), ho = hoch(g.topType, g.Htop), schraeg = g.botType === 'sloped' && hu > 0;
+                const punkte = symm([...(g.botType === 'pyramid' && hu > 0 ? [{ x: 0, y: 0 }] : []), { x: b, y: hu }, { x: b, y: H - ho }, ...(ho > 0 ? [{ x: 0, y: H }] : [])]);
+                if (schraeg) punkte[punkte.length - 1].y = 0;
+                return { punkte, H, boden: hu, unten: 'innen ' + formatDE(g.B - 2 * g.S, 0) + ' × ' + formatDE(Math.max(0, g.T - 2 * g.S), 0) + ' mm', tiefX: schraeg ? -b : 0 };
+            }
+            return null;
+        }
 
-            // Pfad: obere Spitze → rechte Kontur → untere Spitze → linke Kontur (gespiegelt)
-            const tipT_px = (pT.rAt ? pT.tipR : g.d / 2) * scale;
-            const tipB_px = (pB.rAt ? pB.tipR : g.d / 2) * scale;
-            let d = `M ${(cx - tipT_px).toFixed(1)} ${yTopApex.toFixed(1)} L ${(cx + tipT_px).toFixed(1)} ${yTopApex.toFixed(1)}`;
-            right.forEach(p => { d += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; });
-            d += ` L ${(cx - tipB_px).toFixed(1)} ${yBotApex.toFixed(1)}`;
-            for (let i = right.length - 1; i >= 0; i--) d += ` L ${(cx - (right[i].x - cx)).toFixed(1)} ${right[i].y.toFixed(1)}`;
-            d += ' Z';
-            return { d, yTopApex, yBotApex, yTopShoulder, yBotShoulder, r_px };
+        // Schnittpunkte der Kontur mit einer Geraden (achse 'x' = senkrecht bei x, 'y' = waagrecht bei y): [min, max]
+        function schnitt(punkte, achse, wert) {
+            const quer = achse === 'x' ? 'y' : 'x', treffer = [];
+            punkte.forEach((a, i) => {
+                const b = punkte[(i + 1) % punkte.length], lo = Math.min(a[achse], b[achse]), hi = Math.max(a[achse], b[achse]);
+                if (wert < lo - 1e-9 || wert > hi + 1e-9) return;
+                if (hi - lo < 1e-9) treffer.push(a[quer], b[quer]);
+                else treffer.push(a[quer] + (b[quer] - a[quer]) * Math.max(0, Math.min(1, (wert - a[achse]) / (b[achse] - a[achse]))));
+            });
+            return treffer.length ? [Math.min(...treffer), Math.max(...treffer)] : null;
         }
 
         function drawTank() {
-            const SVG_W = 300, SVG_H = 380;
-            const MARGIN_X = 55, MARGIN_Y = 24;
-            const drawW = SVG_W - 2 * MARGIN_X;
-            const drawH = SVG_H - 2 * MARGIN_Y;
-            const cx = SVG_W / 2;
-            const g = getGeom();
-            const res = getVolumeAtLevel(g.level || 0);
-            const totalH = getTotalHeight();
+            const W = 300, HOEHE = 380, feld = id => parseFloat(document.getElementById(id).value) || 0;
+            const isD = document.documentElement.getAttribute('data-theme') === 'dark';
+            const F = isD ? { rand: '#8b949e', fluess: '#1d4e89aa', pegel: '#58a6ff', stutzen: '#6e7681', lrv: '#f59e0b', urv: '#22c55e', strahl: '#f9731655', geraet: '#c9d1d9' }
+                          : { rand: '#57606a', fluess: '#bfdbfe99', pegel: '#3b82f6', stutzen: '#8c959f', lrv: '#b45309', urv: '#16a34a', strahl: '#fb923c55', geraet: '#374151' };
+            const rot = '#ef4444';
+            const [umriss, clip, fuell, gStutzen, gGeraet, gText] = ['tankOutline', 'tankClipPath', 'svgFill', 'svgNozzle', 'svgDevice', 'svgLabels'].map(id => document.getElementById(id));
+            [gStutzen, gGeraet, gText].forEach(x => x.replaceChildren());
+            const k = tankKontur();
+            umriss.setAttribute('d', k ? '' : 'M0 0'); clip.setAttribute('d', 'M0 0');
+            if (!k) return;
 
-            // CSS-Farben aus aktuellem Theme
-            const isD  = document.documentElement.getAttribute('data-theme') === 'dark';
-            const cStroke = isD ? '#8b949e' : '#57606a';
-            const cFill   = isD ? '#1d4e89aa' : '#bfdbfe99';
-            const cFillB  = isD ? '#1d4e89'   : '#3b82f6';
-            const cNozzle = isD ? '#6e7681'   : '#8c959f';
-            const cLRV    = isD ? '#f59e0b88' : '#f59e0b66';
-            const cURV    = isD ? '#22c55e88' : '#16a34a66';
-            const cBeam   = isD ? '#f97316aa' : '#fb923c66';
+            const pegel = getGeom().level || 0, pos = document.getElementById('nozzle_pos').value, dev = EH_DEVICES[document.getElementById('device_sel').value];
+            const aussen = feld('nozzle_outside') / 1000, flansch = feld('nozzle_flansch') / 1000, pass = feld('nozzle_HP') / 1000, sensor = getSensorHeight() / 1000;
+            const aufbau = aussen + flansch + pass, xMax = Math.max(...k.punkte.map(p => p.x)), rSt = feld('nozzle_RSt') / 1000;
+            // Maßstab: Tank samt Stutzen muss ins Bild
+            const oben = k.H + (pos === 'top' ? aufbau : 0), unten = pos === 'bottom' ? -aufbau : 0, rechts = xMax + (pos === 'side' ? aussen + flansch : 0);
+            const RAND = 58, KOPF = 20, FUSS = 34;
+            const m = Math.min((W - 2 * RAND) / (xMax + rechts), (HOEHE - KOPF - FUSS) / (oben - unten));
+            const x0 = W / 2 - (rechts - xMax) * m / 2, y0 = KOPF + (HOEHE - KOPF - FUSS - (oben - unten) * m) / 2 + oben * m;
+            const X = x => +(x0 + x * m).toFixed(1), Y = y => +(y0 - y * m).toFixed(1);
+            const linie = (g, x1, y1, x2, y2, farbe, dicke = 1, strich) => g.append(svgEl('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': dicke, ...(strich ? { 'stroke-dasharray': strich } : {}) }));
+            const kasten = (g, x, y, b, h, farbe, rx = 1) => g.append(svgEl('rect', { x: +x.toFixed(1), y: +y.toFixed(1), width: +Math.max(0, b).toFixed(1), height: +Math.max(0, h).toFixed(1), fill: farbe, rx }));
+            const text = (x, y, inhalt, klasse = 'svg-dim', extra = {}) => gText.append(svgEl('text', { x, y, class: klasse, 'text-anchor': 'middle', ...extra }, inhalt));
+            const pfad = p => 'M' + p.map(q => X(q.x) + ' ' + Y(q.y)).join(' L') + ' Z';
 
-            const outline   = document.getElementById('tankOutline');
-            const clipPath  = document.getElementById('tankClipPath');
-            const fillRect  = document.getElementById('svgFill');
-            const nozzleGrp = document.getElementById('svgNozzle');
-            const deviceGrp = document.getElementById('svgDevice');
-            const labelsGrp = document.getElementById('svgLabels');
-            [nozzleGrp, deviceGrp, labelsGrp].forEach(g => { while (g.firstChild) g.removeChild(g.firstChild); });
+            umriss.setAttribute('d', pfad(k.punkte)); umriss.setAttribute('stroke', F.rand); clip.setAttribute('d', pfad(k.punkte));
 
-            outline.setAttribute('stroke', cStroke);
+            // Flüssigkeit
+            const res = getVolumeAtLevel(pegel), pct = res.total > 0 ? res.fill / res.total * 100 : 0, h = Math.max(0, Math.min(pegel, k.H));
+            Object.entries({ x: 0, y: Y(h), width: W, height: Math.max(0, Y(0) - Y(h)), fill: F.fluess }).forEach(([a, v]) => fuell.setAttribute(a, v));
+            const breite = schnitt(k.punkte, 'y', h);
+            if (h > 0 && breite) linie(gText, X(breite[0]), Y(h), X(breite[1]), Y(h), F.pegel, 2);
+            if (pct > 5) text(x0, Y(h / 2) + 5, formatDE(pct, 1) + ' %', 'svg-val');
 
-            if (activeShape === 'vCyl' && g.d > 0) {
-                const scale = Math.min(drawW / g.d, drawH / (totalH || 1));
-                const yTop  = MARGIN_Y + (drawH - totalH * scale) / 2;
-                const { d, yTopApex, yBotApex, yTopShoulder, yBotShoulder, r_px } = buildVerticalPath(g, scale, cx, yTop);
+            // Messbereich
+            [['cfg_lrv', 'LRV', F.lrv], ['cfg_urv', 'URV', F.urv]].forEach(([id, name, farbe]) => {
+                const y = feld(id) / 1000, b = schnitt(k.punkte, 'y', y);
+                if (!(y > 0) || !b) return;
+                linie(gText, X(b[0]) - 2, Y(y), X(b[1]) + 2, Y(y), farbe, 1.5, '4,3');
+                text(X(xMax) + 5, Y(y) + 4, name, 'svg-label', { 'text-anchor': 'start' });
+            });
 
-                outline.setAttribute('d', d);
-                clipPath.setAttribute('d', d);
+            // Maße: links Gesamthöhe, rechts Füllstand, unten Breite
+            const mass = (x, y1, y2, inhalt, farbe, klasse, seite) => {
+                linie(gText, x, y1, x, y2, farbe); [y1, y2].forEach(y => linie(gText, x - 3, y, x + 3, y, farbe));
+                const tx = x + (seite < 0 ? -5 : 13), ty = (y1 + y2) / 2;
+                text(tx, ty, inhalt, klasse, { transform: 'rotate(-90,' + tx + ',' + ty + ')' });
+            };
+            mass(X(-xMax) - 16, Y(k.H), Y(0), formatDE(k.H * 1000, 0) + ' mm', F.rand, 'svg-dim', -1);
+            if (h > 0) mass(X(rechts) + 32, Y(h), Y(0), formatDE(pegel * 1000, 0) + ' mm', F.pegel, 'svg-val', 1);
+            const yMass = HOEHE - 18;
+            linie(gText, X(-xMax), yMass, X(xMax), yMass, F.rand); [-xMax, xMax].forEach(x => linie(gText, X(x), yMass - 3, X(x), yMass + 3, F.rand));
+            text(x0, yMass + 13, k.unten);
 
-                // Füllhöhe
-                const fillFrac = res.total > 0 ? res.fill / res.total : 0;
-                const yFill = yBotApex - (g.level || 0) * scale;
-                fillRect.setAttribute('fill', cFill);
-                fillRect.setAttribute('x', '0');
-                fillRect.setAttribute('y', yFill.toFixed(1));
-                fillRect.setAttribute('width', '300');
-                fillRect.setAttribute('height', (yBotApex - yFill + 5).toFixed(1));
-
-                // LRV / URV Linien
-                const lrv = parseFloat(document.getElementById('cfg_lrv').value) || 0;
-                const urv = parseFloat(document.getElementById('cfg_urv').value) || 0;
-                const yLRV = yBotApex - lrv / 1000 * scale;
-                const yURV = yBotApex - urv / 1000 * scale;
-                if (lrv > 0) {
-                    labelsGrp.appendChild(svgEl('line', { x1: cx - r_px - 2, y1: yLRV.toFixed(1), x2: cx + r_px + 2, y2: yLRV.toFixed(1), stroke: cLRV, 'stroke-width': '1.5', 'stroke-dasharray': '4,3' }));
-                    labelsGrp.appendChild(svgEl('text', { x: cx + r_px + 4, y: (yLRV + 4).toFixed(1), class: 'svg-label' }, 'LRV'));
+            // Stutzen, Flansch und Passstück maßstäblich; ohne Innenradius nur angedeutet breit
+            const nW = rSt > 0 ? Math.max(3, 2 * rSt * m) : Math.max(8, xMax * m * 0.16), fl = Math.max(2, flansch * m);
+            const versatz = feld('nozzle_HmSt') / 1000, xS = pos === 'top' ? Math.max(-xMax * 0.98, Math.min(xMax * 0.98, versatz)) : 0;
+            if (pos === 'top') {
+                const dach = schnitt(k.punkte, 'x', xS)[1], yFl = Y(k.H + aussen);
+                kasten(gStutzen, X(xS) - nW / 2, yFl, nW, Y(dach) - yFl, F.stutzen);
+                kasten(gStutzen, X(xS) - nW * 0.8, yFl - fl, nW * 1.6, fl, F.rand);
+                if (pass > 0) kasten(gStutzen, X(xS) - nW * 0.4, Y(k.H + aufbau), nW * 0.8, pass * m, F.stutzen);
+                if (Math.abs(versatz) > 0.001) {
+                    linie(gStutzen, X(0), Y(k.H) - 6, X(0), Y(k.H) + 12, F.rand, 1, '2,2');
+                    text(X(0) + (versatz > 0 ? -5 : 5), Y(k.H) - 5, formatDE(Math.abs(versatz) * 1000, 0) + ' mm', 'svg-dim', { 'text-anchor': versatz > 0 ? 'end' : 'start' });
                 }
-                if (urv > 0 && urv !== lrv) {
-                    labelsGrp.appendChild(svgEl('line', { x1: cx - r_px - 2, y1: yURV.toFixed(1), x2: cx + r_px + 2, y2: yURV.toFixed(1), stroke: cURV, 'stroke-width': '1.5', 'stroke-dasharray': '4,3' }));
-                    labelsGrp.appendChild(svgEl('text', { x: cx + r_px + 4, y: (yURV + 4).toFixed(1), class: 'svg-label' }, 'URV'));
+            } else if (pos === 'side') {
+                const y = feld('nozzle_height') / 1000, b = schnitt(k.punkte, 'y', y);
+                if (b) {
+                    kasten(gStutzen, X(b[1]), Y(y) - nW / 2, X(xMax + aussen) - X(b[1]), nW, F.stutzen);
+                    kasten(gStutzen, X(xMax + aussen), Y(y) - nW * 0.8, fl, nW * 1.6, F.rand);
                 }
-
-                // Füllstand-Linie (blau)
-                if ((g.level || 0) > 0 && yFill > yTopApex) {
-                    labelsGrp.appendChild(svgEl('line', { x1: (cx - r_px + 2).toFixed(1), y1: yFill.toFixed(1), x2: (cx + r_px - 2).toFixed(1), y2: yFill.toFixed(1), stroke: cFillB, 'stroke-width': '2' }));
-                }
-
-                // Füllgrad-Text mittig in der Flüssigkeit
-                const pct = res.total > 0 ? (res.fill / res.total * 100) : 0;
-                if (pct > 5) {
-                    const yTxt = yFill + Math.min((yBotApex - yFill) / 2 + 6, (yBotApex - yFill) * 0.6);
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: yTxt.toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pct, 1) + ' %'));
-                }
-
-                // Maßpfeil links: Gesamthöhe
-                const xArr = Math.max(8, cx - r_px - 16);
-                labelsGrp.appendChild(svgEl('line', { x1: xArr, y1: yTopApex.toFixed(1), x2: xArr, y2: yBotApex.toFixed(1), stroke: cStroke, 'stroke-width': '1' }));
-                labelsGrp.appendChild(svgEl('line', { x1: (xArr - 3), y1: yTopApex.toFixed(1), x2: (xArr + 3), y2: yTopApex.toFixed(1), stroke: cStroke, 'stroke-width': '1' }));
-                labelsGrp.appendChild(svgEl('line', { x1: (xArr - 3), y1: yBotApex.toFixed(1), x2: (xArr + 3), y2: yBotApex.toFixed(1), stroke: cStroke, 'stroke-width': '1' }));
-                labelsGrp.appendChild(svgEl('text', { x: xArr - 3, y: ((yTopApex + yBotApex) / 2 + 4).toFixed(1), class: 'svg-dim', transform: `rotate(-90,${xArr - 3},${((yTopApex + yBotApex) / 2 + 4).toFixed(1)})`, 'text-anchor': 'middle' }, Math.round(totalH*1000) + ' mm'));
-
-                // Maßpfeil rechts: Füllstand
-                if ((g.level || 0) > 0) {
-                    const xArrR = Math.min(SVG_W - 6, cx + r_px + 16);
-                    labelsGrp.appendChild(svgEl('line', { x1: xArrR, y1: yFill.toFixed(1), x2: xArrR, y2: yBotApex.toFixed(1), stroke: cFillB, 'stroke-width': '1' }));
-                    labelsGrp.appendChild(svgEl('line', { x1: (xArrR - 3), y1: yFill.toFixed(1), x2: (xArrR + 3), y2: yFill.toFixed(1), stroke: cFillB, 'stroke-width': '1' }));
-                    labelsGrp.appendChild(svgEl('line', { x1: (xArrR - 3), y1: yBotApex.toFixed(1), x2: (xArrR + 3), y2: yBotApex.toFixed(1), stroke: cFillB, 'stroke-width': '1' }));
-                    labelsGrp.appendChild(svgEl('text', { x: xArrR + 3, y: ((yFill + yBotApex) / 2 + 4).toFixed(1), class: 'svg-val', transform: `rotate(-90,${xArrR + 3},${((yFill + yBotApex) / 2 + 4).toFixed(1)})`, 'text-anchor': 'middle' }, Math.round((g.level||0)*1000) + ' mm'));
-                }
-
-                // Durchmesser unten (Di in mm)
-                const yDimLine = Math.min(SVG_H - 16, yBotApex + 14);
-                labelsGrp.appendChild(svgEl('line', { x1: (cx - r_px).toFixed(1), y1: yDimLine, x2: (cx + r_px).toFixed(1), y2: yDimLine, stroke: cStroke, 'stroke-width': '1' }));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: yDimLine + 11, class: 'svg-dim', 'text-anchor': 'middle' }, 'Di ' + formatDE(g.Di_mm, 0) + ' mm'));
-
-                // Stutzen zeichnen (inkl. Versatz von der Tankachse)
-                const pos   = document.getElementById('nozzle_pos').value;
-                const nOut  = (parseFloat(document.getElementById('nozzle_outside').value) || 0) / 1000 * scale;
-                const nIns  = (parseFloat(document.getElementById('nozzle_insertion').value) || 0) / 1000 * scale;
-                const nW    = Math.max(8, r_px * 0.18);
-                const offMm = parseFloat(document.getElementById('nozzle_HmSt').value) || 0;
-                const devX  = pos === 'top' ? Math.max(cx - r_px + nW / 2, Math.min(cx + r_px - nW / 2, cx + offMm / 1000 * scale)) : cx;
-
-                if (pos === 'top') {
-                    const yFlange = yTopApex - nOut;
-                    nozzleGrp.appendChild(svgEl('rect', { x: (devX - nW / 2).toFixed(1), y: yFlange.toFixed(1), width: nW.toFixed(1), height: (nOut + nIns + 1).toFixed(1), fill: cNozzle, rx: '2' }));
-                    nozzleGrp.appendChild(svgEl('text', { x: (devX + nW / 2 + 3).toFixed(1), y: (yFlange + 9).toFixed(1), class: 'svg-label' }, 'Stutzen'));
-                    // Versatz-Markierung zur Tankachse
-                    if (Math.abs(offMm) > 1) {
-                        nozzleGrp.appendChild(svgEl('line', { x1: cx, y1: (yTopApex - 4).toFixed(1), x2: cx, y2: (yTopApex + 10).toFixed(1), stroke: cStroke, 'stroke-width': '1', 'stroke-dasharray': '2,2' }));
-                        nozzleGrp.appendChild(svgEl('text', { x: ((cx + devX) / 2).toFixed(1), y: (yTopApex - 6).toFixed(1), class: 'svg-dim', 'text-anchor': 'middle' }, offMm + ' mm'));
-                    }
-                } else if (pos === 'side') {
-                    const nh_mm = parseFloat(document.getElementById('nozzle_height').value) || 0;
-                    const ySide = yBotApex - nh_mm / 1000 * scale;
-                    nozzleGrp.appendChild(svgEl('rect', { x: (cx + r_px).toFixed(1), y: (ySide - nW / 2).toFixed(1), width: nOut.toFixed(1), height: nW.toFixed(1), fill: cNozzle, rx: '2' }));
-                    nozzleGrp.appendChild(svgEl('text', { x: (cx + r_px + nOut + 3).toFixed(1), y: (ySide + 4).toFixed(1), class: 'svg-label' }, 'Stutzen'));
-                }
-
-                // Messgerät zeichnen
-                const devKey = document.getElementById('device_sel').value;
-                const dev    = EH_DEVICES[devKey];
-                if (dev && pos === 'top') {
-                    const yRef = yTopApex - nOut;  // Sensor-Referenz
-                    const bdt  = (parseFloat(document.getElementById('bdt_mm').value) || 0) / 1000 * scale;
-
-                    if (dev.type === 'levelflex') {
-                        const probePx = (parseFloat(document.getElementById('probe_length').value) || 0) / 1000 * scale;
-                        const bdb     = (parseFloat(document.getElementById('bdb_mm').value) || 0) / 1000 * scale;
-                        // Sperrzone oben (rot)
-                        deviceGrp.appendChild(svgEl('rect', { x: (devX - 3).toFixed(1), y: yRef.toFixed(1), width: '6', height: bdt.toFixed(1), fill: '#ef444466', rx: '2' }));
-                        // Sonde — rot ab Tankboden, falls zu lang
-                        const yProbeEnd = yRef + probePx;
-                        deviceGrp.appendChild(svgEl('line', { x1: devX, y1: yRef.toFixed(1), x2: devX, y2: Math.min(yProbeEnd, yBotApex).toFixed(1), stroke: '#6b7280', 'stroke-width': '3' }));
-                        if (yProbeEnd > yBotApex + 0.5) {
-                            deviceGrp.appendChild(svgEl('line', { x1: devX, y1: yBotApex.toFixed(1), x2: devX, y2: yProbeEnd.toFixed(1), stroke: '#ef4444', 'stroke-width': '3' }));
-                            deviceGrp.appendChild(svgEl('circle', { cx: devX, cy: yBotApex.toFixed(1), r: '4', fill: '#ef4444' }));
-                        }
-                        // Sperrzone unten (rot)
-                        deviceGrp.appendChild(svgEl('rect', { x: (devX - 3).toFixed(1), y: (yRef + probePx - bdb).toFixed(1), width: '6', height: bdb.toFixed(1), fill: '#ef444466', rx: '2' }));
-                        // Sensor-Kopf
-                        deviceGrp.appendChild(svgEl('rect', { x: (devX - 7).toFixed(1), y: (yRef - 8).toFixed(1), width: '14', height: '8', fill: '#374151', rx: '2' }));
-                    } else {
-                        // Radar / Ultraschall: echter Abstrahlkegel — Wandkontakt wird
-                        // nicht mehr weggeclippt, sondern rot markiert
-                        const beamDeg  = parseFloat(document.getElementById('beam_angle').value) || 4;
-                        const beamHalf = (beamDeg / 2) * Math.PI / 180;
-                        const tanH     = Math.tan(beamHalf);
-                        const xWallR   = cx + r_px, xWallL = cx - r_px;
-
-                        // Kegelkanten: y, an dem die Kante die Wand erreicht
-                        const yHitR = tanH > 0 ? yRef + (xWallR - devX) / tanH : Infinity;
-                        const yHitL = tanH > 0 ? yRef + (devX - xWallL) / tanH : Infinity;
-
-                        const pts = [{ x: devX, y: yRef }];
-                        if (yHitR < yBotApex) { pts.push({ x: xWallR, y: yHitR }); pts.push({ x: xWallR, y: yBotApex }); }
-                        else pts.push({ x: devX + (yBotApex - yRef) * tanH, y: yBotApex });
-                        if (yHitL < yBotApex) { pts.push({ x: xWallL, y: yBotApex }); pts.push({ x: xWallL, y: yHitL }); }
-                        else pts.push({ x: devX - (yBotApex - yRef) * tanH, y: yBotApex });
-                        deviceGrp.appendChild(svgEl('polygon', { points: pts.map(p => `${formatDE(p.x, 1)},${formatDE(p.y, 1)}`).join(' '), fill: cBeam }));
-
-                        // Wandkontakt rot markieren
-                        if (yHitR < yBotApex) deviceGrp.appendChild(svgEl('circle', { cx: xWallR.toFixed(1), cy: yHitR.toFixed(1), r: '4', fill: '#ef4444' }));
-                        if (yHitL < yBotApex) deviceGrp.appendChild(svgEl('circle', { cx: xWallL.toFixed(1), cy: yHitL.toFixed(1), r: '4', fill: '#ef4444' }));
-
-                        // BDT-Sperrzone
-                        if (bdt > 0.5) deviceGrp.appendChild(svgEl('rect', { x: (devX - 8).toFixed(1), y: yRef.toFixed(1), width: '16', height: bdt.toFixed(1), fill: '#ef444488' }));
-                        // Sensor-Kopf
-                        deviceGrp.appendChild(svgEl('rect', { x: (devX - 10).toFixed(1), y: (yRef - 10).toFixed(1), width: '20', height: '10', fill: '#374151', rx: '3' }));
-                        // Abstrahlwinkel-Label
-                        const xLbl = Math.min(xWallR - 2, devX + (yBotApex - yRef) * tanH + 3);
-                        labelsGrp.appendChild(svgEl('text', { x: xLbl.toFixed(1), y: (yBotApex - 10).toFixed(1), class: 'svg-label' }, beamDeg + '°'));
-                    }
-                }
-
-            } else if (activeShape === 'hCyl' && g.d > 0) {
-                // Liegender Zylinder: Seitenansicht mit Oval-Stirnflächen
-                const { hb } = headParams(g.d, g.headType);
-                const totalL  = g.lcyl + 2 * hb;
-                const scale   = Math.min(drawW / totalL, drawH / g.d);
-                const r_px    = g.d / 2 * scale;
-                const hb_px   = Math.max(1, hb * scale);
-                const xCylL   = cx - totalL * scale / 2 + hb_px;
-                const xCylR   = cx + totalL * scale / 2 - hb_px;
-                const xLeft   = xCylL - hb_px;
-                const xRight  = xCylR + hb_px;
-                const yMid    = SVG_H / 2;
-
-                // Umriss: Rechteck-Mitte + Ellipsen-Hälften an den Enden
-                let hcylD;
-                if (hb <= 0) {
-                    hcylD = `M ${xLeft},${yMid - r_px} L ${xRight},${yMid - r_px} L ${xRight},${yMid + r_px} L ${xLeft},${yMid + r_px} Z`;
-                } else {
-                    hcylD = `M ${xCylL},${yMid - r_px} L ${xCylR},${yMid - r_px}`
-                          + ` A ${hb_px},${r_px} 0 0 1 ${xCylR},${yMid + r_px}`
-                          + ` L ${xCylL},${yMid + r_px}`
-                          + ` A ${hb_px},${r_px} 0 0 1 ${xCylL},${yMid - r_px} Z`;
-                }
-                outline.setAttribute('d', hcylD);
-                clipPath.setAttribute('d', hcylD);
-
-                const yFill = yMid + r_px - g.level * scale;
-                fillRect.setAttribute('fill', cFill);
-                fillRect.setAttribute('x', (xLeft - 2).toFixed(1));
-                fillRect.setAttribute('y', yFill.toFixed(1));
-                fillRect.setAttribute('width', (xRight - xLeft + 4).toFixed(1));
-                fillRect.setAttribute('height', (g.level * scale + 5).toFixed(1));
-
-                // Füllstand-Linie und %-Label
-                if ((g.level || 0) > 0) {
-                    labelsGrp.appendChild(svgEl('line', { x1: xLeft.toFixed(1), y1: yFill.toFixed(1), x2: xRight.toFixed(1), y2: yFill.toFixed(1), stroke: cFillB, 'stroke-width': '2' }));
-                    const pct = res.total > 0 ? res.fill / res.total * 100 : 0;
-                    if (pct > 5) {
-                        labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yMid + r_px - yFill) * 0.6 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pct, 1) + ' %'));
-                    }
-                }
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yMid + r_px + 18), class: 'svg-dim', 'text-anchor': 'middle' }, 'L = ' + formatDE(totalL, 2) + ' m,  Ø ' + formatDE(g.d, 2) + ' m'));
-
-            } else if (activeShape === 'sphere' && g.d > 0) {
-                const r = g.d / 2;
-                const scale = Math.min(drawW / g.d, drawH / g.d);
-                const r_px  = r * scale;
-                const cy    = SVG_H / 2;
-
-                const circD = `M ${(cx - r_px).toFixed(1)} ${cy} A ${r_px.toFixed(1)} ${r_px.toFixed(1)} 0 1 1 ${(cx + r_px).toFixed(1)} ${cy} A ${r_px.toFixed(1)} ${r_px.toFixed(1)} 0 1 1 ${(cx - r_px).toFixed(1)} ${cy} Z`;
-                outline.setAttribute('d', circD);
-                clipPath.setAttribute('d', circD);
-
-                const yFill = cy + r_px - g.level * scale;
-                fillRect.setAttribute('fill', cFill);
-                fillRect.setAttribute('x', (cx - r_px - 2).toFixed(1));
-                fillRect.setAttribute('y', yFill.toFixed(1));
-                fillRect.setAttribute('width', (2 * r_px + 4).toFixed(1));
-                fillRect.setAttribute('height', (g.level * scale + r_px + 5).toFixed(1));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: cy + r_px + 18, class: 'svg-dim', 'text-anchor': 'middle' }, 'Ø ' + formatDE(g.d, 2) + ' m'));
-                const pctSph = res.total > 0 ? res.fill / res.total * 100 : 0;
-                if (pctSph > 5) {
-                    const yFillSph = cy + r_px - g.level * scale;
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFillSph + (cy + r_px - yFillSph) * 0.55 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctSph, 1) + ' %'));
-                }
-
-            } else if (activeShape === 'cone' && g.h > 0) {
-                const maxD  = Math.max(g.d1, g.d2);
-                const scale = Math.min(drawW / maxD, drawH / g.h);
-                const yTop  = MARGIN_Y + (drawH - g.h * scale) / 2;
-                const yBot  = yTop + g.h * scale;
-                const r1 = g.d1 / 2 * scale, r2 = g.d2 / 2 * scale;
-
-                const coneD = `M ${(cx - r2).toFixed(1)} ${yTop.toFixed(1)} L ${(cx + r2).toFixed(1)} ${yTop.toFixed(1)} L ${(cx + r1).toFixed(1)} ${yBot.toFixed(1)} L ${(cx - r1).toFixed(1)} ${yBot.toFixed(1)} Z`;
-                outline.setAttribute('d', coneD);
-                clipPath.setAttribute('d', coneD);
-
-                const yFill = yBot - g.level * scale;
-                fillRect.setAttribute('fill', cFill);
-                fillRect.setAttribute('x', '0');
-                fillRect.setAttribute('y', yFill.toFixed(1));
-                fillRect.setAttribute('width', '300');
-                fillRect.setAttribute('height', (g.level * scale + 5).toFixed(1));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yBot + 16), class: 'svg-dim', 'text-anchor': 'middle' }, 'H = ' + formatDE(g.h, 2) + ' m'));
-                const pctCone = res.total > 0 ? res.fill / res.total * 100 : 0;
-                if (pctCone > 3) {
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yBot - g.level * scale / 2).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctCone, 1) + ' %'));
-                }
-
-            } else if (activeShape === 'rect' && g.B > 0) {
-                const Bi = Math.max(0, g.B - 2*g.S);
-                const Ti = Math.max(0, g.T - 2*g.S);
-                const ratio = Ti > 0 ? Bi / Ti : 1;   // B/T ratio for perspective hint
-                const scale = Math.min(drawW / (g.B/1000), drawH / (totalH || 1));
-                const w_px  = (g.B/1000) * scale;
-                const xL = cx - w_px/2, xR = cx + w_px/2;
-                const yTop = MARGIN_Y + (drawH - totalH * scale) / 2;
-                const yBot = yTop + totalH * scale;
-                const rectD = `M ${xL.toFixed(1)} ${yTop.toFixed(1)} L ${xR.toFixed(1)} ${yTop.toFixed(1)} L ${xR.toFixed(1)} ${yBot.toFixed(1)} L ${xL.toFixed(1)} ${yBot.toFixed(1)} Z`;
-                outline.setAttribute('d', rectD);
-                clipPath.setAttribute('d', rectD);
-                const yFill = yBot - g.level * scale;
-                fillRect.setAttribute('fill', cFill);
-                fillRect.setAttribute('x', xL.toFixed(1));
-                fillRect.setAttribute('y', yFill.toFixed(1));
-                fillRect.setAttribute('width', w_px.toFixed(1));
-                fillRect.setAttribute('height', (yBot - yFill + 5).toFixed(1));
-                if (g.level > 0) {
-                    labelsGrp.appendChild(svgEl('line', { x1: xL.toFixed(1), y1: yFill.toFixed(1), x2: xR.toFixed(1), y2: yFill.toFixed(1), stroke: cFillB, 'stroke-width': '2' }));
-                }
-                const pctRect = res.total > 0 ? res.fill / res.total * 100 : 0;
-                if (pctRect > 3) {
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yBot-yFill)*0.55).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctRect, 1) + ' %'));
-                }
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H-4, yBot+16), class: 'svg-dim', 'text-anchor': 'middle' }, formatDE(g.B, 0)+'×'+formatDE(g.T, 0)+' mm'));
+            } else {
+                const xB = X(k.tiefX) + (k.tiefX < 0 ? nW / 2 : 0), yB = Y((schnitt(k.punkte, 'x', k.tiefX < 0 ? k.tiefX + nW / 2 / m : 0) || [0])[0]);
+                kasten(gStutzen, xB - nW / 2, yB, nW, Y(-aussen) - yB, F.stutzen);
+                kasten(gStutzen, xB - nW * 0.8, Y(-aussen), nW * 1.6, fl, F.rand);
+                if (pass > 0) kasten(gStutzen, xB - nW * 0.4, Y(-aussen - flansch), nW * 0.8, pass * m, F.stutzen);
             }
+
+            // Messgerät: Bezugspunkt ist die berechnete Sensorhöhe
+            if (!dev || pos !== 'top') return;
+            const xG = X(xS), yG = Y(sensor), yKopf = Y(k.H + aufbau), bdt = feld('bdt_mm') / 1000 * m;
+            kasten(gGeraet, xG - 9, yKopf - 11, 18, 11, F.geraet, 3);
+            if (yG > yKopf + 0.5) linie(gGeraet, xG, yKopf, xG, yG, F.geraet, 3);
+            if (dev.type === 'levelflex') {
+                const ende = Y(sensor - feld('probe_length') / 1000), bodenY = Y(schnitt(k.punkte, 'x', xS)[0]), bdb = feld('bdb_mm') / 1000 * m;
+                linie(gGeraet, xG, yG, xG, Math.min(ende, bodenY), F.geraet, 2.5);
+                if (ende > bodenY + 0.5) { linie(gGeraet, xG, bodenY, xG, ende, rot, 3); gGeraet.append(svgEl('circle', { cx: xG, cy: bodenY, r: 4, fill: rot })); }
+                kasten(gGeraet, xG - 4, yG, 8, bdt, rot + '66');
+                kasten(gGeraet, xG - 4, ende - bdb, 8, bdb, rot + '66');
+                return;
+            }
+            const tan = Math.tan(feld('beam_angle') / 2 * Math.PI / 180), dach = schnitt(k.punkte, 'x', xS)[1];
+            const kegel = (von, bis, extra) => gGeraet.append(svgEl('polygon', { points: [[-1, von], [1, von], [1, bis], [-1, bis]].map(([s, y]) => X(xS + s * (sensor - y) * tan) + ',' + Y(y)).join(' '), fill: F.strahl, ...extra }));
+            if (sensor > dach) kegel(sensor, dach, {});
+            kegel(Math.min(sensor, dach), 0, { 'clip-path': 'url(#tankClip)' });
+            // Wandkontakt rot markieren, solange er über Boden und LRV liegt
+            [-1, 1].forEach(s => {
+                for (let i = 1; i <= 400; i++) {
+                    const y = Math.min(sensor, dach) * (1 - i / 400), x = xS + s * (sensor - y) * tan, b = schnitt(k.punkte, 'y', y);
+                    if (y <= Math.max(k.boden, feld('cfg_lrv') / 1000)) return;
+                    if (b && y < k.H * 0.9 && (x > b[1] || x < b[0])) { gGeraet.append(svgEl('circle', { cx: X(x), cy: Y(y), r: 4, fill: rot })); return; }
+                }
+            });
+            if (bdt > 0.5) kasten(gGeraet, xG - 6, yG, 12, bdt, rot + '88');
+            text(xG + 6, Y(k.H * 0.75), formatDE(feld('beam_angle'), 1).replace(',0', '') + '°', 'svg-label', { 'text-anchor': 'start' });
         }
 
         // ============ MAIN CALC ============
@@ -1687,7 +1498,7 @@
                     const h1m = which === 'bot' ? g.h1_bot  : g.h1_top;
                     const el  = document.getElementById(which === 'bot' ? 'vCyl_h2h3_bot' : 'vCyl_h2h3_top');
                     if (!el) return;
-                    const p = headParamsDIN_mm(g.Da_mm, g.S_mm, ht);
+                    const p = { h2: sideDrawProfile(g, which).hb * 1000 };
                     if (p.h2 > 0) {
                         const h3 = h1m * 1000 + p.h2;
                         el.textContent = 'h2 = ' + formatDE(p.h2, 1) + ' mm   h3 = ' + formatDE(h3, 1) + ' mm';
@@ -1763,15 +1574,9 @@
             if (activeShape !== 'vCyl') return null;
             const lrv = parseFloat(document.getElementById('cfg_lrv').value) || 0;
             const urv = parseFloat(document.getElementById('cfg_urv').value) || 0;
-            const Di_mm = g.Di_mm, Da_mm = g.Da_mm, S_mm = g.S_mm;
-            const L_mm = g.lcyl * 1000, h1b = g.h1_bot * 1000, h1t = g.h1_top * 1000;
-
-            function headH2(headType) {
-                const p = headParamsDIN_mm(Da_mm, S_mm, headType);
-                return p.h2;
-            }
-            const h2b = headH2(g.botHead), h2t = headH2(g.topHead);
-            const h3b = h1b + h2b, h3t = h1t + h2t;
+            const L_mm = g.lcyl * 1000, unten = sideDrawProfile(g, 'bot'), oben = sideDrawProfile(g, 'top');
+            const h2b = unten.hb * 1000, h2t = oben.hb * 1000, h1t = oben.h1 * 1000;
+            const h3b = h2b + unten.h1 * 1000, h3t = h2t + h1t;
 
             // Crown portion: 0 to 4/5 * h2 (5 equally spaced inside)
             // Knuckle: 4/5*h2 to h2 (4 steps of h2/5 each? or 3 steps?)
@@ -1795,7 +1600,7 @@
             const Hges = h3b + L_mm + h3t;
             if (h2t > 0) {
                 // Top knuckle zone (from top head start upward)
-                for (let i = 1; i <= 5; i++) pts.push(midTop + i * h2t / 5);
+                for (let i = 0; i <= 5; i++) pts.push(midTop + h1t + i * h2t / 5);
             }
             if (Hges > (pts[pts.length-1] || 0)) pts.push(Hges);
 

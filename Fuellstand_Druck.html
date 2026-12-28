@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Füllstand über Druck – Techniker Berechnungstools</title>
+    <meta name="description" content="Messanfang und Messende für Druck- und Differenzdruck-Transmitter am Behälter, auch mit Druckmittlern und nasser Minusleitung.">
+    <meta property="og:title" content="Füllstand über Druck – Techniker Berechnungstools">
+    <meta property="og:description" content="Messanfang und Messende für Druck- und Differenzdruck-Transmitter am Behälter, auch mit Druckmittlern und nasser Minusleitung.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
+
+        .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+        .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
+        .status-bar.status-warn { background: var(--bg-attention); color: var(--text-attention); border-color: var(--text-attention); }
+        .status-bar.status-error { background: var(--bg-danger); color: var(--text-danger); border-color: var(--text-danger); }
+        .status-bar.status-idle { background: var(--bg-subtle); color: var(--text-tertiary); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-ok .status-dot { background: var(--text-success); }
+        .status-warn .status-dot { background: var(--text-attention); }
+        .status-error .status-dot { background: var(--text-danger); }
+        .status-idle .status-dot { background: var(--text-tertiary); }
+
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+        .result-card { background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+        .result-card-value { font-size: 18px; font-weight: 600; color: var(--text-success); font-family: var(--font-mono); }
+        .result-card-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .result-card-sub { font-size: 10px; color: var(--text-tertiary); }
+
+        .info-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .info-box strong { color: var(--text-primary); }
+
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="hydrostatik" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="action-bar">
+                <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
+                <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+                <button class="action-btn" onclick="exportPagePDF('Füllstand über Druck')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+            </div>
+
+            <div class="description">Berechnet Messanfang (LRV) und Messende (URV) für die Füllstandmessung über den Druck der Flüssigkeitssäule. Der Füllstand zählt ab dem unteren Stutzen.</div>
+
+        <table>
+            <tr class="breit"><td colspan="2">Messaufbau</td><td colspan="4"><select class="input-field" id="aufbau"><option value="offen" selected>Offener Behälter, direkt angebaut</option><option value="offen_dm">Offener Behälter, Druckmittler mit Kapillare</option><option value="trocken">Druckbehälter, trockene Minusleitung</option><option value="nass">Druckbehälter, gefüllte Minusleitung</option><option value="dm">Druckbehälter, zwei Druckmittler</option></select></td></tr>
+            <tr><td colspan="2">Dichte des Mediums</td><td colspan="4"><input class="input-field" type="number" id="rho" value="1000" step="any"> kg/m³ <span class="field-hint">bei Betriebstemperatur</span></td></tr>
+            <tr><td colspan="2">Füllstand bei 4 mA</td><td colspan="4"><input class="input-field" type="number" id="h0" value="0" step="any"> m <span class="field-hint">ab unterem Stutzen</span></td></tr>
+            <tr><td colspan="2">Füllstand bei 20 mA</td><td colspan="4"><input class="input-field" type="number" id="h1" value="3" step="any"> m <span class="field-hint">ab unterem Stutzen</span></td></tr>
+            <tr id="tief_row"><td colspan="2">Messgerät unter dem Stutzen</td><td colspan="4"><input class="input-field" type="number" id="tief" value="0" step="any"> m <span class="field-hint">sitzt es höher: negativ</span></td></tr>
+            <tr id="abst_row"><td colspan="2">Abstand der Stutzen</td><td colspan="4"><input class="input-field" type="number" id="abst" value="4" step="any"> m <span class="field-hint">Mitte zu Mitte</span></td></tr>
+            <tr id="rhof_row"><td colspan="2">Dichte der Füllflüssigkeit</td><td colspan="4"><input class="input-field" type="number" id="rhof" value="960" step="any"> kg/m³ <span class="field-hint">Kapillare oder Minusleitung, z. B. Silikonöl etwa 960</span></td></tr>
+            <tr><td colspan="2">Druck anzeigen in</td><td colspan="4"><select class="input-field" id="einheit"><option value="mbar" selected>mbar</option><option value="bar">bar</option><option value="kPa">kPa</option><option value="mmWS">mmWS</option></select></td></tr>
+            <tr><td colspan="2">Gemessener Strom</td><td colspan="4"><input class="input-field" type="number" id="ma" value="12" step="any"> mA <span class="field-hint">für die Kontrolle</span></td></tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_lrv">—</div><div class="result-card-label">Messanfang (4 mA)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_urv">—</div><div class="result-card-label">Messende (20 mA)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_span">—</div><div class="result-card-label">Messspanne</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_h">—</div><div class="result-card-label">Füllstand beim gemessenen Strom</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_p">—</div><div class="result-card-label">Druck beim gemessenen Strom</div></div>
+        </div>
+        <p class="disp-empty">Dichte und Füllstände eingeben.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <hr class="section-divider">
+        <h2 class="section-title">Prüfpunkte</h2>
+        <table class="ref-table"><thead><tr><th>Strom</th><th>Druck</th><th>Füllstand</th></tr></thead><tbody id="punkte"></tbody></table>
+        <div class="info-box"><strong>Formeln</strong> (g = 9,80665 m/s²)<br><strong>Offen, direkt:</strong> p = ρ · g · (h + Tiefe unter dem Stutzen)<br><strong>Offen, Druckmittler:</strong> p = ρ · g · h + ρ<sub>Füll</sub> · g · Tiefe<br><strong>Trockene Minusleitung:</strong> Δp = ρ · g · (h + Tiefe)<br><strong>Gefüllte Minusleitung:</strong> Δp = ρ · g · (h + Tiefe) − ρ<sub>Füll</sub> · g · (Stutzenabstand + Tiefe)<br><strong>Zwei Druckmittler:</strong> Δp = ρ · g · h − ρ<sub>Füll</sub> · g · Stutzenabstand. Die Höhe des Messgeräts spielt dann keine Rolle.<br><br>Das Gewicht der Gassäule ist vernachlässigt. Bei hohem Druck oder schwerem Gas wird der Fehler spürbar. Die Plusseite sitzt am unteren Stutzen.</div>
+
+            <div class="shortcuts-hint" style="margin-top:16px;">
+                <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
+                <span><kbd>Esc</kbd> Zurücksetzen</span>
+                <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        let fuerProtokoll = null; // Messbereich in Druck, liest extras.js
+        const G = 9.80665, PA = { mbar: 100, bar: 1e5, kPa: 1000, mmWS: G };
+        const zeile = (id, an) => document.getElementById(id).classList.toggle('hidden-row', !an);
+
+        function calc() {
+            const art = document.getElementById('aufbau').value, einheit = document.getElementById('einheit').value;
+            const braucht = { tief: art !== 'dm', abst: ['trocken', 'nass', 'dm'].includes(art), rhof: ['offen_dm', 'nass', 'dm'].includes(art) };
+            Object.entries(braucht).forEach(([id, an]) => zeile(id + '_row', an));
+            const rho = feldZahl('rho'), h0 = feldZahl('h0'), h1 = feldZahl('h1'), ma = feldZahl('ma');
+            const tief = braucht.tief ? feldZahl('tief') : 0, abst = braucht.abst ? feldZahl('abst') : 0, rhof = braucht.rhof ? feldZahl('rhof') : 0;
+            const druck = h => ({
+                offen: rho * (h + tief), offen_dm: rho * h + rhof * tief, trocken: rho * (h + tief),
+                nass: rho * (h + tief) - rhof * (abst + tief), dm: rho * h - rhof * abst,
+            })[art] * G / PA[einheit];
+            const ok = rho > 0 && h1 > h0 && h0 >= 0 && !isNaN(tief) && (!braucht.abst || abst > 0) && (!braucht.rhof || rhof > 0);
+            const p = x => formatSig(x, 5) + ' ' + einheit;
+            const lrv = druck(h0), urv = druck(h1), hIst = h0 + (h1 - h0) * (ma - 4) / 16;
+            fuerProtokoll = ok ? { f_lrv: +lrv.toPrecision(5), f_urv: +urv.toPrecision(5), f_unit: einheit } : null;
+            zeigeErgebnis('grid', !ok ? null : { r_lrv: p(lrv), r_urv: p(urv), r_span: p(urv - lrv), r_h: isNaN(ma) ? '—' : formatSig(hIst, 4) + ' m', r_p: isNaN(ma) ? '—' : p(druck(hIst)) });
+            document.getElementById('punkte').innerHTML = !ok ? '<tr><td colspan="3">Erst alle Werte eingeben</td></tr>' : [0, 25, 50, 75, 100].map(x => {
+                const h = h0 + (h1 - h0) * x / 100;
+                return '<tr><td>' + formatDE(4 + 0.16 * x, 0) + ' mA</td><td>' + p(druck(h)) + '</td><td>' + formatSig(h, 4) + ' m</td></tr>';
+            }).join('');
+            if (!ok) statusZeigen('statusBar', 'idle', h1 <= h0 ? 'Der Füllstand bei 20 mA muss über dem bei 4 mA liegen' : '');
+            else if (braucht.abst && h1 > abst) statusZeigen('statusBar', 'error', 'Das Messende liegt über dem oberen Stutzen. Dort kann das Gerät nicht mehr messen.');
+            else if (!isNaN(ma) && (ma <= 3.6 || ma >= 21)) statusZeigen('statusBar', 'warn', 'Dieser Strom ist ein Störsignal, kein Messwert (NAMUR NE 43)');
+            else if (lrv < 0) statusZeigen('statusBar', 'warn', 'Messanfang ist negativ. Das Messgerät muss einen negativen Messbereich haben.');
+            else statusZeigen('statusBar', 'ok', '✓ Messanfang und Messende so am Gerät einstellen');
+        }
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
+        calc();
+    </script>
+
+</body>
+</html>

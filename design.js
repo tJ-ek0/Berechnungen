@@ -118,6 +118,20 @@ function blockAufteilen(root) {
     [actions, desc].forEach(x => { if (x) left.insertBefore(x, anker); });
 }
 
+// Am rechten Rand ausblenden, solange dort noch Spalten verborgen sind
+function wischHinweis() {
+    document.querySelectorAll('.container table').forEach(t => {
+        const w = t.parentElement;
+        if (w.dataset.wisch || !/auto|scroll/.test(getComputedStyle(w).overflowX)) return;
+        w.dataset.wisch = '';
+        const zeige = () => w.classList.toggle('mehr-rechts', w.scrollWidth - w.clientWidth - w.scrollLeft > 8);
+        w.addEventListener('scroll', zeige, { passive: true });
+        const beobachter = new ResizeObserver(zeige);
+        beobachter.observe(w);
+        beobachter.observe(t);
+    });
+}
+
 function initDesignLayout() {
     const container = document.querySelector('.container');
     if (!container) return;
@@ -125,6 +139,11 @@ function initDesignLayout() {
     const bloecke = container.querySelectorAll('.a-block');
     if (bloecke.length) bloecke.forEach(blockAufteilen);
     else blockAufteilen(container);
+    // Lange Auswahltexte brauchen am Handy die ganze Breite
+    container.querySelectorAll('.a-form td > select').forEach(s => {
+        if (Array.from(s.options).some(o => o.text.length > 15)) s.closest('tr').classList.add('lang');
+    });
+    wischHinweis();
 }
 
 function initDesignHeader() {

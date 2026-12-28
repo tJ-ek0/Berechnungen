@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex-i-Nachweis – Techniker Berechnungstools</title>
+    <meta name="description" content="Nachweis der Eigensicherheit für einen einfachen Stromkreis: Trennbarriere, Kabel und Feldgerät vergleichen.">
+    <meta property="og:title" content="Ex-i-Nachweis – Techniker Berechnungstools">
+    <meta property="og:description" content="Nachweis der Eigensicherheit für einen einfachen Stromkreis: Trennbarriere, Kabel und Feldgerät vergleichen.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
+
+        .status-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 20px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+        .status-bar.status-ok { background: var(--bg-success); color: var(--text-success); border-color: var(--text-success); }
+        .status-bar.status-warn { background: var(--bg-attention); color: var(--text-attention); border-color: var(--text-attention); }
+        .status-bar.status-error { background: var(--bg-danger); color: var(--text-danger); border-color: var(--text-danger); }
+        .status-bar.status-idle { background: var(--bg-subtle); color: var(--text-tertiary); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .status-ok .status-dot { background: var(--text-success); }
+        .status-warn .status-dot { background: var(--text-attention); }
+        .status-error .status-dot { background: var(--text-danger); }
+        .status-idle .status-dot { background: var(--text-tertiary); }
+
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+        .result-card { background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+        .result-card-value { font-size: 18px; font-weight: 600; color: var(--text-success); font-family: var(--font-mono); }
+        .result-card-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .result-card-sub { font-size: 10px; color: var(--text-tertiary); }
+
+        .info-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .info-box strong { color: var(--text-primary); }
+
+        .nur-druck { display: none; }
+        @media print {
+            .action-bar, .action-btn, .related-section, .history-panel, .shortcuts-hint, .back-bar, .desc-wrap, .description, #resultPeek { display: none !important; }
+            body, .container { background: #fff !important; }
+            .a-form tbody { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px 12px !important; }
+            .container .input-field, .container .input-group { min-height: 24px !important; height: 28px !important; }
+            .a-form .field-hint, .history-panel, .messstellen { display: none !important; }
+            .nur-druck { display: block !important; font-size: 22px; margin: 0 0 8px; }
+            .a-grid { display: flex !important; flex-direction: column; }
+            .a-right { order: -1; display: block !important; }
+            .a-disp { padding: 8px 14px !important; margin-bottom: 10px !important; break-inside: avoid; }
+            .a-disp .is-main .result-card-value { font-size: 26px !important; }
+            .section-divider { margin: 6px 0 !important; }
+            .a-breit { margin-top: 4px !important; }
+            .container [id^="t_"] { border-bottom: 1px solid #000 !important; border-radius: 0 !important; }
+            .info-box { font-size: 11px !important; line-height: 1.4 !important; margin: 6px 0 !important; max-width: none; }
+            footer { display: none !important; }
+            .ref-table td, .ref-table th { padding: 3px 8px !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="exi" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <h1 class="nur-druck a-kopf">Nachweis der Eigensicherheit</h1>
+            <div class="action-bar">
+                <button class="action-btn" onclick="copyResults()"><svg viewBox="0 0 16 16"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25ZM5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Kopieren</button>
+                <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
+                <button class="action-btn" onclick="exportPagePDF('Ex-i-Nachweis')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+                <button class="action-btn" id="exampleBtn" onclick="loadExample()"><svg viewBox="0 0 16 16"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>Beispiel</button>
+            </div>
+
+            <div class="description">Vergleicht die Sicherheitswerte von Trennbarriere und Feldgerät und prüft die zulässige Kabellänge. Gilt nur für einfache Stromkreise mit einer Barriere (lineare Kennlinie) und einem Feldgerät. Alle Werte aus den Ex-Bescheinigungen eintragen.</div>
+
+        <table>
+            <tr><th colspan="6">Trennbarriere (Bescheinigung)</th></tr>
+            <tr><td colspan="2">Spannung U<sub>o</sub></td><td colspan="4"><input class="input-field" type="number" id="uo" step="any"> V</td></tr>
+            <tr><td colspan="2">Strom I<sub>o</sub></td><td colspan="4"><input class="input-field" type="number" id="io" step="any"> mA</td></tr>
+            <tr><td colspan="2">Leistung P<sub>o</sub></td><td colspan="4"><input class="input-field" type="number" id="po" step="any"> mW</td></tr>
+            <tr><td colspan="2">Kapazität C<sub>o</sub></td><td colspan="4"><input class="input-field" type="number" id="co" step="any"> nF <span class="field-hint">für die Gasgruppe im Bereich</span></td></tr>
+            <tr><td colspan="2">Induktivität L<sub>o</sub></td><td colspan="4"><input class="input-field" type="number" id="lo" step="any"> mH <span class="field-hint">für die Gasgruppe im Bereich</span></td></tr>
+            <tr><td colspan="2">Schutzniveau</td><td colspan="4"><select class="input-field" id="niv_b"><option value="ia" selected>ia</option><option value="ib">ib</option><option value="ic">ic</option></select></td></tr>
+        </table>
+        <table>
+            <tr><th colspan="6">Feldgerät (Bescheinigung)</th></tr>
+            <tr><td colspan="2">Spannung U<sub>i</sub></td><td colspan="4"><input class="input-field" type="number" id="ui" step="any"> V</td></tr>
+            <tr><td colspan="2">Strom I<sub>i</sub></td><td colspan="4"><input class="input-field" type="number" id="ii" step="any"> mA</td></tr>
+            <tr><td colspan="2">Leistung P<sub>i</sub></td><td colspan="4"><input class="input-field" type="number" id="pi_" step="any"> mW</td></tr>
+            <tr><td colspan="2">Kapazität C<sub>i</sub></td><td colspan="4"><input class="input-field" type="number" id="ci" step="any"> nF <span class="field-hint">vernachlässigbar: 0</span></td></tr>
+            <tr><td colspan="2">Induktivität L<sub>i</sub></td><td colspan="4"><input class="input-field" type="number" id="li" step="any"> mH <span class="field-hint">vernachlässigbar: 0</span></td></tr>
+            <tr><td colspan="2">Schutzniveau</td><td colspan="4"><select class="input-field" id="niv_g"><option value="ia" selected>ia</option><option value="ib">ib</option><option value="ic">ic</option></select></td></tr>
+            <tr><td colspan="2">Gasgruppe des Geräts</td><td colspan="4"><select class="input-field" id="gr_g"><option value="3" selected>IIC</option><option value="2">IIB</option><option value="1">IIA</option></select></td></tr>
+        </table>
+        <table>
+            <tr><th colspan="6">Kabel und Bereich</th></tr>
+            <tr><td colspan="2">Kabellänge</td><td colspan="4"><input class="input-field" type="number" id="len" step="any"> m</td></tr>
+            <tr><td colspan="2">Kabelkapazität</td><td colspan="4"><input class="input-field" type="number" id="cc" value="200" step="any"> nF/km <span class="field-hint">200, wenn unbekannt</span></td></tr>
+            <tr><td colspan="2">Kabelinduktivität</td><td colspan="4"><input class="input-field" type="number" id="lc" value="1" step="any"> mH/km <span class="field-hint">1, wenn unbekannt</span></td></tr>
+            <tr><td colspan="2">Zone</td><td colspan="4"><select class="input-field" id="zone"><option value="0">Zone 0</option><option value="1" selected>Zone 1</option><option value="2">Zone 2</option></select></td></tr>
+            <tr><td colspan="2">Gasgruppe im Bereich</td><td colspan="4"><select class="input-field" id="gr_b"><option value="3" selected>IIC</option><option value="2">IIB</option><option value="1">IIA</option></select></td></tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_erg">—</div><div class="result-card-label">Ergebnis</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_len">—</div><div class="result-card-label">Größte Kabellänge</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_c">—</div><div class="result-card-label">Kapazität gesamt</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_l">—</div><div class="result-card-label">Induktivität gesamt</div></div>
+        </div>
+        <p class="disp-empty">Werte aus beiden Bescheinigungen und die Kabellänge eingeben. „Beispiel“ füllt Übungswerte ein.</p>
+        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <hr class="section-divider">
+        <h2 class="section-title">Einzelne Prüfungen</h2>
+        <table class="ref-table" id="pruef"><thead><tr><th>Prüfung</th><th>Ergebnis</th><th>Barriere oder Bereich</th><th>Gerät und Kabel</th></tr></thead><tbody id="pruef_body"></tbody></table>
+        <hr class="section-divider">
+        <h2 class="section-title">Angaben für den Ausdruck</h2>
+        <table>
+            <tr><td colspan="2">Messstelle (TAG)</td><td colspan="4"><input class="input-field" type="text" id="t_tag"></td></tr>
+            <tr><td colspan="2">Trennbarriere, Typ</td><td colspan="4"><input class="input-field" type="text" id="t_bar"></td></tr>
+            <tr><td colspan="2">Bescheinigung Barriere</td><td colspan="4"><input class="input-field" type="text" id="t_bbar"></td></tr>
+            <tr><td colspan="2">Feldgerät, Typ</td><td colspan="4"><input class="input-field" type="text" id="t_ger"></td></tr>
+            <tr><td colspan="2">Bescheinigung Feldgerät</td><td colspan="4"><input class="input-field" type="text" id="t_bger"></td></tr>
+            <tr><td colspan="2">Kabeltyp</td><td colspan="4"><input class="input-field" type="text" id="t_kab"></td></tr>
+            <tr><td colspan="2">Geprüft von</td><td colspan="4"><input class="input-field" type="text" id="t_name" data-nicht-merken></td></tr>
+            <tr><td colspan="2">Datum</td><td colspan="4"><input class="input-field" type="text" id="t_dat" data-nicht-merken></td></tr>
+        </table>
+        <button type="button" class="action-btn" onclick="window.print()">Nachweis drucken</button>
+        <div class="info-box"><strong>Bedingungen:</strong> U<sub>o</sub> ≤ U<sub>i</sub>, I<sub>o</sub> ≤ I<sub>i</sub>, P<sub>o</sub> ≤ P<sub>i</sub>, C<sub>i</sub> + C<sub>Kabel</sub> ≤ C<sub>o</sub>, L<sub>i</sub> + L<sub>Kabel</sub> ≤ L<sub>o</sub><br><strong>50-%-Regel:</strong> Hat das Gerät mindestens 1 % von C<sub>o</sub> und zugleich mindestens 1 % von L<sub>o</sub>, zählen nur die halben Werte von C<sub>o</sub> und L<sub>o</sub>. C<sub>o</sub> ist dann höchstens 600 nF (IIC) oder 1 µF (IIB, IIA).<br><strong>Nicht enthalten:</strong> mehrere Quellen im Stromkreis, nichtlineare Kennlinien, das Verhältnis L/R, Temperaturklasse, Umgebungstemperatur, Staub und besondere Bedingungen der Bescheinigung („X“).<br><br>Grundlage ist EN 60079-14. Der Nachweis ist eine Rechenhilfe. Prüfen und unterschreiben muss ihn eine befähigte Person.</div>
+
+            <div class="shortcuts-hint" style="margin-top:16px;">
+                <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
+                <span><kbd>Esc</kbd> Zurücksetzen</span>
+                <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        const NIV = { ia: 3, ib: 2, ic: 1 }, ZONE = { 0: 3, 1: 2, 2: 1 };
+        const wahl = id => document.getElementById(id).value, text = id => document.getElementById(id).selectedOptions[0].text;
+
+        function calc() {
+            const w = Object.fromEntries(['uo', 'io', 'po', 'co', 'lo', 'ui', 'ii', 'pi_', 'ci', 'li', 'len', 'cc', 'lc'].map(id => [id, feldZahl(id)]));
+            const ok = ['uo', 'io', 'po', 'co', 'lo', 'ui', 'ii', 'pi_'].every(k => w[k] > 0) && ['ci', 'li', 'len', 'cc', 'lc'].every(k => w[k] >= 0);
+            const body = document.getElementById('pruef_body');
+            if (!ok) {
+                zeigeErgebnis('grid', null);
+                statusZeigen('statusBar', 'idle', '');
+                body.innerHTML = '<tr><td colspan="4">Erst alle Werte eingeben</td></tr>';
+                return;
+            }
+            const halb = w.ci >= 0.01 * w.co && w.li >= 0.01 * w.lo;
+            const co = halb ? Math.min(w.co / 2, wahl('gr_b') === '3' ? 600 : 1000) : w.co, lo = halb ? w.lo / 2 : w.lo;
+            const c = w.ci + w.cc * w.len / 1000, l = w.li + w.lc * w.len / 1000;
+            const maxLen = Math.min(w.cc > 0 ? (co - w.ci) / w.cc * 1000 : 1e9, w.lc > 0 ? (lo - w.li) / w.lc * 1000 : 1e9);
+            const niv = Math.min(NIV[wahl('niv_b')], NIV[wahl('niv_g')]), z = (x, e) => formatSig(x, 4) + ' ' + e, passt = (a, b) => a <= b * (1 + 1e-9);
+            const pruef = [
+                ['Spannung Uo ≤ Ui', z(w.uo, 'V'), z(w.ui, 'V'), passt(w.uo, w.ui)],
+                ['Strom Io ≤ Ii', z(w.io, 'mA'), z(w.ii, 'mA'), passt(w.io, w.ii)],
+                ['Leistung Po ≤ Pi', z(w.po, 'mW'), z(w.pi_, 'mW'), passt(w.po, w.pi_)],
+                ['Kapazität' + (halb ? ', Co halbiert' : ''), 'erlaubt ' + z(co, 'nF'), z(c, 'nF'), passt(c, co)],
+                ['Induktivität' + (halb ? ', Lo halbiert' : ''), 'erlaubt ' + z(lo, 'mH'), z(l, 'mH'), passt(l, lo)],
+                ['Schutzniveau für die Zone', text('zone'), 'Stromkreis ' + Object.keys(NIV).find(k => NIV[k] === niv), niv >= ZONE[wahl('zone')]],
+                ['Gasgruppe', text('gr_b'), text('gr_g'), +wahl('gr_g') >= +wahl('gr_b')],
+            ];
+            body.innerHTML = pruef.map(([n, a, b, gut]) => '<tr><td>' + n + '</td><td class="' + (gut ? 'ok-text">✓ passt' : 'error-text">✕ passt nicht') + '</td><td>' + a + '</td><td>' + b + '</td></tr>').join('');
+            const schlecht = pruef.filter(p => !p[3]);
+            zeigeErgebnis('grid', { r_erg: schlecht.length ? 'Nicht zulässig' : 'Passt zusammen', r_len: maxLen < 0 ? 'keine' : maxLen >= 1e9 ? 'nicht begrenzt' : formatSig(Math.floor(maxLen), 6) + ' m', r_c: z(c, 'nF'), r_l: z(l, 'mH') });
+            if (schlecht.length) statusZeigen('statusBar', 'error', 'Passt nicht: ' + schlecht.map(p => p[0]).join('; '));
+            else statusZeigen('statusBar', halb ? 'warn' : 'ok', halb ? 'Alle Bedingungen erfüllt, mit halbierten Werten für Co und Lo (50-%-Regel)' : '✓ Alle Bedingungen erfüllt');
+        }
+
+        // Übungswerte, keine echten Geräte
+        function loadExample() {
+            Object.entries({ uo: 28, io: 93, po: 650, co: 83, lo: 3, ui: 30, ii: 100, pi_: 750, ci: 5, li: 0, len: 150, cc: 200, lc: 1 }).forEach(([id, v]) => { document.getElementById(id).value = v; });
+            document.getElementById('t_tag').value = 'Übungsbeispiel';
+            calc();
+        }
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, calc)));
+        calc();
+    </script>
+
+</body>
+</html>

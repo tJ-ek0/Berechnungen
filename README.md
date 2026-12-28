@@ -1,3 +1,5 @@
+<img src="icon.svg" alt="Logo: Maulschlüssel mit Messgerät" width="96">
+
 # Techniker Berechnungstools
 
 Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — entwickelt für Servicetechniker im Bereich Durchfluss, Füllstand, Druck, Temperatur und Analytik. Gehostet auf GitHub Pages, läuft vollständig im Browser ohne Server.
@@ -6,11 +8,14 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 51 Tools in 11 Kategorien
+## 60 Rechner und Nachschlagewerke sowie 9 Erklärseiten in 11 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
 |------|-------------|
+| **Messunsicherheit** | Fehler von Messgerät, Temperatur, Drift, Stromausgang und Analogkarte zusammenrechnen. Zeigt, ob eine Abweichung noch normal ist. |
+| **SPS-Skalierung** | Rohwert (z. B. 0–27648), Strom und Messwert umrechnen. Findet die Ursache, wenn SPS und Messgerät verschieden anzeigen. |
+| **Modbus-Zahlen** | Register in Kommazahlen umrechnen, Byte-Reihenfolge finden, Adressen umrechnen. |
 | **Stromausgangsberechnung** | Signal ↔ Messwert (4–20 mA / 0–20 mA / 0–10 V) mit NAMUR NE43 Bewertung |
 | **Kalibrierpunkte** | Kalibriertabelle für alle Signaltypen mit wählbarer Einheit |
 | **Messwertabweichung** | Soll-Ist-Vergleich mit Toleranzprüfung, Statistik und PDF-Protokoll |
@@ -21,6 +26,8 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Durchfluss
 | Tool | Beschreibung |
 |------|-------------|
+| **Kv-Wert (Regelventil)** | Kv-Wert oder Durchfluss für Flüssigkeit, Gas und Sattdampf. Passender Kvs-Wert, Kavitation und überkritische Strömung. |
+| **Offene Gerinne** | Durchfluss aus der Stauhöhe: Dreieckswehr, Rechteckwehr, Parshall und Khafagi-Venturi. Mit Linearisierungstabelle. |
 | **Impulswertigkeitsberechnung** | Impulswertigkeit, Totalizer, Rückrechnung, Max. Durchfluss |
 | **Fließgeschwindigkeit** | DN-Standardgrößen, Ampel-Bewertung, Vergleichstabelle aller DN |
 | **Blenden/DP-Durchflussrechner** | Durchfluss aus Differenzdruck nach ISO 5167 |
@@ -31,6 +38,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Analytik
 | Tool | Beschreibung |
 |------|-------------|
+| **Verdünnen und Mischen** | Wie viel Konzentrat und Wasser? Lösungen verdünnen, mischen und Kalibrierlösungen aus Salz ansetzen. |
 | **Dichteberechnung** | Mehrfachwägung, Tara, Streuungsanalyse, 3 Einheiten gleichzeitig |
 | **Dichtetabelle** | Dichte häufiger Medien nach Temperatur |
 | **pH Steilheit** | Nernst-Temperaturkompensation, Steilheit in %, Kennlinien-Chart |
@@ -44,6 +52,8 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Umrechnung
 | Tool | Beschreibung |
 |------|-------------|
+| **Radar-Einbau** | Trifft der Radarstrahl Wand oder Rührwerk? Mit Strahldurchmesser, Wandabstand und Echo nach DK-Wert. |
+| **Füllstand über Druck** | Messanfang und Messende für Druck- und Differenzdruck-Transmitter am Behälter, auch mit Druckmittlern. |
 | **Volumen-Masse-Umrechnung** | Beide Richtungen + Volumenstrom ↔ Massenstrom |
 | **Einheiten-Universalrechner** | Druck, Temperatur, Länge, Volumen, Masse, Durchfluss, Geschwindigkeit |
 | **Viskositäts-Umrechner** | Dynamisch ↔ Kinematisch, Referenztabelle mit 40 Stoffen |
@@ -55,6 +65,20 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 |------|-------------|
 | **Dampftabelle** | Sattdampf: Druck ↔ Temperatur, Enthalpie, Dichte (52 Stützpunkte) |
 | **Wärmetechnik** | Wärmeleistung, Wärmeübertragung, spez. Wärmekapazität |
+
+### Messprinzipien
+
+| Seite | Inhalt |
+|------|------|
+| **Coriolis-Durchfluss** | Wie ein schwingendes Rohr Masse und Dichte misst, mit Animation. |
+| **MID-Durchfluss** | Wie Magnetfeld und Elektroden den Durchfluss messen, mit Animation. |
+| **Vortex-Durchfluss** | Wie Wirbel hinter einem Staukörper den Durchfluss zeigen, mit Animation. |
+| **Thermischer Durchfluss** | Wie ein beheizter Fühler den Gasdurchfluss misst, mit Animation. |
+| **Ultraschall-Durchfluss** | Wie Schall mit und gegen die Strömung den Durchfluss misst, mit Animation. |
+| **Radar-Füllstand** | Wie Radar den Füllstand berührungslos misst, mit Animation und Echokurve. |
+| **Geführtes Radar** | Wie Radar entlang einer Sonde den Füllstand misst, mit Animation und Echokurve. |
+| **Ultraschall-Füllstand** | Wie Schall den Füllstand misst und warum die Temperatur zählt, mit Animation. |
+| **Kapazitiver Füllstand** | Wie Sonde und Behälterwand als Kondensator den Füllstand messen, mit Animation. |
 
 ### Nachschlagewerke
 | Tool | Beschreibung |
@@ -87,6 +111,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Elektrotechnik
 | Tool | Beschreibung |
 |------|-------------|
+| **Ex-i-Nachweis** | Eigensicherheit nachweisen: Trennbarriere, Kabel und Feldgerät vergleichen, zulässige Kabellänge, mit Ausdruck. |
 | **Elektro-Grundlagen** | Ohmsches Gesetz, Leistung, Spannungsteiler, Reihenschaltung |
 | **Kabelquerschnitt** | Querschnitt nach Strom und Leitungslänge (IEC 60364) |
 
@@ -107,12 +132,15 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ## Features
 
-- **Design** — GitHub-inspiriertes Design mit Dark/Light Mode und Kategorie-Farbkodierung
+- **Design** — „Gerätedisplay“ mit hellem und dunklem Modus
 - **Mobil** — Optimiert für Smartphone-Nutzung (Ergebnisleiste beim Tippen, einklappbarer Infotext, gestapelte Tabellen)
 - **Live-Berechnung** — Ergebnisse aktualisieren sich bei jeder Eingabe
 - **Verwandte Tools** — Kontextuelle Empfehlungen am Ende jeder Seite
 - **Tastenkürzel** — `Ctrl+C` (Kopieren), `Esc` (Zurücksetzen, mit Rückfrage), `Ctrl+P` (PDF), `Ctrl+L` (Teilen)
-- **Teilen** — URL-Parameter für vorausgefüllte Werte
+- **Teilen** — Link mit allen Eingaben, auf dem Handy über das Teilen-Menü
+- **Messstellen** — Eingaben unter einem Namen speichern und wieder laden, nur auf dem eigenen Gerät
+- **Prüfstand** — jedes Tool zeigt, ob es nachgerechnet, teilweise geprüft oder ein Richtwert ist (`extras.js`)
+- **Fehler melden** — übernimmt Tool, Eingaben und Ergebnis in die Nachricht
 - **PDF-Export** — Auf allen Tools verfügbar
 - **Numerische Tastatur** — Automatisch auf Mobilgeräten bei Zahleneingaben
 - **Suche & Kategorien** — findet Tools auch über Fachbegriffe wie „Pegel“ oder „psi“; `/` springt in die Suche, `Strg+K` öffnet sie auf jeder Seite
@@ -125,6 +153,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 - Reines HTML, CSS, JavaScript — kein Framework, kein Build-Prozess
 - [Chart.js](https://www.chartjs.org/) (MIT) — Diagramme, lokal eingebunden (`lib/`)
 - [jsPDF](https://github.com/parallax/jsPDF) + jspdf-autotable (MIT) — PDF-Export, lokal eingebunden (`lib/`)
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) — QR-Codes für Messstellen, lokal eingebunden (`lib/`). „QR Code“ ist eine Marke der DENSO WAVE INCORPORATED.
 - IBM Plex Sans/Mono (OFL) — selbst gehostet (`fonts/`), kein Google-Fonts-Abruf
 - GitHub Pages — Hosting, keine externen Requests zur Laufzeit
 - `localStorage` — Theme, Favoriten, Einheitenvoreinstellungen, Nutzungsstatistik (max. 90 Tage)
@@ -151,6 +180,7 @@ Berechnungsgrundlagen beziehen sich auf öffentlich zugängliche Normen (IEC, IS
 |-----------|--------|-----------|
 | Chart.js | MIT | Diagramme |
 | jsPDF | MIT | PDF-Export |
+| qrcode-generator | MIT | QR-Codes für Messstellen |
 
 ---
 
@@ -165,4 +195,5 @@ node tests/shared_test.js
 node tests/syntax_check.js
 node tests/tools_test.js            # alle Seiten im Browser, braucht Playwright
 node tests/tools_test.js Tankinhalt # nur eine Seite
+node tests/funktionen_test.js       # Messstellen, Teilen, Prüfstand, Fehler melden
 ```

@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DK-Werte Tabelle – Techniker Berechnungstools</title>
+    <meta name="description" content="3.400 Medien mit DK-Wert (εr) für Füllstandmessung — Radar, kapazitiv, Laufzeitverfahren.">
+    <meta property="og:title" content="DK-Werte Tabelle – Techniker Berechnungstools">
+    <meta property="og:description" content="3.400 Medien mit DK-Wert (εr) für Füllstandmessung — Radar, kapazitiv, Laufzeitverfahren.">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <style>
         .action-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
         .action-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:13px;font-weight:500;border-radius:var(--radius-md);border:1px solid var(--border-default);background:var(--bg-default);color:var(--text-secondary);cursor:pointer;transition:all .2s;box-shadow:none;font-family:var(--font-sans)}
@@ -23,11 +26,11 @@
         .filter-btn.active{background:var(--accent-fg);color:#fff;border-color:var(--accent-fg)}
         .count-badge{font-size:12px;color:var(--text-tertiary);margin-left:8px}
         .ref-table{font-size:12px;width:100%;border-collapse:collapse}
-        .ref-table th{font-size:10px;text-transform:uppercase;letter-spacing:.03em;padding:8px 10px;background:var(--bg-subtle);border-bottom:2px solid var(--border-default);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none;text-align:left}
+        .ref-table th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:8px 10px;background:var(--bg-subtle);border-bottom:2px solid var(--border-default);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none;text-align:left}
         .ref-table th:hover{background:var(--bg-accent)}
-        .ref-table th .sort-arrow{margin-left:4px;opacity:.4;font-size:10px}
+        .ref-table th .sort-arrow{margin-left:4px;opacity:.4;font-size:12px}
         .ref-table th.sorted .sort-arrow{opacity:1;color:var(--accent-fg)}
-        .ref-table td{padding:5px 10px;font-family:var(--font-mono);font-size:11px;border-bottom:1px solid var(--border-default)}
+        .ref-table td{padding:5px 10px;font-family:var(--font-mono);font-size:12px;border-bottom:1px solid var(--border-default)}
         .ref-table tr:hover td{background:var(--bg-accent)}
         .ref-table td:first-child{font-family:var(--font-sans);font-weight:500}
         .dk-bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-right:6px;min-width:2px;transition:width .2s}
@@ -45,7 +48,7 @@
 <body data-tool-id="dkwerte" data-no-twocol>
     <header>
         <div class="header-left">
-            <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button></div>
@@ -58,7 +61,7 @@
             <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
             <button class="action-btn" onclick="exportPagePDF('DK-Werte')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
-        <div class="description">DK-Werte (Dielektrizitätskonstante εᵣ) für Füllstandmessung — über 3.300 Einträge, suchbar und sortierbar. \1 Stehen für ein Medium mehrere Werte da, stammen sie aus verschiedenen Quellen.</div>
+        <div class="description">DK-Werte (Dielektrizitätskonstante εᵣ) für Füllstandmessung — über 3.300 Einträge, suchbar und sortierbar. Stehen für ein Medium mehrere Werte da, stammen sie aus verschiedenen Quellen.</div>
 
         <div class="info-box">
             <strong>Radar (Freifeld):</strong> ab DK ≥ 2 | <strong>Radar (Bypass-/Schwallrohr):</strong> ab DK ≥ 1,4 | <strong>Kapazitiv:</strong> ab DK ≥ 1,5 (besser ab 2)<br>
@@ -66,7 +69,7 @@
         </div>
 
         <div class="search-box">
-            <input class="search-input" type="text" id="searchInput" placeholder="Medium suchen (z.B. Wasser, Benzol, Ethanol, Zucker…)">
+            <input class="search-input" type="text" id="searchInput" placeholder="Medium suchen, z. B. Wasser">
             <span class="count-badge" id="countBadge"></span>
         </div>
         <div class="search-box" style="margin-top:-8px;">
@@ -85,16 +88,16 @@
             <table class="ref-table" id="dkTable">
                 <thead><tr>
                     <th onclick="sortCol(0)">Fachbezeichnung <span class="sort-arrow">▲</span></th>
+                    <th onclick="sortCol(3)">DK-Wert (εᵣ) <span class="sort-arrow">▲</span></th>
                     <th onclick="sortCol(1)">Temp. °C <span class="sort-arrow">▲</span></th>
                     <th onclick="sortCol(2)">Formel <span class="sort-arrow">▲</span></th>
-                    <th onclick="sortCol(3)">DK-Wert (εᵣ) <span class="sort-arrow">▲</span></th>
                 </tr></thead>
                 <tbody id="tbody"></tbody>
             </table>
         </div>
 
         <div class="info-box" style="margin-top:16px;">
-            <strong>Quelle:</strong> Endress+Hauser DK-Kompendium (CP01076F). Richtwerte bei ca. 100 kHz. Keine absoluten Werte — tatsächliche DK kann je nach Reinheit, Temperatur und Frequenz abweichen.
+            <strong>Quelle:</strong> Endress+Hauser DK-Kompendium (CP01076F, Ausgabe 2015). <strong>Temperaturen:</strong> Schon im Original stehen manche Stoffe doppelt, z. B. Glycerin mit 20, 68 und 77 °C. 68 und 77 sind vermutlich °F-Angaben, also 20 und 25 °C. Richtwerte bei ca. 100 kHz. Keine absoluten Werte — tatsächliche DK kann je nach Reinheit, Temperatur und Frequenz abweichen.
         </div>
 
         <div class="shortcuts-hint"><span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span><span><kbd>Esc</kbd> Zurücksetzen</span><span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span></div>
@@ -104,6 +107,7 @@
 
     <script src="shared.js"></script>
     <script src="design.js"></script>
+    <script src="extras.js"></script>
     <script>
     const DK=[
 ['ABS-Harz','','','2,4'],
@@ -3523,7 +3527,7 @@
         const shown=idx.slice(0,MAX);
         tb.innerHTML=shown.map(i=>{
             const r=DK[i];
-            return '<tr><td>'+r[0]+'</td><td>'+(r[1]||'—')+'</td><td>'+(r[2]||'—')+'</td><td><span class="dk-bar dk-'+dkCls[i]+'" style="width:'+dkBar[i]+'px"></span>'+r[3]+'</td></tr>';
+            return '<tr><td>'+r[0]+'</td><td><span class="dk-bar dk-'+dkCls[i]+'" style="width:'+dkBar[i]+'px"></span>'+r[3]+'</td><td>'+(r[1]||'—')+'</td><td>'+(r[2]||'—')+'</td></tr>';
         }).join('');
         if(idx.length>MAX)tb.innerHTML+='<tr><td colspan="4" class="virt-info">Zeige '+MAX+' von '+idx.length+' Ergebnissen — Suche eingrenzen für vollständige Anzeige</td></tr>';
         document.getElementById('countBadge').textContent=idx.length+' von '+DK.length+' Einträge';
@@ -3538,7 +3542,7 @@
     function sortCol(col){
         const[pc,pd]=sort;
         sort=[col,col===pc&&pd==='asc'?'desc':'asc'];
-        document.querySelectorAll('.ref-table th').forEach((th,i)=>{
+        document.querySelectorAll('.ref-table th').forEach((th,n)=>{const i=[0,3,1,2][n];
             th.classList.toggle('sorted',i===col);
             th.querySelector('.sort-arrow').textContent=i===col?(sort[1]==='asc'?'▲':'▼'):'▲';
         });

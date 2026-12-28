@@ -1,7 +1,7 @@
 // Service Worker — macht die Tools offline nutzbar (PWA)
 // Strategie: Stale-While-Revalidate für alle Same-Origin-GETs,
 // Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v6';
+const CACHE = 'techtools-v11';
 
 const CORE = [
     './',
@@ -11,10 +11,16 @@ const CORE = [
     'design.css',
     'design.js',
     'isotope.js',
+    'extras.js',
+    'messprinzip.js',
+    'messprinzip.css',
+    'sicherung.js',
+    'lib/qrcode.js',
     'fonts/geologica-latin-wght-normal.woff2',
     'fonts/geologica-greek-wght-normal.woff2',
     'manifest.json',
     'icon.svg',
+    'icon-192.png',
     'lib/chart.umd.min.js',
     'lib/chartjs-plugin-zoom.min.js',
     'lib/jspdf.umd.min.js',
@@ -26,6 +32,9 @@ const CORE = [
     'fonts/ibm-plex-mono-v20-latin_latin-ext-500.woff2',
     // Alle Tool-Seiten — damit ist die komplette Sammlung offline nutzbar
     'Abschirmung.html', 'Abstandsquadrat.html', 'Aufenthaltszeit.html', 'BlendeDP.html',
+    'Messunsicherheit.html', 'Radar_Einbau.html', 'Mischen.html',
+    'Prinzip_Coriolis.html', 'Prinzip_MID.html', 'Prinzip_Vortex.html', 'Prinzip_Thermisch.html', 'Prinzip_Ultraschall_Durchfluss.html', 'Prinzip_Radar.html', 'Prinzip_Gefuehrtes_Radar.html', 'Prinzip_Ultraschall_Fuellstand.html', 'Prinzip_Kapazitiv.html',
+    'Fuellstand_Druck.html', 'SPS_Skalierung.html', 'Modbus.html', 'Ex_i_Nachweis.html', 'Kv_Wert.html', 'Offene_Gerinne.html',
     'Buerdenrechner.html', 'csv.html', 'csvauswertung.html', 'Dampftabelle.html',
     'Dichteberechnung.html', 'Dichtetabelle.html', 'DKWerte.html', 'Dosisleistung.html',
     'DPDurchfluss.html', 'Druckkalibrierung.html', 'EH_Fehlercodes.html', 'Einbaulaengen.html',

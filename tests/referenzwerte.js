@@ -2,6 +2,79 @@
 // Sollwerte sind von Hand oder aus der genannten Quelle berechnet, nicht aus dem Tool abgelesen.
 const pi = Math.PI;
 module.exports = {
+    Messunsicherheit: [
+        [{}, { r_u: [0.356, 0.0005], r_max: [0.6, 0.0005], r_gross: ['Genauigkeit'] }], // Grenzen 0,25 0,1 0,1 0,05 0,1: 2 · √(0,095/3)
+        [{ abw: 0.3 }, { statusBar: ['normal'] }], [{ abw: -0.5 }, { statusBar: ['Grenzfall'] }], [{ abw: 0.7 }, { statusBar: ['Nicht normal'] }],
+        [{ g_basis: 'span', t_wert: 0, d_wert: 0, ao: 0, ai: 0 }, { r_u: [1 / Math.sqrt(3), 0.001], r_max: [0.5, 0] }],
+        [{ g_wert: 0, t_wert: 0, d_wert: 0, ao: 0, ai: 0, ref: 0.2 }, { r_u: [0.2, 0], r_gross: ['Vergleichsgerät'] }],
+    ],
+    Radar_Einbau: [ // Kegelweiten und Mediengruppen: Endress+Hauser TI01683F
+        [{}, { r_w: [0.7, 0.005], r_erg: ['Passt'], r_gr: ['D'], r_echo: [64, 0.5] }],
+        [{ leer: 20, dk: 5 }, { r_w: [2.79, 0.01], r_erg: ['Vorbehalt'], r_frei: [7.15, 0.01], r_gr: ['C'] }],
+        [{ winkel: 6 }, { r_w: [0.52, 0.005] }], [{ wand: 100 }, { r_erg: ['Passt nicht'] }],
+        [{ einb: 'ja', e_seite: 200 }, { r_erg: ['Passt nicht'], statusBar: ['Einbauten'] }], [{ einb: 'ja', e_seite: 400 }, { r_erg: ['Passt'] }],
+        [{ dk: 4 }, { r_echo: [11, 0.5] }], [{ dk: 1.5 }, { statusBar: ['Schwaches Echo'] }], [{ voll: 0.05 }, { r_erg: ['Passt nicht'] }],
+    ],
+    Mischen: [
+        [{}, { r_konz: ['1 kg / 0,6557 l'], r_was: ['9 kg / 9,018 l'], r_ver: ['1 : 9'], s_mass: [0.7455, 0.0001] }],
+        [{ gegeben: 'konz', menge: 2 }, { r_end: ['20 kg'] }], [{ einheit: 'l' }, { r_konz: ['1,054 kg'] }],
+        [{ k1: 30, k2: 10, ziel: 15, menge: 8 }, { r_konz: ['2 kg'], r_was: ['6 kg'] }],
+        [{ art: 'c', k1: 1, ziel: 0.1, menge: 1 }, { r_konz: ['0,1 l'], r_was: ['auf 1 l'] }], [{ ziel: 60 }, { statusBar: ['stärker'] }],
+        [{ salz: '58.443', s_ziel: 9, s_einheit: 'g', s_vol: 500, s_rein: 90 }, { s_mass: [5, 0], s_mol: [0.154, 0.0001] }],
+    ],
+    Fuellstand_Druck: [
+        [{ rho: 1000, h0: 0, h1: 3, ma: 12 }, { r_lrv: [0, 0], r_urv: [294.2, 0.01], r_h: [1.5, 0] }],
+        [{ rho: 850, h0: 0.5, h1: 2.5, tief: 1 }, { r_lrv: [850 * 9.80665 * 1.5 / 100, 0.01], r_urv: [850 * 9.80665 * 3.5 / 100, 0.02] }],
+        [{ aufbau: 'offen_dm', rhof: 900, tief: -1 }, { r_lrv: [-88.26, 0.01] }],
+        [{ aufbau: 'nass', rhof: 1000, tief: 1 }, { r_lrv: [-392.27, 0.01], r_urv: [-98.07, 0.01] }], // Kondensat = Wasser: −4 mWS, −1 mWS
+        [{ aufbau: 'dm' }, { r_lrv: [-376.58, 0.01], r_urv: [-82.38, 0.01], statusBar: ['negativ'] }],
+        [{ aufbau: 'trocken', h1: 5 }, { statusBar: ['über dem oberen Stutzen'] }],
+    ],
+    SPS_Skalierung: [
+        [{}, { r_wert: [50, 0], r_ma: [12, 0], f_grund: ['Karte auf 0–20 mA'] }],
+        [{ art: 'ma', bekannt: 8 }, { r_roh: [6912, 0], r_wert: [25, 0] }],
+        [{ karte: '3277;16384', art: 'wert', bekannt: 100 }, { r_roh: [16384, 0] }],
+        [{ mb0: -50, mb1: 150, bekannt: 27648, geraet: 50, sps: 50 }, { r_wert: [150, 0], f_grund: ['Kein Fehler'] }],
+        [{ bekannt: 32767 }, { statusBar: ['Drahtbruch'] }],
+        [{ geraet: 50, sps: 70.7 }, { f_grund: ['Wurzel doppelt'] }], [{ geraet: 80, sps: 67.5 }, { f_grund: ['32767 statt 27648'] }],
+        [{ geraet: 50, sps: 90 }, { f_grund: ['Anderer Messbereich'], f_ende: [180, 0] }],
+    ],
+    Ex_i_Nachweis: [
+        [{}, { r_erg: ['Passt zusammen'], r_c: [35, 0], r_l: [0.15, 0], r_len: [390, 0] }, 'loadExample()'], // (83 − 5) nF ÷ 200 nF/km
+        [{ ui: 27 }, { r_erg: ['Nicht zulässig'], statusBar: ['Spannung'] }, 'loadExample()'],
+        [{ li: 0.1 }, { r_len: [182, 0], statusBar: ['50-%-Regel'] }, 'loadExample()'], // (41,5 − 5) ÷ 0,2 = 182,5 m
+        [{ len: 400 }, { statusBar: ['Kapazität'] }, 'loadExample()'],
+        [{ niv_g: 'ib', zone: 0 }, { statusBar: ['Schutzniveau'] }, 'loadExample()'], [{ gr_g: 2 }, { statusBar: ['Gasgruppe'] }, 'loadExample()'],
+    ],
+    Kv_Wert: [
+        [{}, { r_haupt: [10, 0], r_kvs: [16, 0], r_art: ['normal'] }], // Definition: 10 m³/h Wasser bei 1 bar
+        [{ q_fl: 20, p1: 8, p2: 4, rho: 800 }, { r_haupt: [20 * Math.sqrt(0.8 / 4), 0.001] }],
+        [{ basis: 'abs', p1: 10, p2: 1 }, { r_art: ['Kavitation'], r_haupt: [10 / Math.sqrt(0.81 * (10 - 0.957 * 0.023)), 0.001] }],
+        [{ medium: 'gas', basis: 'abs', p1: 7, p2: 6 }, { r_haupt: [15.46, 0.01], r_art: ['unterkritisch'] }],
+        [{ medium: 'gas', basis: 'abs', p1: 7, p2: 2 }, { r_haupt: [1000 / (257 * 7) * Math.sqrt(1.293 * 293.15), 0.01], r_art: ['überkritisch'] }],
+        [{ medium: 'dampf', basis: 'abs', p1: 6, p2: 5 }, { r_haupt: [19.36, 0.7] }], // aus v" = 0,3748 m³/kg bei 5 bar: G/31,62 · √(v/Δp)
+        [{ gesucht: 'q', kv_in: 25, p1: 5, p2: 1 }, { r_haupt: [50, 0] }],
+    ],
+    Offene_Gerinne: [
+        [{ h: 304.8 }, { r_q: [2.49 * 0.0283168 * 3600, 0.6] }], // USBR: 90°-Wehr, 1 ft Stauhöhe = 2,49 ft³/s
+        [{ alpha: 60, h: 600 }, { r_q: [799.8, 16] }], // Endress+Hauser SD03445F, auf 2 %
+        [{ bauart: 'p', par: 1, h: 180 }, { r_q: [15.23, 0.05] }], [{ bauart: 'p', par: 3, h: 480 }, { r_q: [203.8, 1] }], // ebenda
+        [{ bauart: 'p', par: 9, h: 630 }, { r_q: [950.5, 2] }], [{ bauart: 'p', par: 12, h: 780 }, { r_q: [1704, 3] }], [{ bauart: 'p', par: 96, h: 780 }, { r_q: [14767, 20] }],
+        [{ bauart: 'k', qv: 48, h: 224 }, { r_q: [40, 0.5] }], [{ bauart: 'k', qv: 640, h: 1147 }, { r_q: [5400, 30] }],
+        [{ bauart: 'r', b: 1000, pw: 500, h: 200 }, { r_q: [2 / 3 * 0.6352 * 4.42869 * 0.2011 ** 1.5 * 3600, 0.5] }],
+        [{ bauart: 'rk', b: 1000, h: 200 }, { r_q: [1.84 * 0.96 * 0.2 ** 1.5 * 3600, 0.5] }],
+        [{ bauart: 'p', par: 12, gesucht: 'h', q: 407.8 }, { r_h: [304.8, 0.2] }],
+        [{ bauart: 'f', h: 300 }, { r_ma: [20, 0] }],
+    ],
+    Modbus: [
+        [{}, { r_wert: [123.456, 0], z_abcd: ['42F6 E979'], z_cdab: ['E979 42F6'], a_null: ['0 (hex 0000)'], a_fc: ['03'] }],
+        [{ reg1: 'E979', reg2: '42F6', erwartet: 120 }, { r_wert: [123.456, 0], r_folge: ['CDAB'] }],
+        [{ format: 'dez', reg1: '17142', reg2: '59769' }, { r_wert: [123.456, 0] }],
+        [{ reg1: 'FFFF', reg2: '' }, { r_wert: ['65535 / -1'] }],
+        [{ zahl: 1, typ: 'f32', adr: 400108 }, { z_abcd: ['3F80 0000'], a_null: ['107'] }],
+        [{ zahl: -2, typ: 'i32', adr: 30010 }, { z_abcd: ['FFFF FFFE'], a_null: ['9 '], a_fc: ['04'] }],
+        [{ zahl: 70000, typ: 'u16' }, { zstatus: ['passt nicht'] }],
+    ],
     Dampftabelle: [ // IAPWS-IF97
         [{ inputMode: 'pressure', inputPressure: 10, pressureUnit: 'bar' }, { res_t: [179.89, 0.05], res_hg: [2777.1, 1], res_hf: [762.7, 0.6] }],
     ],
@@ -77,6 +150,7 @@ module.exports = {
     Konzentration: [[{ inp_dens: 1.2023 }, { r_conc: [28, 0.2] }]], // H₂SO₄ 28 % bei 20 °C
     Viskositaet: [[{ visk: 1, rho: 998 }, { r_kin: [1.002, 0.001] }], [{ visk: 2, visk_unit: 'Pas', rho: 1000 }, { r_kin: [2000, 0.1] }]],
     PHWert: [[{ mv1: 176.89, mv2: 0 }, { res_pct: [100, 0.1], idealSlope: [-59.16, 0.01] }]],
+    WHG_Rohrleitungsinhalt: [[{ dn_1: 0, di_1: 50 }, { res_l: [pi / 4 * 0.05 ** 2 * 25 * 1000, 0.01], res_abschnitte: ['1'] }, 'delRow(2)']],
     WHG_Auffangwanne: [[{ wanne_l: 5, wanne_b: 4, wanne_h: 0.5 }, { r_erforderlich: [5, 0], r_wanne_vol: [10, 0] }]],
     WHG_Gefaehrdungsstufe: [ // AwSV § 39
         [{ wgk: 2, vol: 10 }, { stufe_letter: ['B'] }], [{ wgk: 3, vol: 10 }, { stufe_letter: ['C'] }], [{ wgk: 3, vol: 11 }, { stufe_letter: ['D'] }],
@@ -92,5 +166,10 @@ module.exports = {
         [{ cone_level: 1.5 }, { res_vol_m3: [pi * 1.5 / 12 * (1 + 1.5 + 2.25), 0.002] }, "document.querySelector('[onclick*=cone]').click()"],
         [{ rect_level: 2000 }, { res_vol_m3: [1.99 * 1.49 * 2, 0.002] }, "document.querySelector('[onclick*=rect]').click()"],
         [{ device_sel: 'fmr60b', cfg_urv: 4000 }, { f_calib: [4500, 4500] }],
+        // Füllstand in den Böden, geometrisch von Hand
+        [{ vCyl_level: 100 }, { res_vol_m3: [pi * 0.01 * (6 - 0.1) / 3, 0.0006] }], // Klöpper: Kugelkappe mit R = Da = 2 m
+        [{ vCyl_botHead: 'flat', vCyl_topHead: 'hemisphere', vCyl_h1_top: 0, vCyl_level: 4495 }, { res_vol_m3: [pi * 0.9801 * 4 + pi * (0.9801 * 0.495 - 0.495 ** 3 / 3), 0.002] }],
+        [{ vCyl_botHead: 'schraegBoden', vCyl_H_bot: 510, vCyl_level: 250 }, { res_vol_m3: [0.5 * 0.9801 / 3, 0.001] }], // halbe Schräge: H · r² / 3
+        [{ rect_botType: 'sloped', rect_Hbot: 505, rect_level: 250 }, { res_vol_m3: [1.99 * 1.49 * 0.5 / 8, 0.001] }, "document.querySelector('[onclick*=rect]').click()"],
     ],
 };

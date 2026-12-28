@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WGK-Nachschlagewerk – Techniker Berechnungstools</title>
+    <meta name="description" content="65 Industrie-Stoffe mit WGK-Einstufung nach AwSV. Suchbar und filterbar nach WGK-Klasse und Stoffname.">
+    <meta property="og:title" content="WGK-Nachschlagewerk – Techniker Berechnungstools">
+    <meta property="og:description" content="65 Industrie-Stoffe mit WGK-Einstufung nach AwSV. Suchbar und filterbar nach WGK-Klasse und Stoffname.">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <style>
         .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
         .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; font-family: var(--font-sans); }
@@ -30,14 +33,14 @@
 
         .wgk-table-wrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
         #wgk_table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        #wgk_table th { background: var(--bg-subtle); font-weight: 600; font-size: 11px; color: var(--text-secondary); padding: 8px 10px; border-bottom: 1px solid var(--border-default); text-align: left; cursor: pointer; user-select: none; white-space: nowrap; }
+        #wgk_table th { background: var(--bg-subtle); font-weight: 600; font-size:12px; color: var(--text-secondary); padding: 8px 10px; border-bottom: 1px solid var(--border-default); text-align: left; cursor: pointer; user-select: none; white-space: nowrap; }
         #wgk_table th:hover { color: var(--text-primary); }
         #wgk_table th.sort-asc::after  { content: ' ↑'; }
         #wgk_table th.sort-desc::after { content: ' ↓'; }
         #wgk_table td { padding: 6px 10px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
         #wgk_table tr:last-child td { border-bottom: none; }
         #wgk_table tr:hover td { background: var(--bg-subtle); }
-        .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+        .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size:12px; font-weight: 700; }
         .badge-nwg { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-default); }
         .badge-1 { background: #d4f1c0; color: #1a6e2e; }
         .badge-2 { background: #fff3cd; color: #916309; }
@@ -45,7 +48,7 @@
         [data-theme="dark"] .badge-1 { background: #1a3d1f; color: #7ee787; }
         [data-theme="dark"] .badge-2 { background: #3d2e00; color: #e3b341; }
         [data-theme="dark"] .badge-3 { background: #3d0f0e; color: #ff7b72; }
-        .cas { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+        .cas { white-space: nowrap; font-family: var(--font-mono); font-size:12px; color: var(--text-tertiary); }
         .count-info { font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
         .no-results { text-align: center; padding: 32px; color: var(--text-tertiary); font-size: 14px; }
     </style>
@@ -54,7 +57,7 @@
 <body data-tool-id="whg_wgk" data-no-twocol>
     <header>
         <div class="header-left">
-            <svg class="header-logo" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
@@ -91,8 +94,8 @@
                 <thead>
                     <tr>
                         <th onclick="sortBy('name')"    id="th_name">Stoffname</th>
-                        <th onclick="sortBy('cas')"     id="th_cas">CAS-Nr.</th>
                         <th onclick="sortBy('wgk')"     id="th_wgk">WGK</th>
+                        <th onclick="sortBy('cas')"     id="th_cas">CAS-Nr.</th>
                         <th onclick="sortBy('gruppe')"  id="th_gruppe">Gruppe / Verwendung</th>
                         <th>Hinweis</th>
                     </tr>
@@ -119,6 +122,7 @@
 
     <script src="shared.js"></script>
     <script src="design.js"></script>
+    <script src="extras.js"></script>
     <script>
         // [Name, CAS, WGK (0 = nwg, 'awg' = allgemein wassergefährdend), Gruppe, Hinweis]
         const STOFFE = [
@@ -257,8 +261,8 @@
             tbody.innerHTML = rows.map(r =>
                 '<tr>' +
                 '<td><strong>' + r[0] + '</strong></td>' +
-                '<td class="cas">' + (r[1] || '–') + '</td>' +
                 '<td>' + badgeHTML(r[2]) + ' <a class="chain-btn" href="WHG_Gefaehrdungsstufe.html?wgk=' + r[2] + '" title="WGK ' + r[2] + ' übernehmen und Gefährdungsstufe berechnen">→ Stufe</a></td>' +
+                '<td class="cas">' + (r[1] || '–') + '</td>' +
                 '<td style="font-size:12px;color:var(--text-secondary)">' + r[3] + '</td>' +
                 '<td style="font-size:12px;color:var(--text-tertiary)">' + (r[4] || '') + '</td>' +
                 '</tr>'

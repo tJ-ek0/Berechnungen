@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MID-Durchfluss – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Magnetfeld und Elektroden den Durchfluss messen, mit Animation.">
+    <meta property="og:title" content="MID-Durchfluss – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Magnetfeld und Elektroden den Durchfluss messen, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_mid" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="mid" data-text="Animation: MID-Durchfluss"></div>
+            <p class="mp-hinweis">Kreuze im gelben Bereich bedeuten: Das Magnetfeld zeigt vom Betrachter weg. Punkte bedeuten: Es zeigt auf ihn zu. Das Umschalten läuft hier viel langsamer als im Gerät. Die Zahlen gelten für ein Beispielrohr DN 100 mit angenommenen 5 mT.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Ein MID (magnetisch-induktiver Durchflussmesser) arbeitet wie ein Dynamo. Die leitfähige Flüssigkeit bewegt sich durch ein Magnetfeld, dabei entsteht eine kleine Spannung. Je schneller sie fließt, desto höher ist die Spannung.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Spulen erzeugen ein Magnetfeld quer durch das Rohr.</li>
+                    <li>In der Flüssigkeit schwimmen geladene Teilchen. Das Magnetfeld lenkt positive und negative in entgegengesetzte Richtungen ab.</li>
+                    <li>An zwei Elektroden in der Rohrwand entsteht dadurch eine Spannung, meist nur wenige Millivolt.</li>
+                    <li>Das Gerät schaltet das Magnetfeld ständig um. So kann es Störspannungen erkennen und abziehen.</li>
+                    <li>Aus Geschwindigkeit und Rohrquerschnitt ergibt sich der Volumendurchfluss.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">U = B · D · v</p>
+                <p>U ist die Spannung, B die Stärke des Magnetfelds, D der Rohrdurchmesser und v die Fließgeschwindigkeit. Je nach Bauform kommt ein fester Faktor dazu.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                    <li>Freier Rohrquerschnitt, praktisch kein Druckverlust</li>
+                    <li>Keine beweglichen Teile</li>
+                    <li>Weitgehend unabhängig von Druck, Dichte, Temperatur und Viskosität</li>
+                    <li>Auch für Schlämme, Säuren und Laugen</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                    <li>Funktioniert nur mit leitfähigen Flüssigkeiten, bei vielen Geräten ab etwa 5 µS/cm</li>
+                    <li>Kein Gas, kein Dampf, kein Öl</li>
+                    <li>Beläge auf den Elektroden und Ablagerungen im Rohr verfälschen den Wert</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Die Elektroden sollen seitlich sitzen. Oben sammelt sich Luft, unten Schmutz.</li>
+                    <li>Das Rohr muss immer voll sein, sonst rechnet das Gerät mit einem falschen Querschnitt.</li>
+                    <li>Potenzialausgleich prüfen, vor allem bei Kunststoffrohren. Fehlt er, springt die Anzeige oft ohne erkennbaren Grund.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Magnetisch-induktiver_Durchflussmesser" target="_blank" rel="noopener">Magnetisch-induktiver Durchflussmesser (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+
+</body>
+</html>
