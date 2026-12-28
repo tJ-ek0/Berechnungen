@@ -331,6 +331,7 @@ function _genPDF(title) {
     }
     document.querySelectorAll('.container table').forEach(table => {
         table.querySelectorAll('tr').forEach(row => {
+            if (row.hidden) return;
             if (y > 270) { pdf.addPage(); y = 20; } // Seitenumbruch VOR dem Schreiben prüfen
             const th = row.querySelector('th');
             if (th) {
@@ -341,7 +342,7 @@ function _genPDF(title) {
             if (cells.length >= 2) {
                 const label = cells[0].textContent.trim();
                 let value = '';
-                const inputs = cells[1].querySelectorAll('input');
+                const inputs = cells[1].querySelectorAll('input:not([type="range"])');
                 if (inputs.length > 1) {
                     value = Array.from(inputs).map(i => i.value).join(' bis ');
                     const sel = cells[1].querySelector('select');
@@ -1151,6 +1152,10 @@ function initResultPeek() {
 
     // Ergebnis zur Eingabe: das nächste danach in der Seite, sonst das erste überhaupt
     function pick(input) {
+        // Design mit Display: der große Wert zählt, außer das Feld hat ein eigenes Ergebnis (data-peek)
+        const eigenes = input.dataset.peek && document.getElementById(input.dataset.peek)?.closest('.result-field');
+        const gross = eigenes || visibleResults().find(el => el.closest('.a-disp .is-main'));
+        if (gross) return gross;
         const list = visibleResults().filter(el => readResult(el));
         const after = list.filter(el => input.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
         return after[0] || list[0] || null;
@@ -1162,7 +1167,7 @@ function initResultPeek() {
         let show = false;
         if (res) {
             const head = document.querySelector('header').getBoundingClientRect().bottom;
-            const status = document.querySelector('.status-bar');
+            const status = document.querySelector('.container > .status-bar, .col-results > .status-bar');
             const sr = status && status.offsetParent !== null ? status.getBoundingClientRect() : null;
             // klebt die Statusleiste gerade unter dem Kopf, rutscht die Ergebnisleiste darunter
             const top = sr && sr.top <= head + 44 && sr.bottom > head ? sr.bottom : head;

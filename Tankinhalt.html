@@ -6,7 +6,7 @@
     <title>Tankinhalt-Rechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -96,8 +96,9 @@
         .svg-dim   { font-size: 10px; fill: var(--accent-fg);     font-family: var(--font-mono); }
         .svg-val   { font-size: 11px; fill: var(--text-success);  font-family: var(--font-mono); font-weight: 600; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="tank">
+<body data-tool-id="tank" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -122,8 +123,8 @@
             </div>
 
             <div class="description">
-                🛢️ Berechnet Füllvolumen, Füllmasse und Linearisierungstabelle für Füllstandsmessungen. Unterstützt stehende/liegende Zylinder, Kugeltanks, Kegelstümpfe und Rechtecktanks mit LRV/URV-Konfiguration.<br><br>
-                📡 Die <strong>Einbau-Bewertung</strong> (Ampel + Checkliste unter der Visualisierung) prüft die Einbausituation des Messgeräts: Strahlkegel gegen Tankwand und Stutzenrohr (inkl. Stutzen-Versatz von der Tankachse), Sondenlänge gegen Tankhöhe, Sperrbereiche gegen Stutzen sowie LRV/URV gegen die Tankgeometrie. Abstrahlwinkel und Blockdistanzen laut E+H-Datenblättern (Stand 06/2026).
+                Berechnet Füllvolumen, Füllmasse und Linearisierungstabelle für Füllstandsmessungen. Unterstützt stehende/liegende Zylinder, Kugeltanks, Kegelstümpfe und Rechtecktanks mit LRV/URV-Konfiguration.<br><br>
+                Die <strong>Einbau-Bewertung</strong> (Meldung im Display und Checkliste unter der Zeichnung) prüft die Einbausituation des Messgeräts: Strahlkegel gegen Tankwand und Stutzenrohr (inkl. Stutzen-Versatz von der Tankachse), Sondenlänge gegen Tankhöhe, Sperrbereiche gegen Stutzen sowie LRV/URV gegen die Tankgeometrie. Abstrahlwinkel und Blockdistanzen laut E+H-Datenblättern (Stand 06/2026).
             </div>
 
             <!-- Einbau-Ampel -->
@@ -134,17 +135,17 @@
 
             <!-- Tankform -->
             <div class="shape-btns">
-                <button class="shape-btn active" onclick="setShape('vCyl', this)"><span class="shape-icon">🥫</span> Stehender Zylinder</button>
-                <button class="shape-btn" onclick="setShape('hCyl', this)"><span class="shape-icon">🛢️</span> Liegender Zylinder</button>
-                <button class="shape-btn" onclick="setShape('sphere', this)"><span class="shape-icon">🔵</span> Kugeltank</button>
-                <button class="shape-btn" onclick="setShape('cone', this)"><span class="shape-icon">🔻</span> Konus (stehend)</button>
-                <button class="shape-btn" onclick="setShape('rect', this)"><span class="shape-icon">📦</span> Rechteckiger Tank</button>
+                <button class="shape-btn active" onclick="setShape('vCyl', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12c0 1.7 2.2 3 5 3s5-1.3 5-3V6"/><ellipse cx="12" cy="6" rx="5" ry="3"/></svg></span> Zylinder stehend</button>
+                <button class="shape-btn" onclick="setShape('hCyl', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12c1.7 0 3 2.2 3 5s-1.3 5-3 5H6"/><ellipse cx="6" cy="12" rx="3" ry="5"/></svg></span> Zylinder liegend</button>
+                <button class="shape-btn" onclick="setShape('sphere', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg></span> Kugel</button>
+                <button class="shape-btn" onclick="setShape('cone', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-6 14H9z"/></svg></span> Konus</button>
+                <button class="shape-btn" onclick="setShape('rect', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/></svg></span> Rechteck</button>
             </div>
 
             <!-- Stehender Zylinder -->
             <div class="param-section active" id="sec_vCyl">
                 <table>
-                    <tr><th colspan="6">Stehender Zylinder</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (ab Bodenspiegel)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_level" value="3000" min="0" step="1"> mm</td></tr>
                     <tr><td colspan="2">Außendurchmesser Da</td><td colspan="4"><input class="input-field" type="number" id="vCyl_Da" value="2000" min="0" step="1"> mm</td></tr>
                     <tr><td colspan="2">Wandstärke S</td><td colspan="4"><input class="input-field" type="number" id="vCyl_S" value="10" min="0" step="0.5"> mm</td></tr>
                     <tr><td colspan="2">Innendurchmesser Di</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_Di_display">—</span></td></tr>
@@ -190,14 +191,13 @@
                     </td></tr>
                     <tr id="vCyl_warn_row" class="hidden-row"><td colspan="6" id="vCyl_warnings" style="color:#b45309;font-size:12px;padding:4px 8px;background:#fef3c7;border-radius:4px;"></td></tr>
                     <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_totalH">—</span></td></tr>
-                    <tr><td colspan="2">Füllstand (ab Bodenspiegel)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_level" value="3000" min="0" step="1"> mm</td></tr>
                 </table>
             </div>
 
             <!-- Liegender Zylinder -->
             <div class="param-section" id="sec_hCyl">
                 <table>
-                    <tr><th colspan="6">Liegender Zylinder</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="hCyl_level" value="1" min="0" step="0.001"> m</td></tr>
                     <tr><td colspan="2">Innendurchmesser</td><td colspan="4"><input class="input-field" type="number" id="hCyl_d" value="2" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Zylinderlänge (Naht–Naht)</td><td colspan="4"><input class="input-field" type="number" id="hCyl_lcyl" value="5" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Bodenart (Stirnseiten)</td><td colspan="4">
@@ -208,34 +208,31 @@
                             <option value="hemisphere">Halbkugelboden</option>
                         </select>
                     </td></tr>
-                    <tr><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="hCyl_level" value="1" min="0" step="0.001"> m</td></tr>
                 </table>
             </div>
 
             <!-- Kugeltank -->
             <div class="param-section" id="sec_sphere">
                 <table>
-                    <tr><th colspan="6">Kugeltank</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="sph_level" value="1.5" min="0" step="0.001"> m</td></tr>
                     <tr><td colspan="2">Durchmesser</td><td colspan="4"><input class="input-field" type="number" id="sph_d" value="3" min="0" step="0.01"> m</td></tr>
-                    <tr><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="sph_level" value="1.5" min="0" step="0.001"> m</td></tr>
                 </table>
             </div>
 
             <!-- Konus -->
             <div class="param-section" id="sec_cone">
                 <table>
-                    <tr><th colspan="6">Stehender Konus (Kegelstumpf)</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand</td><td colspan="4"><input class="input-field" type="number" id="cone_level" value="1.5" min="0" step="0.001"> m</td></tr>
                     <tr><td colspan="2">Durchmesser unten</td><td colspan="4"><input class="input-field" type="number" id="cone_d1" value="1" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Durchmesser oben</td><td colspan="4"><input class="input-field" type="number" id="cone_d2" value="2" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Gesamthöhe</td><td colspan="4"><input class="input-field" type="number" id="cone_h" value="3" min="0" step="0.01"> m</td></tr>
-                    <tr><td colspan="2">Füllstand</td><td colspan="4"><input class="input-field" type="number" id="cone_level" value="1.5" min="0" step="0.001"> m</td></tr>
                 </table>
             </div>
 
             <!-- Rechteckiger Tank -->
             <div class="param-section" id="sec_rect">
                 <table>
-                    <tr><th colspan="6">Rechteckiger Tank</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (ab Innenboden)</td><td colspan="4"><input class="input-field" type="number" id="rect_level" value="2000" min="0" step="1"> mm</td></tr>
                     <tr><td colspan="2">Breite B (außen)</td><td colspan="4"><input class="input-field" type="number" id="rect_B" value="2000" min="0" step="10"> mm</td></tr>
                     <tr><td colspan="2">Tiefe T (außen)</td><td colspan="4"><input class="input-field" type="number" id="rect_T" value="1500" min="0" step="10"> mm</td></tr>
                     <tr><td colspan="2">Höhe L (außen, Mantel)</td><td colspan="4"><input class="input-field" type="number" id="rect_L" value="3000" min="0" step="10"> mm</td></tr>
@@ -256,7 +253,6 @@
                     </td></tr>
                     <tr id="rect_Hbot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Höhe (Pyramide / Schräge)</td><td colspan="4"><input class="input-field" type="number" id="rect_Hbot" value="300" min="0" step="10"> mm</td></tr>
                     <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="rect_totalH">—</span></td></tr>
-                    <tr><td colspan="2">Füllstand (ab Innenboden)</td><td colspan="4"><input class="input-field" type="number" id="rect_level" value="2000" min="0" step="1"> mm</td></tr>
                 </table>
             </div>
 
@@ -465,7 +461,7 @@
 
             <!-- Einbau-Bewertung -->
             <div class="calib-box" id="installBox" data-pane="results">
-                <div style="font-weight:600;font-size:13px;margin-bottom:6px">📡 Einbau-Bewertung</div>
+                <p class="section-title" style="margin-bottom:6px">Einbau-Bewertung</p>
                 <div id="installChecks"></div>
             </div>
 
@@ -477,7 +473,7 @@
                 <tr>
                     <td colspan="2">Gewünschtes Volumen</td>
                     <td colspan="4">
-                        <input class="input-field" type="number" id="rev_vol" value="0" step="any">
+                        <input class="input-field" type="number" id="rev_vol" data-peek="rev_level" value="0" step="any">
                         <select class="input-field" id="rev_unit">
                             <option value="l">Liter</option>
                             <option value="m3">m³</option>
@@ -490,7 +486,7 @@
                 </tr>
             </table>
 
-            <hr class="section-divider">
+            <hr class="section-divider" data-breit>
 
             <!-- Linearisierungstabelle -->
             <p class="section-title">Linearisierungstabelle (LRV → URV)</p>
@@ -547,6 +543,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         let activeShape = 'vCyl';
 

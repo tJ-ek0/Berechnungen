@@ -6,7 +6,7 @@
     <title>Dampftabelle – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -35,8 +35,9 @@
         .search-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
         .search-row input { max-width: 140px; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="dampf">
+<body data-tool-id="dampf" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -61,18 +62,18 @@
             </div>
 
             <div class="description">
-                ♨️ Sattdampftabelle — Druck ↔ Temperatur, Enthalpie, Dichte und spez. Volumen von Wasser und Sattdampf auf der Siedelinie. Werte nach IAPWS-IF97.
+                Sattdampftabelle — Druck ↔ Temperatur, Enthalpie, Dichte und spez. Volumen von Wasser und Sattdampf auf der Siedelinie. Werte nach IAPWS-IF97.
             </div>
 
             <!-- Eingabe -->
             <table>
                 <tr><th colspan="6">Sattdampf-Berechnung</th></tr>
                 <tr>
-                    <td colspan="2">Eingabe über</td>
+                    <td colspan="2">Gegeben</td>
                     <td colspan="4">
                         <select class="input-field" id="inputMode" onchange="toggleMode()">
-                            <option value="pressure">Druck → alle Werte</option>
-                            <option value="temperature">Temperatur → alle Werte</option>
+                            <option value="pressure">Druck</option>
+                            <option value="temperature">Temperatur</option>
                         </select>
                     </td>
                 </tr>
@@ -98,7 +99,7 @@
 
             <!-- Ergebnis-Karten -->
             <div class="result-grid" id="resultGrid" style="display:none;">
-                <div class="result-card">
+                <div class="result-card is-main">
                     <div class="result-card-value" id="res_t">—</div>
                     <div class="result-card-label">Temperatur (°C)</div>
                 </div>
@@ -138,15 +139,17 @@
                 </div>
             </div>
 
+            <p class="disp-empty">Kein Ergebnis. Gültig sind 0,01 bis 220,64 bar oder 6,98 bis 373,95 °C.</p>
+
             <div class="info-box">
                 <strong>Legende:</strong> h' = Enthalpie des siedenden Wassers, h'' = Enthalpie des Sattdampfs, Δh = Verdampfungsenthalpie (h'' − h'), ρ' = Dichte Wasser auf der Siedelinie, ρ'' = Dichte des Sattdampfs, v'' = spezifisches Volumen des Sattdampfs.<br>
                 <strong>Gültigkeitsbereich:</strong> 0,01°C (Tripelpunkt) bis 373,95°C (kritischer Punkt bei 220,64 bar).
             </div>
 
-            <hr class="section-divider">
+            <hr class="section-divider" data-breit>
 
             <!-- Referenztabelle -->
-            <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:10px;">Sattdampftabelle (Auszug)</div>
+            <p class="section-title">Sattdampftabelle (Auszug)</p>
             <div style="overflow-x:auto;">
                 <table class="ref-table" id="refTable">
                     <thead>
@@ -179,6 +182,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ SATURATED STEAM DATA (IAPWS-IF97) ============
         // [pressure(bar), temperature(°C), h'(kJ/kg), h''(kJ/kg), rho_f(kg/m³), rho_g(kg/m³)]
@@ -292,6 +296,9 @@
             const mode = document.getElementById('inputMode').value;
             document.getElementById('pressureRow').style.display = mode === 'pressure' ? '' : 'none';
             document.getElementById('temperatureRow').style.display = mode === 'temperature' ? '' : 'none';
+            // Groß im Display steht der gesuchte Wert, nicht der eingegebene
+            document.getElementById('res_t').parentElement.classList.toggle('is-main', mode === 'pressure');
+            document.getElementById('res_p').parentElement.classList.toggle('is-main', mode === 'temperature');
             calc();
         }
 
@@ -359,7 +366,7 @@
 
         // Init
         buildRefTable();
-        calc();
+        toggleMode();
     </script>
 
 </body>

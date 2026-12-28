@@ -1,0 +1,94 @@
+/* Design A „Gerätedisplay“: ordnet Tool-Seiten in Display, Eingaben und breite Tabellen.
+   Nach shared.js laden. Markierungen im HTML:
+   .a-disp             fertiges Display (sonst wird .result-grid dazu gemacht)
+   data-ganz           bei Warnung/Fehler färbt sich das ganze Display
+   data-pane="results" gehört zum Display-Bereich
+   data-breit          ab hier volle Breite unter Eingaben und Display */
+
+// „Füllvolumen (m³)“: Einheit neben den Wert, für Kopieren und PDF bleibt sie in der Beschriftung
+function displayEinheiten(root) {
+    root.querySelectorAll('.result-card').forEach(card => {
+        const label = card.querySelector('.result-card-label');
+        const value = card.querySelector('.result-card-value');
+        const m = label && !label.children.length && label.textContent.match(/^(.*?)\s*\(([^)]+)\)$/);
+        if (!m) return;
+        label.innerHTML = '<span></span><span class="u-weg"></span>';
+        label.firstChild.textContent = m[1];
+        label.lastChild.textContent = ' (' + m[2] + ')';
+        if (m[2] !== '%') value.dataset.unit = m[2]; // % steht schon am Wert
+    });
+}
+
+function initDesignLayout() {
+    const container = document.querySelector('.container');
+    if (!container) return;
+    const kids = Array.from(container.children);
+    let disp = container.querySelector(':scope > .a-disp');
+    if (!disp) {
+        const grid = container.querySelector(':scope > .result-grid');
+        if (!grid) return;
+        disp = document.createElement('div');
+        disp.className = 'a-disp';
+        if (!grid.querySelector('.is-main')) grid.firstElementChild.classList.add('is-main');
+        const teile = [grid, ...container.querySelectorAll(':scope > .fill-bar, :scope > .disp-empty, :scope > .status-bar')];
+        teile.sort((a, b) => a.classList.contains('status-bar') - b.classList.contains('status-bar')); // Meldung nach unten
+        disp.append(...teile);
+    }
+    displayEinheiten(disp);
+
+    const el = (cls) => { const d = document.createElement('div'); d.className = cls; return d; };
+    const layout = el('a-grid'), left = el('a-left'), right = el('a-right'), breit = el('a-breit');
+    const unten = '.related-section, .history-panel, .shortcuts-hint';
+    let abHier = false;
+    right.appendChild(disp);
+    kids.forEach(k => {
+        if (k === disp || disp.contains(k) || k.matches(unten)) return;
+        if (k.hasAttribute('data-breit')) abHier = true;
+        (abHier ? breit : k.dataset.pane === 'results' ? right : left).appendChild(k);
+    });
+    layout.append(left, right);
+    container.prepend(layout);
+    if (breit.children.length) layout.after(breit);
+
+    // Knöpfe und Infotext direkt unter die wichtigsten Eingaben
+    const actions = left.querySelector(':scope > .action-bar');
+    const desc = left.querySelector(':scope > .desc-wrap, :scope > .description');
+    const anker = left.querySelector(':scope > .section-divider, :scope > .info-box');
+    [actions, desc].forEach(x => { if (x) left.insertBefore(x, anker); });
+}
+
+function initDesignHeader() {
+    const rechts = document.querySelector('.header-right');
+    const id = document.body.dataset.toolId;
+    if (!rechts || !id) return;
+    const svg = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+
+    const suche = document.createElement('button');
+    suche.className = 'head-btn head-search';
+    suche.setAttribute('aria-label', 'Tool suchen');
+    suche.innerHTML = svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>') + '<span>Tool suchen</span><kbd>Strg K</kbd>';
+    suche.addEventListener('click', () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true })));
+
+    const stern = document.createElement('button');
+    stern.className = 'head-btn';
+    stern.innerHTML = svg('<path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/>');
+    const zeige = () => {
+        const an = (getGlobalState().favorites || []).includes(id);
+        stern.setAttribute('aria-pressed', String(an));
+        stern.title = an ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen';
+        stern.setAttribute('aria-label', 'Favorit');
+    };
+    stern.addEventListener('click', () => {
+        const favs = new Set(getGlobalState().favorites || []);
+        if (!favs.delete(id)) favs.add(id);
+        saveGlobalState({ favorites: Array.from(favs) });
+        zeige();
+    });
+    zeige();
+    rechts.prepend(suche, stern);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initDesignHeader();
+    if (document.body.dataset.toolId) initDesignLayout();
+});
