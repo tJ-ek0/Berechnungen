@@ -33,14 +33,14 @@
 
         .wgk-table-wrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
         #wgk_table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        #wgk_table th { background: var(--bg-subtle); font-weight: 600; font-size: 11px; color: var(--text-secondary); padding: 8px 10px; border-bottom: 1px solid var(--border-default); text-align: left; cursor: pointer; user-select: none; white-space: nowrap; }
+        #wgk_table th { background: var(--bg-subtle); font-weight: 600; font-size:12px; color: var(--text-secondary); padding: 8px 10px; border-bottom: 1px solid var(--border-default); text-align: left; cursor: pointer; user-select: none; white-space: nowrap; }
         #wgk_table th:hover { color: var(--text-primary); }
         #wgk_table th.sort-asc::after  { content: ' ↑'; }
         #wgk_table th.sort-desc::after { content: ' ↓'; }
         #wgk_table td { padding: 6px 10px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
         #wgk_table tr:last-child td { border-bottom: none; }
         #wgk_table tr:hover td { background: var(--bg-subtle); }
-        .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+        .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size:12px; font-weight: 700; }
         .badge-nwg { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-default); }
         .badge-1 { background: #d4f1c0; color: #1a6e2e; }
         .badge-2 { background: #fff3cd; color: #916309; }
@@ -48,7 +48,7 @@
         [data-theme="dark"] .badge-1 { background: #1a3d1f; color: #7ee787; }
         [data-theme="dark"] .badge-2 { background: #3d2e00; color: #e3b341; }
         [data-theme="dark"] .badge-3 { background: #3d0f0e; color: #ff7b72; }
-        .cas { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+        .cas { white-space: nowrap; font-family: var(--font-mono); font-size:12px; color: var(--text-tertiary); }
         .count-info { font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
         .no-results { text-align: center; padding: 32px; color: var(--text-tertiary); font-size: 14px; }
     </style>
@@ -94,8 +94,8 @@
                 <thead>
                     <tr>
                         <th onclick="sortBy('name')"    id="th_name">Stoffname</th>
-                        <th onclick="sortBy('cas')"     id="th_cas">CAS-Nr.</th>
                         <th onclick="sortBy('wgk')"     id="th_wgk">WGK</th>
+                        <th onclick="sortBy('cas')"     id="th_cas">CAS-Nr.</th>
                         <th onclick="sortBy('gruppe')"  id="th_gruppe">Gruppe / Verwendung</th>
                         <th>Hinweis</th>
                     </tr>
@@ -261,8 +261,8 @@
             tbody.innerHTML = rows.map(r =>
                 '<tr>' +
                 '<td><strong>' + r[0] + '</strong></td>' +
-                '<td class="cas">' + (r[1] || '–') + '</td>' +
                 '<td>' + badgeHTML(r[2]) + ' <a class="chain-btn" href="WHG_Gefaehrdungsstufe.html?wgk=' + r[2] + '" title="WGK ' + r[2] + ' übernehmen und Gefährdungsstufe berechnen">→ Stufe</a></td>' +
+                '<td class="cas">' + (r[1] || '–') + '</td>' +
                 '<td style="font-size:12px;color:var(--text-secondary)">' + r[3] + '</td>' +
                 '<td style="font-size:12px;color:var(--text-tertiary)">' + (r[4] || '') + '</td>' +
                 '</tr>'

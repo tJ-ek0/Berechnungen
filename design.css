@@ -319,3 +319,23 @@ a:focus-visible, button:focus-visible, .cat-head:focus-visible { outline: 3px so
 .pruef-g strong::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-fg); margin-right: 7px; }
 .pruef-melden { flex-shrink: 0; color: var(--text-link); padding: 4px 0; }
 @media print { .messstellen, .pruefstand { display: none !important; } }
+
+/* ---- Aufklappbare Zusatzangaben ---- */
+.mehr { margin: 4px 0 18px; }
+.mehr > summary { cursor: pointer; padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg-inset); color: var(--text-primary); font-size: 15px; font-weight: 600; }
+.mehr[open] > summary { margin-bottom: 16px; }
+.mehr > summary:focus-visible { outline: 3px solid var(--accent-fg); }
+
+/* ---- Handy: Einheiten ganz lesbar, Name bleibt beim Wischen stehen ---- */
+.mehr-rechts { mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+@media (max-width: 600px) {
+    .container table.a-form tr:has(.input-group > select), .container table.a-form tr.lang { grid-column: 1 / -1; }
+    .a-form .input-group > select { max-width: 62% !important; }
+    .von-bis { grid-template-columns: 1fr auto 1fr 118px; }
+    .container .ref-table :is(td, th):first-child { white-space: normal; min-width: 118px; max-width: 46vw; overflow-wrap: anywhere; hyphens: auto; position: sticky; left: 0; z-index: 1; background: var(--bg-default); }
+    .container .ref-table td:first-child { box-shadow: inset 0 1px var(--border-muted); }
+    .container .ref-table th:first-child { z-index: 3; }
+    .search-box .search-input { flex-basis: 100%; }
+    .search-box .count-badge { margin-left: 2px; }
+}
+@media print { .mehr-rechts { mask-image: none; -webkit-mask-image: none; } }

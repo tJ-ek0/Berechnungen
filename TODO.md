@@ -7,7 +7,7 @@
 - [x] `eingabenLesen` / `eingabenSetzen` (shared.js) sind die gemeinsame Grundlage für Teilen, Verlauf und Messstellen. Felder mit `data-nicht-merken` bleiben außen vor
 - [x] Kalibrierprotokoll: eine Seite, Unterschrift mit Finger oder Maus, Firmenlogo
 - [x] Kurzbeschreibungen für Suchmaschinen; `node tests/funktionen_test.js`
-- [ ] Ähnliche Tools zusammenlegen (vier zum Kalibrieren, Dichte und Volumen/Masse): Entscheidung offen
+- Ähnliche Tools bleiben getrennt (entschieden): Sie erfüllen verschiedene Aufgaben.
 - [ ] DK-Tabelle auf die wichtigsten, belegten Medien kürzen: Entscheidung offen
 - [ ] Datenschutzseite und Anschrift im Impressum klären
 

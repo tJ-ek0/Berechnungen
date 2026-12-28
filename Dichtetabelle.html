@@ -26,14 +26,14 @@
         .filter-btn.active{background:var(--accent-fg);color:#fff;border-color:var(--accent-fg)}
         .count-badge{font-size:12px;color:var(--text-tertiary);margin-left:8px}
         .ref-table{font-size:12px;width:100%;border-collapse:collapse}
-        .ref-table th{font-size:11px;letter-spacing:.02em;padding:8px 10px;background:var(--bg-subtle);border-bottom:2px solid var(--border-default);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none;text-align:left;white-space:nowrap}
+        .ref-table th{font-size:12px;letter-spacing:.02em;padding:8px 10px;background:var(--bg-subtle);border-bottom:2px solid var(--border-default);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none;text-align:left;white-space:nowrap}
         .ref-table th:hover{background:var(--bg-accent)}
-        .ref-table th .sort-arrow{margin-left:4px;opacity:.4;font-size:10px}
+        .ref-table th .sort-arrow{margin-left:4px;opacity:.4;font-size:12px}
         .ref-table th.sorted .sort-arrow{opacity:1;color:var(--accent-fg)}
-        .ref-table td{padding:6px 10px;font-family:var(--font-mono);font-size:11px;border-bottom:1px solid var(--border-default)}
+        .ref-table td{padding:6px 10px;font-family:var(--font-mono);font-size:12px;border-bottom:1px solid var(--border-default)}
         .ref-table tr:hover td{background:var(--bg-accent)}
         .ref-table td:first-child{font-family:var(--font-sans);font-weight:500}
-        .cat-badge{display:inline-block;padding:1px 6px;border-radius:8px;font-size:9px;font-weight:600;font-family:var(--font-sans)}
+        .cat-badge{display:inline-block;padding:1px 6px;border-radius:8px;font-size:12px;font-weight:600;font-family:var(--font-sans)}
         .cat-fl{background:#dbeafe;color:#1e40af}
         .cat-gas{background:#dcfce7;color:#166534}
         .cat-fest{background:#fef3c7;color:#92400e}
@@ -72,7 +72,7 @@
         </div>
 
         <div class="search-box">
-            <input class="search-input" type="text" id="searchInput" placeholder="Medium suchen (z.B. Wasser, Diesel, Schwefelsäure, Ethanol…)">
+            <input class="search-input" type="text" id="searchInput" placeholder="Medium suchen, z. B. Wasser">
             <span class="count-badge" id="countBadge"></span>
         </div>
         <div class="search-box" style="margin-top:-8px;">
@@ -87,12 +87,13 @@
             <table class="ref-table" id="densityTable">
                 <thead><tr>
                     <th onclick="sortTable(0)">Medium <span class="sort-arrow">▲</span></th>
-                    <th onclick="sortTable(1)">Kategorie <span class="sort-arrow">▲</span></th>
                     <th onclick="sortTable(2)">Dichte kg/m³ <span class="sort-arrow">▲</span></th>
                     <th onclick="sortTable(3)">Temp. °C <span class="sort-arrow">▲</span></th>
+                    <th onclick="sortTable(1)">Kategorie <span class="sort-arrow">▲</span></th>
                     <th onclick="sortTable(4)">Normd. 15°C <span class="sort-arrow">▲</span></th>
                     <th onclick="sortTable(5)">Normd. 20°C <span class="sort-arrow">▲</span></th>
                     <th onclick="sortTable(6)">Formel <span class="sort-arrow">▲</span></th>
+                    <th style="cursor:default">Weiterrechnen</th>
                 </tr></thead>
                 <tbody id="tbody"></tbody>
             </table>
@@ -578,7 +579,7 @@
             return dir==='asc'?va.localeCompare(vb,'de'):vb.localeCompare(va,'de');
         });
         const zahlText=v=>/^-?\d+\.\d+$/.test(v)?dezimalKomma(v):v; // nur reine Zahlen, keine Formeln
-        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html?dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">→ V↔M</a>`:''}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${typeof r[2]==='number'?(r[2]<10?formatDE(r[2], 3):r[2]<100?formatDE(r[2], 1):Math.round(r[2])):r[2]}</td><td>${zahlText(r[3])}</td><td>${zahlText(r[4])}</td><td>${zahlText(r[5])}</td><td>${r[6]}</td></tr>`).join('');
+        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}</td><td>${typeof r[2]==='number'?(r[2]<10?formatDE(r[2], 3):r[2]<100?formatDE(r[2], 1):Math.round(r[2])):r[2]}</td><td>${zahlText(r[3])}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${zahlText(r[4])}</td><td>${zahlText(r[5])}</td><td>${r[6]}</td><td>${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html?dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">Volumen ↔ Masse</a>`:''}</td></tr>`).join('');
         document.getElementById('countBadge').textContent=filtered.length+' von '+DATA.length+' Medien';
     }
 
@@ -591,7 +592,7 @@
     function sortTable(col){
         const [prevCol,prevDir]=currentSort;
         currentSort=[col,col===prevCol&&prevDir==='asc'?'desc':'asc'];
-        document.querySelectorAll('.ref-table th').forEach((th,i)=>{
+        document.querySelectorAll('.ref-table th[onclick]').forEach((th,n)=>{const i=[0,2,3,1,4,5,6][n];
             th.classList.toggle('sorted',i===col);
             th.querySelector('.sort-arrow').textContent=i===col?(currentSort[1]==='asc'?'▲':'▼'):'▲';
         });

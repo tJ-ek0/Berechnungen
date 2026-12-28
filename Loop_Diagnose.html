@@ -27,7 +27,7 @@
         .symptom-card.active .sc-title{color:var(--accent-fg)}
         .sc-signal{font-size:18px;font-weight:700;font-family:var(--font-mono);color:var(--text-primary);margin-bottom:4px}
         .sc-title{font-size:12px;font-weight:600;color:var(--text-secondary)}
-        .sc-badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:600;margin-top:4px}
+        .sc-badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:600;margin-top:4px}
         .badge-err{background:#f8d7da;color:#842029}
         .badge-warn{background:#fff3cd;color:#664d03}
         .badge-ok{background:#d4edda;color:#155724}
@@ -42,9 +42,9 @@
         .check-item.done .ci-text{color:var(--text-success);text-decoration:line-through}
         .check-box{width:18px;height:18px;border-radius:4px;border:2px solid var(--border-default);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
         .check-item.done .check-box{background:var(--accent-emphasis);border-color:var(--accent-emphasis);color:#fff}
-        .ci-num{font-size:11px;font-weight:700;color:var(--text-tertiary);flex-shrink:0;min-width:18px;margin-top:2px}
+        .ci-num{font-size:12px;font-weight:700;color:var(--text-tertiary);flex-shrink:0;min-width:18px;margin-top:2px}
         .ci-text{font-size:13px;color:var(--text-primary);line-height:1.5;flex:1}
-        .ci-sub{font-size:11px;color:var(--text-tertiary);margin-top:2px}
+        .ci-sub{font-size:13.5px;color:var(--text-tertiary);margin-top:2px}
         .reset-checks{font-size:12px;color:var(--text-tertiary);cursor:pointer;text-decoration:underline;margin-top:8px;display:inline-block}
         .reset-checks:hover{color:var(--text-secondary)}
     </style>
@@ -86,29 +86,30 @@
                     { text: 'Versorgungsspannung an Transmitterklemmen messen', sub: 'Soll: 12–32 VDC (2-Draht). Bei < 10 V: Netzteil, Sicherung, Kabelwiderstand prüfen.' },
                     { text: 'Polarität der Versorgung prüfen', sub: '+ und – vertauscht → Transmitter erhält keinen Strom und gibt 0 mA aus.' },
                     { text: 'Kabelkontinuität prüfen (Durchgang)', sub: 'Kabel unterbrechen und mit Ohmmeter Durchgang messen. Aderbruch, Wackelkontakt?' },
-                    { text: 'Schleifenwiderstand prüfen', sub: '2-Draht: R_max = (U_sp – 12 V) / 22 mA. Bei 24 V: max. ~545 Ω. Zu hoher Widerstand → Transmitter kann nicht 4 mA liefern.' },
+                    { text: 'Schleifenwiderstand prüfen', sub: '2-Draht: R_max = (U_sp – 12 V) / 22 mA. Bei 24 V: max. ~545 Ω. Zu hoher Widerstand: Klemmenspannung reicht nicht, das Gerät startet nicht.' },
                     { text: 'Transmitter tauschen / Elektronik prüfen', sub: 'Falls alle oben OK → Transmitter-Elektronik defekt.' }
                 ]
             },
             {
-                signal: '1 bis 3,5 mA', title: 'Zu niedrig (kein NAMUR)', badge: 'badge-err', badgeText: 'Verdrahtung',
-                cause: 'Versorgungsspannung zu gering oder Schleifenwiderstand zu hoch. Transmitter kommt nicht auf 4 mA.',
+                signal: 'bis 3,6 mA', title: 'Störalarm unten', badge: 'badge-err', badgeText: 'Störung',
+                cause: 'Meist meldet das Gerät selbst einen Fehler (unterer Störalarm nach NAMUR NE 43). Zeigt es keinen Fehler an, liegt es an Versorgung oder Verdrahtung.',
                 steps: [
-                    { text: 'Spannung direkt an Transmitterklemmen messen', sub: 'Spannungsabfall über Kabel und Bürde reduziert die verfügbare Klemmenspannung.' },
-                    { text: 'Gesamtwiderstand der Schleife berechnen', sub: 'R_gesamt = Kabelwiderstand + HART-Filter + AI-Eingangswiderstand. Maximal zulässig je nach Netzteil.' },
-                    { text: 'Parallele Verbraucher in der Schleife prüfen', sub: 'Weitere Geräte parallel in der Schleife können Strom abziehen.' },
-                    { text: 'Netzteilspannung erhöhen oder Leitungswiderstand reduzieren', sub: 'Größerer Kabelquerschnitt, kürzere Leitung oder anderes Netzteil.' }
+                    { text: 'Display ablesen: Zeigt das Gerät einen Fehler?', sub: 'Ja: Code notieren und weiter mit Schritt 2. Nein oder Display dunkel: weiter mit Schritt 5.' },
+                    { text: 'Diagnosemeldung über HART auslesen', sub: 'Befehl 48 (zusätzliche Statusinformation).' },
+                    { text: 'Prozess und Sensor prüfen', sub: 'Leerrohr, Unterfüllung, Sensorbruch? Bei pH, Sauerstoff und Leitfähigkeit: Sensor beschädigt oder gealtert?' },
+                    { text: 'Gerät kurz spannungsfrei schalten', sub: 'Kommt der Fehler wieder: Sensor oder Elektronik tauschen.' },
+                    { text: 'Spannung direkt an den Transmitterklemmen messen', sub: 'Unter der Mindestspannung des Geräts (oft um 12 V): Netzteil, Klemmen und Leitung prüfen.' },
+                    { text: 'Nebenschluss suchen', sub: 'Feuchtigkeit im Anschlussraum oder ein parallel angeschlossenes Gerät leitet Strom an der Messung vorbei.' }
                 ]
             },
             {
-                signal: '≤ 3,6 mA', title: 'NAMUR Low Alarm', badge: 'badge-err', badgeText: 'Störalarm',
-                cause: 'Gerät signalisiert einen Fehler (NAMUR NE 43, Unterer Störalarm). Sensor- oder Elektronikfehler.',
+                signal: 'über 3,6 bis unter 4 mA', title: 'Messbereich unterschritten', badge: 'badge-warn', badgeText: 'Unter Bereich',
+                cause: 'Der Messwert liegt unter dem Messanfang. Bis 3,8 mA ist das nach NAMUR NE 43 noch ein gültiges Messsignal, kein Gerätefehler.',
                 steps: [
-                    { text: 'Display am Transmitter ablesen', sub: 'Fehlercode / Diagnosemeldung notieren (z.B. E001, F123 …).' },
-                    { text: 'HART-Kommunikator anschließen und Diagnosemeldung auslesen', sub: 'Cmd 48 (zusätzliche Statusinformation) oder Cmd 3 auslesen.' },
-                    { text: 'Prozessbedingung prüfen', sub: 'Ist die Messgröße tatsächlich außerhalb des Bereichs? (Unterfüllung, Leerrohr, Kavitation …)' },
-                    { text: 'Sensor prüfen / tauschen', sub: 'Für pH/O₂/Lf: Sensor auf Membranschaden, Vergiftung oder Alterung prüfen.' },
-                    { text: 'Elektronik zurücksetzen', sub: 'Spannungsversorgung kurz unterbrechen. Falls Problem bleibt → Elektronik tauschen.' }
+                    { text: 'Liegt der Prozess wirklich unter dem Messanfang?', sub: 'Zum Beispiel leichter Unterdruck bei Messbereich ab 0 bar.' },
+                    { text: 'Nullpunkt prüfen', sub: 'Drucklos, leer oder ohne Durchfluss muss der Messanfang angezeigt werden. Sonst Nullpunktabgleich.' },
+                    { text: 'Messanfang (LRV) prüfen', sub: 'Passt der eingestellte Wert zur Messaufgabe?' },
+                    { text: 'Gegenmessung am Ausgang', sub: 'Gerät 4 mA simulieren lassen und nachmessen. Weicht der Strom ab: Stromausgang abgleichen.' }
                 ]
             },
             {
@@ -129,36 +130,29 @@
                     { text: 'Offset-Fehler oder Span-Fehler identifizieren', sub: 'Konstantverschiebung → Zero-Fehler. Proportionale Abweichung → Span-Fehler.' },
                     { text: 'Prozessparameter prüfen', sub: 'Druck, Temperatur, Dichte, Viskosität korrekt konfiguriert? Falsche Rohrabmessungen (MID, Durchfluss)?' },
                     { text: 'Zero-/Span-Abgleich durchführen', sub: 'Mit bekanntem Referenzpunkt abgleichen. Ggf. Werksreset und Neuabgleich.' },
-                    { text: 'Vergleichsmessung mit Referenzgerät', sub: 'Portables Referenzgerät parallel anschließen und Werte vergleichen.' }
+                    { text: 'Vergleichsmessung mit Referenzgerät', sub: 'Referenzgerät an derselben Stelle anschließen und Werte vergleichen.' },
+                    { text: 'Bleibt der Strom oben hängen? Bürde prüfen', sub: 'Steigt das Signal ab einem Wert nicht weiter, reicht die Klemmenspannung nicht: Bürde zu hoch oder Netzteil zu schwach.' }
                 ]
             },
             {
-                signal: '20–21 mA', title: 'Bereichsüberschreitung', badge: 'badge-warn', badgeText: 'Sättigung',
-                cause: 'Messgröße liegt am oder über dem Endwert. Messbereich zu klein oder Prozess außerhalb Spezifikation.',
+                signal: 'über 20 bis unter 21 mA', title: 'Messbereich überschritten', badge: 'badge-warn', badgeText: 'Über Bereich',
+                cause: 'Der Messwert liegt über dem Messende. Bis 20,5 mA ist das nach NAMUR NE 43 noch ein gültiges Messsignal, kein Gerätefehler.',
                 steps: [
-                    { text: 'Ist der Prozesswert tatsächlich am Maximum?', sub: 'Ventile, Pumpen, Füllstand prüfen. Realer Prozess oder Messproblem?' },
-                    { text: 'URV anpassen', sub: 'Messbereich für tatsächliche Prozessbedingungen anpassen. URV erhöhen.' },
-                    { text: 'Bei > 21 mA: NAMUR High-Alarm prüfen', sub: 'NAMUR NE 43: ≥ 21,0 mA ist oberer Störalarm (Gerätefehler, nicht Prozess).' }
+                    { text: 'Liegt der Prozess wirklich über dem Messende?', sub: 'Ventile, Pumpen und Füllstand prüfen.' },
+                    { text: 'Messende (URV) prüfen', sub: 'Falls der Prozess so hoch fahren darf: Messende erhöhen und in der SPS genauso anpassen.' },
+                    { text: 'Gegenmessung am Ausgang', sub: 'Gerät 20 mA simulieren lassen und nachmessen. Weicht der Strom ab: Stromausgang abgleichen.' }
                 ]
             },
             {
-                signal: '≥ 21 mA', title: 'NAMUR High Alarm', badge: 'badge-err', badgeText: 'Störalarm',
-                cause: 'Gerät signalisiert einen Fehler (NAMUR NE 43, Oberer Störalarm). Sensor oder Elektronik defekt.',
+                signal: 'ab 21 mA', title: 'Störalarm oben', badge: 'badge-err', badgeText: 'Störung',
+                cause: 'Das Gerät meldet einen Fehler (oberer Störalarm nach NAMUR NE 43). Manche Geräte geben diesen Strom auch kurz beim Einschalten aus.',
                 steps: [
-                    { text: 'Display am Transmitter ablesen', sub: 'Fehlercode notieren.' },
-                    { text: 'HART-Kommunikator: Diagnosemeldung auslesen', sub: 'Befehl 48 oder Gerätestatus auslesen.' },
-                    { text: 'Sensor prüfen', sub: 'Sensorbruch (z.B. Pt100-Bruch → ∞ Ω), Elektroden defekt, Membrane beschädigt?' },
-                    { text: 'Elektronik zurücksetzen / tauschen', sub: 'Kurze Stromunterbrechung. Falls persistent → Elektronik tauschen.' }
-                ]
-            },
-            {
-                signal: '22 mA', title: 'Gerätefehler / Anlauf', badge: 'badge-err', badgeText: 'Gerätefehler',
-                cause: 'Interne Gerätediagnose hat schwerwiegenden Fehler erkannt, oder Transmitter befindet sich im Anlauf.',
-                steps: [
-                    { text: 'Warten bis Anlaufphase abgeschlossen', sub: 'Manche Transmitter zeigen beim Start kurz 22 mA (Selbsttest). Nach 10–30 s prüfen.' },
-                    { text: 'Display und Fehlercode auslesen', sub: 'Fehlercode im Gerätemenü oder Anzeige notieren.' },
-                    { text: 'Stromversorgung kurz unterbrechen (Reset)', sub: 'Gerät neu starten. Falls Problem nach Neustart bleibt → Schritt 4.' },
-                    { text: 'Firmware-Fehler / Hardwarefehler', sub: 'HART-Kommunikator: Extended Device Status auslesen. Elektronikmodul tauschen.' }
+                    { text: 'Gerade eingeschaltet? Anlauf abwarten', sub: 'Je nach Gerät einige Sekunden bis etwa eine Minute.' },
+                    { text: 'Display ablesen', sub: 'Fehlercode notieren.' },
+                    { text: 'Diagnosemeldung über HART auslesen', sub: 'Befehl 48 (zusätzliche Statusinformation).' },
+                    { text: 'Sensor prüfen', sub: 'Sensorbruch (Pt100 gebrochen: Widerstand unendlich), Elektroden defekt, Membran beschädigt?' },
+                    { text: 'Gerät kurz spannungsfrei schalten', sub: 'Kommt der Fehler wieder: Elektronik tauschen.' },
+                    { text: 'Kein Fehler im Gerät? Kurzschluss in der Leitung suchen', sub: 'Leitung am Transmitter abklemmen. Fließt weiter Strom, liegt der Fehler im Kabel.' }
                 ]
             },
             {

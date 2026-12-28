@@ -40,7 +40,7 @@ const PRUEFSTAND = {
     elektro: ['g', 'Grundformeln von Hand nachgerechnet.'],
     kabel: ['r', 'Spannungsfall nachgerechnet. Die Strombelastbarkeit vor der Ausführung mit VDE 0298-4 vergleichen.'],
     waerme: ['t', 'Formeln nachgerechnet. Die Stoffwerte sind Richtwerte.'],
-    normdurchfluss: ['g', 'Umrechnung nachgerechnet, für ideale Gase. Bei hohem Druck fehlt die Kompressibilität.'],
+    normdurchfluss: ['g', 'Umrechnung nachgerechnet. Bei hohem Druck den Faktor Z eintragen, sonst wird mit idealem Gas gerechnet.'],
     taupunkt: ['g', 'Magnus-Formel nachgerechnet.'],
     rohrklassen: ['t', 'Maße nach ASME B36.10 überarbeitet. Vor einer Bestellung mit der Norm vergleichen.'],
     dp_durchfluss: ['g', 'Skalierung mit und ohne Radizierung nachgerechnet.'],
@@ -127,7 +127,7 @@ function initMessstellen(id) {
 
     const zeigen = (aktiv = '') => {
         const namen = Object.keys(laden()).sort((a, b) => a.localeCompare(b, 'de', { numeric: true }));
-        wahl.replaceChildren(new Option(namen.length ? 'Messstelle laden' : 'Noch keine Messstelle gespeichert', ''), ...namen.map(n => new Option(n, n)));
+        wahl.replaceChildren(new Option(namen.length ? 'Messstelle laden' : 'Keine gespeichert', ''), ...namen.map(n => new Option(n, n)));
         wahl.value = aktiv;
         wahl.disabled = !namen.length;
         loeschen.hidden = !aktiv;
@@ -177,4 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!id) return;
     if (istRechner()) { initTeilen(id); initMessstellen(id); }
     initPruefstand(id);
+    // Mehrere Rechner auf einer Seite: Beiwerk nach unten, damit das erste Ergebnis oben steht
+    const letzter = [...document.querySelectorAll('.container .a-block')].pop();
+    if (letzter) letzter.after(...document.querySelectorAll('.container > :is(.messstellen, .desc-wrap, .description, .pruefstand)'));
 });

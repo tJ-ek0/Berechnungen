@@ -85,6 +85,7 @@
         .apply-btn:hover { background: var(--accent-fg); color: var(--text-on-emphasis); }
 
         .hidden-row { display: none; }
+        #statusBar[hidden], #installBox[hidden] { display: none; }
 
         /* Feld-Hinweise: eigene Zeile statt wildem Umbruch neben dem Input */
         .field-hint { display: block; font-size: 11px; color: var(--text-tertiary); margin-top: 3px; line-height: 1.4; }
@@ -131,9 +132,9 @@
             </div>
 
             <!-- Einbau-Ampel -->
-            <div class="status-bar status-idle" id="statusBar">
+            <div class="status-bar status-idle" id="statusBar" hidden>
                 <div class="status-dot"></div>
-                <span id="statusText">Messgerät wählen für die vollständige Einbau-Bewertung</span>
+                <span id="statusText"></span>
             </div>
 
             <!-- Tankform -->
@@ -167,8 +168,6 @@
                     <tr id="vCyl_R_bot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Radius R (Kugelkappe)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_R_bot" value="1500" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_da_bot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Außen-∅ Konus-Spitze da</td><td colspan="4"><input class="input-field" type="number" id="vCyl_da_bot" value="200" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_H_bot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Konus- / Schräghöhe H</td><td colspan="4"><input class="input-field" type="number" id="vCyl_H_bot" value="500" min="0" step="10"> mm</td></tr>
-                    <tr id="vCyl_h1_bot_row"><td colspan="2">h1 Bördel (Boden)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_h1_bot" value="35" min="0" step="1"> mm <button class="action-btn" onclick="setH1Default('bot')" style="margin-left:4px;padding:3px 8px;font-size:11px">↺ Standard</button></td></tr>
-                    <tr id="vCyl_h2_bot_row"><td colspan="2" style="color:var(--text-tertiary)">h2 (Bodentiefe) · h3=h1+h2</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_bot">—</span></td></tr>
                     <tr><td colspan="2">Deckelart (oben)</td><td colspan="4">
                         <select class="input-field" id="vCyl_topHead" onchange="onVCylHeadChange(); calc()">
                             <option value="kloepperboden" selected>Klöpperboden DIN 28011</option>
@@ -182,8 +181,16 @@
                     <tr id="vCyl_R_top_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Radius R (Kugelkappe)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_R_top" value="1500" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_da_top_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Außen-∅ Konus-Spitze da</td><td colspan="4"><input class="input-field" type="number" id="vCyl_da_top" value="200" min="0" step="10"> mm</td></tr>
                     <tr id="vCyl_H_top_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Konushöhe H</td><td colspan="4"><input class="input-field" type="number" id="vCyl_H_top" value="500" min="0" step="10"> mm</td></tr>
+                    <tr id="vCyl_warn_row" class="hidden-row"><td colspan="6" id="vCyl_warnings" style="color:#b45309;font-size:12px;padding:4px 8px;background:#fef3c7;border-radius:4px;"></td></tr>
+                    <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_totalH">—</span></td></tr>
+                </table>
+                <details class="mehr">
+                <summary>Bördel, Bodentiefe und Kammern</summary>
+                <table>
+                    <tr id="vCyl_h1_bot_row"><td colspan="2">h1 Bördel (Boden)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_h1_bot" value="35" min="0" step="1"> mm <button class="action-btn" onclick="setH1Default('bot')" style="margin-left:4px;padding:3px 8px;font-size:11px">↺ Standard</button></td></tr>
+                    <tr id="vCyl_h2_bot_row"><td colspan="2" style="color:var(--text-tertiary)">Tiefe des Bodens</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_bot">—</span></td></tr>
                     <tr id="vCyl_h1_top_row"><td colspan="2">h1 Bördel (Deckel)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_h1_top" value="35" min="0" step="1"> mm <button class="action-btn" onclick="setH1Default('top')" style="margin-left:4px;padding:3px 8px;font-size:11px">↺ Standard</button></td></tr>
-                    <tr id="vCyl_h2_top_row"><td colspan="2" style="color:var(--text-tertiary)">h2 (Decktiefe) · h3=h1+h2</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_top">—</span></td></tr>
+                    <tr id="vCyl_h2_top_row"><td colspan="2" style="color:var(--text-tertiary)">Tiefe des Deckels</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_h2h3_top">—</span></td></tr>
                     <tr><td colspan="2">Kammerung</td><td colspan="4">
                         <select class="input-field" id="vCyl_kammerung" onchange="calc()">
                             <option value="1" selected>1 Kammer</option>
@@ -192,9 +199,8 @@
                             <option value="4">4 Kammern</option>
                         </select>
                     </td></tr>
-                    <tr id="vCyl_warn_row" class="hidden-row"><td colspan="6" id="vCyl_warnings" style="color:#b45309;font-size:12px;padding:4px 8px;background:#fef3c7;border-radius:4px;"></td></tr>
-                    <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_totalH">—</span></td></tr>
                 </table>
+                </details>
             </div>
 
             <!-- Liegender Zylinder -->
@@ -259,8 +265,16 @@
                 </table>
             </div>
 
+            <table>
+                <tr>
+                    <td colspan="2">Dichte des Mediums</td>
+                    <td colspan="4"><input class="input-field" type="number" id="cfg_density" value="1000" min="0" step="1"> kg/m³ <span class="field-hint">(Wasser = 1000)</span></td>
+                </tr>
+            </table>
+
+            <details class="mehr" id="einbau">
+            <summary>Messgerät, Stutzen und Messbereich</summary>
             <!-- Stutzen-Konfiguration -->
-            <hr class="section-divider">
             <p class="section-title">Stutzen &amp; Einbau</p>
             <table>
                 <tr>
@@ -315,7 +329,6 @@
             </table>
 
             <!-- E+H Messgerät -->
-            <hr class="section-divider">
             <p class="section-title">Messgerät (E+H)</p>
             <table>
                 <tr>
@@ -408,13 +421,8 @@
             </div>
 
             <!-- Transmitter-Konfiguration -->
-            <hr class="section-divider">
-            <p class="section-title">Transmitter-Konfiguration</p>
+            <p class="section-title">Messbereich des Transmitters</p>
             <table>
-                <tr>
-                    <td colspan="2">Dichte des Mediums</td>
-                    <td colspan="4"><input class="input-field" type="number" id="cfg_density" value="1000" min="0" step="1"> kg/m³ <span class="field-hint">(Wasser = 1000)</span></td>
-                </tr>
                 <tr>
                     <td colspan="2">LRV – Unterer Messbereich</td>
                     <td colspan="4"><input class="input-field" type="number" id="cfg_lrv" value="0" min="0" step="1"> mm vom Tankboden</td>
@@ -424,9 +432,9 @@
                     <td colspan="4"><input class="input-field" type="number" id="cfg_urv" value="4500" min="0" step="1"> mm vom Tankboden <span class="field-hint">über „LRV/URV übernehmen" aus dem Gerät ableitbar</span></td>
                 </tr>
             </table>
+            </details>
 
             <!-- Ergebnisse -->
-            <hr class="section-divider">
             <div class="result-grid" id="resultGrid">
                 <div class="result-card"><div class="result-card-value" id="res_vol_m3">—</div><div class="result-card-label">Füllvolumen (m³)</div></div>
                 <div class="result-card"><div class="result-card-value" id="res_vol_l">—</div><div class="result-card-label">Füllvolumen (Liter)</div></div>
@@ -685,6 +693,7 @@
             const isLevelflex   = dev && dev.type === 'levelflex';
             const hasBeams      = !!(dev && Array.isArray(dev.beams) && dev.beams.length);
             const hasDevice     = !!dev;
+            if (hasDevice) document.getElementById('einbau').open = true;
 
             document.getElementById('probe_row').classList.toggle('hidden-row', !isLevelflex);
             document.getElementById('bdb_row').classList.toggle('hidden-row', !isLevelflex);
@@ -910,7 +919,9 @@
             if (errs.length)       { bar.className = 'status-bar status-error'; txt.textContent = '✕ ' + errs[0].text + more(errs.length); }
             else if (warns.length) { bar.className = 'status-bar status-warn';  txt.textContent = '⚠ ' + warns[0].text + more(warns.length); }
             else if (dev)          { bar.className = 'status-bar status-ok';    txt.textContent = '✓ Einbausituation plausibel — alle Prüfungen bestanden'; }
-            else                   { bar.className = 'status-bar status-idle';  txt.textContent = 'Messgerät wählen für die vollständige Einbau-Bewertung'; }
+            else                   { bar.className = 'status-bar status-idle';  txt.textContent = ''; }
+            bar.hidden = !txt.textContent;
+            document.getElementById('installBox').hidden = !dev && !errs.length && !warns.length;
         }
 
         // ============ HANDY NEIGUNGSSENSOR ============

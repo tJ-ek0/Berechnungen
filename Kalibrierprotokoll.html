@@ -77,6 +77,19 @@
             .a-disp{padding:8px 12px!important}
             .container .status-bar,.container .status-bar *{color:#000!important}
         }
+        /* Handy: ein Kästchen je Messpunkt statt seitlich wischen */
+        @media screen and (max-width:600px){
+            .container table.cal-table{display:block}
+            .container table.cal-table thead{display:none}
+            .container table.cal-table tbody{display:block}
+            .container table.cal-table tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:16px;border:none}
+            .container table.cal-table tr + tr{border-top:1px solid var(--border-default)}
+            .container table.cal-table tr > td{display:block;border:none!important;padding:0;text-align:left;min-height:0;background:none}
+            .container table.cal-table td:first-child{grid-column:1/-1;font-size:17px;font-weight:600;padding:0}
+            .container table.cal-table td input{width:100%!important;text-align:left}
+            .container table.cal-table td:nth-child(even){grid-column:1}
+            .cal-table td[data-kopf]::before{content:attr(data-kopf);display:block;font-size:13px;color:var(--text-secondary);margin-bottom:4px}
+        }
     </style>
     <link rel="stylesheet" href="design.css">
 </head>
@@ -224,8 +237,8 @@
         }
 
         // Tabelle einmal anlegen; recalc() füllt nur die Texte, damit Eingaben erhalten bleiben
-        el('cal_body').innerHTML = PCTS.map((pct, i) => '<tr><td>' + pct + ' %</td><td id="soll_' + i + '"></td><td id="out_' + i + '"></td>' + ['af', 'al'].map(k =>
-            '<td><input class="input-field" data-nicht-merken type="number" step="any" id="' + k + '_' + i + '" aria-label="' + (k === 'af' ? 'Vor' : 'Nach') + ' Abgleich bei ' + pct + ' Prozent" oninput="recalc()"></td><td id="' + k + '_dev_' + i + '"></td>').join('') + '</tr>').join('');
+        el('cal_body').innerHTML = PCTS.map((pct, i) => '<tr><td>' + pct + ' %</td><td data-kopf="Messgröße" id="soll_' + i + '"></td><td data-kopf="Soll" id="out_' + i + '"></td>' + ['af', 'al'].map(k =>
+            '<td data-kopf="' + (k === 'af' ? 'Vor' : 'Nach') + ' Abgleich"><input class="input-field" data-nicht-merken type="number" step="any" id="' + k + '_' + i + '" aria-label="' + (k === 'af' ? 'Vor' : 'Nach') + ' Abgleich bei ' + pct + ' Prozent" oninput="recalc()"></td><td data-kopf="Abweichung" id="' + k + '_dev_' + i + '"></td>').join('') + '</tr>').join('');
 
         function recalc() {
             ['f_kaldate', 'f_datum'].forEach(id => el(id).toggleAttribute('data-leer', !el(id).value));
