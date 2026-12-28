@@ -8,7 +8,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 60 Tools in 11 Kategorien
+## 60 Rechner und Nachschlagewerke sowie 9 Erklärseiten in 11 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
@@ -65,6 +65,20 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 |------|-------------|
 | **Dampftabelle** | Sattdampf: Druck ↔ Temperatur, Enthalpie, Dichte (52 Stützpunkte) |
 | **Wärmetechnik** | Wärmeleistung, Wärmeübertragung, spez. Wärmekapazität |
+
+### Messprinzipien
+
+| Seite | Inhalt |
+|------|------|
+| **Coriolis-Durchfluss** | Wie ein schwingendes Rohr Masse und Dichte misst, mit Animation. |
+| **MID-Durchfluss** | Wie Magnetfeld und Elektroden den Durchfluss messen, mit Animation. |
+| **Vortex-Durchfluss** | Wie Wirbel hinter einem Staukörper den Durchfluss zeigen, mit Animation. |
+| **Thermischer Durchfluss** | Wie ein beheizter Fühler den Gasdurchfluss misst, mit Animation. |
+| **Ultraschall-Durchfluss** | Wie Schall mit und gegen die Strömung den Durchfluss misst, mit Animation. |
+| **Radar-Füllstand** | Wie Radar den Füllstand berührungslos misst, mit Animation und Echokurve. |
+| **Geführtes Radar** | Wie Radar entlang einer Sonde den Füllstand misst, mit Animation und Echokurve. |
+| **Ultraschall-Füllstand** | Wie Schall den Füllstand misst und warum die Temperatur zählt, mit Animation. |
+| **Kapazitiver Füllstand** | Wie Sonde und Behälterwand als Kondensator den Füllstand messen, mit Animation. |
 
 ### Nachschlagewerke
 | Tool | Beschreibung |

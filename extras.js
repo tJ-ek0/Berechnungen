@@ -4,6 +4,15 @@
 // Wie belastbar sind die Werte? Neues Tool: hier eintragen, sonst fehlt die Zeile.
 // g = nachgerechnet, t = teilweise geprüft, r = Richtwerte
 const PRUEFSTAND = {
+    mp_coriolis: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_mid: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_vortex: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_thermisch: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_us_durchfluss: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_radar: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_gef_radar: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_us_fuellstand: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
+    mp_kapazitiv: ['g', 'Formeln und Beispielzahlen nachgerechnet, Grundlagen mit den Quellen unten verglichen. Die Tipps sind allgemeine Hinweise, die Animation ist vereinfacht.'],
     unsicherheit: ['g', 'Nach GUM von Hand nachgerechnet. Einbaufehler sind nicht enthalten.'],
     radar: ['g', 'Strahldurchmesser und Regeln mit einem Datenblatt von Endress+Hauser verglichen. Für dein Gerät gilt dessen Datenblatt.'],
     mischen: ['g', 'Mengen von Hand nachgerechnet. Die Dichten musst du für deinen Stoff eintragen.'],

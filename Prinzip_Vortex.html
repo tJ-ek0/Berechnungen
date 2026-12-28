@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex-Durchfluss – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Wirbel hinter einem Staukörper den Durchfluss zeigen, mit Animation.">
+    <meta property="og:title" content="Vortex-Durchfluss – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Wirbel hinter einem Staukörper den Durchfluss zeigen, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_vortex" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="vortex" data-text="Animation: Vortex-Durchfluss"></div>
+            <p class="mp-hinweis">Die Strömung ist stark verlangsamt. Die Zahlen gelten für einen angenommenen Staukörper mit 25 mm Breite und St = 0,2.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Hinter einem Hindernis in der Strömung lösen sich abwechselnd links und rechts Wirbel ab, wie hinter einem Fahnenmast im Wind. Ein Vortex-Gerät zählt diese Wirbel. Schnellere Strömung ergibt mehr Wirbel pro Sekunde.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Ein Staukörper steht quer im Rohr.</li>
+                    <li>Ab einer Mindestgeschwindigkeit lösen sich dahinter abwechselnd Wirbel ab.</li>
+                    <li>Jeder Wirbel erzeugt eine kleine Druckschwankung, die ein Sensor erfasst.</li>
+                    <li>Der Abstand zwischen den Wirbeln bleibt fast gleich. Deshalb genügt es, sie zu zählen.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">f = St · v / d</p>
+                <p>f ist die Zahl der Wirbelpaare pro Sekunde, v die Geschwindigkeit am Staukörper und d dessen Breite. St ist die Strouhal-Zahl, ein Formfaktor, der über einen weiten Bereich fast konstant bleibt.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                    <li>Für Dampf, Gas und Flüssigkeit geeignet</li>
+                    <li>Hohe Temperaturen möglich, laut Quelle bis etwa 400 °C</li>
+                    <li>Keine beweglichen Teile, sehr stabiler Nullpunkt</li>
+                    <li>Das Medium muss keinen Strom leiten</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                    <li>Unter einer Mindestgeschwindigkeit gibt es keine Wirbel und damit keine Messung</li>
+                    <li>Vibrationen der Leitung können Wirbel vortäuschen</li>
+                    <li>Schmutz am Staukörper verändert das Ergebnis</li>
+                    <li>Bei zähen Flüssigkeiten bilden sich keine sauberen Wirbel</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Lange gerade Einlaufstrecke einplanen. Bögen und Ventile davor stören die Wirbel.</li>
+                    <li>Die Leitung oft eine Nennweite kleiner wählen, damit die Strömung schnell genug ist.</li>
+                    <li>Zeigt das Gerät bei geschlossenem Ventil etwas an, zuerst nach Vibrationen von Pumpen suchen.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Wirbeldurchflussmesser" target="_blank" rel="noopener">Wirbeldurchflussmesser (Wikipedia)</a>, <a href="https://de.wikipedia.org/wiki/Kármánsche_Wirbelstraße" target="_blank" rel="noopener">Kármánsche Wirbelstraße (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+
+</body>
+</html>

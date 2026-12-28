@@ -225,6 +225,15 @@
             { id: 'unsicherheit', title: 'Messunsicherheit', desc: 'Fehler von Messgerät, Temperatur, Drift, Stromausgang und Analogkarte zusammenrechnen. Zeigt, ob eine Abweichung noch normal ist.', icon: '🎯', href: 'Messunsicherheit.html', tags: ['Kalibrierung', 'Genauigkeit', 'Messkette'] },
             { id: 'radar', title: 'Radar-Einbau', desc: 'Trifft der Radarstrahl Wand oder Rührwerk? Mit Strahldurchmesser, Wandabstand und Echo nach DK-Wert.', icon: '📡', href: 'Radar_Einbau.html', tags: ['Füllstand', 'Radar', 'Einbau', 'DK-Wert'] },
             { id: 'mischen', title: 'Verdünnen und Mischen', desc: 'Wie viel Konzentrat und Wasser? Lösungen verdünnen, mischen und Kalibrierlösungen aus Salz ansetzen.', icon: '🧪', href: 'Mischen.html', tags: ['Analytik', 'Lösung', 'Säure', 'Lauge'] },
+            { id: 'mp_coriolis', title: 'Coriolis-Durchfluss', desc: 'Wie ein schwingendes Rohr Masse und Dichte misst, mit Animation.', icon: '〰️', href: 'Prinzip_Coriolis.html', tags: ['Messprinzip', 'Durchfluss'] },
+            { id: 'mp_mid', title: 'MID-Durchfluss', desc: 'Wie Magnetfeld und Elektroden den Durchfluss messen, mit Animation.', icon: '🧲', href: 'Prinzip_MID.html', tags: ['Messprinzip', 'Durchfluss'] },
+            { id: 'mp_vortex', title: 'Vortex-Durchfluss', desc: 'Wie Wirbel hinter einem Staukörper den Durchfluss zeigen, mit Animation.', icon: '🌀', href: 'Prinzip_Vortex.html', tags: ['Messprinzip', 'Durchfluss'] },
+            { id: 'mp_thermisch', title: 'Thermischer Durchfluss', desc: 'Wie ein beheizter Fühler den Gasdurchfluss misst, mit Animation.', icon: '🌡️', href: 'Prinzip_Thermisch.html', tags: ['Messprinzip', 'Durchfluss'] },
+            { id: 'mp_us_durchfluss', title: 'Ultraschall-Durchfluss', desc: 'Wie Schall mit und gegen die Strömung den Durchfluss misst, mit Animation.', icon: '🔊', href: 'Prinzip_Ultraschall_Durchfluss.html', tags: ['Messprinzip', 'Durchfluss'] },
+            { id: 'mp_radar', title: 'Radar-Füllstand', desc: 'Wie Radar den Füllstand berührungslos misst, mit Animation und Echokurve.', icon: '📡', href: 'Prinzip_Radar.html', tags: ['Messprinzip', 'Füllstand'] },
+            { id: 'mp_gef_radar', title: 'Geführtes Radar', desc: 'Wie Radar entlang einer Sonde den Füllstand misst, mit Animation und Echokurve.', icon: '📏', href: 'Prinzip_Gefuehrtes_Radar.html', tags: ['Messprinzip', 'Füllstand'] },
+            { id: 'mp_us_fuellstand', title: 'Ultraschall-Füllstand', desc: 'Wie Schall den Füllstand misst und warum die Temperatur zählt, mit Animation.', icon: '🦇', href: 'Prinzip_Ultraschall_Fuellstand.html', tags: ['Messprinzip', 'Füllstand'] },
+            { id: 'mp_kapazitiv', title: 'Kapazitiver Füllstand', desc: 'Wie Sonde und Behälterwand als Kondensator den Füllstand messen, mit Animation.', icon: '🔋', href: 'Prinzip_Kapazitiv.html', tags: ['Messprinzip', 'Füllstand'] },
         ];
 
         // Jedes Tool steht in genau einer Kategorie
@@ -234,6 +243,7 @@
             'Analytik': ['ph', 'leitfaehigkeit', 'sauerstoff', 'tempsensor', 'dichte', 'dichtetab', 'konzentration', 'mid_lf', 'schallgeschwindigkeit', 'mischen'],
             'Umrechnung & Füllstand': ['einheiten', 'volmasse', 'tank', 'viskositaet', 'taupunkt', 'hydrostatik', 'radar'],
             'Wärmetechnik': ['dampf', 'waerme'],
+            'Messprinzipien': ['mp_coriolis', 'mp_mid', 'mp_vortex', 'mp_thermisch', 'mp_us_durchfluss', 'mp_radar', 'mp_gef_radar', 'mp_us_fuellstand', 'mp_kapazitiv'],
             'Nachschlagewerke': ['eh_fehlercodes', 'dkwerte', 'flansch', 'prozessanschluesse', 'rohrklassen', 'schutzart'],
             'Strahlenschutz': ['dosisleistung', 'abstandsquadrat', 'abschirmung', 'aufenthaltszeit', 'zerfall', 'isotopdaten'],
             'WHG': ['whg_gefaehrdung', 'whg_auffangwanne', 'whg_rohrleitung', 'whg_wgk'],
@@ -244,7 +254,7 @@
 
         const KATEGORIE_ICONS = {
             'Kalibrierung & Signal': 'sliders', 'Durchfluss': 'waves', 'Analytik': 'flask', 'Umrechnung & Füllstand': 'arrows',
-            'Wärmetechnik': 'flame', 'Nachschlagewerke': 'book', 'Strahlenschutz': 'rad', 'WHG': 'droplet',
+            'Wärmetechnik': 'flame', 'Messprinzipien': 'activity', 'Nachschlagewerke': 'book', 'Strahlenschutz': 'rad', 'WHG': 'droplet',
             'Elektrotechnik': 'zap', 'Dokumentation': 'checklist', 'CSV': 'list',
         };
 

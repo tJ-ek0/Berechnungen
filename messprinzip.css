@@ -1,0 +1,35 @@
+/* Erklärseiten der Messprinzipien: Bühne mit Animation, Reglern und Anzeigen */
+.mp-buehne { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--disp-bg, #10302f); color: #eafaf4; border-radius: var(--radius-lg, 14px); overflow: hidden; margin: 0 0 14px; }
+.mp-buehne svg { display: block; width: 100%; height: auto; }
+.mp-buehne svg text { font-family: inherit; font-size: 21px; fill: #eafaf4; }
+.mp-buehne svg .leise { fill: #a9cfc4; }
+.mp-seite { padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.mp-werte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
+.mp-werte dt { font-size: 13.5px; color: #a9cfc4; }
+.mp-werte dd { margin: 0; font-size: 21px; font-variant-numeric: tabular-nums; }
+.mp-regler { display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; }
+.mp-regler span { display: flex; justify-content: space-between; gap: 10px; }
+.mp-regler b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mp-regler input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: #f5b731; cursor: pointer; }
+.mp-regler select { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #4d7a70; background: #17403d; color: #eafaf4; font: inherit; }
+.mp-pause { align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #4d7a70; background: none; color: #eafaf4; font: inherit; font-weight: 600; cursor: pointer; }
+.mp-pause:hover { background: #17403d; }
+.mp-buehne :is(input, select, button):focus-visible { outline: 3px solid #f5b731; outline-offset: 2px; }
+.mp-hinweis { font-size: 14px; color: var(--text-secondary); margin: 0 0 26px; }
+.mp-text { max-width: 74ch; font-size: 16px; line-height: 1.6; }
+.mp-text h2 { font-size: 20px; margin: 32px 0 10px; }
+.mp-text p { margin: 0 0 12px; }
+.mp-text p:not(.mp-hinweis) { color: var(--text-primary); }
+.mp-hinweis a { color: inherit; text-decoration: underline; }
+.mp-text .mp-kern { font-size: 18px; line-height: 1.55; }
+.mp-text li { margin: 0 0 8px; }
+.mp-text ol, .mp-text ul { padding-left: 22px; margin: 0; }
+.mp-formel { padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg-inset); font-size: 18px; margin: 0 0 10px; }
+.mp-paar { display: grid; gap: 0 32px; }
+@media (min-width: 720px) { .mp-paar { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) {
+    .mp-buehne { grid-template-columns: minmax(0, 2.1fr) minmax(250px, 1fr); align-items: center; }
+    .mp-buehne svg text { font-size: 15px; }
+    .mp-seite { padding: 22px 26px; gap: 18px; }
+}
+@media print { .mp-seite :is(input, .mp-pause) { display: none; } .mp-buehne { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
