@@ -6,7 +6,7 @@
     <title>Einlaufstrecken-Rechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -36,8 +36,9 @@
         .visual-pipe { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px; margin: 16px 0; text-align: center; overflow-x: auto; }
         .pipe-svg { max-width: 100%; height: auto; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="einbau">
+<body data-tool-id="einbau" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -45,7 +46,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -62,7 +63,7 @@
             </div>
 
             <div class="description">
-                📏 Berechnet die benötigten geraden Ein- und Auslaufstrecken vor und nach Durchflussmessgeräten. Richtwerte basierend auf E+H Betriebsanleitungen und ISO 5167. Abhängig von Messgerät-Typ und Störquelle.
+                Berechnet die benötigten geraden Ein- und Auslaufstrecken vor und nach Durchflussmessgeräten. Richtwerte basierend auf E+H Betriebsanleitungen und ISO 5167. Abhängig von Messgerät-Typ und Störquelle.
             </div>
 
             <!-- Eingabe -->
@@ -192,6 +193,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ DATA: upstream DN multiples per [meter][disturbance] ============
         // Sources: E+H Operating Instructions (Promag, Promass, Prowirl, Prosonic), ISO 5167

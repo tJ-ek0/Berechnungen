@@ -6,7 +6,7 @@
     <title>Statistiken – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="lib/chart.umd.min.js"></script>
@@ -31,8 +31,9 @@
 
         .empty-state { text-align: center; padding: 40px 20px; color: var(--text-tertiary); font-size: 14px; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -43,7 +44,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -99,6 +100,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // Aus der zentralen Tool-Liste in shared.js generiert — keine doppelte Pflege
         const TOOL_NAMES = {};

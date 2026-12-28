@@ -6,7 +6,7 @@
     <title>DN/Flansch-Tabelle – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -46,8 +46,9 @@
 
         .overflow-wrap { overflow-x: auto; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="flansch">
+<body data-tool-id="flansch" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -55,7 +56,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -71,12 +72,12 @@
             </div>
 
             <div class="description">
-                🔩 Flanschabmessungen nach DIN EN 1092-1 für die Druckstufen PN10, PN16, PN25 und PN40. Schnelle Suche per DN und Druckstufe mit allen Maßen auf einen Blick.
+                Flanschabmessungen nach DIN EN 1092-1 für die Druckstufen PN10, PN16, PN25 und PN40. Schnelle Suche per DN und Druckstufe mit allen Maßen auf einen Blick.
             </div>
 
             <!-- Schnellsuche -->
             <div class="lookup-box">
-                <h4>🔍 Schnellsuche</h4>
+                <h4>Schnellsuche</h4>
                 <div class="lookup-row">
                     <select class="input-field" id="lookupDN" onchange="lookup()" style="max-width:120px">
                     </select>
@@ -95,12 +96,11 @@
                 <div class="decode-grid">
                     <div class="decode-item"><div class="decode-item-val" id="lu_D">—</div><div class="decode-item-label">Außen-Ø (D)</div></div>
                     <div class="decode-item"><div class="decode-item-val" id="lu_k">—</div><div class="decode-item-label">Lochkreis-Ø (k)</div></div>
-                    <div class="decode-item"><div class="decode-item-val" id="lu_d4">—</div><div class="decode-item-label">Bohr.-Ø (d₄)</div></div>
-                    <div class="decode-item"><div class="decode-item-val" id="lu_n">—</div><div class="decode-item-label">Anz. Schrauben</div></div>
+                    <div class="decode-item"><div class="decode-item-val" id="lu_d4">—</div><div class="decode-item-label">Bohrungs-Ø (d₂)</div></div>
+                    <div class="decode-item"><div class="decode-item-val" id="lu_n">—</div><div class="decode-item-label">Schrauben</div></div>
                     <div class="decode-item"><div class="decode-item-val" id="lu_bolt">—</div><div class="decode-item-label">Schraubengröße</div></div>
                     <div class="decode-item"><div class="decode-item-val" id="lu_b">—</div><div class="decode-item-label">Flanschdicke (b)</div></div>
-                    <div class="decode-item"><div class="decode-item-val" id="lu_di">—</div><div class="decode-item-label">Innen-Ø (d₁)</div></div>
-                    <div class="decode-item"><div class="decode-item-val" id="lu_dh">—</div><div class="decode-item-label">Dichtl.-Ø (d₃)</div></div>
+                    <div class="decode-item"><div class="decode-item-val" id="lu_dh">—</div><div class="decode-item-label">Dichtleiste-Ø (d₁)</div></div>
                 </div>
             </div>
 
@@ -123,12 +123,11 @@
                             <th>Rohr-Ø</th>
                             <th>Außen-Ø D</th>
                             <th>Lochkreis k</th>
-                            <th>Bohr.-Ø d₄</th>
+                            <th>Bohrung d₂</th>
                             <th>Schrauben n</th>
                             <th>Schraube</th>
                             <th>Dicke b</th>
-                            <th>Innen d₁</th>
-                            <th>Dichtl. d₃</th>
+                            <th>Dichtleiste d₁</th>
                         </tr>
                     </thead>
                     <tbody id="tableBody"></tbody>
@@ -141,24 +140,22 @@
             <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:10px;">ANSI/ASME Druckstufen-Vergleich</div>
             <table class="ref-table">
                 <thead>
-                    <tr><th>DIN (PN)</th><th>ANSI Class</th><th>Max. Druck (bar, 20°C)</th><th>Anmerkung</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td class="dn-col">PN10</td><td>Class 150 (teilw.)</td><td>10</td><td>—</td></tr>
-                    <tr><td class="dn-col">PN16</td><td>Class 150</td><td>16</td><td>Häufigste Druckstufe in Europa</td></tr>
-                    <tr><td class="dn-col">PN25</td><td>Class 150–300</td><td>25</td><td>—</td></tr>
-                    <tr><td class="dn-col">PN40</td><td>Class 300</td><td>40</td><td>Hochdruck-Anwendungen</td></tr>
-                    <tr><td class="dn-col">PN63</td><td>Class 600</td><td>63</td><td>—</td></tr>
-                    <tr><td class="dn-col">PN100</td><td>Class 600</td><td>100</td><td>—</td></tr>
-                    <tr><td class="dn-col">PN160</td><td>Class 900</td><td>160</td><td>—</td></tr>
-                    <tr><td class="dn-col">PN250</td><td>Class 1500</td><td>250</td><td>—</td></tr>
-                    <tr><td class="dn-col">PN400</td><td>Class 2500</td><td>400</td><td>—</td></tr>
-                </tbody>
+                <tr><th>ASME Class</th><th>entspricht etwa</th><th>Max. Druck bei 38 °C (bar)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="dn-col">Class 150</td><td>PN 20</td><td>19,6</td></tr>
+                <tr><td class="dn-col">Class 300</td><td>PN 50</td><td>51,1</td></tr>
+                <tr><td class="dn-col">Class 600</td><td>PN 110</td><td>102,1</td></tr>
+                <tr><td class="dn-col">Class 900</td><td>PN 150</td><td>153,2</td></tr>
+                <tr><td class="dn-col">Class 1500</td><td>PN 260</td><td>255,3</td></tr>
+                <tr><td class="dn-col">Class 2500</td><td>PN 420</td><td>425,5</td></tr>
+            </tbody>
             </table>
 
             <div class="info-box">
-                <strong>Hinweis:</strong> Alle Maße in mm nach DIN EN 1092-1 (Stahlflansche). Die Innenmaße (d₁) beziehen sich auf die Vorschweißflansch-Ausführung (Form B1). Die tatsächlichen Maße können je nach Flanschtyp (Vorschweißflansch, Losflansch, Blindflansch) leicht abweichen. ANSI/ASME-Flansche nach ASME B16.5 haben andere Maße!<br><br>
-                <strong>Dichtleiste (d₃):</strong> Auch "Erhöhung" oder "raised face" — der erhabene Bereich auf dem die Dichtung aufliegt.
+                <strong>Hinweis:</strong> Alle Maße in mm für Vorschweißflansche aus Stahl (DIN EN 1092-1, Typ 11). Blind-, Los- und Überschiebflansche haben dieselben Anschlussmaße, aber teils andere Dicken. DN65 PN10/PN16 gibt es nach alter DIN auch mit 4 Schrauben: Vor der Bestellung am Gegenflansch zählen.<br><br>
+            <strong>ASME:</strong> Flansche nach ASME B16.5 haben andere Lochkreise und passen nicht auf DIN-Flansche. Die Drücke gelten für Kohlenstoffstahl A105 und sinken mit der Temperatur.<br><br>
+            <strong>Dichtleiste (d₁):</strong> Die erhabene Fläche („raised face“), auf der die Dichtung aufliegt.
             </div>
 
             <div class="shortcuts-hint" style="margin-top:16px;">
@@ -174,30 +171,31 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ FLANGE DATA (DIN EN 1092-1) ============
-        // [DN, Rohr-Ø, { PN10: [D, k, d4, n, bolt, b, d1, d3], PN16: [...], PN25: [...], PN40: [...] }]
+        // DIN EN 1092-1, Typ 11 (Vorschweißflansch): [D, k, d2, n, Schraube, Dicke C2, Dichtleiste d1]
         const FLANGE_DATA = [
-            { dn: 10, pipe: 17.2, PN10: [90,60,14,4,'M12',16,18,35], PN16: [90,60,14,4,'M12',16,18,35], PN25: [90,60,14,4,'M12',16,18,35], PN40: [90,60,14,4,'M12',16,18,35] },
-            { dn: 15, pipe: 21.3, PN10: [95,65,14,4,'M12',16,22,40], PN16: [95,65,14,4,'M12',16,22,40], PN25: [95,65,14,4,'M12',16,22,40], PN40: [95,65,14,4,'M12',16,22,40] },
-            { dn: 20, pipe: 26.9, PN10: [105,75,14,4,'M12',18,28,51], PN16: [105,75,14,4,'M12',18,28,51], PN25: [105,75,14,4,'M12',18,28,51], PN40: [105,75,14,4,'M12',18,28,51] },
-            { dn: 25, pipe: 33.7, PN10: [115,85,14,4,'M12',18,34,58], PN16: [115,85,14,4,'M12',18,34,58], PN25: [115,85,14,4,'M12',18,34,58], PN40: [115,85,14,4,'M12',18,34,58] },
-            { dn: 32, pipe: 42.4, PN10: [140,100,18,4,'M16',18,43,68], PN16: [140,100,18,4,'M16',18,43,68], PN25: [140,100,18,4,'M16',18,43,68], PN40: [140,100,18,4,'M16',18,43,68] },
-            { dn: 40, pipe: 48.3, PN10: [150,110,18,4,'M16',18,49,78], PN16: [150,110,18,4,'M16',18,49,78], PN25: [150,110,18,4,'M16',18,49,78], PN40: [150,110,18,4,'M16',20,49,78] },
-            { dn: 50, pipe: 60.3, PN10: [165,125,18,4,'M16',20,61,90], PN16: [165,125,18,4,'M16',20,61,90], PN25: [165,125,18,4,'M16',22,61,90], PN40: [165,125,18,4,'M16',22,61,90] },
-            { dn: 65, pipe: 76.1, PN10: [185,145,18,4,'M16',20,77,110], PN16: [185,145,18,8,'M16',20,77,110], PN25: [185,145,18,8,'M16',22,77,110], PN40: [185,145,18,8,'M16',22,77,110] },
-            { dn: 80, pipe: 88.9, PN10: [200,160,18,8,'M16',20,90,128], PN16: [200,160,18,8,'M16',20,90,128], PN25: [200,160,18,8,'M16',24,90,128], PN40: [200,160,18,8,'M16',24,90,128] },
-            { dn: 100, pipe: 114.3, PN10: [220,180,18,8,'M16',22,115,148], PN16: [220,180,18,8,'M16',22,115,148], PN25: [235,190,22,8,'M20',24,115,162], PN40: [235,190,22,8,'M20',24,115,162] },
-            { dn: 125, pipe: 139.7, PN10: [250,210,18,8,'M16',22,141,178], PN16: [250,210,18,8,'M16',22,141,178], PN25: [270,220,26,8,'M24',26,141,188], PN40: [270,220,26,8,'M24',26,141,188] },
-            { dn: 150, pipe: 168.3, PN10: [285,240,22,8,'M20',22,169,212], PN16: [285,240,22,8,'M20',24,169,212], PN25: [300,250,26,8,'M24',28,169,218], PN40: [300,250,26,8,'M24',28,169,218] },
-            { dn: 200, pipe: 219.1, PN10: [340,295,22,8,'M20',24,220,268], PN16: [340,295,22,12,'M20',26,220,268], PN25: [360,310,26,12,'M24',30,220,278], PN40: [360,310,26,12,'M24',32,220,278] },
-            { dn: 250, pipe: 273.0, PN10: [395,350,22,12,'M20',26,274,320], PN16: [405,355,26,12,'M24',28,274,330], PN25: [425,370,30,12,'M27',32,274,340], PN40: [425,370,30,12,'M27',34,274,340] },
-            { dn: 300, pipe: 323.9, PN10: [445,400,22,12,'M20',26,326,370], PN16: [460,410,26,12,'M24',28,326,384], PN25: [485,430,30,16,'M27',34,326,398], PN40: [485,430,30,16,'M27',36,326,398] },
-            { dn: 350, pipe: 355.6, PN10: [505,460,22,16,'M20',26,357,430], PN16: [520,470,26,16,'M24',30,357,438], PN25: [555,490,33,16,'M30',38,357,458], PN40: [555,490,33,16,'M30',40,357,458] },
-            { dn: 400, pipe: 406.4, PN10: [565,515,26,16,'M24',26,408,482], PN16: [580,525,30,16,'M27',32,408,490], PN25: [620,550,36,16,'M33',40,408,516], PN40: [620,550,36,16,'M33',42,408,516] },
-            { dn: 450, pipe: 457.0, PN10: [615,565,26,20,'M24',28,458,532], PN16: [640,585,30,20,'M27',34,458,548], PN25: [670,600,36,20,'M33',44,458,566], PN40: [670,600,36,20,'M33',46,458,566] },
-            { dn: 500, pipe: 508.0, PN10: [670,620,26,20,'M24',28,509,585], PN16: [715,650,33,20,'M30',36,509,610], PN25: [730,660,36,20,'M33',46,509,618], PN40: [730,660,36,20,'M33',48,509,618] },
-            { dn: 600, pipe: 610.0, PN10: [780,725,30,20,'M27',30,611,685], PN16: [840,770,36,20,'M33',40,611,720], PN25: [845,770,39,20,'M36',52,611,726], PN40: [845,770,39,20,'M36',54,611,726] },
+            { dn: 10, pipe: 17.2, PN10: [90,60,14,4,'M12',16,40], PN16: [90,60,14,4,'M12',16,40], PN25: [90,60,14,4,'M12',16,40], PN40: [90,60,14,4,'M12',16,40] },
+            { dn: 15, pipe: 21.3, PN10: [95,65,14,4,'M12',16,45], PN16: [95,65,14,4,'M12',16,45], PN25: [95,65,14,4,'M12',16,45], PN40: [95,65,14,4,'M12',16,45] },
+            { dn: 20, pipe: 26.9, PN10: [105,75,14,4,'M12',18,58], PN16: [105,75,14,4,'M12',18,58], PN25: [105,75,14,4,'M12',18,58], PN40: [105,75,14,4,'M12',18,58] },
+            { dn: 25, pipe: 33.7, PN10: [115,85,14,4,'M12',18,68], PN16: [115,85,14,4,'M12',18,68], PN25: [115,85,14,4,'M12',18,68], PN40: [115,85,14,4,'M12',18,68] },
+            { dn: 32, pipe: 42.4, PN10: [140,100,18,4,'M16',18,78], PN16: [140,100,18,4,'M16',18,78], PN25: [140,100,18,4,'M16',18,78], PN40: [140,100,18,4,'M16',18,78] },
+            { dn: 40, pipe: 48.3, PN10: [150,110,18,4,'M16',18,88], PN16: [150,110,18,4,'M16',18,88], PN25: [150,110,18,4,'M16',18,88], PN40: [150,110,18,4,'M16',18,88] },
+            { dn: 50, pipe: 60.3, PN10: [165,125,18,4,'M16',18,102], PN16: [165,125,18,4,'M16',18,102], PN25: [165,125,18,4,'M16',20,102], PN40: [165,125,18,4,'M16',20,102] },
+            { dn: 65, pipe: 76.1, PN10: [185,145,18,8,'M16',18,122], PN16: [185,145,18,8,'M16',18,122], PN25: [185,145,18,8,'M16',22,122], PN40: [185,145,18,8,'M16',22,122] },
+            { dn: 80, pipe: 88.9, PN10: [200,160,18,8,'M16',20,138], PN16: [200,160,18,8,'M16',20,138], PN25: [200,160,18,8,'M16',24,138], PN40: [200,160,18,8,'M16',24,138] },
+            { dn: 100, pipe: 114.3, PN10: [220,180,18,8,'M16',20,158], PN16: [220,180,18,8,'M16',20,158], PN25: [235,190,22,8,'M20',24,162], PN40: [235,190,22,8,'M20',24,162] },
+            { dn: 125, pipe: 139.7, PN10: [250,210,18,8,'M16',22,188], PN16: [250,210,18,8,'M16',22,188], PN25: [270,220,26,8,'M24',26,188], PN40: [270,220,26,8,'M24',26,188] },
+            { dn: 150, pipe: 168.3, PN10: [285,240,22,8,'M20',22,212], PN16: [285,240,22,8,'M20',22,212], PN25: [300,250,26,8,'M24',28,218], PN40: [300,250,26,8,'M24',28,218] },
+            { dn: 200, pipe: 219.1, PN10: [340,295,22,8,'M20',24,268], PN16: [340,295,22,12,'M20',24,268], PN25: [360,310,26,12,'M24',30,278], PN40: [375,320,30,12,'M27',34,285] },
+            { dn: 250, pipe: 273.0, PN10: [395,350,22,12,'M20',26,320], PN16: [405,355,26,12,'M24',26,320], PN25: [425,370,30,12,'M27',32,335], PN40: [450,385,33,12,'M30',38,345] },
+            { dn: 300, pipe: 323.9, PN10: [445,400,22,12,'M20',26,370], PN16: [460,410,26,12,'M24',28,378], PN25: [485,430,30,16,'M27',34,395], PN40: [515,450,33,16,'M30',42,410] },
+            { dn: 350, pipe: 355.6, PN10: [505,460,22,16,'M20',26,430], PN16: [520,470,26,16,'M24',30,438], PN25: [555,490,33,16,'M30',38,450], PN40: [580,510,36,16,'M33',46,465] },
+            { dn: 400, pipe: 406.4, PN10: [565,515,26,16,'M24',26,482], PN16: [580,525,30,16,'M27',32,490], PN25: [620,550,36,16,'M33',40,505], PN40: [660,585,39,16,'M36',50,535] },
+            { dn: 450, pipe: 457.0, PN10: [615,565,26,20,'M24',28,532], PN16: [640,585,30,20,'M27',34,550], PN25: [670,600,36,20,'M33',46,555], PN40: [685,610,39,20,'M36',57,560] },
+            { dn: 500, pipe: 508.0, PN10: [670,620,26,20,'M24',28,585], PN16: [715,650,33,20,'M30',36,610], PN25: [730,660,36,20,'M33',48,615], PN40: [755,670,42,20,'M39',57,615] },
+            { dn: 600, pipe: 610.0, PN10: [780,725,30,20,'M27',30,685], PN16: [840,770,36,20,'M33',40,725], PN25: [845,770,39,20,'M36',48,720], PN40: [890,795,48,20,'M45',72,735] },
         ];
 
         let activePN = 'PN16';
@@ -235,7 +233,7 @@
             const row = FLANGE_DATA.find(f => f.dn === dn);
             if (!row || !row[pn]) { res.style.display = 'none'; return; }
 
-            const d = row[pn]; // [D, k, d4, n, bolt, b, d1, d3]
+            const d = row[pn];
             res.style.display = 'block';
             document.getElementById('lookupTitle').textContent = 'DN' + dn + ' ' + pn + ' (Rohr-Ø ' + dezimalKomma(row.pipe) + ' mm)';
             document.getElementById('lu_D').textContent = d[0] + ' mm';
@@ -244,8 +242,7 @@
             document.getElementById('lu_n').textContent = d[3] + '×';
             document.getElementById('lu_bolt').textContent = d[4];
             document.getElementById('lu_b').textContent = d[5] + ' mm';
-            document.getElementById('lu_di').textContent = d[6] + ' mm';
-            document.getElementById('lu_dh').textContent = d[7] + ' mm';
+            document.getElementById('lu_dh').textContent = d[6] + ' mm';
 
             // Highlight in table
             highlightDN(dn);
@@ -285,8 +282,7 @@
                     '<td>' + d[3] + '×</td>' +
                     '<td>' + d[4] + '</td>' +
                     '<td>' + d[5] + '</td>' +
-                    '<td>' + d[6] + '</td>' +
-                    '<td>' + d[7] + '</td>';
+                                        '<td>' + d[6] + '</td>';
 
                 // Click on table row to select that DN
                 tr.style.cursor = 'pointer';

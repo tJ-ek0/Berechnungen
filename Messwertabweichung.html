@@ -6,7 +6,7 @@
     <title>Messwertabweichung – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="lib/chart.umd.min.js"></script>
@@ -59,8 +59,9 @@
         .afl-af { background: var(--bg-attention) !important; }
         .afl-al { background: var(--bg-subtle) !important; border-left: 3px solid var(--accent-fg); }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="abweichung">
+<body data-tool-id="abweichung" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -71,7 +72,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -105,7 +106,7 @@
             </div>
 
             <div class="description">
-                📏 Berechnet die prozentuale Abweichung gemessener Werte vom Soll. Flexible Anzahl Messpunkte, automatische Bewertung gegen einstellbaren Grenzwert, Balkendiagramm und PDF-Protokollexport.
+                Berechnet die prozentuale Abweichung gemessener Werte vom Soll. Flexible Anzahl Messpunkte, automatische Bewertung gegen einstellbaren Grenzwert, Balkendiagramm und PDF-Protokollexport.
             </div>
 
             <!-- Gesamtbewertung -->
@@ -232,6 +233,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         let punktCount = 0;
         let chart = null;

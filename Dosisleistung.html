@@ -6,7 +6,7 @@
     <title>Dosisleistungsrechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -37,14 +37,15 @@
         .zone-row-warn td{color:var(--text-attention)}
         .zone-row-err td{color:var(--text-danger)}
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="dosisleistung">
+<body data-tool-id="dosisleistung" data-no-twocol>
     <header>
         <div class="header-left">
             <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
-        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button></div>
+        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button></div>
     </header>
     <div class="back-bar"><a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a></div>
 
@@ -55,8 +56,7 @@
             <button class="action-btn" onclick="exportPagePDF('Dosisleistungsrechner')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
 
-        <div class="description">📡 Dosisleistung aus Aktivität und Abstand berechnen: Ḣ = Γ × A / r². Γ-Konstanten aus der Frankfurter Tabelle (luftkermabasiert; H*(10)-Werte liegen je nach Nuklid etwas höher). Zeigt automatisch Bereichsgrenzen für Sperr-, Kontroll- und Überwachungsbereich.<br><br>
-            ℹ️ <strong>Zonen-Richtwerte:</strong> Sperrbereich &gt; 3 mSv/h ist gesetzlich als Ortsdosisleistung definiert (StrlSchV). Die Werte für Kontroll- (300 µSv/h) und Überwachungsbereich (10 µSv/h) sind praxisübliche ODL-Richtwerte für kurzzeitige Tätigkeiten — maßgeblich ist die mögliche Jahresdosis (6 bzw. 1 mSv/a; bei 2000 h/a Daueraufenthalt entspräche das nur 3 bzw. 0,5 µSv/h).</div>
+        <div class="description">Dosisleistung aus Aktivität und Abstand berechnen: Ḣ = Γ × A / r². Die Γ-Konstanten gelten für die Umgebungs-Äquivalentdosis H*(10), also für das, was ein Dosisleistungsmessgerät anzeigt. Dazu der Mindestabstand für Sperr-, Kontroll- und Überwachungsbereich.</div>
 
         <div class="status-bar status-idle" id="statusBar">
             <div class="status-dot"></div>
@@ -69,14 +69,14 @@
                 <td colspan="2">Nuklid</td>
                 <td colspan="2">
                     <select class="input-field" id="nuklid" style="max-width:260px" onchange="onNuklidChange()">
-                        <option value="Cs-137">Cäsium-137 — Γ = 0,0772 µSv·m²/(MBq·h)</option>
-                        <option value="Co-60">Kobalt-60 — Γ = 0,309 µSv·m²/(MBq·h)</option>
-                        <option value="Ir-192">Iridium-192 — Γ = 0,113 µSv·m²/(MBq·h)</option>
-                        <option value="Se-75">Selen-75 — Γ = 0,0506 µSv·m²/(MBq·h)</option>
-                        <option value="Yb-169">Ytterbium-169 — Γ = 0,0567 µSv·m²/(MBq·h)</option>
-                        <option value="Am-241">Americium-241 — Γ = 0,00358 µSv·m²/(MBq·h)</option>
-                        <option value="Ra-226">Radium-226 — Γ = 0,195 µSv·m²/(MBq·h)</option>
-                        <option value="Tm-170">Thulium-170 — Γ = 0,00355 µSv·m²/(MBq·h)</option>
+                        <option value="Cs-137">Cäsium-137</option>
+                        <option value="Co-60">Kobalt-60</option>
+                        <option value="Ir-192">Iridium-192</option>
+                        <option value="Se-75">Selen-75</option>
+                        <option value="Yb-169">Ytterbium-169</option>
+                        <option value="Am-241">Americium-241</option>
+                        <option value="Ra-226">Radium-226</option>
+                        <option value="Tm-170">Thulium-170</option>
                         <option value="custom">— Eigene Γ-Konstante —</option>
                     </select>
                 </td>
@@ -117,7 +117,7 @@
             </div>
             <div class="result-card">
                 <div class="result-card-value" id="resDosisMsv">—</div>
-                <div class="result-card-label">Dosisleistung Ḣ</div>
+                <div class="result-card-label">In mSv/h</div>
                 <div class="result-card-sub">in mSv/h</div>
             </div>
             <div class="result-card">
@@ -129,12 +129,12 @@
 
         <hr class="section-divider">
 
-        <table id="zoneTable" style="display:none">
+        <table class="ref-table" id="zoneTable" style="display:none">
             <thead><tr>
                 <th>Bereich</th>
                 <th>Grenze</th>
-                <th>Mindestabstand bei dieser Aktivität</th>
-                <th>Status bei r = <span id="zoneAbstand">—</span> m</th>
+                <th>Reicht bis</th>
+                <th>Bei <span id="zoneAbstand">—</span> m</th>
             </tr></thead>
             <tbody id="zoneBody"></tbody>
         </table>
@@ -142,7 +142,8 @@
         <div class="info-box" style="margin-top:16px">
             <strong>Formel:</strong> Ḣ [µSv/h] = Γ [µSv·m²/(MBq·h)] × A [MBq] / r² [m²]<br>
             <strong>Mindestabstand:</strong> r_min = √(Γ × A / Ḣ_limit)<br>
-            Γ-Werte (spez. Gammastrahlungskonstante) aus der Frankfurter Tabelle (ICRP 107). Gilt für <strong>unabgeschirmte Punktquellen im Freifeld</strong>. Streuung, Selbstabsorption und Abschirmung nicht berücksichtigt.<br>
+            <span id="zonenHinweis"></span><br>
+            Gilt für <strong>unabgeschirmte Punktquellen</strong>. Kapsel, Streuung und Abschirmung sind nicht berücksichtigt.<br>
             <strong>Hinweis Am-241 / Tm-170:</strong> Sehr geringe Gamma-Emission — Γ-Wert sehr klein. Kontaktdosisleistung kann durch Beta-/Alpha-Strahlung höher sein.
         </div>
 
@@ -156,25 +157,10 @@
     <footer class="bottom-header"><p>Keine Gewähr für die Genauigkeit oder Vollständigkeit. Nutzung auf eigenes Risiko.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
 
     <script src="shared.js"></script>
+    <script src="isotope.js"></script>
+    <script src="design.js"></script>
     <script>
-        // Γ in µSv·m²/(MBq·h)
-        const GAMMA = {
-            'Cs-137': 0.0772,
-            'Co-60':  0.309,
-            'Ir-192': 0.113,
-            'Se-75':  0.0506,
-            'Yb-169': 0.0567,
-            'Am-241': 0.00358,
-            'Ra-226': 0.195,
-            'Tm-170': 0.00355,
-        };
-
-        const ZONES = [
-            { name: 'Sperrbereich',          limit_usvh: 3000,  color: 'err' },
-            { name: 'Kontrollbereich',        limit_usvh: 300,   color: 'warn' },
-            { name: 'Überwachungsbereich',    limit_usvh: 10,    color: 'ok' },
-            { name: 'Normalbereich',          limit_usvh: 0.5,   color: 'ok' },
-        ];
+        
 
         function onNuklidChange() {
             const isCustom = document.getElementById('nuklid').value === 'custom';
@@ -184,7 +170,7 @@
 
         function getGamma() {
             const sel = document.getElementById('nuklid').value;
-            if (sel !== 'custom') return GAMMA[sel];
+            if (sel !== 'custom') return ISOTOPE[sel].gamma;
             return parseFloat(document.getElementById('customGamma').value) || 0;
         }
 
@@ -224,29 +210,20 @@
 
             document.getElementById('resDosis').textContent = fmtDoseRate(hdot);
             document.getElementById('resDosisSub').textContent = 'bei r = ' + formatDE(r, 2) + ' m';
-            document.getElementById('resDosisMsv').textContent = formatDE(hdot / 1000, 4) + ' mSv/h';
+            document.getElementById('resDosisMsv').textContent = formatDE(hdot / 1000, hdot < 10 ? 6 : 4) + ' mSv/h';
             document.getElementById('resGamma').textContent = dezimalKomma(gamma);
             document.getElementById('resultGrid').style.display = 'grid';
 
             // Zone table
             document.getElementById('zoneAbstand').textContent = formatDE(r, 2);
             const tbody = document.getElementById('zoneBody');
-            tbody.innerHTML = ZONES.map(z => {
-                const rMin = Math.sqrt(gamma * A_mbq / z.limit_usvh);
-                const inZone = hdot > z.limit_usvh;
-                return `<tr class="zone-row-${z.color}">
-                    <td style="padding:5px 10px;font-size:12px">${z.name}</td>
-                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono)">&gt; ${fmtDoseRate(z.limit_usvh)}</td>
-                    <td style="padding:5px 10px;font-size:12px;font-family:var(--font-mono)">${fmtDist(rMin)}</td>
-                    <td style="padding:5px 10px;font-size:12px">${inZone ? '⚠ JA' : '✓ Nein'}</td>
-                </tr>`;
-            }).join('');
+            const zone = zoneBei(hdot);
+            tbody.innerHTML = ZONEN.map(z => '<tr' + (z === zone ? ' class="highlight"' : '') + '><td>' + z.name + '</td><td>&gt; ' + fmtDoseRate(z.ab) +
+                '</td><td>' + fmtDist(Math.sqrt(gamma * A_mbq / z.ab)) + '</td><td>' + (z === zone ? 'hier' : '–') + '</td></tr>').join('');
             document.getElementById('zoneTable').style.display = '';
 
-            if (hdot > 3000) setStatus('error', '⚠ SPERRBEREICH bei ' + formatDE(r, 2) + ' m — Zutritt verboten!');
-            else if (hdot > 300) setStatus('error', '⚠ Kontrollbereich — Dosimeter und Unterweisung erforderlich');
-            else if (hdot > 10) setStatus('warn', '⚠ Überwachungsbereich — Kennzeichnung erforderlich');
-            else setStatus('ok', '✓ Normalbereich — ' + fmtDoseRate(hdot) + ' bei ' + formatDE(r, 2) + ' m');
+            if (!zone) setStatus('ok', '✓ Kein Strahlenschutzbereich bei ' + formatDE(r, 2) + ' m');
+            else setStatus(zone.ab === 3000 ? 'error' : 'warn', zone.name + ' bei ' + formatDE(r, 2) + ' m: ' + zone.regel);
         }
 
         function setStatus(type, msg) {
@@ -255,21 +232,14 @@
             document.getElementById('statusText').textContent = msg;
         }
 
-        function resetFields() {
-            document.getElementById('nuklid').selectedIndex = 0;
-            document.getElementById('customGammaRow').style.display = 'none';
-            document.getElementById('aktivitaet').value = '100';
-            document.getElementById('aktunit').value = '1';
-            document.getElementById('abstand').value = '1';
-            calc();
-        }
-
         document.querySelectorAll('#nuklid,#aktivitaet,#aktunit,#abstand,#customGamma').forEach(el => {
             el.addEventListener('input', calc);
             el.addEventListener('change', calc);
         });
 
-        calc();
+        document.getElementById('zonenHinweis').textContent = ZONEN_HINWEIS;
+
+        onNuklidChange();
     </script>
 </body>
 </html>

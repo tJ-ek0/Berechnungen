@@ -6,7 +6,7 @@
     <title>CSV-Visualisierung – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="lib/chart.umd.min.js"></script>
@@ -49,8 +49,9 @@
         .stat-row .stat-label { color: var(--text-tertiary); }
         .stat-row .stat-value { font-family: var(--font-mono); font-weight: 500; color: var(--text-primary); }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="csvvisu">
+<body data-tool-id="csvvisu" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -61,7 +62,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -76,12 +77,12 @@
     <div class="page-container">
         <div class="container2">
             <div class="description">
-                📈 Lädt CSV-Dateien aus dem MultiRecorder und stellt die Daten als interaktive Graphen dar. Zoom per Mausrad oder Klick-Ziehen, Statistik pro Messgröße. Export als PDF.
+                Lädt CSV-Dateien aus dem MultiRecorder und stellt die Daten als interaktive Graphen dar. Zoom per Mausrad oder Klick-Ziehen, Statistik pro Messgröße. Export als PDF.
             </div>
 
             <!-- Drop Zone -->
             <div class="drop-zone" id="dropZone">
-                <div class="drop-zone-icon">📁</div>
+                <div class="drop-zone-icon"></div>
                 <div class="drop-zone-text"><strong>CSV-Datei hierher ziehen</strong> oder klicken zum Auswählen</div>
                 <div class="drop-zone-hint">MultiRecorder CSV-Format (Semikolon-getrennt)</div>
                 <input type="file" id="fileInput" accept=".csv">
@@ -137,6 +138,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ STATE ============
         let csvData = '';

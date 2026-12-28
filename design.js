@@ -3,15 +3,19 @@
    .a-disp             fertiges Display (sonst wird .result-grid dazu gemacht)
    data-ganz           bei Warnung/Fehler färbt sich das ganze Display
    data-pane="results" gehört zum Display-Bereich
-   data-breit          ab hier volle Breite unter Eingaben und Display */
+   data-breit          ab hier volle Breite unter Eingaben und Display
+   data-voll           am .container: Display oben, Eingaben in voller Breite darunter
+   .a-block            eigener Rechner mit eigenem Display, wenn eine Seite mehrere hat */
+
+const EINHEIT = /^(°[CF]|K|mm²?|cm|m[²³]?|km|l|Liter|m[²³]\/h|Nm³\/[hs]|l\/(min|h|s)|kg(\/(h|s|l|m³))?|t(\/h)?|g\/(cm|m)³|g|mg\/l|m\/s|k?Pa|m?bar|hPa|mA|A|V|m?W|kW|kWh|k?J|MJ|k?Ω|Ω|Hz|ms|h|mV(\/pH)?|µS\/cm|cm⁻¹|[µm]?Sv(\/h)?|[kMG]?Bq|W\/\(?m²·?K\)?|m²·?K\/W|%)$/;
 
 // „Füllvolumen (m³)“: Einheit neben den Wert, für Kopieren und PDF bleibt sie in der Beschriftung
 function displayEinheiten(root) {
     root.querySelectorAll('.result-card').forEach(card => {
         const label = card.querySelector('.result-card-label');
         const value = card.querySelector('.result-card-value');
-        const m = label && !label.children.length && label.textContent.match(/^(.*?)\s*\(([^)]+)\)$/);
-        if (!m) return;
+        const m = label && !label.children.length && label.textContent.trim().match(/^(.*?)\s*\(([^)]+)\)$/);
+        if (!m || !value || !EINHEIT.test(m[2])) return;
         label.innerHTML = '<span></span><span class="u-weg"></span>';
         label.firstChild.textContent = m[1];
         label.lastChild.textContent = ' (' + m[2] + ')';
@@ -19,18 +23,62 @@ function displayEinheiten(root) {
     });
 }
 
-function initDesignLayout() {
-    const container = document.querySelector('.container');
-    if (!container) return;
-    const kids = Array.from(container.children);
-    let disp = container.querySelector(':scope > .a-disp');
+// Breite Tabellen scrollen am Handy seitlich, die Seite selbst nicht
+function scrollbar(tabelle) {
+    if (/auto|scroll/.test(getComputedStyle(tabelle.parentElement).overflowX)) return;
+    const w = document.createElement('div');
+    w.className = 'a-scroll';
+    if (tabelle.hasAttribute('data-breit')) w.setAttribute('data-breit', '');
+    tabelle.replaceWith(w);
+    w.appendChild(tabelle);
+}
+
+// Formular (Beschriftung + Feld) oder Liste mit Spalten? Danach richtet sich die Darstellung.
+function tabellenEinordnen(container) {
+    container.querySelectorAll('table').forEach(t => {
+        if (t.matches('.a-form, .a-data') || t.closest('.quick-table, .a-disp')) return;
+        if (t.matches('.ref-table')) return scrollbar(t);
+        const liste = Array.from(t.rows).some(r => r.querySelectorAll('th').length > 1);
+        t.classList.add(liste ? 'a-data' : 'a-form');
+        if (liste) {
+            scrollbar(t);
+            return;
+        }
+        // Dritte Zelle (Einheit oder Hinweis) gehört direkt ans Feld
+        Array.from(t.rows).forEach(r => {
+            const [, feld, rest] = r.cells;
+            if (!rest || r.cells.length !== 3 || !feld.querySelector('input, select')) return;
+            const text = rest.textContent.trim();
+            const eingabe = feld.querySelector(':scope > input');
+            if (eingabe && (rest.querySelector('select') || (text && text.length <= 9))) {
+                const g = document.createElement('div');
+                g.className = 'input-group';
+                eingabe.replaceWith(g);
+                g.appendChild(eingabe);
+                const auswahl = rest.querySelector('select');
+                if (auswahl) g.appendChild(auswahl);
+                else { const s = document.createElement('span'); s.className = 'input-unit'; s.append(...rest.childNodes); g.appendChild(s); }
+            } else if (text || rest.children.length) {
+                const h = document.createElement('div');
+                h.className = 'field-hint';
+                h.append(...rest.childNodes);
+                feld.appendChild(h);
+            }
+            rest.remove();
+        });
+    });
+}
+
+function blockAufteilen(root) {
+    const kids = Array.from(root.children);
+    let disp = root.querySelector(':scope > .a-disp');
     if (!disp) {
-        const grid = container.querySelector(':scope > .result-grid');
+        const grid = root.querySelector(':scope > .result-grid');
         if (!grid) return;
         disp = document.createElement('div');
         disp.className = 'a-disp';
         if (!grid.querySelector('.is-main')) grid.firstElementChild.classList.add('is-main');
-        const teile = [grid, ...container.querySelectorAll(':scope > .fill-bar, :scope > .disp-empty, :scope > .status-bar')];
+        const teile = [grid, ...root.querySelectorAll(':scope > .fill-bar, :scope > .disp-empty, :scope > .status-bar')];
         teile.sort((a, b) => a.classList.contains('status-bar') - b.classList.contains('status-bar')); // Meldung nach unten
         disp.append(...teile);
     }
@@ -38,16 +86,29 @@ function initDesignLayout() {
 
     const el = (cls) => { const d = document.createElement('div'); d.className = cls; return d; };
     const layout = el('a-grid'), left = el('a-left'), right = el('a-right'), breit = el('a-breit');
-    const unten = '.related-section, .history-panel, .shortcuts-hint';
-    let abHier = false;
-    right.appendChild(disp);
+    if (root.hasAttribute('data-voll')) layout.classList.add('a-voll');
+    const unten = '.related-section, .history-panel, .shortcuts-hint, .a-kopf';
+
+    // Abschnitte, die nur aus Nachschlagetabellen bestehen, brauchen die volle Breite
+    const abschnitte = [[]];
     kids.forEach(k => {
         if (k === disp || disp.contains(k) || k.matches(unten)) return;
-        if (k.hasAttribute('data-breit')) abHier = true;
-        (abHier ? breit : k.dataset.pane === 'results' ? right : left).appendChild(k);
+        if (k.matches('.section-divider')) abschnitte.push([]);
+        abschnitte[abschnitte.length - 1].push(k);
+    });
+    let abHier = false;
+    right.appendChild(disp);
+    abschnitte.forEach((teile, i) => {
+        const tabelle = i > 0 && teile.some(k => k.matches('.ref-table, .quick-table') || k.querySelector('.ref-table, .a-data')) && !teile.some(k => k.querySelector('.a-form input, .a-data input'));
+        teile.forEach(k => {
+            if (k.hasAttribute('data-breit')) abHier = true;
+            const knoepfe = k.matches('.action-bar, .desc-wrap, .description');
+            ((abHier || tabelle) && !knoepfe ? breit : k.dataset.pane === 'results' ? right : left).appendChild(k);
+        });
     });
     layout.append(left, right);
-    container.prepend(layout);
+    const kopf = root.querySelector(':scope > .a-kopf');
+    if (kopf) kopf.after(layout); else root.prepend(layout);
     if (breit.children.length) layout.after(breit);
 
     // Knöpfe und Infotext direkt unter die wichtigsten Eingaben
@@ -55,6 +116,15 @@ function initDesignLayout() {
     const desc = left.querySelector(':scope > .desc-wrap, :scope > .description');
     const anker = left.querySelector(':scope > .section-divider, :scope > .info-box');
     [actions, desc].forEach(x => { if (x) left.insertBefore(x, anker); });
+}
+
+function initDesignLayout() {
+    const container = document.querySelector('.container');
+    if (!container) return;
+    tabellenEinordnen(container);
+    const bloecke = container.querySelectorAll('.a-block');
+    if (bloecke.length) bloecke.forEach(blockAufteilen);
+    else blockAufteilen(container);
 }
 
 function initDesignHeader() {

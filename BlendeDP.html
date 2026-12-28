@@ -6,7 +6,7 @@
     <title>Blenden/DP-Durchflussrechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -41,8 +41,9 @@
         .ref-table td { padding: 5px 10px; font-size: 12px; text-align: center; font-family: var(--font-mono); }
         .ref-table th { font-size: 10px; text-transform: uppercase; padding: 6px 8px; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="blende">
+<body data-tool-id="blende" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -50,7 +51,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -67,8 +68,8 @@
             </div>
 
             <div class="description">
-                🔧 Berechnet den Volumendurchfluss aus dem Differenzdruck an einer Messblende (nach ISO 5167) oder umgekehrt. Unterstützt die Berechnung über bekannten K-Faktor oder über Blendengeometrie.<br><br>
-                ℹ️ <strong>Gültigkeit:</strong> Die Geometrie-Berechnung rechnet ohne Expansionszahl ε (inkompressibel) — exakt für Flüssigkeiten. Bei Gasen/Dampf mit nennenswertem ΔP/p₁ ist ε &lt; 1 zu berücksichtigen (ISO 5167-2); der Durchfluss wird sonst leicht überschätzt.
+                Berechnet den Volumendurchfluss aus dem Differenzdruck an einer Messblende (nach ISO 5167) oder umgekehrt. Unterstützt die Berechnung über bekannten K-Faktor oder über Blendengeometrie.<br><br>
+                <strong>Gültigkeit:</strong> Die Geometrie-Berechnung rechnet ohne Expansionszahl ε (inkompressibel) — exakt für Flüssigkeiten. Bei Gasen/Dampf mit nennenswertem ΔP/p₁ ist ε &lt; 1 zu berücksichtigen (ISO 5167-2); der Durchfluss wird sonst leicht überschätzt.
             </div>
 
             <!-- Ampel -->
@@ -265,6 +266,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ UNIT CONVERSIONS ============
         function dpToMbar(val, unit) {

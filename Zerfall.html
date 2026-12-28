@@ -6,7 +6,7 @@
     <title>Zerfallsrechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -38,14 +38,15 @@
         .threshold-box{background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:14px 18px;margin:16px 0}
         .threshold-box h4{font-size:13px;font-weight:600;margin:0 0 10px 0;color:var(--text-primary)}
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="zerfall">
+<body data-tool-id="zerfall" data-no-twocol>
     <header>
         <div class="header-left">
             <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
-        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button></div>
+        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button></div>
     </header>
     <div class="back-bar"><a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a></div>
 
@@ -56,7 +57,7 @@
             <button class="action-btn" onclick="exportPagePDF('Zerfallsrechner')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
 
-        <div class="description">⚛️ Radioaktiver Zerfall: Berechne die aktuelle Aktivität aus Anfangsaktivität, Nuklid und Zeitraum. Nuklid-Halbwertszeiten nach Frankfurter Tabelle vorbelegt.</div>
+        <div class="description">Radioaktiver Zerfall: Berechne die aktuelle Aktivität aus Anfangsaktivität, Nuklid und Zeitraum. Nuklid-Halbwertszeiten nach Frankfurter Tabelle vorbelegt.</div>
 
         <div class="status-bar status-idle" id="statusBar">
             <div class="status-dot"></div>
@@ -134,7 +135,7 @@
         <div class="result-grid" id="resultGrid" style="display:none">
             <div class="result-card">
                 <div class="result-card-value" id="resAkt">—</div>
-                <div class="result-card-label">Aktivität A(t)</div>
+                <div class="result-card-label">Aktivität am Zieldatum</div>
                 <div class="result-card-sub" id="resAktSub">—</div>
             </div>
             <div class="result-card">
@@ -144,7 +145,7 @@
             </div>
             <div class="result-card">
                 <div class="result-card-value" id="resHWZ">—</div>
-                <div class="result-card-label">Halbwertszeiten vergangen</div>
+                <div class="result-card-label">Halbwertszeiten</div>
                 <div class="result-card-sub">t / T½</div>
             </div>
             <div class="result-card">
@@ -154,18 +155,18 @@
             </div>
         </div>
 
-        <div class="decay-bar-wrap" id="decayBarWrap" style="display:none">
+        <div class="decay-bar-wrap" data-pane="results" id="decayBarWrap" style="display:none">
             <div class="decay-bar-label"><span>Aktivitätsanteil</span><span id="barLabel">100 %</span></div>
             <div class="decay-bar-track"><div class="decay-bar-fill" id="decayBarFill" style="width:100%;background:var(--text-success)"></div></div>
         </div>
 
-        <div class="threshold-box" id="thresholdBox" style="display:none">
+        <div class="threshold-box" data-breit id="thresholdBox" style="display:none">
             <h4>Wann sinkt die Aktivität unter …?</h4>
-            <table style="width:100%;font-size:12px">
+            <table class="ref-table">
                 <thead><tr>
-                    <th style="text-align:left;padding:4px 8px;font-size:10px;text-transform:uppercase">Schwellwert</th>
-                    <th style="text-align:left;padding:4px 8px;font-size:10px;text-transform:uppercase">Verbleibende Zeit ab A₀</th>
-                    <th style="text-align:left;padding:4px 8px;font-size:10px;text-transform:uppercase">Datum</th>
+                    <th>Schwellwert</th>
+                    <th>Zeit ab Referenzdatum</th>
+                    <th>Datum</th>
                 </tr></thead>
                 <tbody id="thresholdBody"></tbody>
             </table>
@@ -174,7 +175,7 @@
         <div class="info-box" style="margin-top:16px">
             <strong>Formel:</strong> A(t) = A₀ × (½)^(t / T½)<br>
             <strong>Zerfallskonstante:</strong> λ = ln(2) / T½<br>
-            Halbwertszeiten aus Frankfurter Tabelle (Euratom/ICRP-Daten). Gilt für einfachen Zerfall ohne Folgeprodukte (Ausnahme: Ra-226 mit Töchtern).
+            Halbwertszeiten aus Frankfurter Nuklidtabelle. Gilt für einfachen Zerfall ohne Folgeprodukte (Ausnahme: Ra-226 mit Töchtern).
         </div>
 
         <div class="shortcuts-hint">
@@ -187,18 +188,10 @@
     <footer class="bottom-header"><p>Keine Gewähr für die Genauigkeit oder Vollständigkeit. Nutzung auf eigenes Risiko.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
 
     <script src="shared.js"></script>
+    <script src="isotope.js"></script>
+    <script src="design.js"></script>
     <script>
-        // Halbwertszeiten in Tagen
-        const NUKLIDE = {
-            'Cs-137': 30.17 * 365.25,
-            'Co-60':  5.271 * 365.25,
-            'Ir-192': 73.83,
-            'Se-75':  119.78,
-            'Yb-169': 32.01,
-            'Am-241': 432.2 * 365.25,
-            'Ra-226': 1600 * 365.25,
-            'Tm-170': 128.6,
-        };
+        
 
         const UNITS = ['Bq','kBq','MBq','GBq','TBq'];
         const UNIT_VALS = [1,1e3,1e6,1e9,1e12];
@@ -211,7 +204,7 @@
 
         function getT_days() {
             const sel = document.getElementById('nuklid').value;
-            if (sel !== 'custom') return NUKLIDE[sel];
+            if (sel !== 'custom') return ISOTOPE[sel].T_d;
             const val = parseFloat(document.getElementById('customT').value);
             const unit = parseFloat(document.getElementById('customTunit').value);
             return val * unit;
@@ -226,31 +219,28 @@
         }
 
         function fmtDays(d) {
-            if (d < 0) return '— (in der Vergangenheit)';
             if (d < 1) return formatDE(d * 24, 1) + ' Stunden';
             if (d < 365) return formatDE(d, 1) + ' Tage';
             return formatDE(d / 365.25, 2) + ' Jahre';
         }
 
         function addDays(dateStr, days) {
-            const d = new Date(dateStr);
-            d.setTime(d.getTime() + days * 86400000);
-            return d.toLocaleDateString('de-DE');
+            const d = new Date(new Date(dateStr).getTime() + days * 86400000);
+            return isNaN(d) ? '—' : d.toLocaleDateString('de-DE');
+        }
+
+        function leeren(text) {
+            ['resultGrid', 'decayBarWrap', 'thresholdBox'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+            setStatus('idle', text);
         }
 
         function calc() {
             const T = getT_days();
-            if (!T || T <= 0) return;
+            if (!(T > 0)) return leeren('Halbwertszeit eingeben');
 
             const a0raw = parseFloat(document.getElementById('a0').value);
             const a0unit = parseFloat(document.getElementById('a0unit').value);
-            if (isNaN(a0raw) || a0raw <= 0) {
-                document.getElementById('resultGrid').style.display = 'none';
-                document.getElementById('decayBarWrap').style.display = 'none';
-                document.getElementById('thresholdBox').style.display = 'none';
-                setStatus('idle', 'Werte eingeben');
-                return;
-            }
+            if (!(a0raw > 0)) return leeren('Anfangsaktivität eingeben');
             const a0 = a0raw * a0unit;
 
             // Get elapsed time
@@ -263,17 +253,13 @@
             } else {
                 const dateRef = document.getElementById('dateRef').value;
                 const dateTarget = document.getElementById('dateTarget').value;
-                if (!dateRef || !dateTarget) {
-                    document.getElementById('resultGrid').style.display = 'none';
-                    setStatus('idle', 'Referenzdatum und Zieldatum oder Zeitraum eingeben');
-                    return;
-                }
+                if (!dateRef || !dateTarget) return leeren('Referenzdatum und Zieldatum oder Zeitraum eingeben');
                 const msRef = new Date(dateRef).getTime();
                 const msTarget = new Date(dateTarget).getTime();
                 elapsedDays = (msTarget - msRef) / 86400000;
             }
 
-            if (isNaN(elapsedDays)) return;
+            if (isNaN(elapsedDays)) return leeren('Zeitraum prüfen');
 
             const n = elapsedDays / T;
             const fraction = Math.pow(0.5, n);
@@ -282,9 +268,9 @@
             document.getElementById('resAkt').textContent = fmtActivity(at);
             document.getElementById('resAktSub').textContent = fmtActivity(a0) + ' → ' + formatDE(fraction * 100, 4) + '%';
             document.getElementById('resProzent').textContent = formatDE(fraction * 100, 4) + ' %';
-            document.getElementById('resHWZ').textContent = formatDE(Math.abs(n), 3);
+            document.getElementById('resHWZ').textContent = formatDE(n, 3);
             document.getElementById('resZeit').textContent = fmtDays(Math.abs(elapsedDays));
-            document.getElementById('resZeitSub').textContent = elapsedDays < 0 ? '(Zukunft)' : '(vergangen)';
+            document.getElementById('resZeitSub').textContent = elapsedDays < 0 ? 'vor dem Referenzdatum' : 'nach dem Referenzdatum';
 
             document.getElementById('resultGrid').style.display = 'grid';
             document.getElementById('decayBarWrap').style.display = '';
@@ -297,9 +283,9 @@
             document.getElementById('barLabel').textContent = formatDE(pct, 2) + ' %';
 
             const statusMsg = elapsedDays < 0
-                ? '→ In ' + fmtDays(-elapsedDays) + ' beträgt die Aktivität ' + fmtActivity(at)
-                : '→ Nach ' + fmtDays(elapsedDays) + ' verbleiben ' + fmtActivity(at) + ' (' + formatDE(fraction*100, 2) + '%)';
-            setStatus(pct > 50 ? 'ok' : 'warn', statusMsg);
+                ? 'Zieldatum liegt ' + fmtDays(-elapsedDays) + ' vor dem Referenzdatum. Damals: ' + fmtActivity(at)
+                : 'Nach ' + fmtDays(elapsedDays) + ' sind noch ' + formatDE(fraction * 100, 2) + ' % übrig';
+            setStatus('ok', statusMsg);
 
             // Threshold table: at what time falls below 50%, 10%, 1%, 0.1%?
             const refDateStr = document.getElementById('dateRef').value;
@@ -315,9 +301,9 @@
                 const tDays = T * Math.log(th.frac) / Math.log(0.5);
                 const datStr = refDateStr ? addDays(refDateStr, tDays) : '—';
                 return `<tr>
-                    <td style="padding:4px 8px">${th.label} = ${fmtActivity(a0 * th.frac)}</td>
-                    <td style="padding:4px 8px;font-family:var(--font-mono)">${fmtDays(tDays)}</td>
-                    <td style="padding:4px 8px;font-family:var(--font-mono)">${datStr}</td>
+                    <td>${th.label} = ${fmtActivity(a0 * th.frac)}</td>
+                    <td>${fmtDays(tDays)}</td>
+                    <td>${datStr}</td>
                 </tr>`;
             }).join('');
         }
@@ -328,33 +314,20 @@
             document.getElementById('statusText').textContent = msg;
         }
 
-        function resetFields() {
-            document.getElementById('nuklid').selectedIndex = 0;
-            document.getElementById('customRow').style.display = 'none';
-            document.getElementById('a0').value = '100';
-            document.getElementById('a0unit').value = '1e6';
-            document.getElementById('dateRef').value = '';
-            document.getElementById('dateTarget').value = '';
-            document.getElementById('elapsed').value = '';
-            calc();
-        }
-
         // Set today and one year later as defaults
         const today = new Date();
         const yyyy = today.getFullYear();
         const mm = String(today.getMonth() + 1).padStart(2, '0');
         const dd = String(today.getDate()).padStart(2, '0');
-        document.getElementById('dateRef').value = `${yyyy}-${mm}-${dd}`;
-        const next = new Date(today);
-        next.setFullYear(next.getFullYear() + 1);
-        document.getElementById('dateTarget').value = `${next.getFullYear()}-${mm}-${dd}`;
+        document.getElementById('dateRef').defaultValue = `${yyyy}-${mm}-${dd}`;
+                document.getElementById('dateTarget').defaultValue = `${yyyy + 1}-${mm}-${mm === '02' && dd === '29' ? '28' : dd}`;
 
         document.querySelectorAll('#nuklid,#a0,#a0unit,#dateRef,#dateTarget,#elapsed,#elapsedUnit,#customT,#customTunit').forEach(el => {
             el.addEventListener('input', calc);
             el.addEventListener('change', calc);
         });
 
-        calc();
+        onNuklidChange();
     </script>
 </body>
 </html>

@@ -6,7 +6,7 @@
     <title>Auffangwanne – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
@@ -41,15 +41,16 @@
         .rule-box strong { color: var(--text-primary); }
         .rule-active { color: var(--text-primary); font-weight: 600; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="whg_auffangwanne">
+<body data-tool-id="whg_auffangwanne" data-no-twocol>
     <header>
         <div class="header-left">
             <svg class="header-logo" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle"><span id="themeIcon"></span></button>
         </div>
     </header>
     <div class="back-bar">
@@ -62,7 +63,7 @@
             <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
         </div>
 
-        <div class="description">🛡️ Erforderliches Rückhaltevolumen nach AwSV § 18 berechnen und vorhandene Auffangwanne prüfen. Berücksichtigt Behältervolumen, Rohrleitungsinhalt und Niederschlag.</div>
+        <div class="description">Erforderliches Rückhaltevolumen nach AwSV § 18 berechnen und vorhandene Auffangwanne prüfen. Berücksichtigt Behältervolumen, Rohrleitungsinhalt und Niederschlag.</div>
 
         <!-- Behälterliste -->
         <p class="section-title">Behälter / Anlagen in der Wanne</p>
@@ -80,34 +81,35 @@
         <table>
             <tr>
                 <td colspan="2">Rohrleitungsinhalt (Summe)</td>
-                <td colspan="4"><input class="input-field" type="number" id="rohr_vol" value="0" min="0" step="any" oninput="calc()"> m³ <span style="font-size:11px;color:var(--text-tertiary)">(aus Rohrleitungsinhalt-Tool)</span></td>
+                <td colspan="4"><input class="input-field" type="number" id="rohr_vol" value="0" min="0" step="any" oninput="calc()"> m³ <span style="font-size:11px;color:var(--text-tertiary)">(aus dem Tool Rohrleitungsinhalt)</span></td>
             </tr>
             <tr>
-                <td colspan="2">Niederschlagsfläche der Wanne</td>
+                <td colspan="2">Beregnete Fläche</td>
                 <td colspan="4"><input class="input-field" type="number" id="nieder_flaeche" value="0" min="0" step="0.1" oninput="calc()"> m²</td>
             </tr>
             <tr>
-                <td colspan="2">Bemessungsregen (Regenspende)</td>
-                <td colspan="4"><input class="input-field" type="number" id="nieder_r" value="0.03" min="0" step="0.001" oninput="calc()"> m/h <span style="font-size:11px;color:var(--text-tertiary)">(0,03 m/h = 30 l/m²·h, üblich)</span></td>
+                <td colspan="2">Regenhöhe je Stunde</td>
+                <td colspan="4"><input class="input-field" type="number" id="nieder_r" value="0.03" min="0" step="0.001" oninput="calc()"> m/h <span style="font-size:11px;color:var(--text-tertiary)">(0,03 m/h = 30 l/m² je Stunde. Örtlichen Bemessungsregen nehmen)</span></td>
             </tr>
             <tr>
-                <td colspan="2">Speicherzeit Niederschlag</td>
+                <td colspan="2">Regendauer</td>
                 <td colspan="4"><input class="input-field" type="number" id="nieder_t" value="2" min="0" step="0.5" oninput="calc()"> h</td>
             </tr>
         </table>
 
-        <!-- Ergebnisse: Erforderliches Rückhaltevolumen -->
-        <hr class="section-divider">
-        <p class="section-title">Erforderliches Rückhaltevolumen (AwSV § 18)</p>
-        <div class="rule-box" id="rule_box">–</div>
+        <!-- Ergebnis -->
         <div class="result-grid">
-            <div class="result-card"><div class="result-card-value" id="r_gesamt">—</div><div class="result-card-label">Gesamtvolumen Behälter (m³)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_groesster">—</div><div class="result-card-label">Größter Einzelbehälter (m³)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_10pct">—</div><div class="result-card-label">10 % Gesamtvolumen (m³)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_rohr">—</div><div class="result-card-label">Rohrleitungsinhalt (m³)</div></div>
+            <div class="result-card is-main"><div class="result-card-value" id="r_erforderlich">—</div><div class="result-card-label">Erforderlich gesamt (m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_wanne_vol">—</div><div class="result-card-label">Vorhanden (m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_differenz">—</div><div class="result-card-label">Differenz (m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_gesamt">—</div><div class="result-card-label">Alle Behälter (m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_groesster">—</div><div class="result-card-label">Größter Behälter (m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_staffel">—</div><div class="result-card-label">Gebinde-Staffel (m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_rohr">—</div><div class="result-card-label">Rohrleitungen (m³)</div></div>
             <div class="result-card"><div class="result-card-value" id="r_nieder">—</div><div class="result-card-label">Niederschlag (m³)</div></div>
-            <div class="result-card highlight"><div class="result-card-value" id="r_erforderlich">—</div><div class="result-card-label">Erforderlich gesamt (m³)</div></div>
         </div>
+        <div class="status-bar status-idle" id="status_line"><div class="status-dot"></div><span></span></div>
+        <div class="rule-box" id="rule_box" data-pane="results">–</div>
 
         <!-- Wannengeometrie -->
         <hr class="section-divider">
@@ -136,16 +138,12 @@
             </table>
         </div>
 
-        <div class="result-grid">
-            <div class="result-card"><div class="result-card-value" id="r_wanne_vol">—</div><div class="result-card-label">Vorhandenes Volumen (m³)</div></div>
-            <div class="result-card"><div class="result-card-value" id="r_differenz">—</div><div class="result-card-label">Differenz (m³)</div></div>
-        </div>
-
-        <div id="status_line" class="status-line" style="display:none"></div>
+        
 
         <div style="background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:12px 16px;margin-top:16px;font-size:12px;color:var(--text-tertiary);line-height:1.6;">
-            <strong style="color:var(--text-secondary);">Rechtsgrundlage AwSV § 18:</strong>
-            Das Rückhaltevermögen muss das Volumen aufnehmen können, das bis zum Wirksamwerden geeigneter Sicherheitsvorkehrungen auslaufen kann – mindestens das Volumen des größten Behälters. Zusätzlich ist Niederschlag zu berücksichtigen, sofern die Wanne nicht überdeckt ist. Keine Rechtsberatung.
+            <strong style="color:var(--text-secondary);">Rechtsgrundlage AwSV:</strong>
+            <strong>§ 18:</strong> Die Wanne muss aufnehmen, was bis zum Greifen von Sicherheitsmaßnahmen auslaufen kann. Sicher ist man mit dem Volumen des größten Behälters, bei Gefährdungsstufe D ist die größte absperrbare Einheit Pflicht. Verbundene Behälter zählen als einer. Ohne Dach kommt der Niederschlag dazu.
+            <strong>§ 31 (Fass- und Gebindelager):</strong> bis 100 m³ Lagermenge 10 %, bis 1000 m³ 3 % (mindestens 10 m³), darüber 2 % (mindestens 30 m³), immer aber der größte Behälter. Strengere Regeln in Schutzgebieten möglich. Keine Rechtsberatung.
         </div>
 
         <div class="shortcuts-hint" style="margin-top:16px;">
@@ -160,6 +158,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         let rowId = 0;
 
@@ -172,11 +171,11 @@
                 '<td><input class="input-field" type="text" value="' + (bez || 'Behälter ' + id) + '" style="width:130px" oninput="calc()"></td>' +
                 '<td><input class="input-field" type="number" value="' + (vol || 1) + '" min="0" step="any" style="width:90px" oninput="calc()"> m³</td>' +
                 '<td><select class="input-field" style="width:auto" onchange="calc()">' +
-                    '<option value="tank"' + (typ=='tank'||!typ?' selected':'') + '>Tank/Behälter</option>' +
-                    '<option value="fass"' + (typ=='fass'?' selected':'') + '>Fass/IBC</option>' +
-                    '<option value="sonstig"' + (typ=='sonstig'?' selected':'') + '>Sonstiges</option>' +
+                    '<option value="tank"' + (typ=='tank'||!typ?' selected':'') + '>Tank (ortsfest)</option>' +
+                    '<option value="fass"' + (typ=='fass'?' selected':'') + '>Fass/IBC (Gebinde)</option>' +
+                    '<option value="sonstig"' + (typ=='sonstig'?' selected':'') + '>Sonstiges (ortsfest)</option>' +
                 '</select></td>' +
-                '<td><button class="del-btn" onclick="delBeh(' + id + ')">✕</button></td>';
+                '<td><button class="del-btn" aria-label="Behälter löschen" onclick="delBeh(' + id + ')">✕</button></td>';
             document.getElementById('beh_body').appendChild(tr);
             calc();
         }
@@ -194,75 +193,59 @@
             calc();
         });
 
+        function gebindeStaffel(volumen) {
+            // AwSV § 31 Abs. 2, Behälter bis 1,25 m³
+            if (volumen <= 100) return volumen * 0.1;
+            if (volumen <= 1000) return Math.max(10, volumen * 0.03);
+            return Math.max(30, volumen * 0.02);
+        }
+
+        function setStatus(id, klasse, text) {
+            const el = document.getElementById(id);
+            el.className = 'status-bar status-' + klasse;
+            el.lastElementChild.textContent = text;
+        }
+
         function calc() {
-            const rows = document.querySelectorAll('#beh_body tr');
-            let total = 0, maxVol = 0;
-            rows.forEach(tr => {
-                const vol = parseFloat(tr.querySelectorAll('input[type="number"]')[0].value) || 0;
-                total += vol;
-                if (vol > maxVol) maxVol = vol;
-            });
+            const zahl = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+            const zeige = (id, v) => { document.getElementById(id).textContent = formatDE(v, 3); };
+            const beh = Array.from(document.querySelectorAll('#beh_body tr')).map(tr => ({
+                vol: Math.max(0, parseFloat(tr.querySelector('input[type="number"]').value) || 0),
+                gebinde: tr.querySelector('select').value === 'fass'
+            }));
+            const total = beh.reduce((s, b) => s + b.vol, 0);
+            const maxVol = Math.max(0, ...beh.map(b => b.vol));
+            const staffel = gebindeStaffel(beh.filter(b => b.gebinde).reduce((s, b) => s + b.vol, 0));
+            const zuGross = beh.some(b => b.gebinde && b.vol > 1.25);
 
-            const rohr = parseFloat(document.getElementById('rohr_vol').value) || 0;
-            const flaeche = parseFloat(document.getElementById('nieder_flaeche').value) || 0;
-            const r = parseFloat(document.getElementById('nieder_r').value) || 0;
-            const t = parseFloat(document.getElementById('nieder_t').value) || 0;
-            const nieder = flaeche * r * t;
-            const pct10 = total * 0.1;
-
-            // Required = max(largest vessel, 10% total) + pipeline + rain
-            const basisVol = Math.max(maxVol, pct10);
-            const erforderlich = basisVol + rohr + nieder;
-
-            document.getElementById('r_gesamt').textContent = formatDE(total, 3);
-            document.getElementById('r_groesster').textContent = formatDE(maxVol, 3);
-            document.getElementById('r_10pct').textContent = formatDE(pct10, 3);
-            document.getElementById('r_rohr').textContent = formatDE(rohr, 3);
-            document.getElementById('r_nieder').textContent = formatDE(nieder, 3);
-            document.getElementById('r_erforderlich').textContent = formatDE(erforderlich, 3);
-
-            const ruleBox = document.getElementById('rule_box');
-            if (rows.length === 0) {
-                ruleBox.innerHTML = 'Keine Behälter eingetragen.';
-            } else {
-                const which = maxVol >= pct10 ? 'größter Einzelbehälter' : '10 % des Gesamtvolumens';
-                ruleBox.innerHTML =
-                    '<strong>Maßgebende Regel:</strong> max(<span class="rule-active">' + formatDE(maxVol, 3) + ' m³</span> größter Behälter, ' +
-                    '<span class="rule-active">' + formatDE(pct10, 3) + ' m³</span> 10% Gesamt) → <strong>' + which + '</strong> ist maßgebend.<br>' +
-                    '+ Rohrleitungsinhalt <strong>' + formatDE(rohr, 3) + ' m³</strong>' +
-                    (nieder > 0 ? ' + Niederschlag <strong>' + formatDE(nieder, 3) + ' m³</strong>' : '') +
-                    ' = <strong>' + formatDE(erforderlich, 3) + ' m³</strong> erforderlich.';
-            }
-
-            // Wanne
-            let wanneVol = 0;
-            if (document.getElementById('wanne_form').value === 'rect') {
-                const l = parseFloat(document.getElementById('wanne_l').value) || 0;
-                const b = parseFloat(document.getElementById('wanne_b').value) || 0;
-                const h = parseFloat(document.getElementById('wanne_h').value) || 0;
-                wanneVol = l * b * h;
-            } else {
-                wanneVol = parseFloat(document.getElementById('wanne_vol_direct').value) || 0;
-            }
+            const rohr = zahl('rohr_vol');
+            const nieder = zahl('nieder_flaeche') * zahl('nieder_r') * zahl('nieder_t');
+            const basis = Math.max(maxVol, staffel);
+            const erforderlich = basis + rohr + nieder;
+            const wanneVol = document.getElementById('wanne_form').value === 'rect'
+                ? zahl('wanne_l') * zahl('wanne_b') * zahl('wanne_h') : zahl('wanne_vol_direct');
             const diff = wanneVol - erforderlich;
-            document.getElementById('r_wanne_vol').textContent = formatDE(wanneVol, 3);
-            document.getElementById('r_differenz').textContent = (diff >= 0 ? '+' : '') + formatDE(diff, 3);
 
-            const statusEl = document.getElementById('status_line');
-            statusEl.style.display = 'flex';
-            if (rows.length === 0) {
-                statusEl.className = 'status-line warn';
-                statusEl.textContent = '⚠ Bitte Behälter eintragen.';
-            } else if (wanneVol <= 0) {
-                statusEl.className = 'status-line warn';
-                statusEl.textContent = '⚠ Wannenvolumen eingeben.';
-            } else if (diff >= 0) {
-                statusEl.className = 'status-line ok';
-                statusEl.textContent = '✓ Auffangwanne ausreichend: ' + formatDE(wanneVol, 2) + ' m³ ≥ ' + formatDE(erforderlich, 2) + ' m³ (Überschuss: +' + formatDE(diff, 2) + ' m³)';
-            } else {
-                statusEl.className = 'status-line error';
-                statusEl.textContent = '✗ Auffangwanne zu klein: ' + formatDE(wanneVol, 2) + ' m³ < ' + formatDE(erforderlich, 2) + ' m³ (Fehlvolumen: ' + formatDE(Math.abs(diff), 2) + ' m³)';
-            }
+            zeige('r_gesamt', total);
+            zeige('r_groesster', maxVol);
+            zeige('r_staffel', staffel);
+            zeige('r_rohr', rohr);
+            zeige('r_nieder', nieder);
+            zeige('r_erforderlich', erforderlich);
+            zeige('r_wanne_vol', wanneVol);
+            document.getElementById('r_differenz').textContent = (diff > 0 ? '+' : '') + formatDE(diff, 3);
+
+            document.getElementById('rule_box').innerHTML = total <= 0 ? 'Keine Behälter mit Volumen eingetragen.' :
+                '<strong>Maßgebend:</strong> ' + (maxVol >= staffel ? 'größter Behälter' : 'Staffel für Fass- und Gebindelager (§ 31)') + ' mit ' + formatDE(basis, 3) + ' m³' +
+                (rohr > 0 ? ' + ' + formatDE(rohr, 3) + ' m³ Rohrleitungen' : '') +
+                (nieder > 0 ? ' + ' + formatDE(nieder, 3) + ' m³ Niederschlag' : '') +
+                ' = <strong>' + formatDE(erforderlich, 3) + ' m³</strong>' +
+                (zuGross ? '<br>Hinweis: Als Gebinde zählen nur Behälter bis 1,25 m³.' : '');
+
+            if (total <= 0) setStatus('status_line', 'idle', 'Behälter mit Volumen eintragen');
+            else if (wanneVol <= 0) setStatus('status_line', 'idle', 'Maße der Wanne eingeben, um sie zu prüfen');
+            else if (diff >= -1e-9) setStatus('status_line', 'ok', '✓ Wanne reicht: ' + formatDE(diff, 2) + ' m³ Reserve');
+            else setStatus('status_line', 'error', '✗ Wanne zu klein: Es fehlen ' + formatDE(-diff, 2) + ' m³');
         }
 
         // Init

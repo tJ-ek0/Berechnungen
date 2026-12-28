@@ -6,7 +6,7 @@
     <title>pH Steilheit – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="lib/chart.umd.min.js"></script>
@@ -51,8 +51,9 @@
         .mode-toggle-btn.active { background: var(--accent-fg); color: #fff; }
         .mode-toggle-btn:not(.active):hover { background: var(--bg-subtle); color: var(--text-primary); }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="ph">
+<body data-tool-id="ph" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -63,7 +64,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -97,7 +98,7 @@
             </div>
 
             <div class="description">
-                🧪 Prüft die Steilheit und den Nullpunkt einer pH-Sonde anhand einer Zwei-Punkt-Kalibrierung. Die ideale Steilheit wird nach der Nernst-Gleichung temperaturkompensiert berechnet.
+                Prüft die Steilheit und den Nullpunkt einer pH-Sonde anhand einer Zwei-Punkt-Kalibrierung. Die ideale Steilheit wird nach der Nernst-Gleichung temperaturkompensiert berechnet.
             </div>
 
             <!-- Ampel -->
@@ -245,6 +246,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ CONSTANTS ============
         const R = 8.31446;

@@ -6,7 +6,7 @@
     <title>Impulswertigkeitsberechnung – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -107,8 +107,9 @@
         .col-results .result-group tbody { display: grid; grid-template-columns: 1fr 1fr; }
         .col-results .result-group tbody tr { border-bottom: none; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="impuls">
+<body data-tool-id="impuls" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -119,7 +120,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -157,9 +158,9 @@
             </div>
 
             <div class="description">
-                📊 Berechnet die Impulswertigkeit von Volumen- oder Massendurchflüssen inkl. Impulse pro Sekunde/Minute/Stunde, Impulsbreite und Totalizer-Hochrechnung. Die Ampel zeigt auf einen Blick ob die Konfiguration innerhalb der Geräte-Limits liegt.<br><br>
-                ℹ️ Die Impulsbreite wird standardmäßig mit <strong>50% Duty-Cycle</strong> berechnet (Impulsdauer = Pausendauer). Dies ist der Standardwert für die <strong>Flankenauswertung</strong> — das Empfangsgerät wertet die steigende Flanke des Impulses aus. Bei 50% DC hat das Signal die maximale Symmetrie, was die zuverlässigste Erkennung ermöglicht.<br><br>
-                🔧 Ausgelegt auf <strong>Endress+Hauser</strong>-Durchflussmesser (Promag, Promass, Prowirl — Parameter „Impulswertigkeit"/„Impulsbreite"). Ist am Gerät eine <strong>feste Impulsbreite</strong> konfiguriert, trage sie unter Systemlimits ein: Die Prüfung rechnet dann mit konstanter Breite statt 50% DC, und die maximale Frequenz wird zu 1/(2 × Impulsbreite).
+                Berechnet die Impulswertigkeit von Volumen- oder Massendurchflüssen inkl. Impulse pro Sekunde/Minute/Stunde, Impulsbreite und Totalizer-Hochrechnung. Die Ampel zeigt auf einen Blick ob die Konfiguration innerhalb der Geräte-Limits liegt.<br><br>
+                Die Impulsbreite wird standardmäßig mit <strong>50% Duty-Cycle</strong> berechnet (Impulsdauer = Pausendauer). Dies ist der Standardwert für die <strong>Flankenauswertung</strong> — das Empfangsgerät wertet die steigende Flanke des Impulses aus. Bei 50% DC hat das Signal die maximale Symmetrie, was die zuverlässigste Erkennung ermöglicht.<br><br>
+                Ausgelegt auf <strong>Endress+Hauser</strong>-Durchflussmesser (Promag, Promass, Prowirl — Parameter „Impulswertigkeit"/„Impulsbreite"). Ist am Gerät eine <strong>feste Impulsbreite</strong> konfiguriert, trage sie unter Systemlimits ein: Die Prüfung rechnet dann mit konstanter Breite statt 50% DC, und die maximale Frequenz wird zu 1/(2 × Impulsbreite).
             </div>
 
             <!-- Status Ampel -->
@@ -184,7 +185,7 @@
 
             <!-- Geräte-Limits -->
             <div class="limits-box">
-                <h4>⚙ Systemlimits (frei konfigurierbar)</h4>
+                <h4>Systemlimits (frei konfigurierbar)</h4>
                 <div class="limits-row">
                     <label>Messgerät max. Freq.:</label>
                     <input class="input-field" type="number" id="device_max_freq" value="10000" step="1" style="max-width:100px">
@@ -266,7 +267,7 @@
 
             <!-- Totalizer Hochrechnung -->
             <div class="totalizer-box" id="totalizerBox" style="display:none;">
-                <h4>📋 Totalizer-Hochrechnung</h4>
+                <h4>Totalizer-Hochrechnung</h4>
                 <div class="totalizer-grid">
                     <div class="totalizer-item">
                         <div class="totalizer-value" id="total_schicht">—</div>
@@ -429,6 +430,7 @@
 
     <script src="lib/chart.umd.min.js"></script>
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ EINHEITEN WECHSELN ============
         function aendereEinheiten(typ) {

@@ -6,7 +6,7 @@
     <title>Druckkalibrierung – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -28,8 +28,9 @@
         .ref-table tr:last-child td { border-bottom: none; }
         .ref-table tr:hover td { background: var(--bg-subtle); }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="druck">
+<body data-tool-id="druck" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -39,7 +40,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -64,7 +65,7 @@
             </div>
 
             <div class="description">
-                🔧 Druckeinheitenumrechnung, Absolut/Relativ-Konvertierung, hydrostatische Korrektion und Nullpunkt/Span-Abgleich für Drucktransmitter.
+                Druckeinheitenumrechnung, Absolut/Relativ-Konvertierung, hydrostatische Korrektion und Nullpunkt/Span-Abgleich für Drucktransmitter.
             </div>
 
             <!-- 1. Einheitenumrechnung -->
@@ -245,6 +246,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // Konversionsfaktoren → Pa
         const TO_PA = {

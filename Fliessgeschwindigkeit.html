@@ -6,7 +6,7 @@
     <title>Fließgeschwindigkeit – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -36,8 +36,9 @@
         .dichte-hint { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; display: none; }
         .dichte-hint.visible { display: block; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="fliess">
+<body data-tool-id="fliess" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -48,7 +49,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -82,9 +83,9 @@
             </div>
 
             <div class="description">
-                🌊 Berechnet die Fließgeschwindigkeit von Fluids in Rohrleitungen. Die Ampel bewertet ob die Geschwindigkeit im optimalen Bereich liegt.<br><br>
-                ℹ️ <strong>Richtwerte:</strong> Unter 0,5 m/s = zu langsam (Ablagerungen möglich), 0,5–3 m/s = ideal, 3–6 m/s = erhöht (noch akzeptabel), über 6 m/s = kritisch (Erosion, Druckverlust).<br><br>
-                📏 <strong>Hinweis:</strong> Die DN-Auswahl setzt vereinfachend Nennweite = Innendurchmesser (DN50 → 50,0 mm). Reale Innendurchmesser weichen je nach Wanddicke ab (z. B. DN50 geschweißt ≈ 53–54 mm) — exakte Werte liefert das <a href="Rohrklassen.html">Rohrklassen-Tool</a>; bei Bedarf den Innendurchmesser manuell eintragen.
+                Berechnet die Fließgeschwindigkeit von Fluids in Rohrleitungen. Die Ampel bewertet ob die Geschwindigkeit im optimalen Bereich liegt.<br><br>
+                <strong>Richtwerte:</strong> Unter 0,5 m/s = zu langsam (Ablagerungen möglich), 0,5–3 m/s = ideal, 3–6 m/s = erhöht (noch akzeptabel), über 6 m/s = kritisch (Erosion, Druckverlust).<br><br>
+                <strong>Hinweis:</strong> Die DN-Auswahl setzt vereinfachend Nennweite = Innendurchmesser (DN50 → 50,0 mm). Reale Innendurchmesser weichen je nach Wanddicke ab (z. B. DN50 geschweißt ≈ 53–54 mm) — exakte Werte liefert das <a href="Rohrklassen.html">Rohrklassen-Tool</a>; bei Bedarf den Innendurchmesser manuell eintragen.
             </div>
 
             <!-- Ampel -->
@@ -230,7 +231,7 @@
 
             <!-- Vergleichstabelle -->
             <table>
-                <tr><th colspan="6">📋 Vergleichstabelle: Geschwindigkeit bei verschiedenen DN</th></tr>
+                <tr><th colspan="6">Vergleichstabelle: Geschwindigkeit bei verschiedenen DN</th></tr>
                 <tr><td colspan="6" style="padding:4px 16px;">
                     <div class="info-row">
                         <span>Durchfluss:</span>
@@ -277,6 +278,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         const DN_SIZES = [4,6,8,10,15,20,25,32,40,50,65,80,100,125,150,200,250,300,350,400,500,600,800,1000];
         const MASSE_EINHEITEN = ['th','kgh','tmin','kgmin'];
@@ -374,7 +376,7 @@
             if (v <= 0) {
                 text.textContent = 'Werte eingeben um die Bewertung zu starten';
             } else {
-                const symbol = b.cls === 'status-ok' ? '✓' : b.cls === 'status-warn' ? '⚠' : b.cls === 'status-error' ? '✕' : 'ℹ';
+                const symbol = b.cls === 'status-ok' ? '✓' : b.cls === 'status-warn' ? '⚠' : b.cls === 'status-error' ? '✕' : '';
                 text.textContent = symbol + ' ' + b.text;
             }
         }
@@ -493,7 +495,7 @@
                 if (b.cls === 'status-ok') bewertungHtml = '<span style="color:var(--text-success);font-weight:600;">✓ ' + b.short + '</span>';
                 else if (b.cls === 'status-warn') bewertungHtml = '<span style="color:var(--text-attention);font-weight:600;">⚠ ' + b.short + '</span>';
                 else if (b.cls === 'status-error') bewertungHtml = '<span style="color:var(--text-danger);font-weight:600;">✕ ' + b.short + '</span>';
-                else if (b.cls === 'status-low') bewertungHtml = '<span style="color:var(--accent-fg);font-weight:600;">ℹ ' + b.short + '</span>';
+                else if (b.cls === 'status-low') bewertungHtml = '<span style="color:var(--accent-fg);font-weight:600;">' + b.short + '</span>';
                 else bewertungHtml = '—';
 
                 tbody.innerHTML += '<tr>' +

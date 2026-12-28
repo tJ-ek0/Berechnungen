@@ -6,7 +6,7 @@
     <title>Schutzarten-Nachschlagewerk – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -52,8 +52,9 @@
 
         .ex-marking { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--accent-fg); background: var(--bg-accent); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 10px 16px; display: inline-block; margin: 8px 0; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="schutzart">
+<body data-tool-id="schutzart" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -61,7 +62,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -77,7 +78,7 @@
             </div>
 
             <div class="description">
-                🛡️ Nachschlagewerk für IP-Schutzarten (DIN EN 60529) und Explosionsschutz-Kennzeichnungen (IEC 60079 / ATEX). IP-Code eingeben zum Dekodieren oder in den Tabellen nachschlagen.
+                Nachschlagewerk für IP-Schutzarten (DIN EN 60529) und Explosionsschutz-Kennzeichnungen (IEC 60079 / ATEX). IP-Code eingeben zum Dekodieren oder in den Tabellen nachschlagen.
             </div>
 
             <div class="tab-bar">
@@ -90,7 +91,7 @@
             <div class="tab-content active" id="tab_ip">
                 <!-- IP Decoder -->
                 <div class="lookup-box">
-                    <h4>🔍 IP-Code dekodieren</h4>
+                    <h4>IP-Code dekodieren</h4>
                     <div class="lookup-row">
                         <span style="font-size:16px;font-weight:700;font-family:var(--font-mono);">IP</span>
                         <select class="input-field" id="ip1" onchange="decodeIP()" style="max-width:80px">
@@ -329,6 +330,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ TABS ============
         function switchTab(tab) {

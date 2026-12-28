@@ -6,7 +6,7 @@
     <title>Volumen-Masse-Umrechnung – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -28,8 +28,9 @@
         .dichte-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
         .dichte-row label { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="volmasse">
+<body data-tool-id="volmasse" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -40,7 +41,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -74,12 +75,12 @@
             </div>
 
             <div class="description">
-                🔄 Umrechnung von Volumen in Masse und umgekehrt, basierend auf der Dichte. Beide Richtungen gleichzeitig verfügbar, Ergebnisse in allen gängigen Einheiten. Zusätzlich: Durchfluss-Umrechnung zwischen Volumenstrom und Massenstrom.
+                Umrechnung von Volumen in Masse und umgekehrt, basierend auf der Dichte. Beide Richtungen gleichzeitig verfügbar, Ergebnisse in allen gängigen Einheiten. Zusätzlich: Durchfluss-Umrechnung zwischen Volumenstrom und Massenstrom.
             </div>
 
             <!-- Dichte-Eingabe -->
             <div class="dichte-box">
-                <h4>⚖️ Dichte</h4>
+                <h4>Dichte</h4>
                 <div class="dichte-row">
                     <input class="input-field" type="number" id="dichte" value="1" step="any" style="max-width:140px">
                     <select class="input-field" id="dichte_einheit" style="max-width:120px">
@@ -196,6 +197,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ DICHTE IN KG/L ============
         function getDichteKgL() {

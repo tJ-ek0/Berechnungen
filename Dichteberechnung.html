@@ -6,7 +6,7 @@
     <title>Dichteberechnung – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -57,8 +57,9 @@
         .status-error .status-dot { background: var(--text-danger); }
         .status-idle .status-dot { background: var(--text-tertiary); }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="dichte">
+<body data-tool-id="dichte" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -69,7 +70,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -107,7 +108,7 @@
             </div>
 
             <div class="description">
-                ⚖️ Berechnet die Dichte eines Stoffes über Mehrfachwägung und Volumen. Flexible Anzahl Messungen, optionales Tara-Gewicht, Streuungsanalyse und Ergebnis in mehreren Einheiten. Die Ampel bewertet Messqualität und Plausibilität.
+                Berechnet die Dichte eines Stoffes über Mehrfachwägung und Volumen. Flexible Anzahl Messungen, optionales Tara-Gewicht, Streuungsanalyse und Ergebnis in mehreren Einheiten. Die Ampel bewertet Messqualität und Plausibilität.
             </div>
 
             <!-- Qualitäts-Ampel -->
@@ -185,7 +186,7 @@
 
             <!-- Statistik -->
             <div class="stats-box" id="statsBox" data-pane="results" style="display:none;">
-                <h4>📊 Messstatistik</h4>
+                <h4>Messstatistik</h4>
                 <div class="stats-grid">
                     <div class="stat-item">
                         <div class="stat-value" id="stat_anzahl">—</div>
@@ -270,6 +271,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         let messungCount = 0;
 

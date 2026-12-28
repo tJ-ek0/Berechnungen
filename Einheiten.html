@@ -6,7 +6,7 @@
     <title>Einheiten-Universalrechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -35,8 +35,9 @@
 
         .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="einheiten">
+<body data-tool-id="einheiten" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -46,7 +47,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -65,7 +66,7 @@
             </div>
 
             <div class="description">
-                📐 Universeller Einheitenrechner für Druck, Temperatur, Länge, Fläche, Volumen, Masse, Durchfluss und Geschwindigkeit. Wert eingeben — alle Einheiten werden sofort umgerechnet.
+                Universeller Einheitenrechner für Druck, Temperatur, Länge, Fläche, Volumen, Masse, Durchfluss und Geschwindigkeit. Wert eingeben — alle Einheiten werden sofort umgerechnet.
             </div>
 
             <!-- Kategorie-Auswahl -->
@@ -101,6 +102,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ UNIT DEFINITIONS ============
         // Each unit: { name, abbr, toBase(v), fromBase(v) }
@@ -108,7 +110,7 @@
 
         const CATEGORIES = {
             'Druck': {
-                icon: '🔴',
+                icon: '',
                 base: 'Pa',
                 units: [
                     { name: 'Pascal', abbr: 'Pa', factor: 1 },
@@ -125,7 +127,7 @@
                 ]
             },
             'Temperatur': {
-                icon: '🌡️',
+                icon: '',
                 base: '°C',
                 units: [
                     { name: 'Celsius', abbr: '°C', toBase: v => v, fromBase: v => v },
@@ -135,7 +137,7 @@
                 ]
             },
             'Länge': {
-                icon: '📏',
+                icon: '',
                 base: 'm',
                 units: [
                     { name: 'Millimeter', abbr: 'mm', factor: 0.001 },
@@ -163,7 +165,7 @@
                 ]
             },
             'Volumen': {
-                icon: '🧊',
+                icon: '',
                 base: 'l',
                 units: [
                     { name: 'Milliliter', abbr: 'ml', factor: 0.001 },
@@ -177,7 +179,7 @@
                 ]
             },
             'Masse': {
-                icon: '⚖️',
+                icon: '',
                 base: 'kg',
                 units: [
                     { name: 'Milligramm', abbr: 'mg', factor: 1e-6 },
@@ -189,7 +191,7 @@
                 ]
             },
             'Durchfluss': {
-                icon: '🌊',
+                icon: '',
                 base: 'l/h',
                 units: [
                     { name: 'Liter/Stunde', abbr: 'l/h', factor: 1 },
@@ -202,7 +204,7 @@
                 ]
             },
             'Geschwindigkeit': {
-                icon: '💨',
+                icon: '',
                 base: 'm/s',
                 units: [
                     { name: 'Meter/Sekunde', abbr: 'm/s', factor: 1 },

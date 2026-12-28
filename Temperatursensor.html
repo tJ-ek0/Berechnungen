@@ -6,7 +6,7 @@
     <title>Temperatursensor-Rechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -47,15 +47,16 @@
         .check-block.check-ok { background: var(--bg-success); border-color: var(--text-success); }
         .check-block.check-fail { background: var(--bg-danger); border-color: var(--text-danger); }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="tempsensor">
+<body data-tool-id="tempsensor" data-no-twocol>
 
     <header>
         <div class="header-left">
             <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
-        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button></div>
+        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button></div>
     </header>
     <div class="back-bar"><a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a></div>
 
@@ -66,33 +67,33 @@
             <button class="action-btn" onclick="exportPagePDF('Temperatursensor-Rechner')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
             <button class="action-btn" onclick="generateShareLink()"><svg viewBox="0 0 16 16"><path d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 0 1 0-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95l1.25-1.25a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 0 1-2.83 0z"/></svg> Teilen</button>
         </div>
-        <div class="description">🌡️ Temperatur ↔ Widerstand/Spannung für Pt100, Pt1000 und Thermoelemente (Typ K, J, T, E, N, R, S). Sensor-Prüfmodus, Toleranzklassen 1+2, Drahtfarben nach IEC.</div>
+        <div class="description">Temperatur ↔ Widerstand/Spannung für Pt100, Pt1000 und Thermoelemente (Typ K, J, T, E, N, R, S). Sensor-Prüfmodus, Toleranzklassen 1+2, Drahtfarben nach IEC.</div>
 
-        <div class="tab-bar">
-            <button class="tab-btn active" onclick="switchTab('rtd')">Pt100 / Pt1000</button>
-            <button class="tab-btn" onclick="switchTab('tc')">Thermoelemente</button>
+        <div class="seg" role="group" aria-label="Sensorart">
+            <button type="button" id="btn_rtd" aria-pressed="true" onclick="switchTab('rtd')">Pt100 / Pt1000</button>
+            <button type="button" id="btn_tc" aria-pressed="false" onclick="switchTab('tc')">Thermoelemente</button>
         </div>
 
         <!-- ===== RTD TAB ===== -->
-        <div class="tab-content active" id="tab_rtd">
+        <div class="a-block tab-content active" id="tab_rtd">
             <table>
                 <tr><th colspan="6">Widerstandsthermometer</th></tr>
                 <tr><td colspan="2">Sensortyp</td><td colspan="4"><select class="input-field" id="rtd_type"><option value="100">Pt100 (R₀ = 100 Ω)</option><option value="1000">Pt1000 (R₀ = 1000 Ω)</option></select></td></tr>
                 <tr><td colspan="2">Berechnung</td><td colspan="4"><select class="input-field" id="rtd_dir"><option value="t2r">Temperatur → Widerstand</option><option value="r2t">Widerstand → Temperatur</option></select></td></tr>
                 <tr id="rtd_temp_row"><td colspan="2">Temperatur</td><td colspan="4"><input class="input-field" type="number" id="rtd_temp" value="20" step="0.1"> °C</td></tr>
                 <tr id="rtd_res_row" style="display:none;"><td colspan="2">Widerstand</td><td colspan="4"><input class="input-field" type="number" id="rtd_res" value="107.79" step="0.01"> Ω</td></tr>
-                <tr><td colspan="2">Toleranzklasse</td><td colspan="4"><select class="input-field" id="rtd_class"><option value="AA">Klasse AA (±0,1°C bei 0°C)</option><option value="A" selected>Klasse A (±0,15°C bei 0°C)</option><option value="B">Klasse B (±0,3°C bei 0°C)</option><option value="C">Klasse C (±0,6°C bei 0°C)</option></select></td></tr>
+                <tr><td colspan="2">Toleranzklasse</td><td colspan="4"><select class="input-field" id="rtd_class"><option value="AA">Klasse AA (±0,1 °C bei 0 °C)</option><option value="A" selected>Klasse A (±0,15 °C bei 0 °C)</option><option value="B">Klasse B (±0,3 °C bei 0 °C)</option><option value="C">Klasse C (±0,6 °C bei 0 °C)</option></select></td></tr>
             </table>
             <div class="status-bar status-idle" id="rtd_status"><div class="status-dot"></div><span id="rtd_status_text">Werte eingeben</span></div>
             <div class="result-grid" id="rtd_results" style="display:none;">
                 <div class="result-card"><div class="result-card-value" id="rtd_r_val">—</div><div class="result-card-label">Widerstand (Ω)</div></div>
-                <div class="result-card"><div class="result-card-value" id="rtd_tc">—</div><div class="result-card-label">°C</div></div>
-                <div class="result-card"><div class="result-card-value" id="rtd_tf">—</div><div class="result-card-label">°F</div></div>
-                <div class="result-card"><div class="result-card-value" id="rtd_tk">—</div><div class="result-card-label">K</div></div>
-                <div class="result-card"><div class="result-card-value" id="rtd_tol">—</div><div class="result-card-label" id="rtd_tol_lbl">Toleranz (±°C)</div></div>
+                <div class="result-card"><div class="result-card-value" id="rtd_tc">—</div><div class="result-card-label">Temperatur (°C)</div></div>
+                <div class="result-card"><div class="result-card-value" id="rtd_tf">—</div><div class="result-card-label">In Fahrenheit (°F)</div></div>
+                <div class="result-card"><div class="result-card-value" id="rtd_tk">—</div><div class="result-card-label">In Kelvin (K)</div></div>
+                <div class="result-card"><div class="result-card-value" id="rtd_tol">—</div><div class="result-card-label" id="rtd_tol_lbl">Toleranz (°C)</div></div>
             </div>
             <div class="check-block" id="rtd_chk_block">
-                <h4>🔍 Sensor-Prüfmodus</h4>
+                <h4>Sensor-Prüfmodus</h4>
                 <p style="font-size:12px;color:var(--text-tertiary);margin-bottom:10px;">Gemessenen Widerstand mit bekannter Referenztemperatur vergleichen — prüft ob der Sensor in Toleranz liegt.</p>
                 <table>
                     <tr><td colspan="2">Referenztemperatur</td><td colspan="4"><input class="input-field" type="number" id="rtd_chk_t" value="" step="0.1" placeholder="z.B. 0.0"> °C</td></tr>
@@ -114,7 +115,7 @@
         </div>
 
         <!-- ===== TC TAB ===== -->
-        <div class="tab-content" id="tab_tc">
+        <div class="a-block tab-content" id="tab_tc">
             <table>
                 <tr><th colspan="6">Thermoelemente</th></tr>
                 <tr><td colspan="2">Typ</td><td colspan="4"><select class="input-field" id="tc_type">
@@ -135,13 +136,13 @@
             <div class="status-bar status-idle" id="tc_status"><div class="status-dot"></div><span id="tc_status_text">Werte eingeben</span></div>
             <div class="result-grid" id="tc_results" style="display:none;">
                 <div class="result-card"><div class="result-card-value" id="tc_mv_val">—</div><div class="result-card-label">Spannung (mV)</div></div>
-                <div class="result-card"><div class="result-card-value" id="tc_tc">—</div><div class="result-card-label">°C</div></div>
-                <div class="result-card"><div class="result-card-value" id="tc_tf">—</div><div class="result-card-label">°F</div></div>
-                <div class="result-card"><div class="result-card-value" id="tc_tk">—</div><div class="result-card-label">K</div></div>
-                <div class="result-card"><div class="result-card-value" id="tc_tol">—</div><div class="result-card-label" id="tc_tol_lbl">Toleranz Kl. 1 (±°C)</div></div>
+                <div class="result-card"><div class="result-card-value" id="tc_tc">—</div><div class="result-card-label">Temperatur (°C)</div></div>
+                <div class="result-card"><div class="result-card-value" id="tc_tf">—</div><div class="result-card-label">In Fahrenheit (°F)</div></div>
+                <div class="result-card"><div class="result-card-value" id="tc_tk">—</div><div class="result-card-label">In Kelvin (K)</div></div>
+                <div class="result-card"><div class="result-card-value" id="tc_tol">—</div><div class="result-card-label" id="tc_tol_lbl">Toleranz Klasse 1 (°C)</div></div>
             </div>
             <div class="check-block" id="tc_chk_block">
-                <h4>🔍 Sensor-Prüfmodus</h4>
+                <h4>Sensor-Prüfmodus</h4>
                 <p style="font-size:12px;color:var(--text-tertiary);margin-bottom:10px;">Gemessene Spannung bei bekannter Referenztemperatur — prüft ob das Thermoelement in Toleranz liegt.</p>
                 <table>
                     <tr><td colspan="2">Referenztemperatur</td><td colspan="4"><input class="input-field" type="number" id="tc_chk_t" value="" step="0.1" placeholder="z.B. 200"> °C</td></tr>
@@ -172,13 +173,14 @@
     <footer class="bottom-header"><p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
     function switchTab(tab) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        document.getElementById('tab_' + tab).classList.add('active');
-        event.target.classList.add('active');
-    }
+        ['rtd', 'tc'].forEach(t => {
+            document.getElementById('tab_' + t).classList.toggle('active', t === tab);
+            document.getElementById('btn_' + t).setAttribute('aria-pressed', t === tab);
+        });
+        }
     const toF = c => c*9/5+32, toK = c => c+273.15;
 
     // ===== RTD (DIN EN 60751) =====
@@ -194,27 +196,29 @@
         let t,r;
         if(dir==='t2r'){t=parseFloat(document.getElementById('rtd_temp').value);if(isNaN(t))return hRTD();r=r2r(t,r0);}
         else{r=parseFloat(document.getElementById('rtd_res').value);if(isNaN(r)||r<=0)return hRTD();t=r2t(r,r0);}
+            if(!(t>=-200.05&&t<=850.05))return hRTD('Außerhalb des genormten Bereichs von −200 bis 850 °C',1);
         const tol=rTol(t,cls);
-        document.getElementById('rtd_r_val').textContent=formatDE(r, 2);
+        document.getElementById('rtd_r_val').parentElement.classList.toggle('is-main',dir==='t2r');document.getElementById('rtd_tc').parentElement.classList.toggle('is-main',dir==='r2t');
+            document.getElementById('rtd_r_val').textContent=formatDE(r, 2);
         document.getElementById('rtd_tc').textContent=formatDE(t, 2);
         document.getElementById('rtd_tf').textContent=formatDE(toF(t), 2);
         document.getElementById('rtd_tk').textContent=formatDE(toK(t), 2);
         document.getElementById('rtd_tol').textContent='±'+formatDE(tol, 2);
-        document.getElementById('rtd_tol_lbl').textContent='Toleranz '+cls+' (±°C)';
+        document.getElementById('rtd_tol_lbl').textContent='Toleranz Klasse '+cls+' (°C)';
         document.getElementById('rtd_results').style.display='grid';
-        const b=document.getElementById('rtd_status'),x=document.getElementById('rtd_status_text');
-        if(t<-200||t>850){b.className='status-bar status-error';x.textContent='✕ Außerhalb Messbereich (−200…850°C)';}
-        else if(t<-100||t>600){b.className='status-bar status-warn';x.textContent='⚠ Rand des Einsatzbereichs';}
-        else{b.className='status-bar status-ok';x.textContent='✓ '+(r0===100?'Pt100':'Pt1000')+': '+formatDE(t, 2)+'°C = '+formatDE(r, 2)+' Ω (±'+formatDE(tol, 2)+'°C)';}
+        const [von,bis]={AA:[-50,250],A:[-100,450],B:[-196,600],C:[-196,600]}[cls];
+            if(t<von||t>bis)setStatus('rtd_status','warn','Klasse '+cls+' gilt nur von '+von+' bis '+bis+' °C (drahtgewickelte Sensoren)');
+            else setStatus('rtd_status','ok',(r0===100?'Pt100':'Pt1000')+', Klasse '+cls);
         if(typeof trackCalculation==='function')trackCalculation('tempsensor');
     }
-    function hRTD(){document.getElementById('rtd_results').style.display='none';document.getElementById('rtd_status').className='status-bar status-idle';document.getElementById('rtd_status_text').textContent='Werte eingeben';}
+    function hRTD(text,fehler){document.getElementById('rtd_results').style.display='none';setStatus('rtd_status',fehler?'error':'idle',text||'Werte eingeben');}
 
     function chkRTD(){
         const r0=+document.getElementById('rtd_type').value,cls=document.getElementById('rtd_class').value;
         const tR=parseFloat(document.getElementById('rtd_chk_t').value),rM=parseFloat(document.getElementById('rtd_chk_r').value),el=document.getElementById('rtd_chk_out'),blk=document.getElementById('rtd_chk_block');
         if(isNaN(tR)||isNaN(rM)){el.textContent='';blk.className='check-block';return;}
-        const rI=r2r(tR,r0),tM=r2t(rM,r0),dev=tM-tR,tol=rTol(tR,cls),ok=Math.abs(dev)<=tol;
+        if(!(tR>=-200&&tR<=850)||!(rM>0)){el.textContent='Außerhalb des Bereichs −200 bis 850 °C';blk.className='check-block check-fail';return;}
+            const rI=r2r(tR,r0),tM=r2t(rM,r0),dev=tM-tR,tol=rTol(tR,cls),ok=Math.abs(dev)<=tol;
         blk.className='check-block '+(ok?'check-ok':'check-fail');
         el.innerHTML=(ok?'<span style="color:var(--text-success);font-weight:600;">✓ IN TOLERANZ</span>':'<span style="color:var(--text-danger);font-weight:600;">✕ AUSSERHALB TOLERANZ</span>')+
             '<br>Soll: '+formatDE(rI, 2)+' Ω | Ist: '+formatDE(rM, 2)+' Ω | Abweichung: '+(dev>0?'+':'')+formatDE(dev, 3)+'°C | Toleranz '+cls+': ±'+formatDE(tol, 2)+'°C';
@@ -230,62 +234,89 @@
     // ===== THERMOCOUPLE (IEC 60584) =====
     const TC={
         K:{nm:'Typ K (NiCr-Ni)',clr:{p:'#00aa00',pn:'Grün',m:'#ffffff',mn:'Weiß',s:'#00aa00',sn:'Grün'},
-            rg:[{lo:-270,hi:0,c:[0,3.9450128e-2,2.3622373e-5,-3.2858906e-7,-4.9904040e-9,-6.7509059e-11,-5.7410327e-13,-3.1088872e-15,-1.0451609e-17,-1.9889266e-20,-1.6322697e-23]},{lo:0,hi:1372,c:[-1.7600414e-2,3.8921205e-2,1.8558770e-5,-9.9457593e-8,3.1840945e-10,-5.6072844e-13,5.6075059e-16,-3.2020720e-19,9.7151147e-23,-1.2104721e-26]}],
+            rg:[{lo:-270,hi:0,c:[0.0,0.039450128025,2.3622373598e-05,-3.2858906784e-07,-4.9904828777e-09,-6.7509059173e-11,-5.7410327428e-13,-3.1088872894e-15,-1.0451609365e-17,-1.9889266878e-20,-1.6322697486e-23]},
+    {lo:0,hi:1372,c:[-0.017600413686,0.038921204975,1.8558770032e-05,-9.9457592874e-08,3.1840945719e-10,-5.6072844889e-13,5.6075059059e-16,-3.2020720003e-19,9.7151147152e-23,-1.2104721275e-26]}],
             t1:t=>Math.max(1.5,.004*Math.abs(t)),t2:t=>Math.max(2.5,.0075*Math.abs(t))},
         J:{nm:'Typ J (Fe-CuNi)',clr:{p:'#111111',pn:'Schwarz',m:'#ffffff',mn:'Weiß',s:'#111111',sn:'Schwarz'},
-            rg:[{lo:-210,hi:760,c:[0,5.0381187e-2,3.0475836e-5,-8.5681065e-8,1.3228195e-10,-1.7052958e-13,2.0948090e-16,-1.2538395e-19,1.5631725e-23]},{lo:760,hi:1200,c:[2.9645625e2,-1.4976127,3.1787103e-3,-3.1847687e-6,1.5720819e-9,-3.0691369e-13]}],
+            rg:[{lo:-210,hi:760,c:[0.0,0.050381187815,3.047583693e-05,-8.568106572e-08,1.3228195295e-10,-1.7052958337e-13,2.0948090697e-16,-1.2538395336e-19,1.5631725697e-23]},
+    {lo:760,hi:1200,c:[296.45625681,-1.4976127786,0.0031787103924,-3.1847686701e-06,1.5720819004e-09,-3.0691369056e-13]}],
             t1:t=>Math.max(1.5,.004*Math.abs(t)),t2:t=>Math.max(2.5,.0075*Math.abs(t))},
         T:{nm:'Typ T (Cu-CuNi)',clr:{p:'#cc6600',pn:'Braun',m:'#ffffff',mn:'Weiß',s:'#cc6600',sn:'Braun'},
-            rg:[{lo:-270,hi:0,c:[0,3.8748106e-2,4.4194434e-5,1.1844323e-7,2.0032973e-8,9.0138019e-10,2.2651156e-11,3.6071154e-13,3.8493939e-15,2.8213521e-17,1.4251594e-19,4.8768684e-22,1.0795539e-24,1.3945028e-27,7.9795153e-31]},{lo:0,hi:400,c:[0,3.8748106e-2,3.3292227e-5,2.0618243e-7,-2.1882256e-9,1.0996880e-11,-3.0815759e-14,4.5479135e-17,-2.7512902e-20]}],
+            rg:[{lo:-270,hi:0,c:[0.0,0.038748106364,4.4194434347e-05,1.1844323105e-07,2.0032973554e-08,9.0138019559e-10,2.2651156593e-11,3.6071154205e-13,3.8493939883e-15,2.8213521925e-17,1.4251594779e-19,4.8768662286e-22,1.079553927e-24,1.3945027062e-27,7.9795153927e-31]},
+    {lo:0,hi:400,c:[0.0,0.038748106364,3.329222788e-05,2.0618243404e-07,-2.1882256846e-09,1.0996880928e-11,-3.0815758772e-14,4.547913529e-17,-2.7512901673e-20]}],
             t1:t=>Math.max(.5,.004*Math.abs(t)),t2:t=>Math.max(1,.0075*Math.abs(t))},
         E:{nm:'Typ E (NiCr-CuNi)',clr:{p:'#9900cc',pn:'Violett',m:'#ffffff',mn:'Weiß',s:'#9900cc',sn:'Violett'},
-            rg:[{lo:-270,hi:0,c:[0,5.8665508e-2,4.5410977e-5,-7.7998048e-7,-2.5800160e-8,-5.9452583e-10,-9.3214058e-12,-1.0284209e-13,-8.0370123e-16,-4.3979497e-18,-1.6414776e-20,-3.9673619e-23,-5.5827328e-26,-3.4657842e-29]},{lo:0,hi:1000,c:[0,5.8665508e-2,4.5032276e-5,2.8908407e-8,-3.3056896e-10,6.5024403e-13,-8.0346577e-16,3.2483120e-19,1.5684440e-21,-1.6944529e-23,6.2990347e-26]}],
+            rg:[{lo:-270,hi:0,c:[0.0,0.058665508708,4.5410977124e-05,-7.7998048686e-07,-2.5800160843e-08,-5.9452583057e-10,-9.3214058667e-12,-1.0287605534e-13,-8.0370123621e-16,-4.3979497391e-18,-1.6414776355e-20,-3.9673619516e-23,-5.5827328721e-26,-3.4657842013e-29]},
+    {lo:0,hi:1000,c:[0.0,0.05866550871,4.5032275582e-05,2.8908407212e-08,-3.3056896652e-10,6.502440327e-13,-1.9197495504e-16,-1.2536600497e-18,2.1489217569e-21,-1.4388041782e-24,3.5960899481e-28]}],
             t1:t=>Math.max(1.5,.004*Math.abs(t)),t2:t=>Math.max(2.5,.0075*Math.abs(t))},
         N:{nm:'Typ N (NiCrSi-NiSi)',clr:{p:'#ff69b4',pn:'Rosa',m:'#ffffff',mn:'Weiß',s:'#ff69b4',sn:'Rosa'},
-            rg:[{lo:-270,hi:0,c:[0,2.6159105e-2,1.0957484e-5,-9.3841315e-8,-4.6412039e-10,-2.6303357e-11,-2.2653438e-13,-7.6089300e-16,-9.3419667e-19]},{lo:0,hi:1300,c:[0,2.5929395e-2,1.5710141e-5,-4.3825627e-8,9.8423321e-11,-1.3639289e-13,1.1753707e-16,-6.1737455e-20,1.8531682e-23,-2.4014710e-27]}],
+            rg:[{lo:-270,hi:0,c:[0.0,0.026159105962,1.0957484228e-05,-9.3841111554e-08,-4.6412039759e-11,-2.6303357716e-12,-2.2653438003e-14,-7.6089300791e-17,-9.3419667835e-20]},
+    {lo:0,hi:1300,c:[0.0,0.025929394601,1.571014188e-05,4.3825627237e-08,-2.5261169794e-10,6.4311819339e-13,-1.0063471519e-15,9.9745338992e-19,-6.0863245607e-22,2.0849229339e-25,-3.0682196151e-29]}],
             t1:t=>Math.max(1.5,.004*Math.abs(t)),t2:t=>Math.max(2.5,.0075*Math.abs(t))},
         R:{nm:'Typ R (Pt13Rh-Pt)',clr:{p:'#ff8800',pn:'Orange',m:'#ffffff',mn:'Weiß',s:'#ff8800',sn:'Orange'},
-            rg:[{lo:-50,hi:1064,c:[0,5.28961729765e-3,1.39166589782e-5,-2.38855693017e-8,3.56916001063e-11,-4.62347666298e-14,5.00777441034e-17,-3.73105886191e-20,1.57716482367e-23,-2.81038625251e-27]},{lo:1064,hi:1768,c:[2.95157925316e1,-2.52061251332e-2,1.59564501865e-5,-7.64085947576e-9,2.05305291024e-12,-2.93359668173e-16]}],
+            rg:[{lo:-50,hi:1064.18,c:[0.0,0.00528961729765,1.39166589782e-05,-2.38855693017e-08,3.56916001063e-11,-4.62347666298e-14,5.00777441034e-17,-3.73105886191e-20,1.57716482367e-23,-2.81038625251e-27]},
+    {lo:1064.18,hi:1664.5,c:[2.95157925316,-0.00252061251332,1.59564501865e-05,-7.64085947576e-09,2.05305291024e-12,-2.93359668173e-16]},
+    {lo:1664.5,hi:1768.1,c:[152.232118209,-0.268819888545,0.000171280280471,-3.45895706453e-08,-9.34633971046e-15]}],
             t1:t=>t<=1100?1:1+.003*(t-1100),t2:t=>Math.max(1.5,.0025*Math.abs(t))} /* IEC 60584-1: Kl.1 ±1°C bis 1100, dann 1+0,003(t−1100); Kl.2 ±1,5°C bzw. 0,25% */,
         S:{nm:'Typ S (Pt10Rh-Pt)',clr:{p:'#ff8800',pn:'Orange',m:'#ffffff',mn:'Weiß',s:'#ff8800',sn:'Orange'},
-            rg:[{lo:-50,hi:1064,c:[0,5.40313308631e-3,1.25934289740e-5,-2.32477968689e-8,3.22028823036e-11,-3.31465196389e-14,2.55744251786e-17,-1.25068871393e-20,2.71443176145e-24]},{lo:1064,hi:1768,c:[1.32900444085e1,3.34509311344e-3,6.54805192818e-6,-1.64856259209e-8,1.29989605174e-12]}],
+            rg:[{lo:-50,hi:1064.18,c:[0.0,0.00540313308631,1.2593428974e-05,-2.32477968689e-08,3.22028823036e-11,-3.31465196389e-14,2.55744251786e-17,-1.25068871393e-20,2.71443176145e-24]},
+    {lo:1064.18,hi:1664.5,c:[1.32900444085,0.00334509311344,6.54805192818e-06,-1.64856259209e-09,1.29989605174e-14]},
+    {lo:1664.5,hi:1768.1,c:[146.628232636,-0.258430516752,0.000163693574641,-3.30439046987e-08,-9.43223690612e-15]}],
             t1:t=>t<=1100?1:1+.003*(t-1100),t2:t=>Math.max(1.5,.0025*Math.abs(t))} /* IEC 60584-1: Kl.1 ±1°C bis 1100, dann 1+0,003(t−1100); Kl.2 ±1,5°C bzw. 0,25% */
     };
 
     // Typ K (t≥0): ITS-90 verlangt zusätzlich a0·exp(a1·(t−126,9686)²) — gehört zum c0=−0,0176 mV
     function _kExp(t,k){return(k==='K'&&t>=0)?0.1185976*Math.exp(-1.183432e-4*Math.pow(t-126.9686,2)):0;}
-    function t2mv(t,k){const tc=TC[k];for(const r of tc.rg)if(t>=r.lo&&t<=r.hi){let v=0;for(let i=0;i<r.c.length;i++)v+=r.c[i]*Math.pow(t,i);return v+_kExp(t,k);}const r=t<tc.rg[0].lo?tc.rg[0]:tc.rg[tc.rg.length-1];let v=0;for(let i=0;i<r.c.length;i++)v+=r.c[i]*Math.pow(t,i);return v+_kExp(t,k);}
-    function mv2t(mv,k){const tc=TC[k];let lo=tc.rg[0].lo,hi=tc.rg[tc.rg.length-1].hi;for(let i=0;i<100;i++){const m=(lo+hi)/2,v=t2mv(m,k);if(Math.abs(v-mv)<.0001)return m;if(v<mv)lo=m;else hi=m;}return(lo+hi)/2;}
+        // Außerhalb des genormten Bereichs gibt es kein Ergebnis (NaN) statt eines falschen
+        function tcBereich(k){const rg=TC[k].rg;return[rg[0].lo,rg[rg.length-1].hi];}
+        function t2mv(t,k){
+            const rg=TC[k].rg,r=rg.find((x,i)=>t>=x.lo&&(t<x.hi||(i===rg.length-1&&t<=x.hi)));
+            return r?r.c.reduceRight((s,c)=>s*t+c,0)+_kExp(t,k):NaN;
+        }
+        function mv2t(mv,k){
+            let [lo,hi]=tcBereich(k);
+            if(!(mv>=t2mv(lo,k)-5e-4&&mv<=t2mv(hi,k)+5e-4))return NaN;
+            for(let i=0;i<60;i++){const m=(lo+hi)/2;if(t2mv(m,k)<mv)lo=m;else hi=m;}
+            return(lo+hi)/2;
+        }
 
     function calcTC(){
-        const k=document.getElementById('tc_type').value,dir=document.getElementById('tc_dir').value,ref=parseFloat(document.getElementById('tc_ref').value)||0,cls=document.getElementById('tc_cls').value;
+        const k=document.getElementById('tc_type').value,dir=document.getElementById('tc_dir').value,ref=parseFloat(document.getElementById('tc_ref').value),cls=document.getElementById('tc_cls').value;
         document.getElementById('tc_temp_row').style.display=dir==='t2v'?'':'none';
         document.getElementById('tc_mv_row').style.display=dir==='v2t'?'':'none';
-        const tc=TC[k];let t,mv;
+        const tc=TC[k],[tMin,tMax]=tcBereich(k);let t,mv;
+            document.getElementById('tc_ref_title').textContent='Referenztabelle '+tc.nm;
+            bTCRef(k);chkTC();
+            if(isNaN(ref))return hTC('Temperatur der Vergleichsstelle eingeben');
         if(dir==='t2v'){t=parseFloat(document.getElementById('tc_temp').value);if(isNaN(t))return hTC();mv=t2mv(t,k)-t2mv(ref,k);}
         else{mv=parseFloat(document.getElementById('tc_mv').value);if(isNaN(mv))return hTC();t=mv2t(mv+t2mv(ref,k),k);}
+            if(isNaN(t)||isNaN(mv))return hTC('Außerhalb des Bereichs: '+tc.nm+' geht von '+tMin+' bis '+tMax+' °C',1);
         const tol=cls==='1'?tc.t1(t):tc.t2(t);
-        document.getElementById('tc_mv_val').textContent=formatDE(mv, 3);
+        document.getElementById('tc_mv_val').parentElement.classList.toggle('is-main',dir==='t2v');document.getElementById('tc_tc').parentElement.classList.toggle('is-main',dir==='v2t');
+            document.getElementById('tc_mv_val').textContent=formatDE(mv, 3);
         document.getElementById('tc_tc').textContent=formatDE(t, 1);
         document.getElementById('tc_tf').textContent=formatDE(toF(t), 1);
         document.getElementById('tc_tk').textContent=formatDE(toK(t), 1);
         document.getElementById('tc_tol').textContent='±'+formatDE(tol, 1);
-        document.getElementById('tc_tol_lbl').textContent='Toleranz Kl. '+cls+' (±°C)';
+        document.getElementById('tc_tol_lbl').textContent='Toleranz Klasse '+cls+' (°C)';
         document.getElementById('tc_results').style.display='grid';
-        const tMin=tc.rg[0].lo,tMax=tc.rg[tc.rg.length-1].hi;
-        const b=document.getElementById('tc_status'),x=document.getElementById('tc_status_text');
-        if(t<tMin||t>tMax){b.className='status-bar status-error';x.textContent='✕ Außerhalb Messbereich ('+tMin+'…'+tMax+'°C)';}
-        else{b.className='status-bar status-ok';x.textContent='✓ '+tc.nm+': '+formatDE(t, 1)+'°C = '+formatDE(mv, 3)+' mV (±'+formatDE(tol, 1)+'°C, Kl.'+cls+')';}
-        document.getElementById('tc_ref_title').textContent='Referenztabelle '+tc.nm;
-        bTCRef(k);bClr();
+        setStatus('tc_status','ok',tc.nm+' bei '+formatDE(ref,1)+' °C Vergleichsstelle');
     }
-    function hTC(){document.getElementById('tc_results').style.display='none';document.getElementById('tc_status').className='status-bar status-idle';document.getElementById('tc_status_text').textContent='Werte eingeben';}
+    function hTC(text,fehler){document.getElementById('tc_results').style.display='none';setStatus('tc_status',fehler?'error':'idle',text||'Werte eingeben');}
+        function setStatus(id, klasse, text) {
+            const el = document.getElementById(id);
+            el.className = 'status-bar status-' + klasse;
+            el.lastElementChild.textContent = text;
+        }
 
     function chkTC(){
         const k=document.getElementById('tc_type').value,cls=document.getElementById('tc_cls').value;
         const tR=parseFloat(document.getElementById('tc_chk_t').value),mvM=parseFloat(document.getElementById('tc_chk_mv').value),el=document.getElementById('tc_chk_out'),blk=document.getElementById('tc_chk_block');
         if(isNaN(tR)||isNaN(mvM)){el.textContent='';blk.className='check-block';return;}
-        const tc=TC[k],mvI=t2mv(tR,k),tM=mv2t(mvM,k),dev=tM-tR,tol=cls==='1'?tc.t1(tR):tc.t2(tR),ok=Math.abs(dev)<=tol;
+        const ref=parseFloat(document.getElementById('tc_ref').value)||0;
+            const tc=TC[k],mvI=t2mv(tR,k)-t2mv(ref,k),tM=mv2t(mvM+t2mv(ref,k),k);
+            if(isNaN(mvI)||isNaN(tM)){el.textContent='Außerhalb des Bereichs von '+tc.nm;blk.className='check-block check-fail';return;}
+            const dev=tM-tR,tol=cls==='1'?tc.t1(tR):tc.t2(tR),ok=Math.abs(dev)<=tol;
         blk.className='check-block '+(ok?'check-ok':'check-fail');
         el.innerHTML=(ok?'<span style="color:var(--text-success);font-weight:600;">✓ IN TOLERANZ</span>':'<span style="color:var(--text-danger);font-weight:600;">✕ AUSSERHALB TOLERANZ</span>')+
             '<br>Soll: '+formatDE(mvI, 3)+' mV | Ist: '+formatDE(mvM, 3)+' mV | Abweichung: '+(dev>0?'+':'')+formatDE(dev, 2)+'°C | Toleranz Kl.'+cls+': ±'+formatDE(tol, 1)+'°C';
@@ -312,9 +343,9 @@
     document.querySelectorAll('#rtd_temp,#rtd_res,#rtd_type,#rtd_dir,#rtd_class').forEach(e=>{e.addEventListener('input',calcRTD);e.addEventListener('change',calcRTD);});
     document.querySelectorAll('#rtd_chk_t,#rtd_chk_r,#rtd_type,#rtd_class').forEach(e=>{e.addEventListener('input',chkRTD);e.addEventListener('change',chkRTD);});
     document.querySelectorAll('#tc_temp,#tc_mv,#tc_type,#tc_dir,#tc_ref,#tc_cls').forEach(e=>{e.addEventListener('input',calcTC);e.addEventListener('change',calcTC);});
-    document.querySelectorAll('#tc_chk_t,#tc_chk_mv,#tc_type,#tc_cls').forEach(e=>{e.addEventListener('input',chkTC);e.addEventListener('change',chkTC);});
+    document.querySelectorAll('#tc_chk_t,#tc_chk_mv').forEach(e=>{e.addEventListener('input',chkTC);e.addEventListener('change',chkTC);});
 
-    bRTDRef();calcRTD();calcTC();
+    bRTDRef();bClr();calcRTD();calcTC();
     </script>
 </body>
 </html>

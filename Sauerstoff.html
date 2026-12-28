@@ -6,7 +6,7 @@
     <title>Sauerstoff – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -38,8 +38,9 @@
         .sat-table td:first-child { font-weight: 600; color: var(--text-secondary); }
         .sat-table td.highlight { background: var(--bg-success); color: var(--text-success); font-weight: 700; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="sauerstoff">
+<body data-tool-id="sauerstoff" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -49,7 +50,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -74,95 +75,69 @@
             </div>
 
             <div class="description">
-                🫧 Sauerstoffsättigung berechnen: % Sättigung ↔ mg/l, Temperatur- und Druckkorrektion, Salzgehaltskorrektion und Membransonden-Check.
+                Sauerstoffsättigung berechnen: % Sättigung ↔ mg/l, Temperatur- und Druckkorrektion, Salzgehaltskorrektion und Membransonden-Check.
             </div>
 
             <!-- 1. Sättigungskonzentration + Umrechnung -->
-            <div class="section-title">Sättigung & Messwertumrechnung</div>
-            <table>
-                <tr><th colspan="6">O₂-Sättigungskonzentration (Süßwasser, nach Benson & Krause)</th></tr>
-                <tr>
-                    <td colspan="2">Temperatur</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="temp" value="20" step="0.1" min="0" max="40" style="max-width:100px"> °C
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Luftdruck</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="pressure" value="1.01325" step="0.001" style="max-width:120px"> bar
-                        <button class="action-btn" style="margin-left:8px;" onclick="document.getElementById('pressure').value='1.01325';calcSat()">Standard</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Salzgehalt</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="salinity" value="0" step="0.1" min="0" max="40" style="max-width:100px"> ‰
-                        <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">0=Süßwasser · 35=Meerwasser</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">C<sub>sat</sub> (berechnet)</td>
-                    <td colspan="4" id="csat_display" style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--accent-fg);">—</td>
-                </tr>
-                <tr><th colspan="6">Messwert umrechnen</th></tr>
-                <tr>
-                    <td colspan="2">Messwert % Sättigung</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="sat_pct" value="" step="0.1" placeholder="%" style="max-width:120px"> %
-                        <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">→ <strong id="sat_to_mgl">—</strong></span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Messwert mg/l</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="sat_mgl" value="" step="0.01" placeholder="mg/l" style="max-width:120px"> mg/l
-                        <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">→ <strong id="mgl_to_sat">—</strong></span>
-                    </td>
-                </tr>
-            </table>
-            <div class="result-row" id="sat_result">Temperatur eingeben um zu starten</div>
+            <section class="a-block">
+        <h2 class="a-kopf">Sättigung und Messwert</h2>
+        <table>
+            <tr>
+                <td colspan="2">Wassertemperatur</td>
+                <td colspan="4"><input class="input-field" type="number" id="temp" value="20" step="0.1"> °C</td>
+            </tr>
+            <tr>
+                <td colspan="2">Luftdruck am Ort</td>
+                <td colspan="4"><input class="input-field" type="number" id="pressure" value="1.01325" step="any"> bar <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">(tatsächlicher Druck, nicht auf Meereshöhe umgerechnet)</span></td>
+            </tr>
+            <tr>
+                <td colspan="2">Salzgehalt</td>
+                <td colspan="4"><input class="input-field" type="number" id="salinity" value="0" step="0.1"> ‰ <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">0 = Süßwasser, 35 = Meerwasser</span></td>
+            </tr>
+            <tr>
+                <td colspan="2">Messwert in %</td>
+                <td colspan="4"><input class="input-field" type="number" id="sat_pct" value="" step="0.1" placeholder="optional"> %</td>
+            </tr>
+            <tr>
+                <td colspan="2">Messwert in mg/l</td>
+                <td colspan="4"><input class="input-field" type="number" id="sat_mgl" value="" step="0.01" placeholder="optional"> mg/l</td>
+            </tr>
+        </table>
+        <div class="result-grid" id="sat_grid">
+            <div class="result-card is-main"><div class="result-card-value" id="csat_display">—</div><div class="result-card-label">Sättigung bei 100 % (mg/l)</div></div>
+            <div class="result-card"><div class="result-card-value" id="sat_to_mgl">—</div><div class="result-card-label">Messwert % entspricht (mg/l)</div></div>
+            <div class="result-card"><div class="result-card-value" id="mgl_to_sat">—</div><div class="result-card-label">Messwert mg/l entspricht (%)</div></div>
+        </div>
+        <p class="disp-empty">Kein Ergebnis. Gültig sind 0 bis 40 °C, 0 bis 40 ‰ Salz und 0,5 bis 1,2 bar Luftdruck.</p>
+        </section>
 
-            <!-- 2. Membransonden-Check -->
-            <div class="section-title">Membransonden-Check (amperometrisch)</div>
+        <section class="a-block">
+        <h2 class="a-kopf">Membransonde prüfen</h2>
+        <table>
+            <tr>
+                <td colspan="2">Signal bei 0 %</td>
+                <td colspan="4"><input class="input-field" type="number" id="mem_zero" value="" step="any" placeholder="nA oder mV">  <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">Nullpunkt, z. B. in Stickstoff</span></td>
+            </tr>
+            <tr>
+                <td colspan="2">Signal bei 100 %</td>
+                <td colspan="4"><input class="input-field" type="number" id="mem_span" value="" step="any" placeholder="nA oder mV">  <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">an wassergesättigter Luft</span></td>
+            </tr>
+            <tr>
+                <td colspan="2">100 %-Signal im Neuzustand</td>
+                <td colspan="4"><input class="input-field" type="number" id="mem_ref_span" value="" step="any" placeholder="optional">  <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">aus dem Inbetriebnahmeprotokoll</span></td>
+            </tr>
+        </table>
+        <div class="result-grid">
+            <div class="result-card is-main"><div class="result-card-value" id="mem_pct">—</div><div class="result-card-label">Steilheit gegenüber neu (%)</div></div>
+            <div class="result-card"><div class="result-card-value" id="mem_slope_cell">—</div><div class="result-card-label">Signalhub 0 bis 100 %</div></div>
+        </div>
+        <div class="status-bar status-idle" id="memStatusBar"><div class="status-dot"></div><span></span></div>
+        <div class="info-box">Bewertung: ab 80 % in Ordnung, 60 bis 80 % Membran bald wechseln, unter 60 % wechseln. Die Grenzen sind Erfahrungswerte, es gilt die Anleitung der Sonde.</div>
+        </section>
 
-            <div class="status-bar status-idle" id="memStatusBar">
-                <div class="status-dot"></div>
-                <span id="memStatusText">Kalibrierwerte eingeben um die Bewertung zu starten</span>
-            </div>
-
-            <table>
-                <tr><th colspan="6">Zwei-Punkt-Kalibrierung (0% und 100% Sättigung)</th></tr>
-                <tr>
-                    <td colspan="2">Signal bei 0 % (Nullpunkt)</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="mem_zero" value="" step="0.001" placeholder="nA oder mV" style="max-width:130px">
-                        <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">(Nullstrom / N₂-Spülung)</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Signal bei 100 % (Steigung)</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="mem_span" value="" step="0.001" placeholder="nA oder mV" style="max-width:130px">
-                        <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">(Luftsättigung)</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Referenzsteigung (Neusonde)</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="mem_ref_span" value="" step="0.001" placeholder="optional" style="max-width:130px">
-                        <span style="font-size:12px;color:var(--text-tertiary);margin-left:6px;">(aus Inbetriebnahme)</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Steigung relativ</td>
-                    <td colspan="4" id="mem_slope_cell" style="font-family:var(--font-mono);font-size:14px;color:var(--accent-fg);">—</td>
-                </tr>
-            </table>
-
-            <!-- 3. Sättigungstabelle -->
-            <div class="section-title">Sättigungstabelle O₂ in mg/l (Süßwasser, 1,01325 bar)</div>
-            <table class="sat-table" id="satTable">
+        <hr class="section-divider">
+        <div class="section-title">Sättigungstabelle O₂ in mg/l (Süßwasser, 1,01325 bar)</div>
+            <table class="ref-table sat-table" id="satTable" data-toolbar="off">
                 <tr>
                     <th>T (°C)</th>
                     <th>C<sub>sat</sub> (mg/l)</th>
@@ -185,105 +160,53 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
-        // Sättigungskonzentration nach Benson & Krause (1980), mg/l
-        function cSatFresh(T) {
-            return 14.62 - 0.3898 * T + 0.006969 * T * T - 0.00005896 * T * T * T;
-        }
-
-        // Salzgehaltskorrektion
-        function cSatSal(T, S) {
-            return cSatFresh(T) * (1 - 0.000934 * S);
-        }
-
-        // Druckkorrektion
-        function cSatP(cSat0, P) {
-            return cSat0 * (P / 1.01325);
+        // Benson & Krause (1984), wie in Standard Methods 4500-O und USGS DOTABLES.
+        // T in °C, S in ‰, bei 1,01325 bar wassergesättigter Luft, Ergebnis in mg/l
+        function cSat(T, S = 0, pBar = 1.01325) {
+            const K = T + 273.15;
+            const c = Math.exp(-139.34411 + 1.575701e5 / K - 6.642308e7 / K ** 2 + 1.2438e10 / K ** 3 - 8.621949e11 / K ** 4
+                - S * (1.7674e-2 - 10.754 / K + 2140.7 / K ** 2));
+            // Druck: nur der trockene Luftanteil zählt
+            const P = pBar / 1.01325;
+            const wasser = Math.exp(11.8571 - 3840.7 / K - 216961 / K ** 2);
+            const theta = 0.000975 - 1.426e-5 * T + 6.436e-8 * T * T;
+            return c * (P - wasser) * (1 - theta * P) / ((1 - wasser) * (1 - theta));
         }
 
         function calcSat() {
-            const T = parseFloat(document.getElementById('temp').value);
-            const P = parseFloat(document.getElementById('pressure').value);
-            const S = parseFloat(document.getElementById('salinity').value) || 0;
-
-            if (isNaN(T) || isNaN(P)) {
-                document.getElementById('csat_display').textContent = '—';
-                document.getElementById('sat_result').textContent = 'Temperatur eingeben um zu starten';
-                return;
-            }
-
-            const cSat0 = cSatFresh(T);
-            const cSatCorr = cSatP(cSatSal(T, S), P);
-
-            document.getElementById('csat_display').textContent =
-                formatDE(cSatCorr, 3) + ' mg/l' +
-                (S > 0 ? '  (inkl. Salzgehaltskorrektion)' : '') +
-                (Math.abs(P - 1.01325) > 0.001 ? '  (inkl. Druckkorrektion)' : '');
-
-            const pctVal = parseFloat(document.getElementById('sat_pct').value);
-            const mglVal = parseFloat(document.getElementById('sat_mgl').value);
-
-            if (!isNaN(pctVal)) {
-                const mgl = (pctVal / 100) * cSatCorr;
-                document.getElementById('sat_to_mgl').textContent = formatDE(mgl, 3) + ' mg/l';
-            } else {
-                document.getElementById('sat_to_mgl').textContent = '—';
-            }
-
-            if (!isNaN(mglVal)) {
-                const pct = (mglVal / cSatCorr) * 100;
-                document.getElementById('mgl_to_sat').textContent = formatDE(pct, 2) + ' %';
-            } else {
-                document.getElementById('mgl_to_sat').textContent = '—';
-            }
-
-            document.getElementById('sat_result').textContent =
-                'Cₛₐₜ (' + formatDE(T, 1) + '°C, ' + formatDE(P, 4) + ' bar, ' + formatDE(S, 1) + '‰) = ' +
-                formatDE(cSatCorr, 3) + ' mg/l';
-
+            const v = id => parseFloat(document.getElementById(id).value);
+            const T = v('temp'), P = v('pressure'), S = v('salinity') || 0;
+            const ok = T >= 0 && T <= 40 && P >= 0.5 && P <= 1.2 && S >= 0 && S <= 40;
+            document.getElementById('sat_grid').style.display = ok ? 'grid' : 'none';
             highlightSatTable(T);
+            if (!ok) return;
+            const c = cSat(T, S, P);
+            const pct = v('sat_pct'), mgl = v('sat_mgl');
+            document.getElementById('csat_display').textContent = formatDE(c, 2);
+            document.getElementById('sat_to_mgl').textContent = pct >= 0 ? formatDE(pct / 100 * c, 2) : '—';
+            document.getElementById('mgl_to_sat').textContent = mgl >= 0 ? formatDE(mgl / c * 100, 1) + ' %' : '—';
+        }
+
+        function setStatus(id, klasse, text) {
+            const el = document.getElementById(id);
+            el.className = 'status-bar status-' + klasse;
+            el.lastElementChild.textContent = text;
         }
 
         function calcMembrane() {
-            const zero = parseFloat(document.getElementById('mem_zero').value);
-            const span = parseFloat(document.getElementById('mem_span').value);
-            const refSpan = parseFloat(document.getElementById('mem_ref_span').value);
-            const bar = document.getElementById('memStatusBar');
-            const text = document.getElementById('memStatusText');
-            const slopeCell = document.getElementById('mem_slope_cell');
-
-            if (isNaN(zero) || isNaN(span)) {
-                bar.className = 'status-bar status-idle';
-                text.textContent = 'Kalibrierwerte eingeben um die Bewertung zu starten';
-                slopeCell.textContent = '—';
-                return;
-            }
-
-            const slopeAbs = span - zero;
-            slopeCell.textContent = formatDE(slopeAbs, 4) + ' (100% − 0%)';
-
-            if (!isNaN(refSpan)) {
-                const refSlopeAbs = refSpan - zero;
-                const slopePct = refSlopeAbs !== 0 ? (slopeAbs / refSlopeAbs) * 100 : NaN;
-                if (!isNaN(slopePct)) {
-                    slopeCell.textContent += '   |   Steilheit vs. Referenz: ' + formatDE(slopePct, 1) + '%';
-
-                    if (slopePct >= 80) {
-                        bar.className = 'status-bar status-ok';
-                        text.textContent = '✓ Membran OK — Steilheit ' + formatDE(slopePct, 1) + '% der Referenz';
-                    } else if (slopePct >= 60) {
-                        bar.className = 'status-bar status-warn';
-                        text.textContent = '⚠ Membran abgenutzt — Steilheit ' + formatDE(slopePct, 1) + '% (Grenze ≥80%)';
-                    } else {
-                        bar.className = 'status-bar status-error';
-                        text.textContent = '✕ Membran austauschen — Steilheit nur ' + formatDE(slopePct, 1) + '%';
-                    }
-                    return;
-                }
-            }
-
-            bar.className = 'status-bar status-ok';
-            text.textContent = '✓ Kalibrierung erfasst — Steigung: ' + formatDE(slopeAbs, 4) + ' (Referenzsteigung eingeben für Bewertung)';
+            const v = id => parseFloat(document.getElementById(id).value);
+            const hub = v('mem_span') - v('mem_zero'), neu = v('mem_ref_span') - v('mem_zero');
+            const pct = hub / neu * 100;
+            document.getElementById('mem_slope_cell').textContent = formatDE(hub, 3);
+            document.getElementById('mem_pct').textContent = pct > 0 ? formatDE(pct, 1) + ' %' : '—';
+            if (isNaN(hub)) setStatus('memStatusBar', 'idle', 'Signale bei 0 % und 100 % eingeben');
+            else if (hub === 0 || pct <= 0) setStatus('memStatusBar', 'error', 'Kein brauchbares Signal: 0 %- und 100 %-Wert prüfen');
+            else if (!Number.isFinite(pct)) setStatus('memStatusBar', 'idle', 'Für eine Bewertung das 100 %-Signal im Neuzustand eingeben');
+            else if (pct >= 80) setStatus('memStatusBar', 'ok', '✓ Membran in Ordnung');
+            else if (pct >= 60) setStatus('memStatusBar', 'warn', 'Membran bald wechseln');
+            else setStatus('memStatusBar', 'error', 'Membran wechseln');
         }
 
         function buildSatTable() {
@@ -292,8 +215,8 @@
             let html = '';
             for (let i = 0; i < temps.length; i += 2) {
                 const t1 = temps[i], t2 = temps[i+1];
-                const c1 = formatDE(cSatFresh(t1), 2);
-                const c2 = t2 !== undefined ? formatDE(cSatFresh(t2), 2) : '';
+                const c1 = formatDE(cSat(t1), 2);
+                const c2 = t2 !== undefined ? formatDE(cSat(t2), 2) : '';
                 html += '<tr>' +
                     '<td id="stRow_' + t1 + '">' + t1 + '</td>' +
                     '<td id="stVal_' + t1 + '">' + c1 + '</td>' +
@@ -321,6 +244,7 @@
 
         buildSatTable();
         calcSat();
+        calcMembrane();
     </script>
 </body>
 </html>

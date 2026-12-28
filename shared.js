@@ -173,19 +173,29 @@ function showBtnFeedback(btnId, msg, color) {
 
 // ============ RESET FIELDS ============
 function resetFields() {
-    document.querySelectorAll('input[type="number"]').forEach(input => {
+    // Erst die Auswahlfelder (sie bauen teils andere Felder um), dann die Werte
+    document.querySelectorAll('select').forEach(s => {
+        const i = Array.from(s.options).findIndex(o => o.defaultSelected);
+        s.selectedIndex = i < 0 ? 0 : i;
+        s.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    document.querySelectorAll('input[type="number"], input[type="text"], input[type="date"]').forEach(input => {
+        if (input.id === 'searchInput') return;
         input.value = input.defaultValue; // leer gedachte Felder bleiben leer
         input.classList.remove('input-error');
     });
-    document.querySelectorAll('input[type="text"]').forEach(input => {
-        if (input.id !== 'searchInput') input.value = input.defaultValue || '';
-    });
-    document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+    document.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = c.defaultChecked; });
     document.querySelectorAll('.result-field span').forEach(s => s.textContent = '');
     document.querySelectorAll('.validation-msg').forEach(m => m.remove());
-    const first = document.querySelector('input[type="number"]');
-    if (first) first.dispatchEvent(new Event('input', { bubbles: true }));
+    neuBerechnen();
     showBtnFeedback('resetBtn', 'Zurückgesetzt!', 'var(--text-secondary)');
+}
+
+// Alle Rechner der Seite neu rechnen lassen, nicht nur den ersten
+function neuBerechnen() {
+    document.querySelectorAll('input[type="number"], input[type="checkbox"]').forEach(input => {
+        input.dispatchEvent(new Event(input.type === 'checkbox' ? 'change' : 'input', { bubbles: true }));
+    });
 }
 
 // ============ VALIDATION ============
@@ -272,10 +282,7 @@ function loadFromShareLink() {
         // Einheiten-Selects um, bevor deren Wert (späterer Parameter) gesetzt wird
         if (el.tagName === 'SELECT') el.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    setTimeout(() => {
-        const first = document.querySelector('input[type="number"]');
-        if (first) first.dispatchEvent(new Event('input', { bubbles: true }));
-    }, 100);
+    setTimeout(neuBerechnen, 100);
 }
 
 // ============ PDF EXPORT ============
@@ -411,7 +418,9 @@ function dezimalKomma(text) {
 }
 
 function formatDE(num, decimals) {
-    return dezimalKomma(num.toFixed(decimals));
+    if (!Number.isFinite(num)) return '—';
+    const text = num.toFixed(decimals);
+    return dezimalKomma(/^-0(\.0*)?$/.test(text) ? text.slice(1) : text);
 }
 
 // Erste Zahl aus einem Anzeigetext lesen: "1.234,56" → 1234.56, "12.000" → 12000,
