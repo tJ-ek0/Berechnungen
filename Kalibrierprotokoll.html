@@ -41,9 +41,13 @@
             .container ::placeholder{color:transparent!important}
             .a-form tbody{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px 12px!important}
             .section-title{margin:10px 0 4px!important;break-after:avoid}
-            .cal-table,.a-disp{break-inside:avoid}
+            .cal-table,.a-disp,.a-form{break-inside:avoid}
+            .container .input-field,.container .input-group{min-height:24px!important;height:26px!important;padding-top:1px!important;padding-bottom:1px!important}
             .cal-table td{padding:0 6px!important;white-space:nowrap}
             .a-form tr:has(#f_massnahme),.a-form tr:has(#f_bem),.a-form tr:has(#f_sig_tech),.a-form tr:has(#f_sig_cust){grid-column:span 2}
+            .container textarea.input-field{height:64px!important}
+            .a-disp .is-main .result-card-value{font-size:22px!important}
+            .a-disp{padding:8px 12px!important}
             .container .status-bar,.container .status-bar *{color:#000!important}
         }
     </style>
