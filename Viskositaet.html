@@ -6,7 +6,7 @@
     <title>Viskositäts-Umrechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -56,8 +56,9 @@
         .search-bar input::placeholder { color: var(--text-tertiary); }
         .search-bar svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; fill: var(--text-tertiary); pointer-events: none; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="viskositaet">
+<body data-tool-id="viskositaet" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -65,7 +66,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -82,110 +83,34 @@
             </div>
 
             <div class="description">
-                💧 Umrechnung zwischen dynamischer und kinematischer Viskosität in allen gängigen Einheiten. Referenztabelle mit Viskositätswerten häufiger Medien bei verschiedenen Temperaturen.
+                Eine Viskosität eingeben, dynamisch oder kinematisch, und in alle gängigen Einheiten umrechnen. Über die Dichte wird die jeweils andere Art berechnet. Dazu Richtwerte häufiger Medien.
             </div>
 
-            <div class="tab-bar">
-                <button class="tab-btn active" onclick="switchTab('dyn')">Dynamische Viskosität</button>
-                <button class="tab-btn" onclick="switchTab('kin')">Kinematische Viskosität</button>
-                <button class="tab-btn" onclick="switchTab('convert')">Dyn. ↔ Kin. Umrechnung</button>
-                <button class="tab-btn" onclick="switchTab('ref')">Medien-Referenz</button>
-            </div>
-
-            <!-- ============ DYNAMISCHE VISKOSITÄT ============ -->
-            <div class="tab-content active" id="tab_dyn">
-                <div class="converter-box">
-                    <div class="converter-row">
-                        <input class="input-field" type="number" id="dynVal" value="1" step="any">
-                        <select class="input-field" id="dynUnit" onchange="calcDyn()">
-                            <option value="Pas">Pa·s (Pascal-Sekunde)</option>
-                            <option value="mPas" selected>mPa·s (Millipascal-Sekunde)</option>
-                            <option value="cP">cP (Centipoise) = mPa·s</option>
-                            <option value="P">P (Poise)</option>
-                            <option value="kgms">kg/(m·s)</option>
-                            <option value="lbfts">lbf·s/ft²</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="all-units-grid" id="dynGrid"></div>
-
-                <div class="info-box">
-                    <strong>Dynamische (absolute) Viskosität η</strong> beschreibt den inneren Widerstand eines Fluids gegen Fließen.<br>
-                    SI-Einheit: <strong>Pa·s</strong> = kg/(m·s). Gebräuchlich: <strong>mPa·s = cP</strong> (Centipoise).<br>
-                    Wasser bei 20°C: η ≈ 1,002 mPa·s
-                </div>
-            </div>
-
-            <!-- ============ KINEMATISCHE VISKOSITÄT ============ -->
-            <div class="tab-content" id="tab_kin">
-                <div class="converter-box">
-                    <div class="converter-row">
-                        <input class="input-field" type="number" id="kinVal" value="1" step="any">
-                        <select class="input-field" id="kinUnit" onchange="calcKin()">
-                            <option value="m2s">m²/s</option>
-                            <option value="mm2s" selected>mm²/s = cSt (Centistokes)</option>
-                            <option value="cSt">cSt (Centistokes)</option>
-                            <option value="St">St (Stokes) = cm²/s</option>
-                            <option value="ft2s">ft²/s</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="all-units-grid" id="kinGrid"></div>
-
-                <div class="info-box">
-                    <strong>Kinematische Viskosität ν</strong> = dynamische Viskosität / Dichte (ν = η / ρ).<br>
-                    SI-Einheit: <strong>m²/s</strong>. Gebräuchlich: <strong>mm²/s = cSt</strong> (Centistokes).<br>
-                    Wasser bei 20°C: ν ≈ 1,004 mm²/s (cSt)
-                </div>
-            </div>
-
-            <!-- ============ UMRECHNUNG DYN ↔ KIN ============ -->
-            <div class="tab-content" id="tab_convert">
-                <div class="convert-block">
-                    <h4>Dynamisch → Kinematisch</h4>
-                    <div class="convert-row">
-                        <label style="font-size:13px;color:var(--text-secondary);min-width:140px;">Dyn. Viskosität:</label>
-                        <input class="input-field" type="number" id="d2k_dyn" value="1" step="any" style="max-width:140px">
-                        <select class="input-field" id="d2k_dynU" style="max-width:140px">
-                            <option value="mPas" selected>mPa·s (cP)</option>
-                            <option value="Pas">Pa·s</option>
-                        </select>
-                    </div>
-                    <div class="convert-row">
-                        <label style="font-size:13px;color:var(--text-secondary);min-width:140px;">Dichte:</label>
-                        <input class="input-field" type="number" id="d2k_rho" value="998" step="any" style="max-width:140px"> kg/m³
-                    </div>
-                    <div class="result-big" id="d2k_result">—</div>
-                </div>
-
-                <div class="convert-block">
-                    <h4>Kinematisch → Dynamisch</h4>
-                    <div class="convert-row">
-                        <label style="font-size:13px;color:var(--text-secondary);min-width:140px;">Kin. Viskosität:</label>
-                        <input class="input-field" type="number" id="k2d_kin" value="1" step="any" style="max-width:140px">
-                        <select class="input-field" id="k2d_kinU" style="max-width:140px">
-                            <option value="mm2s" selected>mm²/s (cSt)</option>
-                            <option value="m2s">m²/s</option>
-                        </select>
-                    </div>
-                    <div class="convert-row">
-                        <label style="font-size:13px;color:var(--text-secondary);min-width:140px;">Dichte:</label>
-                        <input class="input-field" type="number" id="k2d_rho" value="998" step="any" style="max-width:140px"> kg/m³
-                    </div>
-                    <div class="result-big" id="k2d_result">—</div>
-                </div>
-
-                <div class="info-box">
-                    <strong>Umrechnungsformel:</strong><br>
-                    ν [mm²/s] = η [mPa·s] / ρ [g/cm³]<br>
-                    η [mPa·s] = ν [mm²/s] × ρ [g/cm³]<br><br>
-                    <strong>Oder in SI:</strong><br>
-                    ν [m²/s] = η [Pa·s] / ρ [kg/m³]
-                </div>
-            </div>
-
-            <!-- ============ MEDIEN-REFERENZ ============ -->
-            <div class="tab-content" id="tab_ref">
+        <table>
+            <tr>
+                <td colspan="2">Viskosität</td>
+                <td colspan="4"><input class="input-field" type="number" id="visk" value="1" step="any"><select class="input-field" id="visk_unit"><optgroup label="Dynamisch"><option value="mPas">mPa·s (cP)</option><option value="Pas">Pa·s</option><option value="P">P (Poise)</option><option value="lbfts">lbf·s/ft²</option></optgroup><optgroup label="Kinematisch"><option value="mm2s">mm²/s (cSt)</option><option value="m2s">m²/s</option><option value="St">St (Stokes)</option><option value="ft2s">ft²/s</option></optgroup></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Dichte</td>
+                <td colspan="4"><input class="input-field" type="number" id="rho" value="998" step="any"> kg/m³ <span class="field-hint">verbindet dynamische und kinematische Viskosität</span></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="grid">
+            <div class="result-card is-main"><div class="result-card-value" id="r_kin">—</div><div class="result-card-label">Kinematische Viskosität (mm²/s)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_dyn">—</div><div class="result-card-label">Dynamische Viskosität (mPa·s)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_pas">—</div><div class="result-card-label">Dynamisch (Pa·s)</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_p">—</div><div class="result-card-label">Dynamisch in P</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_lb">—</div><div class="result-card-label">Dynamisch in lbf·s/ft²</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_m2s">—</div><div class="result-card-label">Kinematisch in m²/s</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_st">—</div><div class="result-card-label">Kinematisch in St</div></div>
+            <div class="result-card"><div class="result-card-value" id="r_ft">—</div><div class="result-card-label">Kinematisch in ft²/s</div></div>
+        </div>
+        <p class="disp-empty">Viskosität und Dichte eingeben, größer als 0.</p>
+        <div class="info-box"><strong>Formel:</strong> ν = η / ρ. Mit η in mPa·s und ρ in g/cm³ ergibt sich ν in mm²/s.<br>
+            1 mPa·s = 1 cP, 1 mm²/s = 1 cSt. Wasser bei 20 °C: η = 1,002 mPa·s, ν = 1,004 mm²/s.</div>
+        <hr class="section-divider">
+        <h2 class="section-title">Richtwerte häufiger Medien</h2>
                 <div class="search-bar">
                     <svg viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
                     <input type="text" id="mediumSearch" placeholder="Medium suchen…" oninput="filterMedia()">
@@ -221,114 +146,28 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ TABS ============
-        function switchTab(tab) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            document.getElementById('tab_' + tab).classList.add('active');
-            event.target.classList.add('active');
-        }
+        // Faktoren auf Pa·s (dynamisch) und m²/s (kinematisch)
+        const DYN = { mPas: 1e-3, Pas: 1, P: 0.1, lbfts: 47.880259 };
+        const KIN = { mm2s: 1e-6, m2s: 1, St: 1e-4, ft2s: 0.09290304 };
 
-        function fmt(n) {
-            if (n === 0) return '0';
-            const a = Math.abs(n);
-            if (a >= 1e9 || a < 1e-6) return n.toExponential(4);
-            if (a >= 1000) return n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
-            if (a >= 1) return n.toFixed(4);
-            if (a >= 0.001) return n.toFixed(5);
-            return n.toFixed(6);
-        }
-
-        // ============ DYNAMIC VISCOSITY ============
-        const DYN_UNITS = [
-            { name: 'Pascal-Sekunde', abbr: 'Pa·s', factor: 1 },
-            { name: 'Millipascal-Sekunde', abbr: 'mPa·s', factor: 0.001 },
-            { name: 'Centipoise', abbr: 'cP', factor: 0.001 },
-            { name: 'Poise', abbr: 'P', factor: 0.1 },
-            { name: 'kg/(m·s)', abbr: 'kg/(m·s)', factor: 1 },
-            { name: 'lbf·s/ft²', abbr: 'lbf·s/ft²', factor: 47.8803 },
-        ];
-
-        function dynToBase(val, unitAbbr) {
-            const u = DYN_UNITS.find(u => u.abbr === unitAbbr);
-            return u ? val * u.factor : val;
-        }
-
-        function calcDyn() {
-            const val = parseFloat(document.getElementById('dynVal').value);
-            const unit = document.getElementById('dynUnit').value;
-            if (isNaN(val)) { document.getElementById('dynGrid').innerHTML = ''; return; }
-
-            const basePas = dynToBase(val, unit);
-            const grid = document.getElementById('dynGrid');
-            grid.innerHTML = '';
-            DYN_UNITS.forEach(u => {
-                const converted = basePas / u.factor;
-                grid.innerHTML += '<div class="unit-result"><span class="unit-result-name">' + u.name + ' (' + u.abbr + ')</span><span class="unit-result-value">' + fmt(converted) + '</span></div>';
+        function calc() {
+            const wert = feldZahl('visk'), rho = feldZahl('rho');
+            const u = document.getElementById('visk_unit').value;
+            if (!(wert > 0 && rho > 0)) return zeigeErgebnis('grid', null);
+            const istDyn = u in DYN;
+            const eta = istDyn ? wert * DYN[u] : wert * KIN[u] * rho;
+            const nu = eta / rho;
+            zeigeErgebnis('grid', {
+                r_kin: formatSig(nu / KIN.mm2s), r_dyn: formatSig(eta / DYN.mPas), r_pas: formatSig(eta), r_p: formatSig(eta / DYN.P), r_lb: formatSig(eta / DYN.lbfts),
+                r_m2s: formatSig(nu), r_st: formatSig(nu / KIN.St), r_ft: formatSig(nu / KIN.ft2s),
             });
+            // groß steht immer die jeweils andere Art
+            document.getElementById('r_kin').parentElement.classList.toggle('is-main', istDyn);
+            document.getElementById('r_dyn').parentElement.classList.toggle('is-main', !istDyn);
         }
-
-        // ============ KINEMATIC VISCOSITY ============
-        const KIN_UNITS = [
-            { name: 'Quadratmeter/Sekunde', abbr: 'm²/s', factor: 1 },
-            { name: 'Quadratmillimeter/Sekunde', abbr: 'mm²/s', factor: 1e-6 },
-            { name: 'Centistokes', abbr: 'cSt', factor: 1e-6 },
-            { name: 'Stokes', abbr: 'St', factor: 1e-4 },
-            { name: 'Quadratfuß/Sekunde', abbr: 'ft²/s', factor: 0.092903 },
-        ];
-
-        function kinToBase(val, unitAbbr) {
-            const u = KIN_UNITS.find(u => u.abbr === unitAbbr);
-            return u ? val * u.factor : val;
-        }
-
-        function calcKin() {
-            const val = parseFloat(document.getElementById('kinVal').value);
-            const unit = document.getElementById('kinUnit').value;
-            if (isNaN(val)) { document.getElementById('kinGrid').innerHTML = ''; return; }
-
-            const baseM2s = kinToBase(val, unit);
-            const grid = document.getElementById('kinGrid');
-            grid.innerHTML = '';
-            KIN_UNITS.forEach(u => {
-                const converted = baseM2s / u.factor;
-                grid.innerHTML += '<div class="unit-result"><span class="unit-result-name">' + u.name + ' (' + u.abbr + ')</span><span class="unit-result-value">' + fmt(converted) + '</span></div>';
-            });
-        }
-
-        // ============ DYN ↔ KIN CONVERSION ============
-        function calcD2K() {
-            const dyn = parseFloat(document.getElementById('d2k_dyn').value);
-            const dynU = document.getElementById('d2k_dynU').value;
-            const rho = parseFloat(document.getElementById('d2k_rho').value);
-            if (isNaN(dyn) || isNaN(rho) || rho <= 0) { document.getElementById('d2k_result').textContent = '—'; return; }
-
-            // Convert to Pa·s
-            const pas = dynU === 'mPas' ? dyn * 0.001 : dyn;
-            // ν = η / ρ in m²/s, then to mm²/s (cSt)
-            const nu_m2s = pas / rho;
-            const nu_cSt = nu_m2s * 1e6;
-
-            document.getElementById('d2k_result').textContent = fmt(nu_cSt) + ' mm²/s (cSt)  =  ' + fmt(nu_m2s) + ' m²/s';
-        }
-
-        function calcK2D() {
-            const kin = parseFloat(document.getElementById('k2d_kin').value);
-            const kinU = document.getElementById('k2d_kinU').value;
-            const rho = parseFloat(document.getElementById('k2d_rho').value);
-            if (isNaN(kin) || isNaN(rho) || rho <= 0) { document.getElementById('k2d_result').textContent = '—'; return; }
-
-            // Convert to m²/s
-            const nu_m2s = kinU === 'mm2s' ? kin * 1e-6 : kin;
-            // η = ν × ρ in Pa·s, then to mPa·s
-            const pas = nu_m2s * rho;
-            const mpas = pas * 1000;
-
-            document.getElementById('k2d_result').textContent = fmt(mpas) + ' mPa·s (cP)  =  ' + fmt(pas) + ' Pa·s';
-        }
-
-        // ============ MEDIA REFERENCE TABLE ============
         const MEDIA = [
             { name: 'Wasser', temp: 0, eta: 1.793, nu: 1.793, rho: 999.8 },
             { name: 'Wasser', temp: 10, eta: 1.307, nu: 1.307, rho: 999.7 },
@@ -351,7 +190,7 @@
             { name: 'Diesel', temp: 20, eta: 3.5, nu: 4.2, rho: 840 },
             { name: 'Diesel', temp: 40, eta: 2.2, nu: 2.7, rho: 825 },
             { name: 'Benzin', temp: 20, eta: 0.65, nu: 0.88, rho: 740 },
-            { name: 'Schweröl (HFO)', temp: 50, eta: 380, nu: 400, rho: 950 },
+            { name: 'Schweröl (HFO)', temp: 50, eta: 361, nu: 380, rho: 950 },
             { name: 'Schweröl (HFO)', temp: 100, eta: 30, nu: 32, rho: 930 },
             { name: 'Milch', temp: 20, eta: 2.0, nu: 1.9, rho: 1030 },
             { name: 'Honig', temp: 20, eta: 10000, nu: 7042, rho: 1420 },
@@ -359,8 +198,8 @@
             { name: 'Olivenöl', temp: 20, eta: 84, nu: 92, rho: 915 },
             { name: 'Olivenöl', temp: 40, eta: 36, nu: 40, rho: 900 },
             { name: 'Schwefelsäure (98%)', temp: 20, eta: 25, nu: 13.6, rho: 1840 },
-            { name: 'Schwefelsäure (50%)', temp: 20, eta: 8.0, nu: 5.9, rho: 1395 },
-            { name: 'Natronlauge (50%)', temp: 20, eta: 30, nu: 19.6, rho: 1530 },
+            { name: 'Schwefelsäure (50%)', temp: 20, eta: 3.7, nu: 2.7, rho: 1395 },
+            { name: 'Natronlauge (50%)', temp: 20, eta: 78, nu: 51, rho: 1525 },
             { name: 'Natronlauge (10%)', temp: 20, eta: 1.7, nu: 1.5, rho: 1109 },
             { name: 'Salzsäure (37%)', temp: 20, eta: 1.9, nu: 1.6, rho: 1190 },
             { name: 'Ammoniak (flüssig)', temp: -33, eta: 0.26, nu: 0.38, rho: 682 },
@@ -381,9 +220,9 @@
                 tr.innerHTML =
                     '<td class="medium-col">' + m.name + '</td>' +
                     '<td class="mono">' + m.temp + '</td>' +
-                    '<td class="mono">' + (m.eta >= 100 ? m.eta.toFixed(0) : m.eta >= 1 ? m.eta.toFixed(2) : m.eta.toFixed(4)) + '</td>' +
-                    '<td class="mono">' + (m.nu >= 100 ? m.nu.toFixed(0) : m.nu >= 1 ? m.nu.toFixed(2) : m.nu.toFixed(4)) + '</td>' +
-                    '<td class="mono">' + m.rho.toFixed(1) + '</td>';
+                    '<td class="mono">' + formatSig(m.eta, 4) + '</td>' +
+                    '<td class="mono">' + formatSig(m.nu, 4) + '</td>' +
+                    '<td class="mono">' + formatSig(m.rho, 4) + '</td>';
                 tbody.appendChild(tr);
             });
         }
@@ -396,24 +235,8 @@
         }
 
         // ============ EVENTS ============
-        document.getElementById('dynVal').addEventListener('input', calcDyn);
-        document.getElementById('dynUnit').addEventListener('change', calcDyn);
-        document.getElementById('kinVal').addEventListener('input', calcKin);
-        document.getElementById('kinUnit').addEventListener('change', calcKin);
-        document.querySelectorAll('#d2k_dyn, #d2k_dynU, #d2k_rho').forEach(el => {
-            el.addEventListener('input', calcD2K);
-            el.addEventListener('change', calcD2K);
-        });
-        document.querySelectorAll('#k2d_kin, #k2d_kinU, #k2d_rho').forEach(el => {
-            el.addEventListener('input', calcK2D);
-            el.addEventListener('change', calcK2D);
-        });
-
-        // Init
-        calcDyn();
-        calcKin();
-        calcD2K();
-        calcK2D();
+        ['visk', 'visk_unit', 'rho'].forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, calc)));
+        calc();
         buildMediaTable();
     </script>
 

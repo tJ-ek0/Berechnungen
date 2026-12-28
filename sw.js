@@ -1,13 +1,18 @@
 // Service Worker — macht die Tools offline nutzbar (PWA)
 // Strategie: Stale-While-Revalidate für alle Same-Origin-GETs,
 // Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v2';
+const CACHE = 'techtools-v6';
 
 const CORE = [
     './',
     'index.html',
     'style.css',
     'shared.js',
+    'design.css',
+    'design.js',
+    'isotope.js',
+    'fonts/geologica-latin-wght-normal.woff2',
+    'fonts/geologica-greek-wght-normal.woff2',
     'manifest.json',
     'icon.svg',
     'lib/chart.umd.min.js',
@@ -58,11 +63,15 @@ self.addEventListener('fetch', (e) => {
     const url = new URL(e.request.url);
     if (url.origin !== location.origin) return;
 
+    // Seiten ohne Query ablegen: Links mit Werten ("?dichte=998") sind dieselbe Seite
+    // und müssen auch offline aufgehen. Die Werte liest die Seite selbst aus der URL.
+    const key = url.origin + url.pathname;
+
     e.respondWith(
         caches.open(CACHE).then(async (cache) => {
-            const cached = await cache.match(e.request);
+            const cached = await cache.match(key);
             const network = fetch(e.request).then((resp) => {
-                if (resp && resp.ok) cache.put(e.request, resp.clone());
+                if (resp && resp.ok) cache.put(key, resp.clone());
                 return resp;
             }).catch(() => cached);
             // Cache sofort liefern, im Hintergrund aktualisieren

@@ -6,7 +6,7 @@
     <title>Dichtetabelle – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -43,14 +43,15 @@
         .info-box strong{color:var(--text-primary)}
         .table-scroll{max-height:70vh;overflow-y:auto;border:1px solid var(--border-default);border-radius:var(--radius-md)}
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="dichtetab">
+<body data-tool-id="dichtetab" data-no-twocol>
     <header>
         <div class="header-left">
             <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
-        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button></div>
+        <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button></div>
     </header>
     <div class="back-bar"><a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a></div>
 
@@ -60,7 +61,7 @@
             <button class="action-btn" onclick="resetFields()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
             <button class="action-btn" onclick="exportPagePDF('Dichtetabelle')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
-        <div class="description">⚖️ Dichte-Nachschlagewerk: 447 Industrie-Medien mit Betriebsdichte und Normdichte (15°C / 20°C). Suchbar und sortierbar.</div>
+        <div class="description">Dichte-Nachschlagewerk: Über 440 Industrie-Medien mit Betriebsdichte und Normdichte (15°C / 20°C). Suchbar und sortierbar.</div>
 
         <div class="info-box">
             <strong>Normdichte:</strong> Dichte bei Referenzbedingungen — 15°C (Mineralöl, Custody Transfer, API) oder 20°C (Chemie, Wasser, DIN).<br>
@@ -68,15 +69,15 @@
         </div>
 
         <div class="search-box">
-            <input class="search-input" type="text" id="searchInput" placeholder="🔍 Medium suchen (z.B. Wasser, Diesel, Schwefelsäure, Ethanol…)">
+            <input class="search-input" type="text" id="searchInput" placeholder="Medium suchen (z.B. Wasser, Diesel, Schwefelsäure, Ethanol…)">
             <span class="count-badge" id="countBadge"></span>
         </div>
         <div class="search-box" style="margin-top:-8px;">
             <button class="filter-btn active" data-f="all" onclick="setFilter('all')">Alle</button>
-            <button class="filter-btn" data-f="Flüssigkeit" onclick="setFilter('Flüssigkeit')">💧 Flüssigkeiten</button>
-            <button class="filter-btn" data-f="Öl" onclick="setFilter('Öl')">🛢️ Öle</button>
-            <button class="filter-btn" data-f="Gas" onclick="setFilter('Gas')">💨 Gase</button>
-            <button class="filter-btn" data-f="Feststoff" onclick="setFilter('Feststoff')">🧱 Feststoffe</button>
+            <button class="filter-btn" data-f="Flüssigkeit" onclick="setFilter('Flüssigkeit')">Flüssigkeiten</button>
+            <button class="filter-btn" data-f="Öl" onclick="setFilter('Öl')">Öle</button>
+            <button class="filter-btn" data-f="Gas" onclick="setFilter('Gas')">Gase</button>
+            <button class="filter-btn" data-f="Feststoff" onclick="setFilter('Feststoff')">Feststoffe</button>
         </div>
 
         <div class="table-scroll">
@@ -104,6 +105,7 @@
     <footer class="bottom-header"><p>Keine Gewähr für die Genauigkeit oder Vollständigkeit. Nutzung auf eigenes Risiko.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
     const DATA=[
 ['Wasser (dest.)','Flüssigkeit',998.2,20,'—','998.2','H2O'],
@@ -111,7 +113,7 @@
 ['Wasser (60°C)','Flüssigkeit',983.2,60,'—','998.2','H2O'],
 ['Wasser (80°C)','Flüssigkeit',971.8,80,'—','998.2','H2O'],
 ['Wasser (100°C, Siedepunkt)','Flüssigkeit',958.4,100,'—','998.2','H2O'],
-['Meerwasser','Flüssigkeit',1025,15,'1025','1024','NaCl ~3.5%'],
+['Meerwasser','Flüssigkeit',1025,15,'1025','1024','NaCl ~3,5%'],
 ['Salzwasser 5%','Flüssigkeit',1034,20,'—','1034','NaCl'],
 ['Salzwasser 10%','Flüssigkeit',1071,20,'—','1071','NaCl'],
 ['Salzwasser 20%','Flüssigkeit',1148,20,'—','1148','NaCl'],
@@ -165,7 +167,7 @@
 ['Wasserstoffperoxid 30%','Flüssigkeit',1110,20,'—','1110','H2O2'],
 ['Wasserstoffperoxid 50%','Flüssigkeit',1196,20,'—','1196','H2O2'],
 ['Natriumhypochlorit 12%','Flüssigkeit',1170,20,'—','1170','NaClO'],
-['Natriumchlorid-Lösung 0.9% (physiol.)','Flüssigkeit',1005,20,'—','1005','NaCl'],
+['Natriumchlorid-Lösung 0,9% (physiol.)','Flüssigkeit',1005,20,'—','1005','NaCl'],
 ['Calciumchlorid-Lösung 20%','Flüssigkeit',1180,20,'—','1180','CaCl2'],
 ['Calciumchlorid-Lösung 30%','Flüssigkeit',1282,20,'—','1282','CaCl2'],
 ['Magnesiumchlorid-Lösung 20%','Flüssigkeit',1170,20,'—','1170','MgCl2'],
@@ -190,7 +192,7 @@
 ['Bier','Flüssigkeit',1010,15,'1010','1009','—'],
 ['Wein (Weißwein)','Flüssigkeit',993,15,'993','992','—'],
 ['Wein (Rotwein)','Flüssigkeit',996,15,'996','995','—'],
-['Milch (Vollmilch 3.5%)','Flüssigkeit',1030,20,'—','1030','—'],
+['Milch (Vollmilch 3,5%)','Flüssigkeit',1030,20,'—','1030','—'],
 ['Milch (Magermilch)','Flüssigkeit',1036,20,'—','1036','—'],
 ['Sahne (30%)','Flüssigkeit',994,20,'—','994','—'],
 ['Fruchtsaft (Apfel)','Flüssigkeit',1050,20,'—','1050','—'],
@@ -228,11 +230,11 @@
 ['Allylalkohol','Flüssigkeit',854,20,'—','854','C3H6O'],
 ['Propargylalkohol','Flüssigkeit',963,20,'—','963','C3H4O'],
 ['Ethylenglycol','Flüssigkeit',1113,20,'—','1113','C2H6O2'],
-['Ethylenglycol 50% (Frostschutz)','Flüssigkeit',1058,20,'—','1058','C2H6O2'],
+['Ethylenglycol 50% (Frostschutz)','Flüssigkeit',1064,20,'—','1064','C2H6O2'],
 ['Diethylenglycol','Flüssigkeit',1118,20,'—','1118','C4H10O3'],
 ['Triethylenglycol','Flüssigkeit',1125,20,'—','1125','C6H14O4'],
 ['Propylenglycol','Flüssigkeit',1036,20,'—','1036','C3H8O2'],
-['Propylenglycol 50%','Flüssigkeit',1020,20,'—','1020','C3H8O2'],
+['Propylenglycol 50%','Flüssigkeit',1041,20,'—','1041','C3H8O2'],
 ['Glycerin','Flüssigkeit',1261,20,'—','1261','C3H8O3'],
 ['Glycerin 50%','Flüssigkeit',1126,20,'—','1126','C3H8O3'],
 ['Glycerin 85%','Flüssigkeit',1222,20,'—','1222','C3H8O3'],
@@ -362,7 +364,6 @@
 ['Isocyanat (TDI)','Flüssigkeit',1214,20,'—','1214','C9H6N2O2'],
 ['Vinylchlorid (flüssig)','Flüssigkeit',911,20,'—','—','C2H3Cl'],
 ['Vinylacetat','Flüssigkeit',934,20,'—','934','C4H6O2'],
-['Styrol','Flüssigkeit',906,20,'—','906','C8H8'],
 ['Acrolein','Flüssigkeit',841,20,'—','841','C3H4O'],
 ['Acetonitril','Flüssigkeit',786,20,'—','786','C2H3N'],
 ['Propionitril','Flüssigkeit',782,20,'—','782','C3H5N'],
@@ -374,7 +375,7 @@
 ['Oxalsäure-Lösung 5%','Flüssigkeit',1025,20,'—','1025','C2H2O4'],
 ['Weinsäure-Lösung 10%','Flüssigkeit',1046,20,'—','1046','C4H6O6'],
 ['Benzoesäure (geschmolzen)','Flüssigkeit',1075,130,'—','—','C7H6O2'],
-['Harnstoff-Lösung 32.5% (AdBlue)','Flüssigkeit',1090,20,'—','1090','CH4N2O'],
+['Harnstoff-Lösung 32,5% (AdBlue)','Flüssigkeit',1090,20,'—','1090','CH4N2O'],
 ['Natriumsilicat (Wasserglas)','Flüssigkeit',1370,20,'—','1370','Na2SiO3'],
 ['Rohöl (leicht, API>35)','Öl',830,15,'830','828','—'],
 ['Rohöl (mittel, API 25-35)','Öl',875,15,'875','873','—'],
@@ -572,7 +573,8 @@
             va=String(va).toLowerCase();vb=String(vb).toLowerCase();
             return dir==='asc'?va.localeCompare(vb,'de'):vb.localeCompare(va,'de');
         });
-        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html?dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">→ V↔M</a>`:''}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${typeof r[2]==='number'?(r[2]<10?r[2].toFixed(3):r[2]<100?r[2].toFixed(1):Math.round(r[2])):r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('');
+        const zahlText=v=>/^-?\d+\.\d+$/.test(v)?dezimalKomma(v):v; // nur reine Zahlen, keine Formeln
+        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html?dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">→ V↔M</a>`:''}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${typeof r[2]==='number'?(r[2]<10?formatDE(r[2], 3):r[2]<100?formatDE(r[2], 1):Math.round(r[2])):r[2]}</td><td>${zahlText(r[3])}</td><td>${zahlText(r[4])}</td><td>${zahlText(r[5])}</td><td>${r[6]}</td></tr>`).join('');
         document.getElementById('countBadge').textContent=filtered.length+' von '+DATA.length+' Medien';
     }
 

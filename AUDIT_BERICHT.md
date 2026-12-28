@@ -255,3 +255,30 @@ Die NIST/ITS-90-Funktion für Typ K (t > 0 °C) enthält zusätzlich `a₀·exp(
 ---
 
 *Audit durchgeführt mit vollständiger Code-Durchsicht aller 55 Dateien. Formelnachweise: DIN 28011 (h2≈0,1935·Da), AwSV §39 Tab. 1, NIST ITS-90 Typ K, CRC Handbook (Dichten), IAPWS-IF97 (Sattdampf), ISO 5167, IEC 60751/60584, StrlSchV/StrlSchG.*
+
+---
+
+## Prüfrunde 28.12.2026: alle Tools
+
+Gerechnet gegen Normen, Tabellenwerke und unabhängige Nachrechnung. Quellen stehen, wo vorhanden, auf der jeweiligen Seite.
+
+| Tool | Vorher falsch | Jetzt |
+|---|---|---|
+| Normdurchfluss | Umrechnung von m³/min, m³/s, l/s, km³/h umgekehrt, mbar falsch | Faktoren richtig |
+| Viskosität | Einheit nie erkannt, Ergebnis um Faktor 1000 falsch | erkannt, eine gemeinsame Umrechnung |
+| Tankinhalt | Teilinhalt liegender Tanks mit gewölbten Böden falsch (Prüffall 4,1 statt 3,7 m³); „F" war Sensorabstand | Böden mittig gerechnet; F ist die Messspanne |
+| Kabelquerschnitt | Belastbarkeit den falschen Verlegearten zugeordnet, Aluminium mit Kupferwerten, empfahl überlastete Querschnitte | größerer Wert aus Spannungsfall und Erwärmung |
+| Kalibrierung, Messwertabweichung | „bestanden" ohne oder mit einzelnen Messwerten, Toleranz 0 unmöglich | Urteil erst, wenn alle Punkte da sind |
+| Dosisleistung, Abschirmung, Isotope | Halbwertschichten zu dünn, Zonengrenzen falsch | NCRP 49 (breites Bündel), § 52 StrlSchV |
+| Aufenthaltszeit, Abstand, Zerfall | alte Ergebnisse blieben stehen, Vorgaben ohne Wirkung | behoben |
+| Dampftabelle | Tabellenwerte ungenau | IAPWS-IF97 |
+| Rohrklassen, Flansch | falsche Maße, vor allem PN 40 | ASME B36.10, EN 1092-1 |
+| WGK, Gefährdungsstufe, Auffangwanne | rund 20 von 60 Einstufungen falsch, Mengenregeln vereinfacht | UBA-Einstufung, AwSV §§ 18, 31, 39 |
+| Sauerstoff, Konzentration, Temperatursensor | ungenaue Näherungen, Werte außerhalb des Bereichs | Benson & Krause, Dichtetabellen, ITS-90 |
+| pH, Einheiten, Elektro | alte Ergebnisse, Polarität und absoluter Nullpunkt ungeprüft, Ladefehler | behoben |
+| Bürde | rechnete Spannungsfall immer mit 20 mA | mit gewähltem Strom, Standard 22 mA |
+| CSV-Visualisierung | schnitt Dezimalkommas ab, nur eine feste Spaltenfolge | erkennt Trennzeichen, Komma und Spalten |
+| DK-Werte, Dichtetabelle | Einträge mit 0, Wasser mit 22 und 29,3, Glykol zu niedrig | entfernt bzw. korrigiert |
+| Inbetriebnahme, Einlaufstrecken | widersprachen sich, Vollabgleich falsch erklärt | gleiche Werte, richtig erklärt |
+
+**Nicht abschließend belegt:** Strombelastbarkeit nach VDE 0298-4, Γ und Halbwertschichten für Se-75, Yb-169, Am-241 und Tm-170, Viskosität von Schwefelsäure 50 %, Einlaufstrecken je Gerätetyp, Herkunft der über 3.300 DK-Werte. Dichte- und DK-Tabelle wurden auf Ausreißer geprüft, nicht Zeile für Zeile.

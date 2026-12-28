@@ -1,5 +1,23 @@
 # TODO — Stand 12.06.2026 (nach Fix-Runde 2 + UI-Runde + globale Grundlagen)
 
+## ✅ Alle Tools: neues Design, Funktionstest, Plausibilität (28.12.2026)
+
+- [x] Alle Seiten im Design „Gerätedisplay" (`design.css`, `design.js`); Korrekturen je Tool in `AUDIT_BERICHT.md`, Abschnitt „Prüfrunde 28.12.2026"
+- [x] **Tests**: `node tests/tools_test.js [Seite ...]` öffnet jede Seite im Browser (braucht Playwright) und prüft Laden, unsinnige Eingaben, Zurücksetzen, Überbreite und Referenzwerte. Sollwerte stehen in `tests/referenzwerte.js`. Ersetzt `verify_fixes.js`, das nur Kopien des Codes geprüft hat
+- [x] Nuklidwerte und Zonengrenzen gemeinsam in `isotope.js`
+- Neues Tool? Referenzwerte eintragen; Ergebnisse mit `zeigeErgebnis`, `statusZeigen`, `formatSig`, `feldZahl` (shared.js) ausgeben, damit nie ein altes Ergebnis stehen bleibt
+- [ ] Gegen die gekaufte Norm bzw. das Datenblatt prüfen: Strombelastbarkeit (VDE 0298-4), Γ und Halbwertschichten für Se-75, Yb-169, Am-241, Tm-170, Einlaufstrecken je Gerät, DK-Tabelle (Quellen unbekannt)
+
+## ✅ UI- und Usability-Paket (28.12.2026)
+
+- [x] **Zahlenformat**: Anzeigen durchgehend mit Dezimalkomma. Neue Anzeigen immer mit `formatDE(zahl, stellen)` bzw. `dezimalKomma(text)` bauen; **nie** für Werte in Zahlenfeldern oder URLs verwenden. Die alte Punkt→Komma-Automatik ist entfernt (machte aus 12.000 → 12,000)
+- [x] **Suche** (`toolSuche` in shared.js) für Startseite und Strg+K; Fachbegriffe in `TOOL_STICHWORTE` pflegen
+- [x] **Startseite** nach Kategorien (`KATEGORIEN` in index.html, jedes Tool genau einmal)
+- [x] **Kopieren/PDF** erfassen jetzt auch Ergebniskarten (`RESULT_SELECTOR`)
+- [x] **Handy**: Ergebnisleiste beim Tippen, kompakte Knöpfe, keine Überbreiten, 16px-Eingabefelder
+- [x] **Offline**: Links mit Werten; Strg+C respektiert Markierungen; Esc fragt nach
+- Neues Tool? `node tests/shared_test.js` meldet fehlende Kategorie, Stichwörter oder Cache-Einträge
+
 ## ✅ Globale Grundlagen (12.06.2026, vor der Tool-für-Tool-Runde)
 
 - [x] **Command Palette (Strg+K)**: von jeder Seite Tool suchen & öffnen (`initCommandPalette` in shared.js war schon geschrieben — jetzt verkabelt + CSS ergänzt)

@@ -6,7 +6,7 @@
     <title>Schutzarten-Nachschlagewerk – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -52,8 +52,9 @@
 
         .ex-marking { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--accent-fg); background: var(--bg-accent); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 10px 16px; display: inline-block; margin: 8px 0; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="schutzart">
+<body data-tool-id="schutzart" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -61,7 +62,7 @@
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
         </div>
     </header>
 
@@ -77,7 +78,7 @@
             </div>
 
             <div class="description">
-                🛡️ Nachschlagewerk für IP-Schutzarten (DIN EN 60529) und Explosionsschutz-Kennzeichnungen (IEC 60079 / ATEX). IP-Code eingeben zum Dekodieren oder in den Tabellen nachschlagen.
+                Nachschlagewerk für IP-Schutzarten (DIN EN 60529) und Explosionsschutz-Kennzeichnungen (IEC 60079 / ATEX). IP-Code eingeben zum Dekodieren oder in den Tabellen nachschlagen.
             </div>
 
             <div class="tab-bar">
@@ -90,7 +91,7 @@
             <div class="tab-content active" id="tab_ip">
                 <!-- IP Decoder -->
                 <div class="lookup-box">
-                    <h4>🔍 IP-Code dekodieren</h4>
+                    <h4>IP-Code dekodieren</h4>
                     <div class="lookup-row">
                         <span style="font-size:16px;font-weight:700;font-family:var(--font-mono);">IP</span>
                         <select class="input-field" id="ip1" onchange="decodeIP()" style="max-width:80px">
@@ -104,7 +105,7 @@
                             <option value="0">0</option><option value="1">1</option><option value="2">2</option>
                             <option value="3">3</option><option value="4">4</option><option value="5">5</option>
                             <option value="6">6</option><option value="7" selected>7</option><option value="8">8</option>
-                            <option value="9K">9K</option>
+                            <option value="9K">9 (9K)</option>
                         </select>
                     </div>
                 </div>
@@ -148,7 +149,7 @@
                         <tr><td class="code-col">6</td><td>Starkes Strahlwasser (Düse 12,5 mm)</td><td>3 min, 100 l/min</td></tr>
                         <tr><td class="code-col">7</td><td>Zeitweiliges Untertauchen</td><td>30 min, 1 m Tiefe</td></tr>
                         <tr><td class="code-col">8</td><td>Dauerndes Untertauchen</td><td>Herstellerangabe, &gt;1 m Tiefe</td></tr>
-                        <tr><td class="code-col">9K</td><td>Hochdruck-/Dampfstrahl</td><td>80°C, 80–100 bar, Nahbereich</td></tr>
+                        <tr><td class="code-col">9 (9K)</td><td>Hochdruck-/Dampfstrahl</td><td>80°C, 80 bis 100 bar, Nahbereich</td></tr>
                     </tbody>
                 </table>
 
@@ -163,7 +164,7 @@
                         <tr><td class="code-col">IP66</td><td>Staubdicht, starkes Strahlwasser</td><td>Reinigung mit Schlauch</td></tr>
                         <tr><td class="code-col">IP67</td><td>Staubdicht, untertauchbar (1 m, 30 min)</td><td>E+H Standard Feldgeräte</td></tr>
                         <tr><td class="code-col">IP68</td><td>Staubdicht, Dauerbetrieb unter Wasser</td><td>Tauchsonden, Unterwasser</td></tr>
-                        <tr><td class="code-col">IP69K</td><td>Staubdicht, Hochdruckreinigung</td><td>Lebensmittel-/Pharmaindustrie</td></tr>
+                        <tr><td class="code-col">IP69 (IP69K)</td><td>Staubdicht, Hochdruckreinigung</td><td>Lebensmittel-/Pharmaindustrie</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -329,6 +330,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ TABS ============
         function switchTab(tab) {
@@ -361,7 +363,7 @@
             '6': { water: 'Schutz gegen starkes Strahlwasser (12,5 mm Düse)', use: 'Hochdruckreinigung' },
             '7': { water: 'Schutz gegen zeitweiliges Untertauchen (1 m, 30 min)', use: 'Überflutungsgefahr' },
             '8': { water: 'Schutz gegen dauerndes Untertauchen', use: 'Dauerhaft unter Wasser' },
-            '9K': { water: 'Schutz gegen Hochdruck-/Dampfstrahl (80°C, 80–100 bar)', use: 'Lebensmittel-/Pharma-CIP/SIP' },
+            '9K': { water: 'Schutz gegen Hochdruck-/Dampfstrahl (80°C, 80 bis 100 bar)', use: 'Lebensmittel-/Pharma-CIP/SIP' },
         };
 
         function decodeIP() {

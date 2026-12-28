@@ -6,7 +6,7 @@
     <title>Volumen-Masse-Umrechnung – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -28,8 +28,9 @@
         .dichte-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
         .dichte-row label { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="volmasse">
+<body data-tool-id="volmasse" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -40,7 +41,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -74,112 +75,81 @@
             </div>
 
             <div class="description">
-                🔄 Umrechnung von Volumen in Masse und umgekehrt, basierend auf der Dichte. Beide Richtungen gleichzeitig verfügbar, Ergebnisse in allen gängigen Einheiten. Zusätzlich: Durchfluss-Umrechnung zwischen Volumenstrom und Massenstrom.
+                Umrechnung von Volumen in Masse und umgekehrt, basierend auf der Dichte. Beide Richtungen gleichzeitig verfügbar, Ergebnisse in allen gängigen Einheiten. Zusätzlich: Durchfluss-Umrechnung zwischen Volumenstrom und Massenstrom.
             </div>
 
-            <!-- Dichte-Eingabe -->
-            <div class="dichte-box">
-                <h4>⚖️ Dichte</h4>
-                <div class="dichte-row">
-                    <input class="input-field" type="number" id="dichte" value="1" step="any" style="max-width:140px">
-                    <select class="input-field" id="dichte_einheit" style="max-width:120px">
-                        <option value="kgl">kg/l</option>
-                        <option value="gml">g/ml</option>
-                        <option value="kgm3">kg/m³</option>
-                    </select>
-                </div>
-            </div>
+        <table>
+            <tr>
+                <td colspan="2">Dichte des Mediums</td>
+                <td colspan="4"><input class="input-field" type="number" id="dichte" value="1" step="any"><select class="input-field" id="dichte_einheit"> <option value="kgl">kg/l</option> <option value="gml">g/ml</option> <option value="kgm3">kg/m³</option> </select> <span class="field-hint">gilt für alle Umrechnungen auf dieser Seite</span></td>
+            </tr>
+        </table>
 
-            <!-- Volumen → Masse -->
-            <table>
-                <tr><th colspan="6">Volumen → Masse</th></tr>
-                <tr>
-                    <td colspan="2">Volumen</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="vol_input" value="0" step="any">
-                        <select class="input-field" id="vol_einheit">
-                            <option value="ml">ml</option>
-                            <option value="l" selected>l</option>
-                            <option value="m3">m³</option>
-                            <option value="gal_us">US Gallone</option>
-                        </select>
-                    </td>
-                </tr>
-            </table>
-            <div class="result-grid" id="masseResults" style="display:none;">
-                <div class="result-card"><div class="result-card-value" id="masse_g">—</div><div class="result-card-label">g</div></div>
-                <div class="result-card"><div class="result-card-value" id="masse_kg">—</div><div class="result-card-label">kg</div></div>
-                <div class="result-card"><div class="result-card-value" id="masse_t">—</div><div class="result-card-label">t</div></div>
-                <div class="result-card"><div class="result-card-value" id="masse_lb">—</div><div class="result-card-label">lb</div></div>
-            </div>
+        <section class="a-block">
+        <h2 class="a-kopf">Volumen in Masse</h2>
+        <table>
+            <tr>
+                <td colspan="2">Volumen</td>
+                <td colspan="4"><input class="input-field" type="number" id="vol_input" value="100" step="any"><select class="input-field" id="vol_einheit"> <option value="ml">ml</option> <option value="l" selected>l</option> <option value="m3">m³</option> <option value="gal_us">US Gallone</option> </select></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="masseResults">
+            <div class="result-card is-main"><div class="result-card-value" id="masse_kg">—</div><div class="result-card-label">Masse (kg)</div></div>
+            <div class="result-card"><div class="result-card-value" id="masse_g">—</div><div class="result-card-label">In Gramm (g)</div></div>
+            <div class="result-card"><div class="result-card-value" id="masse_t">—</div><div class="result-card-label">In Tonnen (t)</div></div>
+            <div class="result-card"><div class="result-card-value" id="masse_lb">—</div><div class="result-card-label">In Pfund (lb)</div></div>
+        </div>
+        <p class="disp-empty">Dichte und Volumen eingeben.</p>
+        </section>
 
-            <hr class="section-divider">
+        <section class="a-block">
+        <h2 class="a-kopf">Masse in Volumen</h2>
+        <table>
+            <tr>
+                <td colspan="2">Masse</td>
+                <td colspan="4"><input class="input-field" type="number" id="masse_input" value="100" step="any"><select class="input-field" id="masse_einheit"> <option value="g">g</option> <option value="kg" selected>kg</option> <option value="t">t</option> <option value="lb">lb</option> </select></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="volResults">
+            <div class="result-card is-main"><div class="result-card-value" id="vol_l">—</div><div class="result-card-label">Volumen (l)</div></div>
+            <div class="result-card"><div class="result-card-value" id="vol_ml">—</div><div class="result-card-label">In Milliliter (ml)</div></div>
+            <div class="result-card"><div class="result-card-value" id="vol_m3">—</div><div class="result-card-label">In Kubikmeter (m³)</div></div>
+            <div class="result-card"><div class="result-card-value" id="vol_gal">—</div><div class="result-card-label">US-Gallonen (gal)</div></div>
+        </div>
+        <p class="disp-empty">Dichte und Masse eingeben.</p>
+        </section>
 
-            <!-- Masse → Volumen -->
-            <table>
-                <tr><th colspan="6">Masse → Volumen</th></tr>
-                <tr>
-                    <td colspan="2">Masse</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="masse_input" value="0" step="any">
-                        <select class="input-field" id="masse_einheit">
-                            <option value="g">g</option>
-                            <option value="kg" selected>kg</option>
-                            <option value="t">t</option>
-                            <option value="lb">lb</option>
-                        </select>
-                    </td>
-                </tr>
-            </table>
-            <div class="result-grid" id="volResults" style="display:none;">
-                <div class="result-card"><div class="result-card-value" id="vol_ml">—</div><div class="result-card-label">ml</div></div>
-                <div class="result-card"><div class="result-card-value" id="vol_l">—</div><div class="result-card-label">l</div></div>
-                <div class="result-card"><div class="result-card-value" id="vol_m3">—</div><div class="result-card-label">m³</div></div>
-                <div class="result-card"><div class="result-card-value" id="vol_gal">—</div><div class="result-card-label">US Gallone</div></div>
-            </div>
+        <section class="a-block">
+        <h2 class="a-kopf">Volumenstrom in Massenstrom</h2>
+        <table>
+            <tr>
+                <td colspan="2">Volumenstrom</td>
+                <td colspan="4"><input class="input-field" type="number" id="flow_vol" value="10" step="any"><select class="input-field" id="flow_vol_einheit"> <option value="m3h" selected>m³/h</option> <option value="lh">l/h</option> <option value="lmin">l/min</option> <option value="m3min">m³/min</option> </select></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="fmResults">
+            <div class="result-card is-main"><div class="result-card-value" id="fm_kgh">—</div><div class="result-card-label">Massenstrom (kg/h)</div></div>
+            <div class="result-card"><div class="result-card-value" id="fm_th">—</div><div class="result-card-label">In t/h</div></div>
+            <div class="result-card"><div class="result-card-value" id="fm_kgmin">—</div><div class="result-card-label">In kg/min</div></div>
+        </div>
+        <p class="disp-empty">Dichte und Volumenstrom eingeben.</p>
+        </section>
 
-            <hr class="section-divider">
-
-            <!-- Durchfluss-Umrechnung -->
-            <table>
-                <tr><th colspan="6">Volumenstrom ↔ Massenstrom</th></tr>
-                <tr>
-                    <td colspan="2">Volumenstrom</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="flow_vol" value="0" step="any">
-                        <select class="input-field" id="flow_vol_einheit">
-                            <option value="m3h" selected>m³/h</option>
-                            <option value="lh">l/h</option>
-                            <option value="lmin">l/min</option>
-                            <option value="m3min">m³/min</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Massenstrom (errechnet)</td>
-                    <td colspan="4" class="result-field"><span id="flow_masse_result"></span></td>
-                </tr>
-            </table>
-
-            <table>
-                <tr><th colspan="6">Massenstrom → Volumenstrom</th></tr>
-                <tr>
-                    <td colspan="2">Massenstrom</td>
-                    <td colspan="4">
-                        <input class="input-field" type="number" id="flow_masse" value="0" step="any">
-                        <select class="input-field" id="flow_masse_einheit">
-                            <option value="kgh" selected>kg/h</option>
-                            <option value="th">t/h</option>
-                            <option value="kgmin">kg/min</option>
-                            <option value="tmin">t/min</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">Volumenstrom (errechnet)</td>
-                    <td colspan="4" class="result-field"><span id="flow_vol_result"></span></td>
-                </tr>
-            </table>
+        <section class="a-block">
+        <h2 class="a-kopf">Massenstrom in Volumenstrom</h2>
+        <table>
+            <tr>
+                <td colspan="2">Massenstrom</td>
+                <td colspan="4"><input class="input-field" type="number" id="flow_masse" value="1000" step="any"><select class="input-field" id="flow_masse_einheit"> <option value="kgh" selected>kg/h</option> <option value="th">t/h</option> <option value="kgmin">kg/min</option> <option value="tmin">t/min</option> </select></td>
+            </tr>
+        </table>
+        <div class="result-grid" id="fvResults">
+            <div class="result-card is-main"><div class="result-card-value" id="fv_m3h">—</div><div class="result-card-label">Volumenstrom (m³/h)</div></div>
+            <div class="result-card"><div class="result-card-value" id="fv_lh">—</div><div class="result-card-label">In l/h</div></div>
+            <div class="result-card"><div class="result-card-value" id="fv_lmin">—</div><div class="result-card-label">In l/min</div></div>
+        </div>
+        <p class="disp-empty">Dichte und Massenstrom eingeben.</p>
+        </section>
 
             <div class="shortcuts-hint">
                 <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
@@ -196,207 +166,26 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ DICHTE IN KG/L ============
-        function getDichteKgL() {
-            const d = parseFloat(document.getElementById('dichte').value) || 0;
-            const e = document.getElementById('dichte_einheit').value;
-            switch (e) {
-                case 'kgl': return d;
-                case 'gml': return d;       // g/ml = kg/l
-                case 'kgm3': return d / 1000;
-                default: return d;
-            }
-        }
+        // Faktoren auf l, kg, l/h und kg/h
+        const LITER = { ml: 0.001, l: 1, m3: 1000, gal_us: 3.785411784 };
+        const KG = { g: 0.001, kg: 1, t: 1000, lb: 0.45359237 };
+        const L_H = { m3h: 1000, lh: 1, lmin: 60, m3min: 60000 };
+        const KG_H = { kgh: 1, th: 1000, kgmin: 60, tmin: 60000 };
 
-        function fmt(num) {
-            if (num === 0) return '0';
-            const abs = Math.abs(num);
-            if (abs >= 1000000) return num.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-            if (abs >= 100) return num.toFixed(2);
-            if (abs >= 1) return num.toFixed(3);
-            if (abs >= 0.001) return num.toFixed(4);
-            return num.toExponential(2);
-        }
-
-        // ============ VOLUMEN → MASSE ============
-        function volToLiter(val, einheit) {
-            switch (einheit) {
-                case 'ml': return val / 1000;
-                case 'l': return val;
-                case 'm3': return val * 1000;
-                case 'gal_us': return val * 3.78541;
-                default: return val;
-            }
-        }
-
-        function berechneVolZuMasse() {
-            const val = parseFloat(document.getElementById('vol_input').value) || 0;
-            const einheit = document.getElementById('vol_einheit').value;
-            const dichte = getDichteKgL();
-
-            if (val === 0 || dichte === 0) {
-                document.getElementById('masseResults').style.display = 'none';
-                return;
-            }
-
-            const liter = volToLiter(val, einheit);
-            const kg = liter * dichte;
-
-            document.getElementById('masseResults').style.display = 'grid';
-            document.getElementById('masse_g').textContent = fmt(kg * 1000);
-            document.getElementById('masse_kg').textContent = fmt(kg);
-            document.getElementById('masse_t').textContent = fmt(kg / 1000);
-            document.getElementById('masse_lb').textContent = fmt(kg * 2.20462);
-        }
-
-        // ============ MASSE → VOLUMEN ============
-        function masseToKg(val, einheit) {
-            switch (einheit) {
-                case 'g': return val / 1000;
-                case 'kg': return val;
-                case 't': return val * 1000;
-                case 'lb': return val * 0.453592;
-                default: return val;
-            }
-        }
-
-        function berechneMasseZuVol() {
-            const val = parseFloat(document.getElementById('masse_input').value) || 0;
-            const einheit = document.getElementById('masse_einheit').value;
-            const dichte = getDichteKgL();
-
-            if (val === 0 || dichte === 0) {
-                document.getElementById('volResults').style.display = 'none';
-                return;
-            }
-
-            const kg = masseToKg(val, einheit);
-            const liter = kg / dichte;
-
-            document.getElementById('volResults').style.display = 'grid';
-            document.getElementById('vol_ml').textContent = fmt(liter * 1000);
-            document.getElementById('vol_l').textContent = fmt(liter);
-            document.getElementById('vol_m3').textContent = fmt(liter / 1000);
-            document.getElementById('vol_gal').textContent = fmt(liter / 3.78541);
-        }
-
-        // ============ VOLUMENSTROM → MASSENSTROM ============
-        function flowVolToLH(val, einheit) {
-            switch (einheit) {
-                case 'm3h': return val * 1000;
-                case 'lh': return val;
-                case 'lmin': return val * 60;
-                case 'm3min': return val * 1000 * 60;
-                default: return val;
-            }
-        }
-
-        function berechneFlowVolZuMasse() {
-            const val = parseFloat(document.getElementById('flow_vol').value) || 0;
-            const einheit = document.getElementById('flow_vol_einheit').value;
-            const dichte = getDichteKgL();
-
-            if (val === 0 || dichte === 0) {
-                document.getElementById('flow_masse_result').textContent = '';
-                return;
-            }
-
-            const lh = flowVolToLH(val, einheit);
-            const kgh = lh * dichte;
-
-            // Sinnvolle Einheit
-            let text = '';
-            if (kgh >= 1000) text = fmt(kgh / 1000) + ' t/h';
-            else text = fmt(kgh) + ' kg/h';
-
-            // Auch in der Einheit die zum Input passt
-            if (einheit === 'lmin' || einheit === 'm3min') {
-                const kgmin = kgh / 60;
-                if (kgmin >= 1000) text += '  (' + fmt(kgmin / 1000) + ' t/min)';
-                else text += '  (' + fmt(kgmin) + ' kg/min)';
-            }
-
-            document.getElementById('flow_masse_result').textContent = text;
-        }
-
-        // ============ MASSENSTROM → VOLUMENSTROM ============
-        function flowMasseToKGH(val, einheit) {
-            switch (einheit) {
-                case 'kgh': return val;
-                case 'th': return val * 1000;
-                case 'kgmin': return val * 60;
-                case 'tmin': return val * 1000 * 60;
-                default: return val;
-            }
-        }
-
-        function berechneFlowMasseZuVol() {
-            const val = parseFloat(document.getElementById('flow_masse').value) || 0;
-            const einheit = document.getElementById('flow_masse_einheit').value;
-            const dichte = getDichteKgL();
-
-            if (val === 0 || dichte === 0) {
-                document.getElementById('flow_vol_result').textContent = '';
-                return;
-            }
-
-            const kgh = flowMasseToKGH(val, einheit);
-            const lh = kgh / dichte;
-
-            // Sinnvolle Einheit
-            let text = '';
-            if (lh >= 1000) text = fmt(lh / 1000) + ' m³/h';
-            else text = fmt(lh) + ' l/h';
-
-            // Auch in der Einheit die zum Input passt
-            if (einheit === 'kgmin' || einheit === 'tmin') {
-                const lmin = lh / 60;
-                if (lmin >= 1000) text += '  (' + fmt(lmin / 1000) + ' m³/min)';
-                else text += '  (' + fmt(lmin) + ' l/min)';
-            }
-
-            document.getElementById('flow_vol_result').textContent = text;
-        }
-
-        // ============ ALLES BERECHNEN ============
         function berechneAlles() {
-            berechneVolZuMasse();
-            berechneMasseZuVol();
-            berechneFlowVolZuMasse();
-            berechneFlowMasseZuVol();
+            const rho = feldZahl('dichte') * (document.getElementById('dichte_einheit').value === 'kgm3' ? 0.001 : 1); // kg/l
+            const wert = (id, einheitId, faktoren) => feldZahl(id) * faktoren[document.getElementById(einheitId).value];
+            const wennOk = (x, felder) => rho > 0 && x >= 0 ? Object.fromEntries(Object.entries(felder).map(([id, f]) => [id, formatSig(x * f, 6)])) : null;
+            zeigeErgebnis('masseResults', wennOk(wert('vol_input', 'vol_einheit', LITER) * rho, { masse_kg: 1, masse_g: 1000, masse_t: 0.001, masse_lb: 1 / KG.lb }));
+            zeigeErgebnis('volResults', wennOk(wert('masse_input', 'masse_einheit', KG) / rho, { vol_l: 1, vol_ml: 1000, vol_m3: 0.001, vol_gal: 1 / LITER.gal_us }));
+            zeigeErgebnis('fmResults', wennOk(wert('flow_vol', 'flow_vol_einheit', L_H) * rho, { fm_kgh: 1, fm_th: 0.001, fm_kgmin: 1 / 60 }));
+            zeigeErgebnis('fvResults', wennOk(wert('flow_masse', 'flow_masse_einheit', KG_H) / rho, { fv_m3h: 0.001, fv_lh: 1, fv_lmin: 1 / 60 }));
         }
-
-        // ============ EVENT LISTENERS ============
-        // Dichte ändert alles
-        document.querySelectorAll('#dichte, #dichte_einheit').forEach(el => {
-            el.addEventListener('input', berechneAlles);
-            el.addEventListener('change', berechneAlles);
-        });
-
-        // Volumen → Masse
-        document.querySelectorAll('#vol_input, #vol_einheit').forEach(el => {
-            el.addEventListener('input', berechneVolZuMasse);
-            el.addEventListener('change', berechneVolZuMasse);
-        });
-
-        // Masse → Volumen
-        document.querySelectorAll('#masse_input, #masse_einheit').forEach(el => {
-            el.addEventListener('input', berechneMasseZuVol);
-            el.addEventListener('change', berechneMasseZuVol);
-        });
-
-        // Flow Vol → Masse
-        document.querySelectorAll('#flow_vol, #flow_vol_einheit').forEach(el => {
-            el.addEventListener('input', berechneFlowVolZuMasse);
-            el.addEventListener('change', berechneFlowVolZuMasse);
-        });
-
-        // Flow Masse → Vol
-        document.querySelectorAll('#flow_masse, #flow_masse_einheit').forEach(el => {
-            el.addEventListener('input', berechneFlowMasseZuVol);
-            el.addEventListener('change', berechneFlowMasseZuVol);
-        });
+        document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, berechneAlles)));
+        berechneAlles();
     </script>
 
 </body>

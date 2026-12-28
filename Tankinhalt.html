@@ -6,7 +6,7 @@
     <title>Tankinhalt-Rechner – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
@@ -96,8 +96,9 @@
         .svg-dim   { font-size: 10px; fill: var(--accent-fg);     font-family: var(--font-mono); }
         .svg-val   { font-size: 11px; fill: var(--text-success);  font-family: var(--font-mono); font-weight: 600; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="tank">
+<body data-tool-id="tank" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -122,8 +123,8 @@
             </div>
 
             <div class="description">
-                🛢️ Berechnet Füllvolumen, Füllmasse und Linearisierungstabelle für Füllstandsmessungen. Unterstützt stehende/liegende Zylinder, Kugeltanks, Kegelstümpfe und Rechtecktanks mit LRV/URV-Konfiguration.<br><br>
-                📡 Die <strong>Einbau-Bewertung</strong> (Ampel + Checkliste unter der Visualisierung) prüft die Einbausituation des Messgeräts: Strahlkegel gegen Tankwand und Stutzenrohr (inkl. Stutzen-Versatz von der Tankachse), Sondenlänge gegen Tankhöhe, Sperrbereiche gegen Stutzen sowie LRV/URV gegen die Tankgeometrie. Abstrahlwinkel und Blockdistanzen laut E+H-Datenblättern (Stand 06/2026).
+                Berechnet Füllvolumen, Füllmasse und Linearisierungstabelle für Füllstandsmessungen. Unterstützt stehende/liegende Zylinder, Kugeltanks, Kegelstümpfe und Rechtecktanks mit LRV/URV-Konfiguration.<br><br>
+                Die <strong>Einbau-Bewertung</strong> (Meldung im Display und Checkliste unter der Zeichnung) prüft die Einbausituation des Messgeräts: Strahlkegel gegen Tankwand und Stutzenrohr (inkl. Stutzen-Versatz von der Tankachse), Sondenlänge gegen Tankhöhe, Sperrbereiche gegen Stutzen sowie LRV/URV gegen die Tankgeometrie. Abstrahlwinkel und Blockdistanzen laut E+H-Datenblättern (Stand 06/2026).
             </div>
 
             <!-- Einbau-Ampel -->
@@ -134,17 +135,17 @@
 
             <!-- Tankform -->
             <div class="shape-btns">
-                <button class="shape-btn active" onclick="setShape('vCyl', this)"><span class="shape-icon">🥫</span> Stehender Zylinder</button>
-                <button class="shape-btn" onclick="setShape('hCyl', this)"><span class="shape-icon">🛢️</span> Liegender Zylinder</button>
-                <button class="shape-btn" onclick="setShape('sphere', this)"><span class="shape-icon">🔵</span> Kugeltank</button>
-                <button class="shape-btn" onclick="setShape('cone', this)"><span class="shape-icon">🔻</span> Konus (stehend)</button>
-                <button class="shape-btn" onclick="setShape('rect', this)"><span class="shape-icon">📦</span> Rechteckiger Tank</button>
+                <button class="shape-btn active" onclick="setShape('vCyl', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12c0 1.7 2.2 3 5 3s5-1.3 5-3V6"/><ellipse cx="12" cy="6" rx="5" ry="3"/></svg></span> Zylinder stehend</button>
+                <button class="shape-btn" onclick="setShape('hCyl', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12c1.7 0 3 2.2 3 5s-1.3 5-3 5H6"/><ellipse cx="6" cy="12" rx="3" ry="5"/></svg></span> Zylinder liegend</button>
+                <button class="shape-btn" onclick="setShape('sphere', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg></span> Kugel</button>
+                <button class="shape-btn" onclick="setShape('cone', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-6 14H9z"/></svg></span> Konus</button>
+                <button class="shape-btn" onclick="setShape('rect', this)"><span class="shape-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/></svg></span> Rechteck</button>
             </div>
 
             <!-- Stehender Zylinder -->
             <div class="param-section active" id="sec_vCyl">
                 <table>
-                    <tr><th colspan="6">Stehender Zylinder</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (ab Bodenspiegel)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_level" value="3000" min="0" step="1"> mm</td></tr>
                     <tr><td colspan="2">Außendurchmesser Da</td><td colspan="4"><input class="input-field" type="number" id="vCyl_Da" value="2000" min="0" step="1"> mm</td></tr>
                     <tr><td colspan="2">Wandstärke S</td><td colspan="4"><input class="input-field" type="number" id="vCyl_S" value="10" min="0" step="0.5"> mm</td></tr>
                     <tr><td colspan="2">Innendurchmesser Di</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_Di_display">—</span></td></tr>
@@ -190,14 +191,13 @@
                     </td></tr>
                     <tr id="vCyl_warn_row" class="hidden-row"><td colspan="6" id="vCyl_warnings" style="color:#b45309;font-size:12px;padding:4px 8px;background:#fef3c7;border-radius:4px;"></td></tr>
                     <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="vCyl_totalH">—</span></td></tr>
-                    <tr><td colspan="2">Füllstand (ab Bodenspiegel)</td><td colspan="4"><input class="input-field" type="number" id="vCyl_level" value="3000" min="0" step="1"> mm</td></tr>
                 </table>
             </div>
 
             <!-- Liegender Zylinder -->
             <div class="param-section" id="sec_hCyl">
                 <table>
-                    <tr><th colspan="6">Liegender Zylinder</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="hCyl_level" value="1" min="0" step="0.001"> m</td></tr>
                     <tr><td colspan="2">Innendurchmesser</td><td colspan="4"><input class="input-field" type="number" id="hCyl_d" value="2" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Zylinderlänge (Naht–Naht)</td><td colspan="4"><input class="input-field" type="number" id="hCyl_lcyl" value="5" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Bodenart (Stirnseiten)</td><td colspan="4">
@@ -208,34 +208,31 @@
                             <option value="hemisphere">Halbkugelboden</option>
                         </select>
                     </td></tr>
-                    <tr><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="hCyl_level" value="1" min="0" step="0.001"> m</td></tr>
                 </table>
             </div>
 
             <!-- Kugeltank -->
             <div class="param-section" id="sec_sphere">
                 <table>
-                    <tr><th colspan="6">Kugeltank</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="sph_level" value="1.5" min="0" step="0.001"> m</td></tr>
                     <tr><td colspan="2">Durchmesser</td><td colspan="4"><input class="input-field" type="number" id="sph_d" value="3" min="0" step="0.01"> m</td></tr>
-                    <tr><td colspan="2">Füllstand (vom Boden)</td><td colspan="4"><input class="input-field" type="number" id="sph_level" value="1.5" min="0" step="0.001"> m</td></tr>
                 </table>
             </div>
 
             <!-- Konus -->
             <div class="param-section" id="sec_cone">
                 <table>
-                    <tr><th colspan="6">Stehender Konus (Kegelstumpf)</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand</td><td colspan="4"><input class="input-field" type="number" id="cone_level" value="1.5" min="0" step="0.001"> m</td></tr>
                     <tr><td colspan="2">Durchmesser unten</td><td colspan="4"><input class="input-field" type="number" id="cone_d1" value="1" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Durchmesser oben</td><td colspan="4"><input class="input-field" type="number" id="cone_d2" value="2" min="0" step="0.01"> m</td></tr>
                     <tr><td colspan="2">Gesamthöhe</td><td colspan="4"><input class="input-field" type="number" id="cone_h" value="3" min="0" step="0.01"> m</td></tr>
-                    <tr><td colspan="2">Füllstand</td><td colspan="4"><input class="input-field" type="number" id="cone_level" value="1.5" min="0" step="0.001"> m</td></tr>
                 </table>
             </div>
 
             <!-- Rechteckiger Tank -->
             <div class="param-section" id="sec_rect">
                 <table>
-                    <tr><th colspan="6">Rechteckiger Tank</th></tr>
+                    <tr class="breit"><td colspan="2">Füllstand (ab Innenboden)</td><td colspan="4"><input class="input-field" type="number" id="rect_level" value="2000" min="0" step="1"> mm</td></tr>
                     <tr><td colspan="2">Breite B (außen)</td><td colspan="4"><input class="input-field" type="number" id="rect_B" value="2000" min="0" step="10"> mm</td></tr>
                     <tr><td colspan="2">Tiefe T (außen)</td><td colspan="4"><input class="input-field" type="number" id="rect_T" value="1500" min="0" step="10"> mm</td></tr>
                     <tr><td colspan="2">Höhe L (außen, Mantel)</td><td colspan="4"><input class="input-field" type="number" id="rect_L" value="3000" min="0" step="10"> mm</td></tr>
@@ -256,7 +253,6 @@
                     </td></tr>
                     <tr id="rect_Hbot_row" class="hidden-row"><td colspan="2" style="padding-left:20px">Höhe (Pyramide / Schräge)</td><td colspan="4"><input class="input-field" type="number" id="rect_Hbot" value="300" min="0" step="10"> mm</td></tr>
                     <tr><td colspan="2">Berechnete Gesamthöhe</td><td colspan="4" class="result-field" style="padding:6px 8px;"><span id="rect_totalH">—</span></td></tr>
-                    <tr><td colspan="2">Füllstand (ab Innenboden)</td><td colspan="4"><input class="input-field" type="number" id="rect_level" value="2000" min="0" step="1"> mm</td></tr>
                 </table>
             </div>
 
@@ -387,11 +383,11 @@
             <!-- Berechnete Abgleich-Werte -->
             <div class="calib-box" id="calibBox" style="display:none">
                 <div class="calib-row">
-                    <span class="calib-label">E – Leerabgleich (4 mA-Abstand)</span>
+                    <span class="calib-label">E: Leerabgleich (Sensor bis 0 %)</span>
                     <span class="calib-val" id="e_calib">—</span>
                 </div>
                 <div class="calib-row">
-                    <span class="calib-label">F – Vollabgleich (20 mA-Abstand)</span>
+                    <span class="calib-label">F: Vollabgleich (Messspanne 0 bis 100 %)</span>
                     <span class="calib-val" id="f_calib">—</span>
                 </div>
                 <div class="calib-row">
@@ -465,7 +461,7 @@
 
             <!-- Einbau-Bewertung -->
             <div class="calib-box" id="installBox" data-pane="results">
-                <div style="font-weight:600;font-size:13px;margin-bottom:6px">📡 Einbau-Bewertung</div>
+                <p class="section-title" style="margin-bottom:6px">Einbau-Bewertung</p>
                 <div id="installChecks"></div>
             </div>
 
@@ -477,7 +473,7 @@
                 <tr>
                     <td colspan="2">Gewünschtes Volumen</td>
                     <td colspan="4">
-                        <input class="input-field" type="number" id="rev_vol" value="0" step="any">
+                        <input class="input-field" type="number" id="rev_vol" data-peek="rev_level" value="0" step="any">
                         <select class="input-field" id="rev_unit">
                             <option value="l">Liter</option>
                             <option value="m3">m³</option>
@@ -490,7 +486,7 @@
                 </tr>
             </table>
 
-            <hr class="section-divider">
+            <hr class="section-divider" data-breit>
 
             <!-- Linearisierungstabelle -->
             <p class="section-title">Linearisierungstabelle (LRV → URV)</p>
@@ -547,6 +543,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         let activeShape = 'vCyl';
 
@@ -735,19 +732,20 @@
 
             const effLRV = Math.round(hSensor - E_mm);
             const effURV = Math.round(hSensor - F_mm);
-            const E_corr = (E_mm * cosCorr).toFixed(0);
-            const F_corr = (F_mm * cosCorr).toFixed(0);
+            const E_corr = formatDE(E_mm * cosCorr, 0);
+            // E+H: F ist die Strecke von 0 % bis 100 %, nicht der Abstand zum Sensor
+            const F_corr = formatDE(Math.max(0, E_mm - F_mm) * cosCorr, 0);
 
             document.getElementById('e_calib').textContent = E_corr + ' mm';
             document.getElementById('f_calib').textContent = F_corr + ' mm';
-            document.getElementById('eff_lrv').textContent = effLRV + ' mm';
-            document.getElementById('eff_urv').textContent = effURV + ' mm';
+            document.getElementById('eff_lrv').textContent = dezimalKomma(effLRV) + ' mm';
+            document.getElementById('eff_urv').textContent = dezimalKomma(effURV) + ' mm';
 
             const tiltHint = document.getElementById('tilt_hint');
             if (tilt > 0) {
                 tiltHint.style.display = '';
-                tiltHint.textContent = 'Neigungskorrektur ' + tilt.toFixed(1) + '° → Faktor '
-                    + cosCorr.toFixed(4) + '. E/F wurden um diesen Faktor verlängert.';
+                tiltHint.textContent = 'Neigungskorrektur ' + formatDE(tilt, 1) + '° → Faktor '
+                    + formatDE(cosCorr, 4) + '. E/F wurden um diesen Faktor verlängert.';
             } else {
                 tiltHint.style.display = 'none';
             }
@@ -818,7 +816,7 @@
             // --- Sperrbereich / Vollabgleich vs. Stutzen und Tankdecke ---
             const maxLevel = hSensor - bdt; // höchster messbarer Füllstand (mm ab Boden)
             if (maxLevel > totalH_mm + 0.5) {
-                add('warn', 'Sperrbereich endet im Stutzen: max. messbarer Füllstand ' + fmtMM(maxLevel) + ' mm > Tankdecke ' + fmtMM(totalH_mm) + ' mm — Vollabgleich F ≥ ' + fmtMM(hSensor - totalH_mm + 10) + ' mm wählen (Stutzen + 10 mm).');
+                add('warn', 'Sperrbereich endet im Stutzen: max. messbarer Füllstand ' + fmtMM(maxLevel) + ' mm > Tankdecke ' + fmtMM(totalH_mm) + ' mm. 100 % höchstens auf ' + fmtMM(totalH_mm - 10) + ' mm legen, sonst liegt der Messbereich im Stutzen.');
             } else if (urv > maxLevel + 0.5) {
                 add('err', 'URV (' + fmtMM(urv) + ' mm) liegt über dem max. messbaren Füllstand (' + fmtMM(maxLevel) + ' mm = Sensor − Sperrbereich).');
             } else {
@@ -1055,9 +1053,14 @@
             let Vheads = 0;
             if (headType !== 'flat' && hb > 0) {
                 const N = 80, dx = hb / N;
-                let prevA = circleSegArea(headRadiusAtY(0, D, headType), lv);
+                // Jede Scheibe liegt mit ihrer Mitte auf der Tankachse, ihr tiefster Punkt also um (r − a) höher
+                const scheibe = x => {
+                    const a = headRadiusAtY(x, D, headType);
+                    return circleSegArea(a, Math.max(0, Math.min(2 * a, lv - (r - a))));
+                };
+                let prevA = scheibe(0);
                 for (let i = 1; i <= N; i++) {
-                    const a = circleSegArea(headRadiusAtY(i * dx, D, headType), lv);
+                    const a = scheibe(i * dx);
                     Vheads += (prevA + a) * 0.5 * dx;
                     prevA = a;
                 }
@@ -1427,7 +1430,7 @@
                 const pct = res.total > 0 ? (res.fill / res.total * 100) : 0;
                 if (pct > 5) {
                     const yTxt = yFill + Math.min((yBotApex - yFill) / 2 + 6, (yBotApex - yFill) * 0.6);
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: yTxt.toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pct.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: yTxt.toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pct, 1) + ' %'));
                 }
 
                 // Maßpfeil links: Gesamthöhe
@@ -1449,7 +1452,7 @@
                 // Durchmesser unten (Di in mm)
                 const yDimLine = Math.min(SVG_H - 16, yBotApex + 14);
                 labelsGrp.appendChild(svgEl('line', { x1: (cx - r_px).toFixed(1), y1: yDimLine, x2: (cx + r_px).toFixed(1), y2: yDimLine, stroke: cStroke, 'stroke-width': '1' }));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: yDimLine + 11, class: 'svg-dim', 'text-anchor': 'middle' }, 'Di ' + g.Di_mm.toFixed(0) + ' mm'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: yDimLine + 11, class: 'svg-dim', 'text-anchor': 'middle' }, 'Di ' + formatDE(g.Di_mm, 0) + ' mm'));
 
                 // Stutzen zeichnen (inkl. Versatz von der Tankachse)
                 const pos   = document.getElementById('nozzle_pos').value;
@@ -1515,7 +1518,7 @@
                         else pts.push({ x: devX + (yBotApex - yRef) * tanH, y: yBotApex });
                         if (yHitL < yBotApex) { pts.push({ x: xWallL, y: yBotApex }); pts.push({ x: xWallL, y: yHitL }); }
                         else pts.push({ x: devX - (yBotApex - yRef) * tanH, y: yBotApex });
-                        deviceGrp.appendChild(svgEl('polygon', { points: pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '), fill: cBeam }));
+                        deviceGrp.appendChild(svgEl('polygon', { points: pts.map(p => `${formatDE(p.x, 1)},${formatDE(p.y, 1)}`).join(' '), fill: cBeam }));
 
                         // Wandkontakt rot markieren
                         if (yHitR < yBotApex) deviceGrp.appendChild(svgEl('circle', { cx: xWallR.toFixed(1), cy: yHitR.toFixed(1), r: '4', fill: '#ef4444' }));
@@ -1569,10 +1572,10 @@
                     labelsGrp.appendChild(svgEl('line', { x1: xLeft.toFixed(1), y1: yFill.toFixed(1), x2: xRight.toFixed(1), y2: yFill.toFixed(1), stroke: cFillB, 'stroke-width': '2' }));
                     const pct = res.total > 0 ? res.fill / res.total * 100 : 0;
                     if (pct > 5) {
-                        labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yMid + r_px - yFill) * 0.6 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pct.toFixed(1) + ' %'));
+                        labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yMid + r_px - yFill) * 0.6 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pct, 1) + ' %'));
                     }
                 }
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yMid + r_px + 18), class: 'svg-dim', 'text-anchor': 'middle' }, 'L = ' + totalL.toFixed(2) + ' m,  Ø ' + g.d.toFixed(2) + ' m'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yMid + r_px + 18), class: 'svg-dim', 'text-anchor': 'middle' }, 'L = ' + formatDE(totalL, 2) + ' m,  Ø ' + formatDE(g.d, 2) + ' m'));
 
             } else if (activeShape === 'sphere' && g.d > 0) {
                 const r = g.d / 2;
@@ -1590,11 +1593,11 @@
                 fillRect.setAttribute('y', yFill.toFixed(1));
                 fillRect.setAttribute('width', (2 * r_px + 4).toFixed(1));
                 fillRect.setAttribute('height', (g.level * scale + r_px + 5).toFixed(1));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: cy + r_px + 18, class: 'svg-dim', 'text-anchor': 'middle' }, 'Ø ' + g.d.toFixed(2) + ' m'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: cy + r_px + 18, class: 'svg-dim', 'text-anchor': 'middle' }, 'Ø ' + formatDE(g.d, 2) + ' m'));
                 const pctSph = res.total > 0 ? res.fill / res.total * 100 : 0;
                 if (pctSph > 5) {
                     const yFillSph = cy + r_px - g.level * scale;
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFillSph + (cy + r_px - yFillSph) * 0.55 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pctSph.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFillSph + (cy + r_px - yFillSph) * 0.55 + 5).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctSph, 1) + ' %'));
                 }
 
             } else if (activeShape === 'cone' && g.h > 0) {
@@ -1614,10 +1617,10 @@
                 fillRect.setAttribute('y', yFill.toFixed(1));
                 fillRect.setAttribute('width', '300');
                 fillRect.setAttribute('height', (g.level * scale + 5).toFixed(1));
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yBot + 16), class: 'svg-dim', 'text-anchor': 'middle' }, 'H = ' + g.h.toFixed(2) + ' m'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H - 4, yBot + 16), class: 'svg-dim', 'text-anchor': 'middle' }, 'H = ' + formatDE(g.h, 2) + ' m'));
                 const pctCone = res.total > 0 ? res.fill / res.total * 100 : 0;
                 if (pctCone > 3) {
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yBot - g.level * scale / 2).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pctCone.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yBot - g.level * scale / 2).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctCone, 1) + ' %'));
                 }
 
             } else if (activeShape === 'rect' && g.B > 0) {
@@ -1643,9 +1646,9 @@
                 }
                 const pctRect = res.total > 0 ? res.fill / res.total * 100 : 0;
                 if (pctRect > 3) {
-                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yBot-yFill)*0.55).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, pctRect.toFixed(1) + ' %'));
+                    labelsGrp.appendChild(svgEl('text', { x: cx, y: (yFill + (yBot-yFill)*0.55).toFixed(1), class: 'svg-val', 'text-anchor': 'middle' }, formatDE(pctRect, 1) + ' %'));
                 }
-                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H-4, yBot+16), class: 'svg-dim', 'text-anchor': 'middle' }, g.B.toFixed(0)+'×'+g.T.toFixed(0)+' mm'));
+                labelsGrp.appendChild(svgEl('text', { x: cx, y: Math.min(SVG_H-4, yBot+16), class: 'svg-dim', 'text-anchor': 'middle' }, formatDE(g.B, 0)+'×'+formatDE(g.T, 0)+' mm'));
             }
         }
 
@@ -1658,25 +1661,25 @@
             const pct = res.total > 0 ? (res.fill / res.total) * 100 : 0;
             const massKg = res.fill * density;
 
-            document.getElementById('res_vol_m3').textContent = res.fill.toFixed(3);
-            document.getElementById('res_vol_l').textContent = (res.fill * 1000).toFixed(1);
-            document.getElementById('res_total_m3').textContent = res.total.toFixed(3);
-            document.getElementById('res_pct').textContent = pct.toFixed(1) + '%';
-            document.getElementById('res_mass_kg').textContent = massKg.toFixed(1);
-            document.getElementById('res_mass_t').textContent = (massKg / 1000).toFixed(3);
+            document.getElementById('res_vol_m3').textContent = formatDE(res.fill, 3);
+            document.getElementById('res_vol_l').textContent = formatDE(res.fill * 1000, 1);
+            document.getElementById('res_total_m3').textContent = formatDE(res.total, 3);
+            document.getElementById('res_pct').textContent = formatDE(pct, 1) + '%';
+            document.getElementById('res_mass_kg').textContent = formatDE(massKg, 1);
+            document.getElementById('res_mass_t').textContent = formatDE(massKg / 1000, 3);
 
             const cp = Math.max(0, Math.min(100, pct));
             document.getElementById('fillBarFill').style.width = cp + '%';
-            document.getElementById('fillPctLabel').textContent = cp.toFixed(1) + '%';
+            document.getElementById('fillPctLabel').textContent = formatDE(cp, 1) + '%';
 
             // vCyl: Di display, h2/h3 display, Gesamthöhe, warnings
             if (activeShape === 'vCyl') {
                 const diEl = document.getElementById('vCyl_Di_display');
-                if (diEl) diEl.textContent = g.Di_mm.toFixed(0) + ' mm';
+                if (diEl) diEl.textContent = formatDE(g.Di_mm, 0) + ' mm';
 
                 const totalH = getTotalHeight();
                 const thEl = document.getElementById('vCyl_totalH');
-                if (thEl) thEl.textContent = totalH > 0 ? (totalH * 1000).toFixed(0) + ' mm  (' + totalH.toFixed(3) + ' m)' : '—';
+                if (thEl) thEl.textContent = totalH > 0 ? formatDE(totalH * 1000, 0) + ' mm  (' + formatDE(totalH, 3) + ' m)' : '—';
 
                 // h2/h3 display for DIN heads
                 function showH2H3(which) {
@@ -1687,7 +1690,7 @@
                     const p = headParamsDIN_mm(g.Da_mm, g.S_mm, ht);
                     if (p.h2 > 0) {
                         const h3 = h1m * 1000 + p.h2;
-                        el.textContent = 'h2 = ' + p.h2.toFixed(1) + ' mm   h3 = ' + h3.toFixed(1) + ' mm';
+                        el.textContent = 'h2 = ' + formatDE(p.h2, 1) + ' mm   h3 = ' + formatDE(h3, 1) + ' mm';
                     } else {
                         el.textContent = '—';
                     }
@@ -1701,7 +1704,7 @@
                 const RSt = parseFloat(document.getElementById('nozzle_RSt').value) || 0;
                 if (RSt > 0) {
                     const a_halb = g.Di_mm / 2;  // Halbbreite = Di/2 for top nozzle
-                    if (RSt > a_halb) warns.push('RSt (' + RSt + ' mm) > Di/2 (' + a_halb.toFixed(0) + ' mm) — Stutzen passt nicht auf Deckel.');
+                    if (RSt > a_halb) warns.push('RSt (' + RSt + ' mm) > Di/2 (' + formatDE(a_halb, 0) + ' mm) — Stutzen passt nicht auf Deckel.');
                 }
                 const warnRow = document.getElementById('vCyl_warn_row');
                 const warnEl  = document.getElementById('vCyl_warnings');
@@ -1715,13 +1718,13 @@
                 if (thEl && activeShape !== 'vCyl') thEl.textContent = '—';
                 const totalH = getTotalHeight();
                 const rectEl = document.getElementById('rect_totalH');
-                if (rectEl && activeShape === 'rect') rectEl.textContent = totalH > 0 ? (totalH * 1000).toFixed(0) + ' mm' : '—';
+                if (rectEl && activeShape === 'rect') rectEl.textContent = totalH > 0 ? formatDE(totalH * 1000, 0) + ' mm' : '—';
             }
 
             // Sensor-Referenzhöhe anzeigen
             const hSensor = getSensorHeight();
             const hSensorEl = document.getElementById('h_sensor_display');
-            if (hSensorEl) hSensorEl.textContent = hSensor.toFixed(0) + ' mm';
+            if (hSensorEl) hSensorEl.textContent = formatDE(hSensor, 0) + ' mm';
 
             updateCalibBox();
             renderInstallation();
@@ -1749,7 +1752,7 @@
                 if (r.fill < vol) lo = mid; else hi = mid;
             }
             const level = (lo + hi) / 2;
-            el.textContent = level.toFixed(3) + ' m  (' + (level * 1000).toFixed(0) + ' mm)';
+            el.textContent = formatDE(level, 3) + ' m  (' + formatDE(level * 1000, 0) + ' mm)';
         }
 
         // ============ LINEARIZATION TABLE ============
@@ -1838,17 +1841,17 @@
                 if (isEdge) tr.classList.add('lin-row-edge');
                 if (totalH_mm > 0 && level_mm > totalH_mm + 0.5) {
                     tr.classList.add('lin-row-over');
-                    tr.title = 'Füllstand liegt über der Tankhöhe (' + totalH_mm.toFixed(0) + ' mm) — Punkt ist physikalisch nicht erreichbar';
+                    tr.title = 'Füllstand liegt über der Tankhöhe (' + formatDE(totalH_mm, 0) + ' mm) — Punkt ist physikalisch nicht erreichbar';
                 }
                 tr.innerHTML =
                     '<td>' + (i + 1) + '</td>' +
-                    '<td>' + level_mm.toFixed(0) + '</td>' +
-                    '<td>' + pctMB.toFixed(2) + '</td>' +
-                    '<td>' + pctVol.toFixed(2) + '</td>' +
-                    '<td>' + r.fill.toFixed(4) + '</td>' +
-                    '<td>' + (r.fill * 1000).toFixed(2) + '</td>' +
-                    '<td>' + massKg.toFixed(1) + '</td>' +
-                    '<td>' + (massKg / 1000).toFixed(4) + '</td>';
+                    '<td>' + formatDE(level_mm, 0) + '</td>' +
+                    '<td>' + formatDE(pctMB, 2) + '</td>' +
+                    '<td>' + formatDE(pctVol, 2) + '</td>' +
+                    '<td>' + formatDE(r.fill, 4) + '</td>' +
+                    '<td>' + formatDE(r.fill * 1000, 2) + '</td>' +
+                    '<td>' + formatDE(massKg, 1) + '</td>' +
+                    '<td>' + formatDE(massKg / 1000, 4) + '</td>';
                 tbody.appendChild(tr);
             });
         }
@@ -1877,7 +1880,7 @@
                 const pctMB  = span > 0 ? (level_mm - lrv) / span * 100 : 0;
                 const pctVol = r.total > 0 ? (r.fill / r.total) * 100 : 0;
                 const massKg = r.fill * density;
-                rows += (i+1) + ';' + level_mm.toFixed(0) + ';' +
+                rows += (i+1) + ';' + formatDE(level_mm, 0) + ';' +
                     pctMB.toFixed(2).replace('.',',') + ';' +
                     pctVol.toFixed(2).replace('.',',') + ';' +
                     r.fill.toFixed(4).replace('.',',') + ';' +

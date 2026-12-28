@@ -6,7 +6,7 @@
     <title>WGK-Nachschlagewerk – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
@@ -49,15 +49,16 @@
         .count-info { font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
         .no-results { text-align: center; padding: 32px; color: var(--text-tertiary); font-size: 14px; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="whg_wgk">
+<body data-tool-id="whg_wgk" data-no-twocol>
     <header>
         <div class="header-left">
             <svg class="header-logo" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggle"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" id="themeToggle"><span id="themeIcon"></span></button>
         </div>
     </header>
     <div class="back-bar">
@@ -69,13 +70,14 @@
             <button class="action-btn" onclick="exportPagePDF('WGK-Nachschlagewerk')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
 
-        <div class="description">📋 WGK-Nachschlagewerk für häufige Industrie-Stoffe nach AwSV Anhang 1 / UBA-Datenbank. Suchbar und filterbar nach Stoffname und WGK.</div>
+        <div class="description">WGK-Nachschlagewerk für häufige Industrie-Stoffe nach der amtlichen Liste des Umweltbundesamts (Rigoletto). Suchbar nach Name, CAS-Nummer und Verwendung.</div>
 
         <div class="search-bar">
             <input class="input-field search-input" type="text" id="search" placeholder="Stoffname suchen…" oninput="renderTable()">
             <div class="wgk-filter-btns">
                 <button class="wfb active" data-wgk="all" onclick="setFilter('all',this)">Alle</button>
                 <button class="wfb nwg"  data-wgk="0"   onclick="setFilter('0',this)">nwg</button>
+                <button class="wfb nwg" data-wgk="awg" onclick="setFilter('awg',this)">awg</button>
                 <button class="wfb wgk1" data-wgk="1"   onclick="setFilter('1',this)">WGK 1</button>
                 <button class="wfb wgk2" data-wgk="2"   onclick="setFilter('2',this)">WGK 2</button>
                 <button class="wfb wgk3" data-wgk="3"   onclick="setFilter('3',this)">WGK 3</button>
@@ -100,7 +102,9 @@
         </div>
 
         <div style="background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:12px 16px;margin-top:16px;font-size:12px;color:var(--text-tertiary);line-height:1.6;">
-            <strong style="color:var(--text-secondary);">Quelle &amp; Hinweis:</strong> WGK-Einstufungen nach AwSV Anhang 1 und UBA-Datenbank (Verwaltungsvorschrift wassergefährdende Stoffe). Die Einstufungen gelten für Reinstoffe; Gemische sind gesondert zu bewerten. Keine Rechtsberatung – verbindliche Einstufung beim Umweltbundesamt oder zuständiger Behörde einholen.
+            <strong style="color:var(--text-secondary);">Quelle &amp; Hinweis:</strong> Einstufungen einzelner Stoffe aus der Datenbank <a href="https://webrigoletto.uba.de" target="_blank" rel="noopener">Rigoletto</a> des Umweltbundesamts, abgeglichen im Dezember 2026. Für fertige Produkte zählt das Sicherheitsdatenblatt. Nicht eingestufte Stoffe gelten als WGK 3 (§ 3 AwSV).<br>
+            <strong style="color:var(--text-secondary);">Gemische (Anlage 1 AwSV, vereinfacht):</strong> WGK 3 ab 3 % eines WGK-3-Stoffs, bei krebserzeugenden Stoffen ab 0,1 %. WGK 2 ab 5 % eines WGK-2-Stoffs. WGK 1 ab 3 % eines WGK-1-Stoffs.<br>
+            <strong style="color:var(--text-secondary);">nwg</strong> = nicht wassergefährdend, <strong style="color:var(--text-secondary);">awg</strong> = allgemein wassergefährdend (ohne Klasse). Keine Rechtsberatung.
         </div>
 
         <div class="shortcuts-hint" style="margin-top:16px;">
@@ -114,89 +118,90 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
-        // [Name, CAS, WGK (0=nwg), Gruppe, Hinweis]
+        // [Name, CAS, WGK (0 = nwg, 'awg' = allgemein wassergefährdend), Gruppe, Hinweis]
         const STOFFE = [
             // Kraftstoffe / Mineralöl
             ['Heizöl EL (Extraleicht)', '68476-34-6', 2, 'Kraftstoff/Mineralöl', 'Häufigster WHG-Fall im Heizungsbereich'],
             ['Dieselkraftstoff', '68334-30-5', 2, 'Kraftstoff/Mineralöl', ''],
-            ['Ottokraftstoff (Benzin)', '86290-81-5', 2, 'Kraftstoff/Mineralöl', 'Leichtflüchtig, hohe Mobilität im Boden'],
-            ['Kerosin / Jet A-1', '8008-20-6', 2, 'Kraftstoff/Mineralöl', ''],
-            ['Schweröl / Heizöl S', '68476-33-5', 2, 'Kraftstoff/Mineralöl', ''],
-            ['Rohöl (Erdöl)', '8002-05-9', 2, 'Kraftstoff/Mineralöl', ''],
+            ['Ottokraftstoff (Benzin)', '86290-81-5', 3, 'Kraftstoff/Mineralöl', 'WGK 2 nur, wenn nicht als krebserzeugend (H350) gekennzeichnet'],
+            ['Kerosin / Jet A-1', '8008-20-6', 1, 'Kraftstoff/Mineralöl', 'Sicherheitsdatenblatt prüfen, Additive können höher einstufen'],
+            ['Schweröl / Heizöl S', '68476-33-5', 3, 'Kraftstoff/Mineralöl', ''],
+            ['Rohöl (Erdöl)', '8002-05-9', 3, 'Kraftstoff/Mineralöl', 'WGK 2 bei weniger als 0,1 % Benzol'],
             // Öle
-            ['Schmieröl (Mineralöl-Basis)', '64742-65-0', 2, 'Öle/Schmierstoffe', ''],
-            ['Hydrauliköl (Mineralöl-Basis)', '64742-46-7', 2, 'Öle/Schmierstoffe', ''],
-            ['Getriebeöl (Mineralöl-Basis)', '64742-54-7', 2, 'Öle/Schmierstoffe', ''],
-            ['Transformatorenöl', '64742-53-6', 2, 'Öle/Schmierstoffe', ''],
-            ['Pflanzenöl (Raps)', '120962-03-0', 1, 'Öle/Schmierstoffe', 'Biologisch abbaubar'],
+            ['Schmieröl (Mineralöl-Basis, legiert)', '', 2, 'Öle/Schmierstoffe', 'Unlegierte Grundöle: WGK 1'],
+            ['Hydrauliköl (Mineralöl-Basis)', '', 2, 'Öle/Schmierstoffe', 'Je nach Additiven auch WGK 1'],
+            ['Getriebeöl (Mineralöl-Basis)', '', 2, 'Öle/Schmierstoffe', ''],
+            ['Transformatorenöl (Isolieröl)', '', 1, 'Öle/Schmierstoffe', 'Mineralölbasis nach DIN 57370, PCB-frei'],
+            ['Pflanzenöl, technisch (z. B. Raps)', '', 'awg', 'Öle/Schmierstoffe', 'Allgemein wassergefährdend, schwimmt auf'],
             ['Synthetisches Schmieröl (PAO)', '68037-01-4', 1, 'Öle/Schmierstoffe', ''],
-            ['Kühlschmierstoff (öl-wassergemischt)', '', 2, 'Öle/Schmierstoffe', 'Einstufung des Konzentrats maßgebend'],
+            ['Kühlschmierstoff (öl-wassergemischt)', '', 2, 'Öle/Schmierstoffe', 'Produktabhängig: WGK aus dem Sicherheitsdatenblatt nehmen'],
             // Lösemittel
             ['Aceton', '67-64-1', 1, 'Lösemittel', ''],
             ['Ethylacetat (Essigsäureethylester)', '141-78-6', 1, 'Lösemittel', ''],
             ['Isopropanol (IPA)', '67-63-0', 1, 'Lösemittel', ''],
-            ['Ethanol (> 50 %)', '64-17-5', 1, 'Lösemittel/Alkohole', 'Unter 50 % nwg'],
+            ['Ethanol', '64-17-5', 1, 'Lösemittel/Alkohole', 'Mischungen mit Wasser unter 3 %: nwg'],
             ['Methanol', '67-56-1', 2, 'Lösemittel/Alkohole', 'Giftig, hohe Wasserlöslichkeit'],
-            ['Toluol', '108-88-3', 2, 'Lösemittel/Aromaten', ''],
+            ['Toluol', '108-88-3', 3, 'Lösemittel/Aromaten', ''],
             ['Xylol (Gemisch)', '1330-20-7', 2, 'Lösemittel/Aromaten', ''],
             ['Benzol', '71-43-2', 3, 'Lösemittel/Aromaten', 'Krebserzeugend, WGK 3'],
             ['Dichlormethan', '75-09-2', 2, 'Lösemittel/Chloriert', ''],
-            ['Trichlorethen (Tri)', '79-01-6', 3, 'Lösemittel/Chloriert', 'Krebsverdächtig'],
+            ['Trichlorethen (Tri)', '79-01-6', 3, 'Lösemittel/Chloriert', 'Krebserzeugend'],
             ['Tetrachlorethen (Per)', '127-18-4', 3, 'Lösemittel/Chloriert', ''],
-            ['n-Hexan', '110-54-3', 2, 'Lösemittel/Aliphaten', ''],
+            ['n-Hexan', '110-54-3', 3, 'Lösemittel/Aliphaten', ''],
             ['Cyclohexan', '110-82-7', 2, 'Lösemittel/Aliphaten', ''],
             // Säuren
-            ['Salzsäure (konz., 37 %)', '7647-01-0', 2, 'Säuren/Laugen', 'Konzentration beachten'],
-            ['Schwefelsäure (konz.)', '7664-93-9', 2, 'Säuren/Laugen', ''],
-            ['Salpetersäure (konz.)', '7697-37-2', 2, 'Säuren/Laugen', ''],
+            ['Salzsäure (konz., 37 %)', '7647-01-0', 1, 'Säuren/Laugen', ''],
+            ['Schwefelsäure (konz.)', '7664-93-9', 1, 'Säuren/Laugen', ''],
+            ['Salpetersäure (konz.)', '7697-37-2', 1, 'Säuren/Laugen', 'Rauchende Salpetersäure: WGK 2'],
             ['Phosphorsäure (85 %)', '7664-38-2', 1, 'Säuren/Laugen', ''],
-            ['Flusssäure (Fluorwasserstoffsäure)', '7664-39-3', 3, 'Säuren/Laugen', 'Sehr gefährlich'],
-            ['Essigsäure (> 25 %)', '64-19-7', 1, 'Säuren/Laugen', 'Unter 25 % nwg'],
-            ['Ameisensäure (> 25 %)', '64-18-6', 1, 'Säuren/Laugen', ''],
+            ['Flusssäure (Fluorwasserstoffsäure)', '7664-39-3', 2, 'Säuren/Laugen', 'Sehr giftig'],
+            ['Essigsäure', '64-19-7', 1, 'Säuren/Laugen', 'Unter 3 %: nwg'],
+            ['Ameisensäure', '64-18-6', 1, 'Säuren/Laugen', 'Unter 3 %: nwg'],
             // Laugen
-            ['Natronlauge (NaOH)', '1310-73-2', 1, 'Säuren/Laugen', 'Wässrige Lösungen ≤ 2 % nwg'],
+            ['Natronlauge (NaOH)', '1310-73-2', 1, 'Säuren/Laugen', 'Unter 3 %: nwg'],
             ['Kalilauge (KOH)', '1310-58-3', 1, 'Säuren/Laugen', ''],
-            ['Ammoniak (wässrig, > 10 %)', '7664-41-7', 2, 'Säuren/Laugen/Gase', 'Flüchtig'],
+            ['Ammoniak (wässrig, > 10 %)', '7664-41-7', 2, 'Säuren/Laugen/Gase', 'Flüchtig, unter 5 %: WGK 1'],
             // Gase (verflüssigt)
-            ['Flüssiggas (LPG, Propan/Butan)', '68476-85-7', 2, 'Gase/Flüssiggas', 'Leichtflüchtig, bei Leckage gasförmig'],
+            ['Flüssiggas (LPG, Propan/Butan)', '68476-85-7', 0, 'Gase/Flüssiggas', 'nwg bei weniger als 0,1 % Butadien. Explosionsschutz beachten'],
             ['Flüssigstickstoff', '7727-37-9', 0, 'Gase/Kryogen', 'nwg'],
-            ['Flüssigkohlendioxide (CO₂)', '124-38-9', 0, 'Gase/Kryogen', 'nwg'],
-            ['Chlor (flüssig)', '7782-50-5', 3, 'Gase', ''],
+            ['Flüssigkohlendioxid (CO₂)', '124-38-9', 0, 'Gase/Kryogen', 'nwg'],
+            ['Chlor (flüssig)', '7782-50-5', 2, 'Gase', 'Sehr giftig'],
             // Kühlmittel
             ['Ethylenglykol', '107-21-1', 1, 'Kühlmittel/Frostschutz', ''],
-            ['Propylenglykol', '57-55-6', 0, 'Kühlmittel/Frostschutz', 'nwg – lebensmittelverträglich'],
-            ['Kühlmittel (Glykol-Wasser-Gemisch)', '', 1, 'Kühlmittel/Frostschutz', 'WGK des Konzentrats maßgebend'],
+            ['Propylenglykol', '57-55-6', 1, 'Kühlmittel/Frostschutz', 'Lebensmittelverträglich, trotzdem WGK 1'],
+            ['Kühlmittel (Glykol-Wasser-Gemisch)', '', 1, 'Kühlmittel/Frostschutz', 'Inhibitoren können höher einstufen'],
             // Reiniger/Tensid
-            ['Natronlauge (Reiniger, 1–5 %)', '', 0, 'Reiniger', 'nwg bei niedrigen Konzentrationen'],
-            ['Tensid-Reiniger (anionic)', '', 1, 'Reiniger', 'Abhängig von Formulierung'],
+            ['Natronlauge (Reiniger, 3–5 %)', '', 1, 'Reiniger', 'Unter 3 %: nwg'],
+            ['Tensid-Reiniger (anionic)', '', 1, 'Reiniger', 'Produktabhängig: WGK aus dem Sicherheitsdatenblatt nehmen'],
             ['Isopropanol-Reiniger (70 %)', '', 1, 'Reiniger/Desinfekt.', ''],
             // Farben/Lacke
-            ['Lösemittelbasierter Lack', '', 2, 'Farben/Lacke', 'WGK des Lösemittels maßgebend'],
-            ['Wasserbasierter Lack (dispersion)', '', 1, 'Farben/Lacke', ''],
-            ['Epoxidharz (Komponente A)', '', 2, 'Farben/Lacke', ''],
-            ['Härter (Aminbasis)', '', 2, 'Farben/Lacke', ''],
+            ['Lösemittelbasierter Lack', '', 2, 'Farben/Lacke', 'Produktabhängig: WGK aus dem Sicherheitsdatenblatt nehmen'],
+            ['Wasserbasierter Lack (dispersion)', '', 1, 'Farben/Lacke', 'Produktabhängig: WGK aus dem Sicherheitsdatenblatt nehmen'],
+            ['Epoxidharz (Komponente A)', '', 2, 'Farben/Lacke', 'Produktabhängig: WGK aus dem Sicherheitsdatenblatt nehmen'],
+            ['Härter (Aminbasis)', '', 2, 'Farben/Lacke', 'Produktabhängig: WGK aus dem Sicherheitsdatenblatt nehmen'],
             // Chemikalien (allg.)
-            ['Wasserstoffperoxid (30 %)', '7722-84-1', 2, 'Chemikalien', ''],
+            ['Wasserstoffperoxid (30 %)', '7722-84-1', 1, 'Chemikalien', ''],
             ['Natriumhypochlorit (< 12 %)', '7681-52-9', 2, 'Chemikalien/Desinf.', ''],
-            ['Formaldehyd (> 5 %)', '50-00-0', 2, 'Chemikalien', 'Krebsverdächtig'],
-            ['Phenol', '108-95-2', 3, 'Chemikalien', ''],
-            ['Harnstoff', '57-13-6', 0, 'Chemikalien/Dünger', 'nwg'],
-            ['Ammoniumnitrat', '6484-52-2', 2, 'Chemikalien/Dünger', 'Oxidierend'],
-            ['Natriumchlorid (Sole)', '7647-14-5', 0, 'Chemikalien/Salze', 'nwg'],
+            ['Formaldehyd (> 5 %)', '50-00-0', 3, 'Chemikalien', 'Krebserzeugend'],
+            ['Phenol', '108-95-2', 2, 'Chemikalien', ''],
+            ['Harnstoff', '57-13-6', 1, 'Chemikalien/Dünger', 'Auch AdBlue'],
+            ['Ammoniumnitrat', '6484-52-2', 1, 'Chemikalien/Dünger', 'Oxidierend'],
+            ['Natriumchlorid (Sole)', '7647-14-5', 1, 'Chemikalien/Salze', 'Unter 3 %: nwg'],
             ['PCB (Polychlorbiphenyle)', '1336-36-3', 3, 'Chemikalien/Altlasten', 'Altlast, verboten'],
             // Wasser/Prozesswasser
             ['Deionisiertes Wasser', '', 0, 'Wasser', 'nwg'],
             ['Kondensatwasser (dampfbetrieben)', '', 0, 'Wasser', 'nwg, wenn keine Kontamination'],
-            ['Abwasser (unbehandelt)', '', 2, 'Wasser/Abwasser', 'Je nach Zusammensetzung WGK 1–3'],
+            ['Abwasser (unbehandelt)', '', 3, 'Wasser/Abwasser', 'Ohne eigene Einstufung gilt WGK 3'],
             // Lebensmittel
-            ['Ethanol (< 50 %, Getränke)', '64-17-5', 0, 'Lebensmittel', 'nwg bei ≤ 50 %'],
-            ['Pflanzenöl (Speiseöl)', '', 1, 'Lebensmittel', 'Biologisch abbaubar'],
-            ['Milch', '', 0, 'Lebensmittel', 'nwg, aber biologisch abbaubar'],
+            ['Getränke mit Alkohol', '', 0, 'Lebensmittel', 'Lebensmittel gelten als nwg (§ 3 AwSV)'],
+            ['Speiseöl', '', 0, 'Lebensmittel', 'Als Lebensmittel nwg, technisch oder als Altöl nicht'],
+            ['Milch', '', 0, 'Lebensmittel', 'Als Lebensmittel nwg, belastet Gewässer trotzdem stark'],
             // Sonstige
-            ['Bitumen', '8052-42-4', 2, 'Baustoffe/Sonstiges', ''],
-            ['Teer (Straßenbau)', '', 3, 'Baustoffe/Sonstiges', ''],
-            ['Acetylacetat', '105-46-4', 1, 'Lösemittel', ''],
+            ['Bitumen', '8052-42-4', 0, 'Baustoffe/Sonstiges', 'nwg'],
+            ['Teer (Braunkohlenteer)', '', 3, 'Baustoffe/Sonstiges', ''],
+            ['Acetylaceton (2,4-Pentandion)', '123-54-6', 1, 'Lösemittel', ''],
         ];
 
         let sortCol = 'name', sortDir = 1, filterWGK = 'all';
@@ -218,6 +223,7 @@
 
         function badgeHTML(wgk) {
             if (wgk === 0) return '<span class="badge badge-nwg">nwg</span>';
+            if (wgk === 'awg') return '<span class="badge badge-nwg">awg</span>';
             if (wgk === 1) return '<span class="badge badge-1">WGK 1</span>';
             if (wgk === 2) return '<span class="badge badge-2">WGK 2</span>';
             return '<span class="badge badge-3">WGK 3</span>';
@@ -235,8 +241,10 @@
 
             const ci = COL[sortCol] !== undefined ? COL[sortCol] : 0;
             rows.sort((a, b) => {
-                const av = a[ci], bv = b[ci];
-                return (av < bv ? -1 : av > bv ? 1 : 0) * sortDir;
+                // awg steht zwischen nwg und WGK 1, leere CAS-Nummern ans Ende
+                const wert = r => ci === 2 ? (r[2] === 'awg' ? 0.5 : r[2]) : r[ci] || '\uffff';
+                const av = wert(a), bv = wert(b);
+                return (typeof av === 'string' ? av.localeCompare(bv, 'de') : av - bv) * sortDir;
             });
 
             document.getElementById('count_info').textContent = rows.length + ' von ' + STOFFE.length + ' Stoffen';

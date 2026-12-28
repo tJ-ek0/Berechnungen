@@ -106,22 +106,53 @@ function trackCalculation(toolId) {
     saveGlobalState({ stats: state.stats });
 }
 
-// ============ COPY RESULTS ============
+// ============ ERGEBNISSE LESEN & KOPIEREN ============
+// Alle Bausteine, in denen Tools ein Ergebnis anzeigen
+const RESULT_SELECTOR = '.result-field, .result-card-value, .stat-card-value, .unit-result-value, .result-big, .result-row';
+
+// { label, value } eines Ergebnis-Elements; null, wenn (noch) kein Ergebnis dasteht
+function readResult(el) {
+    const clean = (n) => n ? n.textContent.replace(/\s+/g, ' ').trim().replace(/:$/, '') : '';
+    let value = clean(el);
+    if (!value || /^[—–-]$/.test(value) || /eingeben/i.test(value)) return null;
+    let label = el.dataset.label || '';
+    if (el.classList.contains('result-field')) {
+        if (!/\d/.test(value)) return null; // nur die Einheit, noch kein Wert
+        label = label || clean(el.closest('tr')?.querySelector('td:first-child'));
+    } else if (el.classList.contains('result-big')) {
+        value += ' ' + clean(el.parentElement.querySelector('.result-unit'));
+    } else {
+        label = label || clean(el.parentElement.querySelector('.result-card-label, .stat-card-label, .unit-result-name'));
+    }
+    return { label, value: value.trim() };
+}
+
+function visibleResults() {
+    return Array.from(document.querySelectorAll(RESULT_SELECTOR)).filter(el => el.offsetParent !== null);
+}
+
+// Sichtbare Tabelle als Tab-getrennter Text (lässt sich direkt in Excel einfügen)
+function largestTableAsText() {
+    const tables = Array.from(document.querySelectorAll('.container table')).filter(t => t.offsetParent !== null);
+    const cells = (t) => Array.from(t.rows).reduce((n, r) => n + r.cells.length, 0);
+    const table = tables.sort((a, b) => cells(b) - cells(a))[0];
+    if (!table) return '';
+    return Array.from(table.rows).filter(r => r.offsetParent !== null).map(r => Array.from(r.cells).map(c => {
+        const inp = c.querySelector('input, select');
+        return (inp ? inp.value : c.textContent).replace(/\s+/g, ' ').trim();
+    }).join('\t')).join('\n');
+}
+
 function copyResults() {
-    const resultFields = document.querySelectorAll('.result-field');
-    let text = '';
-    resultFields.forEach(field => {
-        const row = field.closest('tr');
-        const label = field.dataset.label || row?.querySelector('td:first-child')?.textContent?.trim() || '';
-        const value = field.textContent.trim();
-        if (value) text += (label ? label + ': ' : '') + value + '\n';
-    });
-    if (!text) return;
-    navigator.clipboard.writeText(text.trim()).then(() => {
+    const lines = visibleResults().map(readResult).filter(Boolean)
+        .map(r => (r.label ? r.label + ': ' : '') + r.value);
+    const text = lines.length ? lines.join('\n') : largestTableAsText();
+    if (!text) { showBtnFeedback('copyBtn', 'Kein Ergebnis', 'var(--text-secondary)'); return; }
+    navigator.clipboard.writeText(text).then(() => {
         showBtnFeedback('copyBtn', 'Kopiert!', 'var(--text-success)');
     }).catch(() => {
         const ta = document.createElement('textarea');
-        ta.value = text.trim();
+        ta.value = text;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
@@ -142,19 +173,29 @@ function showBtnFeedback(btnId, msg, color) {
 
 // ============ RESET FIELDS ============
 function resetFields() {
-    document.querySelectorAll('input[type="number"]').forEach(input => {
+    // Erst die Auswahlfelder (sie bauen teils andere Felder um), dann die Werte
+    document.querySelectorAll('select').forEach(s => {
+        const i = Array.from(s.options).findIndex(o => o.defaultSelected);
+        s.selectedIndex = i < 0 ? 0 : i;
+        s.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    document.querySelectorAll('input[type="number"], input[type="text"], input[type="date"]').forEach(input => {
+        if (input.id === 'searchInput') return;
         input.value = input.defaultValue; // leer gedachte Felder bleiben leer
         input.classList.remove('input-error');
     });
-    document.querySelectorAll('input[type="text"]').forEach(input => {
-        if (input.id !== 'searchInput') input.value = input.defaultValue || '';
-    });
-    document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+    document.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = c.defaultChecked; });
     document.querySelectorAll('.result-field span').forEach(s => s.textContent = '');
     document.querySelectorAll('.validation-msg').forEach(m => m.remove());
-    const first = document.querySelector('input[type="number"]');
-    if (first) first.dispatchEvent(new Event('input', { bubbles: true }));
+    neuBerechnen();
     showBtnFeedback('resetBtn', 'Zurückgesetzt!', 'var(--text-secondary)');
+}
+
+// Alle Rechner der Seite neu rechnen lassen, nicht nur den ersten
+function neuBerechnen() {
+    document.querySelectorAll('input[type="number"], input[type="checkbox"]').forEach(input => {
+        input.dispatchEvent(new Event(input.type === 'checkbox' ? 'change' : 'input', { bubbles: true }));
+    });
 }
 
 // ============ VALIDATION ============
@@ -207,7 +248,11 @@ function loadUnitPresets(toolId) {
         Object.entries(presets).forEach(([id, value]) => {
             if (urlParams.has(id)) return; // Share-Link/Verkettung hat Vorrang vor gemerkter Einheit
             const el = document.getElementById(id);
-            if (el?.tagName === 'SELECT' && el.querySelector('option[value="' + value + '"]')) el.value = value;
+            if (el?.tagName !== 'SELECT' || el.value === value || !Array.from(el.options).some(o => o.value === value)) return;
+            el.value = value;
+            // Sonst zeigt das Feld die gemerkte Einheit, gerechnet wird aber noch mit der alten
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
         });
     } catch(e) {}
 }
@@ -237,10 +282,7 @@ function loadFromShareLink() {
         // Einheiten-Selects um, bevor deren Wert (späterer Parameter) gesetzt wird
         if (el.tagName === 'SELECT') el.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    setTimeout(() => {
-        const first = document.querySelector('input[type="number"]');
-        if (first) first.dispatchEvent(new Event('input', { bubbles: true }));
-    }, 100);
+    setTimeout(neuBerechnen, 100);
 }
 
 // ============ PDF EXPORT ============
@@ -255,29 +297,59 @@ function exportPagePDF(title) {
     }
 }
 
+// Die PDF-Standardschrift kennt keine griechischen Buchstaben und Sonderzeichen
+const _PDF_ZEICHEN = {
+    'Ω': 'Ohm', 'Δ': 'Delta ', 'ρ': 'rho', 'η': 'eta', 'ν': 'nu', 'λ': 'lambda', 'κ': 'kappa', 'α': 'alpha', 'β': 'beta',
+    'γ': 'gamma', 'Γ': 'Gamma', 'ε': 'epsilon', 'Σ': 'Summe', 'Φ': 'Phi', 'π': 'pi', 'μ': 'µ', '≤': '<=', '≥': '>=', '≈': 'ca. ',
+    '→': '->', '←': '<-', '↔': '<->', '−': '-', '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '½': '1/2',
+    '✓': '', '✕': '', '✗': '', '⚠': '', '⁻': '-', '\uFE0F': '',
+};
+function pdfText(text) {
+    return String(text).replace(/[^\x20-\x7E]/g, c => c in _PDF_ZEICHEN ? _PDF_ZEICHEN[c] : c).trim();
+}
+
 function _genPDF(title) {
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF();
     const date = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' });
 
-    pdf.setFontSize(20); pdf.setTextColor(15, 27, 45); pdf.text(title, 20, 20);
+    pdf.setFontSize(20); pdf.setTextColor(15, 27, 45); pdf.text(pdfText(title), 20, 20);
     pdf.setFontSize(10); pdf.setTextColor(100); pdf.text('Erstellt am: ' + date, 20, 28);
     pdf.setDrawColor(9, 105, 218); pdf.setLineWidth(0.5); pdf.line(20, 32, 190, 32);
 
     let y = 42;
+    // Ergebniskarten stehen außerhalb der Tabellen und kommen deshalb zuerst
+    const cards = visibleResults().filter(el => !el.closest('table')).map(readResult).filter(Boolean);
+    if (cards.length) {
+        pdf.setFontSize(13); pdf.setTextColor(15, 27, 45); pdf.setFont(undefined, 'bold');
+        pdf.text('Ergebnisse', 20, y); y += 8;
+        pdf.setFontSize(11); pdf.setFont(undefined, 'normal');
+        cards.forEach(r => {
+            const value = pdf.splitTextToSize(pdfText(r.value), r.label ? 80 : 170);
+            const label = pdf.splitTextToSize(pdfText(r.label), 86);
+            const h = Math.max(value.length, label.length) * 5 + 3;
+            if (y + h > 275) { pdf.addPage(); y = 20; }
+            pdf.setFillColor(218, 251, 225); pdf.rect(18, y - 5, 174, h, 'F'); pdf.setTextColor(26, 127, 55);
+            if (r.label) pdf.text(label, 20, y);
+            pdf.text(value, r.label ? 110 : 20, y);
+            y += h;
+        });
+        y += 4;
+    }
     document.querySelectorAll('.container table').forEach(table => {
         table.querySelectorAll('tr').forEach(row => {
+            if (row.hidden) return;
             if (y > 270) { pdf.addPage(); y = 20; } // Seitenumbruch VOR dem Schreiben prüfen
             const th = row.querySelector('th');
             if (th) {
                 pdf.setFontSize(13); pdf.setTextColor(15, 27, 45); pdf.setFont(undefined, 'bold');
-                pdf.text(th.textContent.trim(), 20, y); y += 8; return;
+                pdf.text(pdfText(th.textContent), 20, y); y += 8; return;
             }
             const cells = row.querySelectorAll('td');
             if (cells.length >= 2) {
                 const label = cells[0].textContent.trim();
                 let value = '';
-                const inputs = cells[1].querySelectorAll('input');
+                const inputs = cells[1].querySelectorAll('input:not([type="range"])');
                 if (inputs.length > 1) {
                     value = Array.from(inputs).map(i => i.value).join(' bis ');
                     const sel = cells[1].querySelector('select');
@@ -292,7 +364,7 @@ function _genPDF(title) {
                     if (cells[1].classList.contains('result-field')) {
                         pdf.setFillColor(218, 251, 225); pdf.rect(18, y - 5, 174, 8, 'F'); pdf.setTextColor(26, 127, 55);
                     } else { pdf.setTextColor(87, 96, 106); }
-                    pdf.text(label, 20, y); pdf.text(String(value), 110, y); y += 8;
+                    pdf.text(pdfText(label), 20, y); pdf.text(pdfText(value), 110, y); y += 8;
                 }
             }
         });
@@ -310,14 +382,18 @@ function initKeyboardShortcuts() {
     document.addEventListener('keydown', (e) => {
         const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
 
-        // Ctrl+C: Copy results (only when NOT in an input field)
-        if ((e.ctrlKey || e.metaKey) && e.key === 'c' && !inInput) {
+        // Offene Tool-Suche hat Vorrang vor allen Seiten-Kürzeln
+        if (document.querySelector('#cmdOverlay.open')) return;
+        // Strg+C: Ergebnisse kopieren — außer es ist Text markiert, dann normal kopieren
+        const hasSelection = !!String(window.getSelection() || '');
+        if ((e.ctrlKey || e.metaKey) && e.key === 'c' && !inInput && !hasSelection && document.getElementById('copyBtn')) {
             e.preventDefault();
             copyResults();
         }
-        // Escape: Reset — bevorzugt den seitenspezifischen Reset, falls vorhanden
-        if (e.key === 'Escape' && !inInput) {
+        // Escape: Reset mit Rückfrage — bevorzugt den seitenspezifischen Reset, falls vorhanden
+        if (e.key === 'Escape' && !inInput && document.querySelector('.container input')) {
             e.preventDefault();
+            if (!confirm('Alle Eingaben zurücksetzen?')) return;
             if (typeof window.resetAll === 'function') window.resetAll();
             else resetFields();
         }
@@ -334,46 +410,61 @@ function initKeyboardShortcuts() {
     });
 }
 
-// ============ GERMAN NUMBER FORMAT ============
-// Replaces dots with commas in result displays automatically
-function formatDE(num, decimals) {
-    return num.toFixed(decimals).replace('.', ',');
+// ============ DEUTSCHES ZAHLENFORMAT ============
+// Zahlen werden dort formatiert, wo sie entstehen. Eine nachträgliche
+// Punkt→Komma-Automatik würde Tausenderpunkte ("12.000") verfälschen.
+function dezimalKomma(text) {
+    return String(text).replace('.', ',');
 }
 
-// Auto-format: watch all result fields and convert dots to commas
-function initGermanFormat() {
-    const observer = new MutationObserver((mutations) => {
-        mutations.forEach(m => {
-            if (m.type === 'childList' || m.type === 'characterData') {
-                const el = m.target.nodeType === 3 ? m.target.parentElement : m.target;
-                const rf = el?.closest?.('.result-field');
-                if (rf) {
-                    // Only convert numbers, not other text
-                    const spans = rf.querySelectorAll('span');
-                    spans.forEach(span => {
-                        const text = span.textContent;
-                        // Nur unformatierte toFixed()-Ausgaben konvertieren:
-                        // Texte mit Komma (bereits deutsch) oder mehreren Punkten (Tausenderpunkte) überspringen
-                        if (text.includes(',')) return;
-                        if ((text.match(/\d\.\d/g) || []).length > 1) return;
-                        if (/\d+\.\d+/.test(text)) {
-                            span.textContent = text.replace(/(\d+)\.(\d+)/g, '$1,$2');
-                        }
-                    });
-                    // Ergebnis-Flash: kurz markieren, was sich geändert hat
-                    if (!rf.classList.contains('result-flash')) {
-                        rf.classList.add('result-flash');
-                        rf.addEventListener('animationend', () => rf.classList.remove('result-flash'), { once: true });
-                    }
-                }
-            }
-        });
-    });
+function formatDE(num, decimals) {
+    if (!Number.isFinite(num)) return '—';
+    const text = num.toFixed(decimals);
+    return dezimalKomma(/^-0(\.0*)?$/.test(text) ? text.slice(1) : text);
+}
 
-    // Observe all result fields
-    document.querySelectorAll('.result-field').forEach(field => {
-        observer.observe(field, { childList: true, subtree: true, characterData: true });
-    });
+// Zahl mit n gültigen Stellen, ohne Nullen am Ende: 14,504 / 0,001 / 1,2 · 10⁹
+function formatSig(num, n = 5) {
+    if (!Number.isFinite(num)) return '—';
+    if (num === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(num)));
+    if (e >= 9 || e < -5) {
+        const [m, x] = num.toExponential(n - 1).split('e');
+        const hoch = String(+x).replace(/./g, z => z === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[z]);
+        return dezimalKomma(String(+m)) + ' · 10' + hoch;
+    }
+    const s = formatDE(num, Math.max(0, n - 1 - e));
+    return (s.includes(',') ? s.replace(/,?0+$/, '') : s)
+        .replace(/^-?\d{5,}/, z => z.replace(/\B(?=(\d{3})+$)/g, '.')); // Punkte ab 10.000
+}
+
+// Eingabefeld als Zahl (NaN, wenn leer)
+function feldZahl(id) {
+    return parseFloat(document.getElementById(id).value);
+}
+
+// Ergebnisse { id: text } anzeigen; null blendet die ganze Anzeige aus und den Hinweis ein
+function zeigeErgebnis(gridId, werte) {
+    document.getElementById(gridId).style.display = werte ? 'grid' : 'none';
+    Object.entries(werte || {}).forEach(([id, text]) => { document.getElementById(id).textContent = text; });
+}
+
+// Meldungsleiste: klasse ok, warn, error oder idle
+function statusZeigen(id, klasse, text) {
+    const el = document.getElementById(id);
+    el.className = 'status-bar status-' + klasse;
+    el.lastElementChild.textContent = text;
+}
+
+// Erste Zahl aus einem Anzeigetext lesen: "1.234,56" → 1234.56, "12.000" → 12000,
+// "DN50" → 50, "0.5" → 0.5; ohne Zahl null
+function parseZahlDE(text) {
+    const m = String(text).match(/[-−]?\d+(?:[.,]\d+)*/);
+    if (!m) return null;
+    let t = m[0].replace('−', '-');
+    if (t.includes(',') || /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');
+    const n = parseFloat(t);
+    return isNaN(n) ? null : n;
 }
 
 // ============ ICONS (SVG, Feather/Lucide-Stil — einheitlich statt Emojis) ============
@@ -565,11 +656,103 @@ function injectRelatedTools(toolId) {
     if (container) container.appendChild(section);
 }
 
+// ============ TOOL-SUCHE (Startseite und Strg+K) ============
+// Begriffe, unter denen Techniker ein Tool suchen, die aber nicht im Titel stehen
+const TOOL_STICHWORTE = {
+    stromausgang: '4-20 mA 0-10 V Analogausgang Stromsignal Signal NAMUR NE43 Skalierung Messumformer',
+    kalibrier: 'Kalibrierung Prüfpunkte 4-20 mA Hysterese NAMUR Justage',
+    abweichung: 'Fehler Toleranz Soll Ist As-Found As-Left Genauigkeit',
+    burden: 'Bürde Schleife Widerstand Ohm HART Speisung Loop Kabellänge',
+    druck: 'bar mbar psi Pascal kPa hydrostatisch Zero Span absolut relativ Cerabar',
+    ph: 'pH-Sonde Elektrode Nernst Puffer Kalibrierung Nullpunkt mV',
+    leitfaehigkeit: 'Leitwert LF µS mS Siemens Zellkonstante TDS',
+    sauerstoff: 'O2 DO Sättigung mg/l Membran gelöst',
+    tempsensor: 'PT100 PT1000 RTD Widerstandsthermometer Thermoelement Typ K J Temperatur Ohm mV',
+    impuls: 'Puls Pulse Frequenz Hz Zähler Totalizer Durchfluss SPS',
+    fliess: 'Strömung m/s Geschwindigkeit Rohr DN Nennweite Durchfluss',
+    einbau: 'Einbaulänge Einlauf Auslauf Beruhigungsstrecke Bogen Störung',
+    blende: 'Messblende Differenzdruck DP Wirkdruck Venturi ISO 5167 Durchfluss',
+    volmasse: 'Dichte kg Liter m³ t/h Massenstrom Volumenstrom umrechnen',
+    dichte: 'Wägung Waage Pyknometer kg/l Probe',
+    dichtetab: 'Medium Medien Stoff kg/m³ Normdichte Gas Öl Säure',
+    viskositaet: 'cP cSt mPas Centipoise kinematisch dynamisch zäh',
+    einheiten: 'psi bar mbar Pa kPa Fahrenheit Celsius Kelvin Zoll inch Gallone umrechnen Druck Temperatur Durchfluss Länge',
+    tank: 'Füllstand Pegel Behälter Silo Volumen Linearisierung Klöpperboden Radar Micropilot Level',
+    dampf: 'Sattdampf Druck Temperatur Siedepunkt Enthalpie',
+    flansch: 'DN PN Nennweite Schrauben Lochkreis ANSI Bohrung',
+    dkwerte: 'Radar Füllstand Dielektrizitätszahl epsilon er Levelflex Micropilot Pegel',
+    schutzart: 'IP65 IP67 IP68 ATEX Ex Explosionsschutz Zone Zündschutzart',
+    abstandsquadrat: 'Strahlung Radioaktiv Abstand Kontrollbereich Sperrbereich',
+    zerfall: 'Halbwertszeit Radioaktiv Cs-137 Co-60 Aktivität Becquerel Strahlung',
+    dosisleistung: 'Strahlung Sievert µSv/h Gamma Becquerel radiometrisch',
+    abschirmung: 'Blei Beton Halbwertschicht HVL Strahlung Gamma',
+    aufenthaltszeit: 'Strahlung Dosis Grenzwert Sievert StrlSchV',
+    isotopdaten: 'Nuklid Halbwertszeit Cs-137 Co-60 Gamma Strahlung',
+    whg_gefaehrdung: 'AwSV Wasserrecht Anlage Prüfpflicht',
+    whg_rohrleitung: 'Rohr Volumen Liter Inhalt AwSV',
+    whg_auffangwanne: 'Rückhaltevolumen AwSV Havarie Wanne',
+    whg_wgk: 'Wassergefährdungsklasse AwSV Stoff',
+    elektro: 'Ohm Volt Ampere Watt Strom Spannung Widerstand Leistung Parallelschaltung',
+    kabel: 'Leitung mm² Spannungsfall Ampere Absicherung VDE',
+    waerme: 'Wärmemenge kW kWh U-Wert Dämmung Heizleistung Delta T',
+    normdurchfluss: 'Normkubikmeter Nm³ Gas Betriebsdurchfluss Druckluft',
+    taupunkt: 'Kondensation Luftfeuchtigkeit Feuchte Schwitzwasser',
+    rohrklassen: 'Schedule Wandstärke Innendurchmesser NPS Zoll Rohr ANSI',
+    dp_durchfluss: 'Differenzdruck Druck Wurzel radizieren Turndown Deltabar',
+    konzentration: 'Schwefelsäure Natronlauge Salzsäure Ethanol Brix Zucker Prozent Coriolis',
+    mid_lf: 'Promag magnetisch induktiv IDM µS/cm Mindestleitfähigkeit',
+    schallgeschwindigkeit: 'Ultraschall Clamp-On Prosonic Laufzeit m/s',
+    loop_diagnose: 'Fehlersuche Störung kein Signal Drahtbruch Kurzschluss Stromschleife',
+    sil_pfd: 'Sicherheit IEC 61508 61511 Ausfallwahrscheinlichkeit Proof-Test',
+    prozessanschluesse: 'Gewinde NPT Zoll G1/2 Tri-Clamp Varivent Milchrohr Clamp',
+    eh_fehlercodes: 'Endress Hauser Diagnose Störung Alarm F C S M Meldung NE107',
+    inbetriebnahme: 'Checkliste Promag Promass Prowirl Cerabar Micropilot Levelflex Montage',
+    kalibrierprotokoll: 'Zertifikat Nachweis Dokumentation As-Found As-Left PDF',
+    csv: 'Excel Tabelle Export Trennzeichen konvertieren',
+    csvvisu: 'Diagramm Graph Trend Datenlogger Memograph MultiRecorder',
+};
+
+// Schreibweisen angleichen: ä=ae, ß=ss, m³=m3, – = -, Groß/Klein egal
+function normSuche(text) {
+    return String(text).toLowerCase()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .normalize('NFKC').replace(/μ/g, 'u').replace(/[–—−‑]/g, '-')
+        .replace(/'/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// Passende Tools, beste zuerst. Alle Suchwörter müssen vorkommen, Reihenfolge egal.
+function toolSuche(tools, query) {
+    const words = normSuche(query).split(' ').filter(Boolean);
+    if (!words.length) return tools.slice();
+    // 4 = ganzes Wort, 3 = Wortanfang, 1 = mitten im Wort, 0 = kein Treffer
+    const match = (text, w) => {
+        if (!text.includes(w)) return 0;
+        const parts = text.split(/[^a-z0-9%³²/.-]+/).flatMap(p => [p, ...p.split(/[-/.]/)]);
+        if (parts.includes(w) || (' ' + text + ' ').includes(' ' + w + ' ')) return 4;
+        if (parts.some(p => p.startsWith(w))) return 3;
+        return w.length > 2 ? 1 : 0; // "ma" soll nicht in "Thermometer" treffen
+    };
+    return tools.map((tool, i) => {
+        const fields = [
+            [normSuche(tool.title), 10],
+            [normSuche((TOOL_STICHWORTE[tool.id] || '') + ' ' + (tool.tags || []).join(' ')), 4],
+            [normSuche(tool.desc || ''), 2],
+        ];
+        let score = 0;
+        for (const w of words) {
+            const best = Math.max(...fields.map(([t, weight]) => match(t, w) * weight));
+            if (!best) return null;
+            score += best + (fields[0][0].startsWith(w) ? 12 : 0); // Titel beginnt so
+        }
+        return { tool, score, i };
+    }).filter(Boolean).sort((a, b) => b.score - a.score || a.i - b.i).map(x => x.tool);
+}
+
 // ============ COMMAND PALETTE (Strg+K) ============
 function initCommandPalette() {
     const overlay = document.createElement('div');
     overlay.id = 'cmdOverlay';
-    overlay.innerHTML = '<div id="cmdBox"><input id="cmdInput" type="text" placeholder="Tool suchen … (↑↓ wählen, Enter öffnen)" autocomplete="off"><div id="cmdList"></div></div>';
+    overlay.innerHTML = '<div id="cmdBox"><input id="cmdInput" type="text" aria-label="Tool suchen" placeholder="Tool suchen … (↑↓ wählen, Enter öffnen)" autocomplete="off"><div id="cmdList"></div></div>';
     document.body.appendChild(overlay);
     const input = overlay.querySelector('#cmdInput');
     const list = overlay.querySelector('#cmdList');
@@ -579,11 +762,11 @@ function initCommandPalette() {
     function closePalette() { overlay.classList.remove('open'); }
 
     function renderList(q) {
-        const ql = q.toLowerCase().trim();
-        const items = Object.entries(_TOOL_META).filter(([, m]) => m.title.toLowerCase().includes(ql)).slice(0, 10);
+        const tools = Object.entries(_TOOL_META).map(([id, m]) => ({ id, title: m.title, href: m.href }));
+        const items = toolSuche(tools, q).slice(0, 10);
         sel = 0;
         list.innerHTML = items.length
-            ? items.map(([id, m], i) => '<a class="cmd-item' + (i === 0 ? ' sel' : '') + '" href="' + m.href + '"><span class="cmd-ic">' + toolIconSvg(id) + '</span>' + m.title + '</a>').join('')
+            ? items.map((m, i) => '<a class="cmd-item' + (i === 0 ? ' sel' : '') + '" href="' + m.href + '"><span class="cmd-ic">' + toolIconSvg(m.id) + '</span>' + m.title + '</a>').join('')
             : '<div class="cmd-empty">Kein Tool gefunden</div>';
     }
 
@@ -916,18 +1099,13 @@ function _sortTable(table, col, th) {
     table.querySelectorAll('th.sortable').forEach(h => { h.classList.remove('sort-asc', 'sort-desc'); h.removeAttribute('aria-sort'); });
     th.classList.add(dir === 1 ? 'sort-asc' : 'sort-desc');
     th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
-    // Deutsche Zahlen: "1.234,56" → 1234.56; Präfixe wie "DN50" → 50
-    const parseNum = (s) => {
-        const m = s.replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/);
-        return m ? parseFloat(m[0]) : null;
-    };
     const rows = Array.from(tbody.rows);
     const vals = rows.map(r => r.cells[col] ? r.cells[col].textContent.trim() : '');
-    const numeric = vals.filter(v => v && parseNum(v) !== null).length >= vals.length * 0.8;
+    const numeric = vals.filter(v => v && parseZahlDE(v) !== null).length >= vals.length * 0.8;
     rows.map((r, i) => ({ r, v: vals[i] }))
         .sort((a, b) => {
             if (numeric) {
-                const na = parseNum(a.v), nb = parseNum(b.v);
+                const na = parseZahlDE(a.v), nb = parseZahlDE(b.v);
                 if (na === null && nb === null) return 0;
                 if (na === null) return 1;   // Leere/Textzeilen immer ans Ende
                 if (nb === null) return -1;
@@ -948,6 +1126,119 @@ function chainButton(label, targetHref, params) {
     a.textContent = '→ ' + label;
     a.title = 'Wert übernehmen und in „' + label + '" weiterrechnen';
     return a;
+}
+
+// Kopfhöhe für alles, was beim Scrollen darunter kleben bleibt
+function initHeaderHeight() {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const set = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    set();
+    window.addEventListener('resize', set);
+}
+
+// ============ TOOL-SEITEN: TITEL & INFOTEXT ============
+// Der Tool-Name stand am Desktop nirgends auf der Seite
+function initToolTitle(toolId) {
+    const bar = document.querySelector('.back-bar');
+    const meta = _TOOL_META[toolId];
+    if (!bar || !meta || document.querySelector('h1')) return;
+    const h1 = document.createElement('h1');
+    h1.className = 'tool-title';
+    h1.textContent = meta.title;
+    bar.appendChild(h1);
+}
+
+// Infotext auf eine Zeile einklappen, damit die Eingaben oben stehen.
+// Sicherheitshinweise bleiben immer offen.
+function initDescription() {
+    const desc = document.querySelector('.description');
+    if (!desc || /⚠️?\s*Hinweis/.test(desc.textContent)) return;
+    desc.classList.add('desc-collapsed');
+    if (desc.scrollWidth <= desc.clientWidth && desc.scrollHeight <= desc.clientHeight + 2) {
+        desc.classList.remove('desc-collapsed');
+        return;
+    }
+    if (!desc.id) desc.id = 'infotext';
+    const wrap = document.createElement('div');
+    wrap.className = 'desc-wrap';
+    desc.before(wrap);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'desc-toggle';
+    btn.setAttribute('aria-controls', desc.id);
+    wrap.append(desc, btn);
+    const set = (collapsed) => {
+        desc.classList.toggle('desc-collapsed', collapsed);
+        btn.textContent = collapsed ? 'Mehr Info' : 'Weniger';
+        btn.setAttribute('aria-expanded', String(!collapsed));
+    };
+    btn.addEventListener('click', () => set(!desc.classList.contains('desc-collapsed')));
+    set(true);
+}
+
+// ============ ERGEBNISLEISTE (Handy) ============
+// Beim Tippen liegt das Ergebnis meist unterhalb der Tastatur. Solange das
+// passende Ergebnis nicht zu sehen ist, steht es in einer Leiste unter dem Kopf.
+function initResultPeek() {
+    const container = document.querySelector('.container');
+    if (!container) return;
+    const mobile = window.matchMedia('(max-width: 768px)');
+    const peek = document.createElement('div');
+    peek.id = 'resultPeek';
+    peek.setAttribute('aria-hidden', 'true'); // doppelt nur für die Augen
+    document.body.appendChild(peek);
+    let active = null;
+
+    const isField = (el) => el && el.matches && el.matches('input[type="number"], input[type="text"], select') && container.contains(el);
+
+    // Ergebnis zur Eingabe: das nächste danach in der Seite, sonst das erste überhaupt
+    function pick(input) {
+        // Design mit Display: der große Wert zählt, außer das Feld hat ein eigenes Ergebnis (data-peek)
+        const eigenes = input.dataset.peek && document.getElementById(input.dataset.peek)?.closest('.result-field');
+        const gross = eigenes || visibleResults().find(el => el.closest('.a-disp .is-main'));
+        if (gross) return gross;
+        const list = visibleResults().filter(el => readResult(el));
+        const after = list.filter(el => input.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return after[0] || list[0] || null;
+    }
+
+    function update() {
+        const el = active && mobile.matches ? pick(active) : null;
+        const res = el && readResult(el);
+        let show = false;
+        if (res) {
+            const head = document.querySelector('header').getBoundingClientRect().bottom;
+            const status = document.querySelector('.container > .status-bar, .col-results > .status-bar');
+            const sr = status && status.offsetParent !== null ? status.getBoundingClientRect() : null;
+            // klebt die Statusleiste gerade unter dem Kopf, rutscht die Ergebnisleiste darunter
+            const top = sr && sr.top <= head + 44 && sr.bottom > head ? sr.bottom : head;
+            const viewH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            const r = el.getBoundingClientRect();
+            const fieldTop = active.getBoundingClientRect().top;
+            show = (r.bottom > viewH || r.top < top) && fieldTop > top + 44; // nie das Eingabefeld verdecken
+            if (show) {
+                peek.style.top = top + 'px';
+                peek.innerHTML = '<span></span><strong></strong>';
+                peek.firstChild.textContent = res.label || 'Ergebnis';
+                peek.lastChild.textContent = res.value;
+            }
+        }
+        peek.classList.toggle('visible', show);
+    }
+
+    let queued = false;
+    const later = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; update(); });
+    };
+    document.addEventListener('focusin', (e) => { active = isField(e.target) ? e.target : null; later(); });
+    document.addEventListener('focusout', () => { active = null; later(); });
+    document.addEventListener('input', later);
+    document.addEventListener('change', later);
+    window.addEventListener('scroll', () => { if (active) later(); }, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', later);
 }
 
 // ============ ERGEBNIS-FLASH ============
@@ -1055,8 +1346,8 @@ function initResultCopy() {
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initKeyboardShortcuts();
-    initGermanFormat();
     document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+    initHeaderHeight();
     loadFromShareLink();
     trackPageVisit();
     if (document.body.dataset.toolId) initTwoColumnLayout();
@@ -1130,20 +1421,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (titleEl) titleEl.setAttribute('data-tool', toolMeta.title);
         }
 
-        // Mobile: collapsible description box (toggle)
-        const desc = document.querySelector('.description');
-        if (desc && window.innerWidth <= 768) {
-            desc.classList.add('desc-collapsed');
-            const hint = document.createElement('div');
-            hint.className = 'desc-expand-hint visible';
-            hint.textContent = '▼ Info einblenden';
-            desc.insertAdjacentElement('afterend', hint);
-            function toggleDesc() {
-                const collapsed = desc.classList.toggle('desc-collapsed');
-                hint.textContent = collapsed ? '▼ Info einblenden' : '▲ Info ausblenden';
-            }
-            hint.addEventListener('click', toggleDesc);
-            desc.addEventListener('click', toggleDesc);
-        }
+        initToolTitle(toolId);
+        initDescription();
+        initResultPeek();
     }
 });

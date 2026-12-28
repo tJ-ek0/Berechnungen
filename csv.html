@@ -6,7 +6,7 @@
     <title>CSV-Umwandler – Techniker Berechnungstools</title>
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#24292f">
+    <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="lib/jspdf.umd.min.js"></script>
@@ -59,8 +59,9 @@
         .preview-wrap table td, .preview-wrap table th { white-space: nowrap; padding: 6px 12px; }
         .col-hidden { display: none; }
     </style>
+    <link rel="stylesheet" href="design.css">
 </head>
-<body data-tool-id="csv">
+<body data-tool-id="csv" data-no-twocol>
 
     <header>
         <div class="header-left">
@@ -71,7 +72,7 @@
         </div>
         <div class="header-right">
             <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"></span>
             </button>
         </div>
     </header>
@@ -86,12 +87,12 @@
     <div class="page-container">
         <div class="container">
             <div class="description">
-                📄 CSV-Dateien laden, anzeigen und als PDF oder neue CSV exportieren. Automatische Trennzeichen-Erkennung, Encoding-Auswahl, Spaltenfilter und Dezimalformat-Umwandlung.
+                CSV-Dateien laden, anzeigen und als PDF oder neue CSV exportieren. Automatische Trennzeichen-Erkennung, Encoding-Auswahl, Spaltenfilter und Dezimalformat-Umwandlung.
             </div>
 
             <!-- Drop Zone -->
             <div class="drop-zone" id="dropZone">
-                <div class="drop-zone-icon">📁</div>
+                <div class="drop-zone-icon"></div>
                 <div class="drop-zone-text"><strong>Datei hierher ziehen</strong> oder klicken zum Auswählen</div>
                 <div class="drop-zone-hint">Unterstützt: .csv, .txt, .tsv</div>
                 <input type="file" id="fileInput" accept=".csv,.txt,.tsv">
@@ -191,6 +192,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="design.js"></script>
     <script>
         // ============ STATE ============
         let rawBuffer = null;   // ArrayBuffer from file
@@ -263,8 +265,8 @@
 
         function formatBytes(bytes) {
             if (bytes < 1024) return bytes + ' B';
-            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+            if (bytes < 1024 * 1024) return formatDE(bytes / 1024, 1) + ' KB';
+            return formatDE(bytes / (1024 * 1024), 1) + ' MB';
         }
 
         // ============ PARSING ============
