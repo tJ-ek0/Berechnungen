@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kalibrierprotokoll – Techniker Berechnungstools</title>
+    <meta name="description" content="As-Found / As-Left Kalibrierprotokoll für 4-20 mA Transmitter. Toleranzprüfung, Gesamtergebnis und druckfertiges PDF.">
+    <meta property="og:title" content="Kalibrierprotokoll – Techniker Berechnungstools">
+    <meta property="og:description" content="As-Found / As-Left Kalibrierprotokoll für 4-20 mA Transmitter. Toleranzprüfung, Gesamtergebnis und druckfertiges PDF.">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <style>
         .action-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
         .action-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:13px;font-weight:500;border-radius:var(--radius-md);border:1px solid var(--border-default);background:var(--bg-default);color:var(--text-secondary);cursor:pointer;font-family:var(--font-sans)}
@@ -32,20 +35,44 @@
         .result-box.nok{background:#f8d7da;border-color:#f85149;color:#721c24}
         .result-box.empty{background:var(--bg-subtle);border-color:var(--border-default);color:var(--text-tertiary)}
         .nur-druck{display:none}
+        .sig{position:relative;margin-top:8px}
+        .sig canvas{display:block;width:100%;max-width:420px;aspect-ratio:640/180;background:#fff;border-radius:var(--radius-md);touch-action:none;cursor:crosshair}
+        .sig-weg{padding:6px 12px!important;font-size:12.5px!important;background:var(--bg-inset)!important;color:var(--text-primary)!important;border:none;border-radius:20px;box-shadow:none}
+        .sig{max-width:420px}
+        @media screen and (min-width:769px){.a-form tr:has(.sig){grid-column:span 2}}
+        @media screen and (max-width:768px){.a-form tr:has(.sig),.a-form tr.logo-zeile{grid-column:1/-1!important}}
+        .sig .sig-weg{position:absolute;right:8px;top:8px;background:#e4ebea!important;color:#0f2f2e!important}
+        .logo-wahl{display:inline-block;cursor:pointer;font-weight:500;margin-right:8px}
+        .logo-wahl input{position:absolute;opacity:0;width:1px;height:1px}
+        .logo-wahl:focus-within{outline:3px solid var(--accent-fg)}
         @media print{
-            @page{size:A4;margin:12mm}
+            @page{size:A4;margin:10mm 12mm}
             header,footer,.back-bar,.action-bar,.desc-wrap{display:none!important}
             .page-container{padding:0!important}
             .container{max-width:100%!important;padding:0!important}
-            .nur-druck{display:block;font-size:20px;margin:0 0 8px}
+.nur-druck{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+            .druck-kopf h1{font-size:20px;margin:0}
+            .druck-kopf img{max-height:44px;max-width:180px}
+            .a-grid{display:flex!important;flex-direction:column}
+            .a-right{order:-1;display:block!important}
+            .related-section,.history-panel,.shortcuts-hint{display:none!important}
+            .sig-weg,.logo-zeile{display:none!important}
+            .sig{margin-top:0}
+            .sig canvas{height:50px;width:auto;border-bottom:1px solid #000;border-radius:0}
+            body,.container{background:#fff!important}
             .container ::placeholder{color:transparent!important}
-            .a-form tbody{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px 12px!important}
-            .section-title{margin:10px 0 4px!important;break-after:avoid}
+            .a-form tbody{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2px 12px!important}
+            .field-hint{display:none!important}
+            .section-title{line-height:20px!important;font-size:14px!important;margin:7px 0 2px!important;break-after:avoid}
             .cal-table,.a-disp,.a-form{break-inside:avoid}
             .container .input-field,.container .input-group{min-height:24px!important;height:26px!important;padding-top:1px!important;padding-bottom:1px!important}
-            .cal-table td{padding:0 6px!important;white-space:nowrap}
+            .cal-table td,.cal-table th{padding:1px 6px!important;white-space:nowrap;height:auto!important}
+            input[data-leer]{color:transparent!important}
+            .a-disp .result-grid{gap:4px 16px!important;padding:0!important}
+            .a-disp .status-bar{padding:2px 0!important;margin:0!important}
+            .a-voll>.a-right>:last-child{margin-bottom:4px!important}
             .a-form tr:has(#f_massnahme),.a-form tr:has(#f_bem),.a-form tr:has(#f_sig_tech),.a-form tr:has(#f_sig_cust){grid-column:span 2}
-            .container textarea.input-field{height:64px!important}
+            .container textarea.input-field{height:44px!important;resize:none!important}
             .a-disp .is-main .result-card-value{font-size:22px!important}
             .a-disp{padding:8px 12px!important}
             .container .status-bar,.container .status-bar *{color:#000!important}
@@ -56,7 +83,7 @@
 <body data-tool-id="kalibrierprotokoll" data-no-twocol>
     <header>
         <div class="header-left">
-            <svg class="header-logo" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right"><button class="theme-toggle" id="themeToggle"><span id="themeIcon"></span></button></div>
@@ -64,7 +91,7 @@
     <div class="back-bar"><a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a></div>
 
     <div class="page-container"><div class="container" data-voll>
-        <h1 class="nur-druck">Kalibrierprotokoll</h1>
+        <div class="nur-druck druck-kopf a-kopf"><h1>Kalibrierprotokoll</h1><img id="logoDruck" alt="" hidden></div>
         <div class="action-bar">
             <button class="action-btn" onclick="window.print()"><svg viewBox="0 0 16 16"><path d="M1.75 10h12.5a.75.75 0 0 1 0 1.5H14v2.25A1.75 1.75 0 0 1 12.25 15.5h-8.5A1.75 1.75 0 0 1 2 13.75V11.5h-.25a.75.75 0 0 1 0-1.5ZM12.5 11.5h-9v2.25c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25ZM3.75 1h8.5A1.75 1.75 0 0 1 14 2.75V8a.75.75 0 0 1-.75.75H2.75A.75.75 0 0 1 2 8V2.75A1.75 1.75 0 0 1 3.75 1Zm8.5 1.5h-8.5a.25.25 0 0 0-.25.25V7.25h9V2.75a.25.25 0 0 0-.25-.25Z"/></svg> Drucken / PDF</button>
             <button class="action-btn" onclick="resetAll()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Zurücksetzen</button>
@@ -135,15 +162,15 @@
         <table>
             <tr>
                 <td colspan="2">Datum</td>
-                <td colspan="4"><input class="input-field" type="date" id="f_datum" oninput="recalc()"></td>
+                <td colspan="4"><input class="input-field" type="date" id="f_datum" data-nicht-merken oninput="recalc()"></td>
             </tr>
             <tr>
                 <td colspan="2">Techniker</td>
-                <td colspan="4"><input class="input-field" type="text" id="f_tech" value="" placeholder="Name" oninput="save()"></td>
+                <td colspan="4"><input class="input-field" type="text" id="f_tech" data-nicht-merken value="" placeholder="Name" oninput="save()"></td>
             </tr>
             <tr>
                 <td colspan="2">Umgebungstemperatur</td>
-                <td colspan="4"><input class="input-field" type="number" id="f_temp" value="20" step="any" oninput="save()"> °C</td>
+                <td colspan="4"><input class="input-field" type="number" id="f_temp" data-nicht-merken value="20" step="any" oninput="save()"> °C</td>
             </tr>
         </table>
         <p class="section-title">Messwerte am Ausgang</p>
@@ -158,7 +185,7 @@
         <table>
             <tr><td colspan="2">Maßnahme</td>
                 <td colspan="4">
-                    <select class="input-field" id="f_massnahme" oninput="save()">
+                    <select class="input-field" id="f_massnahme" data-nicht-merken oninput="save()">
                         <option>Keine Anpassung notwendig</option>
                         <option>Nullpunkt-/Spanabgleich durchgeführt</option>
                         <option>Gerät getauscht</option>
@@ -167,12 +194,15 @@
                 </td>
             </tr>
             <tr><td colspan="2">Bemerkungen</td>
-                <td colspan="4"><textarea class="input-field" id="f_bem" rows="2" style="width:100%;resize:vertical" oninput="save()"></textarea></td>
+                <td colspan="4"><textarea class="input-field" id="f_bem" data-nicht-merken rows="2" style="width:100%;resize:vertical" oninput="save()"></textarea></td>
             </tr>
             <tr>
                 <td colspan="2">Unterschrift Techniker</td>
-                <td colspan="4"><input class="input-field" id="f_sig_tech" placeholder="Name Techniker" oninput="save()"></td>
-                </tr><tr><td colspan="2">Unterschrift Kunde (optional)</td><td colspan="4"><input class="input-field" id="f_sig_cust" placeholder="Name Kunde" oninput="save()"></td>
+                <td colspan="4"><input class="input-field" id="f_sig_tech" data-nicht-merken placeholder="Name Techniker" oninput="save()"><div class="sig"><canvas id="sig_tech" width="640" height="180" role="img" aria-label="Unterschriftfeld Techniker"></canvas><button type="button" class="sig-weg" onclick="sigLeeren('sig_tech')">Leeren</button></div></td>
+                </tr><tr><td colspan="2">Unterschrift Kunde (optional)</td><td colspan="4"><input class="input-field" id="f_sig_cust" data-nicht-merken placeholder="Name Kunde" oninput="save()"><div class="sig"><canvas id="sig_cust" width="640" height="180" role="img" aria-label="Unterschriftfeld Kunde"></canvas><button type="button" class="sig-weg" onclick="sigLeeren('sig_cust')">Leeren</button></div></td>
+            </tr>
+            <tr class="logo-zeile"><td colspan="2">Firmenlogo für den Ausdruck (optional)</td>
+                <td colspan="4"><label class="sig-weg logo-wahl">Bild wählen<input type="file" id="f_logo" accept="image/*"></label><button type="button" class="sig-weg" id="logoWeg" hidden>Logo entfernen</button></td>
             </tr>
         </table>
     </div></div>
@@ -180,6 +210,7 @@
     <footer class="bottom-header"><p>Keine Gewähr. Kalibrierprotokoll ist kein DAkkS-Kalibrierschein.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
     <script src="shared.js"></script>
     <script src="design.js"></script>
+    <script src="extras.js"></script>
     <script>
         const PCTS = [0, 25, 50, 75, 100];
         const AUSGANG = { 420: [4, 20, 'mA'], '020': [0, 20, 'mA'], '010': [0, 10, 'V'] };
@@ -194,9 +225,10 @@
 
         // Tabelle einmal anlegen; recalc() füllt nur die Texte, damit Eingaben erhalten bleiben
         el('cal_body').innerHTML = PCTS.map((pct, i) => '<tr><td>' + pct + ' %</td><td id="soll_' + i + '"></td><td id="out_' + i + '"></td>' + ['af', 'al'].map(k =>
-            '<td><input class="input-field" type="number" step="any" id="' + k + '_' + i + '" aria-label="' + (k === 'af' ? 'Vor' : 'Nach') + ' Abgleich bei ' + pct + ' Prozent" oninput="recalc()"></td><td id="' + k + '_dev_' + i + '"></td>').join('') + '</tr>').join('');
+            '<td><input class="input-field" data-nicht-merken type="number" step="any" id="' + k + '_' + i + '" aria-label="' + (k === 'af' ? 'Vor' : 'Nach') + ' Abgleich bei ' + pct + ' Prozent" oninput="recalc()"></td><td id="' + k + '_dev_' + i + '"></td>').join('') + '</tr>').join('');
 
         function recalc() {
+            ['f_kaldate', 'f_datum'].forEach(id => el(id).toggleAttribute('data-leer', !el(id).value));
             const lrv = feldZahl('f_lrv'), urv = feldZahl('f_urv'), tol = feldZahl('f_tol');
             const [lo, hi, einheit] = AUSGANG[el('f_out').value];
             const erg = { af: [], al: [] };
@@ -249,8 +281,53 @@
             FELDER.forEach(id => { el(id).value = START[id]; });
             PCTS.forEach((_, i) => { el('af_' + i).value = el('al_' + i).value = ''; });
             el('f_datum').value = heute();
+            ['sig_tech', 'sig_cust'].forEach(sigLeeren);
             recalc();
         }
+
+        // ---- Unterschrift mit Finger, Stift oder Maus ----
+        // Das Bild liegt nur auf diesem Gerät; beim Zurücksetzen verschwindet es.
+        const sigKey = id => 'kalibprot_' + id;
+        const merken = (key, wert) => { try { if (wert) localStorage.setItem(key, wert); else localStorage.removeItem(key); } catch (e) {} };
+        const holen = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        function sigLeeren(id) {
+            const c = el(id);
+            c.getContext('2d').clearRect(0, 0, c.width, c.height);
+            merken(sigKey(id), '');
+        }
+        ['sig_tech', 'sig_cust'].forEach(id => {
+            const c = el(id), stift = c.getContext('2d');
+            Object.assign(stift, { lineWidth: 4, lineCap: 'round', lineJoin: 'round', strokeStyle: '#0b1f3a' });
+            const ort = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+            let zieht = false;
+            c.addEventListener('pointerdown', e => { e.preventDefault(); zieht = true; c.setPointerCapture(e.pointerId); const p = ort(e); stift.beginPath(); stift.moveTo(...p); stift.lineTo(...p); stift.stroke(); });
+            c.addEventListener('pointermove', e => { if (!zieht) return; stift.lineTo(...ort(e)); stift.stroke(); });
+            ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, () => { if (zieht) { zieht = false; merken(sigKey(id), c.toDataURL()); } }));
+            const alt = holen(sigKey(id));
+            if (alt) { const b = new Image(); b.onload = () => stift.drawImage(b, 0, 0); b.src = alt; }
+        });
+
+        // ---- Firmenlogo: verkleinert ablegen, bleibt auch beim Zurücksetzen ----
+        function logoZeigen(daten) {
+            el('logoDruck').hidden = el('logoWeg').hidden = !daten;
+            if (daten) el('logoDruck').src = daten;
+        }
+        el('f_logo').addEventListener('change', async e => {
+            const datei = e.target.files[0];
+            if (!datei) return;
+            const b = new Image();
+            b.src = URL.createObjectURL(datei);
+            try { await b.decode(); } catch (err) { alert('Das Bild lässt sich nicht lesen. Bitte PNG oder JPG nehmen.'); return; }
+            const k = Math.min(1, 480 / (b.naturalWidth || 480), 160 / (b.naturalHeight || 160));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round((b.naturalWidth || 480) * k)); c.height = Math.max(1, Math.round((b.naturalHeight || 160) * k));
+            c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(b.src);
+            merken('kalibprot_logo', c.toDataURL());
+            logoZeigen(c.toDataURL());
+        });
+        el('logoWeg').addEventListener('click', () => { merken('kalibprot_logo', ''); el('f_logo').value = ''; logoZeigen(''); });
+        logoZeigen(holen('kalibprot_logo'));
 
         el('f_datum').value = heute();
         loadSaved();

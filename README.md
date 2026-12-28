@@ -1,3 +1,5 @@
+<img src="icon.svg" alt="Logo: Maulschlüssel mit Messgerät" width="96">
+
 # Techniker Berechnungstools
 
 Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — entwickelt für Servicetechniker im Bereich Durchfluss, Füllstand, Druck, Temperatur und Analytik. Gehostet auf GitHub Pages, läuft vollständig im Browser ohne Server.
@@ -107,12 +109,15 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ## Features
 
-- **Design** — GitHub-inspiriertes Design mit Dark/Light Mode und Kategorie-Farbkodierung
+- **Design** — „Gerätedisplay“ mit hellem und dunklem Modus
 - **Mobil** — Optimiert für Smartphone-Nutzung (Ergebnisleiste beim Tippen, einklappbarer Infotext, gestapelte Tabellen)
 - **Live-Berechnung** — Ergebnisse aktualisieren sich bei jeder Eingabe
 - **Verwandte Tools** — Kontextuelle Empfehlungen am Ende jeder Seite
 - **Tastenkürzel** — `Ctrl+C` (Kopieren), `Esc` (Zurücksetzen, mit Rückfrage), `Ctrl+P` (PDF), `Ctrl+L` (Teilen)
-- **Teilen** — URL-Parameter für vorausgefüllte Werte
+- **Teilen** — Link mit allen Eingaben, auf dem Handy über das Teilen-Menü
+- **Messstellen** — Eingaben unter einem Namen speichern und wieder laden, nur auf dem eigenen Gerät
+- **Prüfstand** — jedes Tool zeigt, ob es nachgerechnet, teilweise geprüft oder ein Richtwert ist (`extras.js`)
+- **Fehler melden** — übernimmt Tool, Eingaben und Ergebnis in die Nachricht
 - **PDF-Export** — Auf allen Tools verfügbar
 - **Numerische Tastatur** — Automatisch auf Mobilgeräten bei Zahleneingaben
 - **Suche & Kategorien** — findet Tools auch über Fachbegriffe wie „Pegel“ oder „psi“; `/` springt in die Suche, `Strg+K` öffnet sie auf jeder Seite
@@ -165,4 +170,5 @@ node tests/shared_test.js
 node tests/syntax_check.js
 node tests/tools_test.js            # alle Seiten im Browser, braucht Playwright
 node tests/tools_test.js Tankinhalt # nur eine Seite
+node tests/funktionen_test.js       # Messstellen, Teilen, Prüfstand, Fehler melden
 ```

@@ -257,13 +257,81 @@ function loadUnitPresets(toolId) {
     } catch(e) {}
 }
 
+// ============ EINGABEN LESEN UND SETZEN ============
+// Gemeinsame Grundlage für Teilen, Verlauf und Messstellen. Neben den Feldern mit id gehören dazu:
+// _m gedrückte Umschalter (z. B. Tankform), _r Zeilenzahl je „hinzufügen“-Knopf,
+// _f Werte der Felder ohne feste id in der Reihenfolge der Seite.
+// Felder mit data-nicht-merken (Messwerte, Unterschriften) bleiben außen vor.
+const _FELDER = '.container :is(input, select, textarea):not([type="file"], [type="search"], [type="range"], #searchInput, [data-nicht-merken])';
+const _addKnoepfe = () => Array.from(document.querySelectorAll('.container button[onclick^="add"]'));
+const _umschalter = () => Array.from(document.querySelectorAll('.container button:is([aria-pressed], .shape-btn, .limit-btn)'));
+const _gedrueckt = (b) => b.getAttribute('aria-pressed') === 'true' || b.classList.contains('active');
+
+function _zeilen(knopf) {
+    const ZEILE = '.mess-row, tr';
+    let el = knopf.previousElementSibling;
+    while (el && !el.querySelector(ZEILE)) el = el.previousElementSibling;
+    return el ? Array.from(el.querySelectorAll(ZEILE)).filter(r => r.querySelector('input') && r.querySelector('button')) : [];
+}
+
+function _felderTeilen() {
+    const inZeilen = new Set(_addKnoepfe().flatMap(_zeilen));
+    const mitId = [], ohneId = [];
+    document.querySelectorAll(_FELDER).forEach(el => (el.id && !inZeilen.has(el.closest('.mess-row, tr')) ? mitId : ohneId).push(el));
+    return { mitId, ohneId };
+}
+
+function eingabenLesen() {
+    const wert = el => el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value;
+    const { mitId, ohneId } = _felderTeilen();
+    const data = Object.fromEntries(mitId.map(el => [el.id, wert(el)]));
+    const m = _umschalter().filter(_gedrueckt).map(b => b.textContent.trim()), r = _addKnoepfe().map(k => _zeilen(k).length);
+    if (m.length) data._m = m;
+    if (r.length) data._r = r;
+    if (ohneId.length) data._f = ohneId.map(wert);
+    return data;
+}
+
+function eingabenSetzen(data) {
+    (data._m || []).forEach(text => {
+        const b = _umschalter().find(x => x.textContent.trim() === text);
+        if (b && !_gedrueckt(b)) b.click();
+    });
+    _addKnoepfe().forEach((k, i) => {
+        const soll = Math.min((data._r || [])[i] ?? NaN, 100);
+        for (let n = 0; n < 100 && _zeilen(k).length < soll; n++) k.click();
+        for (let n = 0; n < 100 && _zeilen(k).length > soll; n++) _zeilen(k).pop().querySelector('button').click();
+    });
+    const setze = (el, v) => {
+        if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        // Auswahlfelder bauen teils die folgenden Felder um
+        if (el.matches('select, [type="checkbox"], [type="date"]')) el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    // Zweimal: Auswahlfelder wie „Medium“ überschreiben beim ersten Durchgang andere Felder
+    for (let runde = 0; runde < 2; runde++) {
+        Object.entries(data).forEach(([id, v]) => {
+            const el = id[0] !== '_' && document.getElementById(id);
+            if (!el || !el.matches('input, select, textarea') || el.type === 'file') return;
+            if (runde && (el.type === 'checkbox' || el.value === v)) return;
+            setze(el, v);
+        });
+        const { ohneId } = _felderTeilen();
+        (data._f || []).forEach((v, i) => { if (ohneId[i] && !(runde && ohneId[i].value === v)) setze(ohneId[i], v); });
+    }
+    neuBerechnen();
+}
+
 // ============ SHARE LINK ============
 function generateShareLink() {
-    const params = new URLSearchParams();
-    document.querySelectorAll('input[type="number"], input[type="text"], select').forEach(el => {
-        if (el.id && el.value && el.id !== 'searchInput') params.set(el.id, el.value);
-    });
+    const { _m, _r, _f, ...felder } = eingabenLesen();
+    const params = new URLSearchParams(Object.entries(felder).filter(([, v]) => v !== ''));
+    if (_m || _r || _f) params.set('_x', JSON.stringify({ _m, _r, _f }));
     const url = window.location.origin + window.location.pathname + '?' + params.toString();
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: document.title, url }).catch(() => {});
+        return;
+    }
     navigator.clipboard.writeText(url).then(() => {
         showBtnFeedback('shareBtn', 'Link kopiert!', 'var(--accent-fg)');
     }).catch(() => {
@@ -272,29 +340,37 @@ function generateShareLink() {
 }
 
 function loadFromShareLink() {
-    const params = new URLSearchParams(window.location.search);
-    if (!params.toString()) return;
-    params.forEach((value, key) => {
-        const el = document.getElementById(key);
-        if (!el) return;
-        el.value = value;
-        // Selects sofort 'change' feuern: Typ-Umschalter bauen abhängige
-        // Einheiten-Selects um, bevor deren Wert (späterer Parameter) gesetzt wird
-        if (el.tagName === 'SELECT') el.dispatchEvent(new Event('change', { bubbles: true }));
-    });
+    const { _x, ...felder } = Object.fromEntries(new URLSearchParams(window.location.search));
+    if (!_x && !Object.keys(felder).length) return;
+    let extra = {};
+    try { extra = JSON.parse(_x || '{}') || {}; } catch (e) {}
+    const liste = k => Array.isArray(extra[k]) ? extra[k] : undefined;
+    eingabenSetzen({ ...felder, _m: liste('_m'), _r: liste('_r'), _f: liste('_f') });
     setTimeout(neuBerechnen, 100);
 }
 
 // ============ PDF EXPORT ============
-function exportPagePDF(title) {
+async function exportPagePDF(title) {
     if (!window.jspdf) {
         const s = document.createElement('script');
         s.src = 'lib/jspdf.umd.min.js'; // lokal gehostet, kein CDN
-        s.onload = () => _genPDF(title);
         document.head.appendChild(s);
-    } else {
-        _genPDF(title);
+        await new Promise(fertig => { s.onload = fertig; });
     }
+    _genPDF(title, await _pdfLogo());
+}
+
+// Ohne Logo (z. B. offline nicht gespeichert) entsteht das PDF trotzdem
+async function _pdfLogo() {
+    try {
+        const blob = await (await fetch('icon-192.png')).blob();
+        return await new Promise((ok, nein) => {
+            const r = new FileReader();
+            r.onload = () => ok(r.result);
+            r.onerror = nein;
+            r.readAsDataURL(blob);
+        });
+    } catch (e) { return null; }
 }
 
 // Die PDF-Standardschrift kennt keine griechischen Buchstaben und Sonderzeichen
@@ -308,14 +384,15 @@ function pdfText(text) {
     return String(text).replace(/[^\x20-\x7E]/g, c => c in _PDF_ZEICHEN ? _PDF_ZEICHEN[c] : c).trim();
 }
 
-function _genPDF(title) {
+function _genPDF(title, logo) {
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF();
     const date = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' });
 
     pdf.setFontSize(20); pdf.setTextColor(15, 27, 45); pdf.text(pdfText(title), 20, 20);
     pdf.setFontSize(10); pdf.setTextColor(100); pdf.text('Erstellt am: ' + date, 20, 28);
-    pdf.setDrawColor(9, 105, 218); pdf.setLineWidth(0.5); pdf.line(20, 32, 190, 32);
+    if (logo) pdf.addImage(logo, 'PNG', 176, 13, 14, 14);
+    pdf.setDrawColor(15, 107, 102); pdf.setLineWidth(0.5); pdf.line(20, 32, 190, 32);
 
     let y = 42;
     // Ergebniskarten stehen außerhalb der Tabellen und kommen deshalb zuerst
@@ -796,25 +873,9 @@ function initHistory(toolId) {
     const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
     const save = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {} };
 
-    function snapshot() {
-        const data = {};
-        document.querySelectorAll('input[type="number"], input[type="text"], select').forEach(el => {
-            if (el.id && el.value !== '' && el.id !== 'searchInput' && !el.closest('#cmdBox')) data[el.id] = el.value;
-        });
-        return data;
-    }
-
+    const snapshot = eingabenLesen;
     function restore(data) {
-        Object.entries(data).forEach(([id, v]) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.value = v;
-            // Selects 'change' feuern, damit abhängige Einheiten-Selects umgebaut
-            // werden, bevor deren gespeicherter Wert (späterer Eintrag) gesetzt wird
-            if (el.tagName === 'SELECT') el.dispatchEvent(new Event('change', { bubbles: true }));
-        });
-        const first = document.querySelector('input[type="number"]');
-        if (first) first.dispatchEvent(new Event('input', { bubbles: true }));
+        eingabenSetzen(data);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -844,7 +905,7 @@ function initHistory(toolId) {
             time.textContent = new Date(entry.ts).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
             const dataEl = document.createElement('span');
             dataEl.className = 'history-data';
-            dataEl.textContent = Object.values(entry.data).slice(0, 6).join('  |  ');
+            dataEl.textContent = Object.entries(entry.data).filter(([k, v]) => k[0] !== '_' && v !== '').map(([, v]) => v).slice(0, 6).join('  |  ');
             div.appendChild(time); div.appendChild(dataEl);
             div.addEventListener('click', () => restore(entry.data));
             wrap.appendChild(div);

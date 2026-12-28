@@ -296,3 +296,26 @@ a:focus-visible, button:focus-visible, .cat-head:focus-visible { outline: 3px so
     .a-disp .result-card:not(.is-main) .result-card-value { white-space: normal; }
     .a-form td:first-child { overflow-wrap: anywhere; hyphens: auto; }
 }
+
+/* ---- Logo ---- */
+.header-logo { display: block; width: 34px; height: 34px; flex-shrink: 0; }
+.header-left, .header-home-link { gap: 11px; }
+@media (max-width: 768px) { .is-tool-page .header-logo { display: none; } }
+
+[data-theme="dark"] .header-logo { border-radius: 8px; box-shadow: 0 0 0 1px var(--border-default); }
+
+/* ---- Messstellen, Prüfstand ---- */
+.messstellen { margin: 0 0 14px; }
+.stelle-zeile, .stelle-neu { display: flex; gap: 8px; align-items: stretch; margin: 0; }
+.stelle-zeile[hidden], .stelle-neu[hidden], .messstellen [hidden] { display: none; }
+.messstellen .input-field { flex: 1 1 0; min-width: 0; width: auto; max-width: none; margin: 0; }
+.messstellen .action-btn { flex: 0 0 auto; margin: 0; }
+.stelle-meldung { margin: 8px 0 0; font-size: 13px; color: var(--text-secondary); }
+.stelle-meldung:empty { display: none; }
+.pruefstand { display: flex; gap: 14px; align-items: baseline; justify-content: space-between; margin: 0 0 18px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-inset); font-size: 13.5px; line-height: 1.45; color: var(--text-secondary); }
+.pruefstand p { margin: 0; }
+.pruefstand strong { color: var(--text-primary); font-weight: 600; margin-right: 4px; }
+.pruef-r strong::before, .pruef-t strong::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f5b731; margin-right: 7px; }
+.pruef-g strong::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-fg); margin-right: 7px; }
+.pruef-melden { flex-shrink: 0; color: var(--text-link); padding: 4px 0; }
+@media print { .messstellen, .pruefstand { display: none !important; } }

@@ -1,12 +1,23 @@
 # TODO — Stand 12.06.2026 (nach Fix-Runde 2 + UI-Runde + globale Grundlagen)
 
+## ✅ Logo, Prüfstand, Messstellen (28.12.2026)
+
+- [x] Logo `icon.svg` (Maulschlüssel mit Messgerät) in Kopfzeile, Browser-Tab, App-Symbol und PDF
+- [x] `extras.js`: Prüfstand je Tool (`PRUEFSTAND`), „Fehler melden“, Messstellen, Teilen in allen Rechnern. Neues Tool dort eintragen
+- [x] `eingabenLesen` / `eingabenSetzen` (shared.js) sind die gemeinsame Grundlage für Teilen, Verlauf und Messstellen. Felder mit `data-nicht-merken` bleiben außen vor
+- [x] Kalibrierprotokoll: eine Seite, Unterschrift mit Finger oder Maus, Firmenlogo
+- [x] Kurzbeschreibungen für Suchmaschinen; `node tests/funktionen_test.js`
+- [ ] Ähnliche Tools zusammenlegen (vier zum Kalibrieren, Dichte und Volumen/Masse): Entscheidung offen
+- [ ] DK-Tabelle auf die wichtigsten, belegten Medien kürzen: Entscheidung offen
+- [ ] Datenschutzseite und Anschrift im Impressum klären
+
 ## ✅ Alle Tools: neues Design, Funktionstest, Plausibilität (28.12.2026)
 
 - [x] Alle Seiten im Design „Gerätedisplay" (`design.css`, `design.js`); Korrekturen je Tool in `AUDIT_BERICHT.md`, Abschnitt „Prüfrunde 28.12.2026"
 - [x] **Tests**: `node tests/tools_test.js [Seite ...]` öffnet jede Seite im Browser (braucht Playwright) und prüft Laden, unsinnige Eingaben, Zurücksetzen, Überbreite und Referenzwerte. Sollwerte stehen in `tests/referenzwerte.js`. Ersetzt `verify_fixes.js`, das nur Kopien des Codes geprüft hat
 - [x] Nuklidwerte und Zonengrenzen gemeinsam in `isotope.js`
 - Neues Tool? Referenzwerte eintragen; Ergebnisse mit `zeigeErgebnis`, `statusZeigen`, `formatSig`, `feldZahl` (shared.js) ausgeben, damit nie ein altes Ergebnis stehen bleibt
-- [ ] Gegen die gekaufte Norm bzw. das Datenblatt prüfen: Strombelastbarkeit (VDE 0298-4), Γ und Halbwertschichten für Se-75, Yb-169, Am-241, Tm-170, Einlaufstrecken je Gerät, DK-Tabelle (Quellen unbekannt)
+- [ ] Gegen die gekaufte Norm bzw. das Datenblatt prüfen: Strombelastbarkeit (VDE 0298-4), Γ und Halbwertschichten für Se-75, Yb-169, Am-241, Tm-170, Einlaufstrecken je Gerät, DK-Tabelle (genannte Quelle: E+H DK-Kompendium CP01076F, nicht Zeile für Zeile verglichen)
 
 ## ✅ UI- und Usability-Paket (28.12.2026)
 

@@ -77,6 +77,7 @@ module.exports = {
     Konzentration: [[{ inp_dens: 1.2023 }, { r_conc: [28, 0.2] }]], // H₂SO₄ 28 % bei 20 °C
     Viskositaet: [[{ visk: 1, rho: 998 }, { r_kin: [1.002, 0.001] }], [{ visk: 2, visk_unit: 'Pas', rho: 1000 }, { r_kin: [2000, 0.1] }]],
     PHWert: [[{ mv1: 176.89, mv2: 0 }, { res_pct: [100, 0.1], idealSlope: [-59.16, 0.01] }]],
+    WHG_Rohrleitungsinhalt: [[{ dn_1: 0, di_1: 50 }, { res_l: [pi / 4 * 0.05 ** 2 * 25 * 1000, 0.01], res_abschnitte: ['1'] }, 'delRow(2)']],
     WHG_Auffangwanne: [[{ wanne_l: 5, wanne_b: 4, wanne_h: 0.5 }, { r_erforderlich: [5, 0], r_wanne_vol: [10, 0] }]],
     WHG_Gefaehrdungsstufe: [ // AwSV § 39
         [{ wgk: 2, vol: 10 }, { stufe_letter: ['B'] }], [{ wgk: 3, vol: 10 }, { stufe_letter: ['C'] }], [{ wgk: 3, vol: 11 }, { stufe_letter: ['D'] }],

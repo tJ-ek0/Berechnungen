@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abstandsquadratgesetz – Techniker Berechnungstools</title>
+    <meta name="description" content="Dosisleistung bei neuem Abstand berechnen oder Mindestabstand für Dosislimit ermitteln. Zonenvergleich (Sperr-/Kontroll-/Überwachungsbereich).">
+    <meta property="og:title" content="Abstandsquadratgesetz – Techniker Berechnungstools">
+    <meta property="og:description" content="Dosisleistung bei neuem Abstand berechnen oder Mindestabstand für Dosislimit ermitteln. Zonenvergleich (Sperr-/Kontroll-/Überwachungsbereich).">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <style>
         .action-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
         .action-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:13px;font-weight:500;border-radius:var(--radius-md);border:1px solid var(--border-default);background:var(--bg-default);color:var(--text-secondary);cursor:pointer;transition:all .2s;box-shadow:none;font-family:var(--font-sans)}
@@ -46,7 +49,7 @@
 <body data-tool-id="abstandsquadrat" data-no-twocol>
     <header>
         <div class="header-left">
-            <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
             <span class="header-title">Techniker Berechnungstools</span>
         </div>
         <div class="header-right"><button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button></div>
@@ -174,6 +177,7 @@
     <script src="shared.js"></script>
     <script src="isotope.js"></script>
     <script src="design.js"></script>
+    <script src="extras.js"></script>
     <script>
         let mode = 'A';
 
