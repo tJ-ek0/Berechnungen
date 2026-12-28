@@ -35,46 +35,56 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="mid" data-text="Animation: MID-Durchfluss"></div>
-            <p class="mp-hinweis">Kreuze im gelben Bereich bedeuten: Das Magnetfeld zeigt vom Betrachter weg. Punkte bedeuten: Es zeigt auf ihn zu. Das Umschalten läuft hier viel langsamer als im Gerät. Die Zahlen gelten für ein Beispielrohr DN 100 mit angenommenen 5 mT.</p>
+            <p class="mp-hinweis">Links Blick von oben, rechts Querschnitt in Strömungsrichtung gesehen. Kreuze: Magnetfeld zeigt nach unten, vom Betrachter weg. Punkte: nach oben, auf ihn zu. Die Ablenkung der Ionen ist stark übertrieben und das Umschalten verlangsamt. Beispielrohr DN 100 mit angenommenen 5 mT.</p>
             <article class="mp-text">
-                <p class="mp-kern">Ein MID (magnetisch-induktiver Durchflussmesser) arbeitet wie ein Dynamo. Die leitfähige Flüssigkeit bewegt sich durch ein Magnetfeld, dabei entsteht eine kleine Spannung. Je schneller sie fließt, desto höher ist die Spannung.</p>
+                <p class="mp-kern">Ein MID (magnetisch-induktiver Durchflussmesser) nutzt das Induktionsgesetz von Faraday. Die leitfähige Flüssigkeit ist der bewegte Leiter im Magnetfeld. Dabei entsteht zwischen zwei Elektroden eine Spannung, die proportional zur mittleren Fließgeschwindigkeit ist.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Spulen erzeugen ein Magnetfeld quer durch das Rohr.</li>
-                    <li>In der Flüssigkeit schwimmen geladene Teilchen. Das Magnetfeld lenkt positive und negative in entgegengesetzte Richtungen ab.</li>
-                    <li>An zwei Elektroden in der Rohrwand entsteht dadurch eine Spannung, meist nur wenige Millivolt.</li>
-                    <li>Das Gerät schaltet das Magnetfeld ständig um. So kann es Störspannungen erkennen und abziehen.</li>
-                    <li>Aus Geschwindigkeit und Rohrquerschnitt ergibt sich der Volumendurchfluss.</li>
+                    <li>Zwei Spulen oben und unten am Rohr erzeugen ein Magnetfeld quer zur Strömung.</li>
+                    <li>Auf bewegte Ladungen wirkt die Lorentzkraft. Sie steht senkrecht auf Strömung und Feld und zieht positive und negative Ionen zu entgegengesetzten Seiten.</li>
+                    <li>Es baut sich ein elektrisches Feld auf, bis es die Lorentzkraft ausgleicht. Die zugehörige Spannung greifen zwei Elektroden seitlich im Rohr ab.</li>
+                    <li>Eine isolierende Auskleidung verhindert, dass die metallische Rohrwand die Spannung kurzschließt.</li>
+                    <li>Die Spulen werden mit geschaltetem Gleichstrom wechselnder Polarität betrieben. Das Nutzsignal wechselt mit, elektrochemische Störspannungen an den Elektroden bleiben und fallen bei der Differenz heraus.</li>
+                    <li>Mit dem Rohrquerschnitt wird daraus der Volumendurchfluss.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">U = B · D · v</p>
-                <p>U ist die Spannung, B die Stärke des Magnetfelds, D der Rohrdurchmesser und v die Fließgeschwindigkeit. Je nach Bauform kommt ein fester Faktor dazu.</p>
+                <p class="mp-formel">U = B · L · v<br>Q = v · π/4 · D²</p>
+                <p>U ist die Elektrodenspannung, B die magnetische Flussdichte, L der Elektrodenabstand (ungefähr der Innendurchmesser D) und v die mittlere Geschwindigkeit. Die echte Feldverteilung steckt im Kalibrierfaktor des Geräts.</p>
+                <p><strong>Rechenbeispiel:</strong> DN 100, angenommene 5 mT und 3 m/s: U = 0,005 T · 0,1 m · 3 m/s = 1,5 mV. Der Durchfluss beträgt 3 m/s · 0,00785 m² = 0,0236 m³/s = 85 m³/h.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Was die Leitfähigkeit bewirkt</h3>
+                <p>In der Formel kommt sie nicht vor. Sie bestimmt aber den Innenwiderstand der Spannungsquelle. Ist die Flüssigkeit zu schlecht leitend, bricht das Signal am Eingang des Verstärkers ein und Störungen überwiegen. Für den Promag 50H/53H gibt das Datenblatt mindestens 5 µS/cm an, für entsalztes Wasser 20 µS/cm.</p>
+                <h3>Einfluss des Strömungsprofils</h3>
+                <p>Teilchen nahe den Elektroden tragen stärker zum Signal bei als Teilchen in der Mitte. Bei gleichmäßigem Profil mittelt sich das heraus. Nach Bögen und Ventilen ist das Profil schief, deshalb nennt das Datenblatt mindestens 5 × DN gerade Strecke davor und 2 × DN dahinter.</p>
+                <h3>Leerrohr</h3>
+                <p>Ist das Rohr nur teilweise gefüllt, stimmt der Querschnitt nicht, und die Anzeige ist zu hoch. Liegen die Elektroden frei, wird der Wert unbrauchbar. Eine Leerrohrüberwachung erkennt das.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Freier Rohrquerschnitt, praktisch kein Druckverlust</li>
-                    <li>Keine beweglichen Teile</li>
-                    <li>Weitgehend unabhängig von Druck, Dichte, Temperatur und Viskosität</li>
-                    <li>Auch für Schlämme, Säuren und Laugen</li>
+                    <li>Freier Rohrquerschnitt, praktisch kein zusätzlicher Druckverlust</li>
+                    <li>Unabhängig von Dichte, Druck, Temperatur und Viskosität</li>
+                    <li>Lineares Signal über einen großen Bereich, typisch 0,01 bis 10 m/s</li>
+                    <li>Misst in beide Richtungen, auch bei Schlämmen, Säuren und Laugen</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Funktioniert nur mit leitfähigen Flüssigkeiten, bei vielen Geräten ab etwa 5 µS/cm</li>
-                    <li>Kein Gas, kein Dampf, kein Öl</li>
-                    <li>Beläge auf den Elektroden und Ablagerungen im Rohr verfälschen den Wert</li>
+                    <li>Nur für leitfähige Flüssigkeiten, nicht für Öl, Gas oder Dampf</li>
+                    <li>Mitgeführte Luftblasen zählen als Volumen mit</li>
+                    <li>Isolierende Beläge schwächen das Signal, leitende können die Elektroden kurzschließen</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Die Elektroden sollen seitlich sitzen. Oben sammelt sich Luft, unten Schmutz.</li>
-                    <li>Das Rohr muss immer voll sein, sonst rechnet das Gerät mit einem falschen Querschnitt.</li>
-                    <li>Potenzialausgleich prüfen, vor allem bei Kunststoffrohren. Fehlt er, springt die Anzeige oft ohne erkennbaren Grund.</li>
+                    <li>Elektrodenachse waagrecht legen. Oben sammelt sich Luft, unten setzt sich Schmutz ab.</li>
+                    <li>Medium und Aufnehmer müssen auf gleichem Potenzial liegen. In Kunststoffrohren oder isolierten Leitungen Erdungsringe oder Erdungsscheiben einsetzen.</li>
+                    <li>Senkrechte Leitung mit Strömung nach oben ist günstig, weil das Rohr dann sicher voll ist.</li>
+                    <li>Beim Dosieren von Chemikalien genug Abstand davor lassen. Schwankende Leitfähigkeit macht die Anzeige unruhig.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Magnetisch-induktiver_Durchflussmesser" target="_blank" rel="noopener">Magnetisch-induktiver Durchflussmesser (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Magnetisch-induktiver_Durchflussmesser" target="_blank" rel="noopener">Magnetisch-induktiver Durchflussmesser (Wikipedia)</a>, <a href="https://bdih-download.endress.com/file/c6b682b868aaab6f8321a03c83893891/TI048DEN_0510.pdf" target="_blank" rel="noopener">Endress+Hauser TI048D, Promag 50H/53H</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

@@ -35,46 +35,56 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="vortex" data-text="Animation: Vortex-Durchfluss"></div>
-            <p class="mp-hinweis">Die Strömung ist stark verlangsamt. Die Zahlen gelten für einen angenommenen Staukörper mit 25 mm Breite und St = 0,2.</p>
+            <p class="mp-hinweis">Die Teilchen folgen einem berechneten Strömungsbild, stark verlangsamt. Das Signal hat eine feste Zeitachse: Schnellere Strömung ergibt dichtere Schwingungen. Beispiel: Staukörper 25 mm, St = 0,2. Die Messgrenze liegt bei 0,4 m/s, wie beim Prowirl F 200 mit Wasser.</p>
             <article class="mp-text">
-                <p class="mp-kern">Hinter einem Hindernis in der Strömung lösen sich abwechselnd links und rechts Wirbel ab, wie hinter einem Fahnenmast im Wind. Ein Vortex-Gerät zählt diese Wirbel. Schnellere Strömung ergibt mehr Wirbel pro Sekunde.</p>
+                <p class="mp-kern">Ein Vortex-Gerät nutzt die Kármánsche Wirbelstraße. Hinter einem Staukörper lösen sich abwechselnd auf beiden Seiten Wirbel mit entgegengesetztem Drehsinn ab. Ihre Frequenz ist proportional zur Geschwindigkeit und damit zum Volumendurchfluss.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Ein Staukörper steht quer im Rohr.</li>
-                    <li>Ab einer Mindestgeschwindigkeit lösen sich dahinter abwechselnd Wirbel ab.</li>
-                    <li>Jeder Wirbel erzeugt eine kleine Druckschwankung, die ein Sensor erfasst.</li>
-                    <li>Der Abstand zwischen den Wirbeln bleibt fast gleich. Deshalb genügt es, sie zu zählen.</li>
+                    <li>Die Strömung reißt an den scharfen Kanten des Staukörpers ab.</li>
+                    <li>Dahinter bilden sich abwechselnd Wirbel: oben im Uhrzeigersinn, unten dagegen (Strömung von links nach rechts).</li>
+                    <li>Jeder Wirbel hat in seinem Kern einen Unterdruck. Am Sensorpaddel hinter dem Staukörper wechselt der Druck deshalb im Takt der Wirbel die Seite.</li>
+                    <li>Der Sensor wandelt diese Wechsel in elektrische Impulse um, beim Prowirl kapazitiv.</li>
+                    <li>Der Abstand gleichsinniger Wirbel hängt nur von der Geometrie ab. Jeder Impuls steht daher für ein festes Volumen.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">f = St · v / d</p>
-                <p>f ist die Zahl der Wirbelpaare pro Sekunde, v die Geschwindigkeit am Staukörper und d dessen Breite. St ist die Strouhal-Zahl, ein Formfaktor, der über einen weiten Bereich fast konstant bleibt.</p>
+                <p class="mp-formel">f = St · v / d<br>Q = f / K</p>
+                <p>f ist die Wirbelfrequenz einer Seite, v die Geschwindigkeit am Staukörper, d seine Breite und St die Strouhal-Zahl. K ist der Kalibrierfaktor in Impulsen pro m³ und wird im Werk ermittelt.</p>
+                <p><strong>Rechenbeispiel:</strong> Staukörper 25 mm breit, St angenommen 0,2, 3 m/s: f = 0,2 · 3 / 0,025 = 24 Hz. Der Abstand gleichsinniger Wirbel beträgt rund v/f = 125 mm, etwas weniger, weil die Wirbel langsamer wandern als die Strömung.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Untere Messgrenze</h3>
+                <p>Zwei Bedingungen müssen erfüllt sein. Erstens eine Mindest-Reynoldszahl: Beim Prowirl F 200 entstehen unter Re 5000 keine regelmäßigen Wirbel mehr, und der K-Faktor ist ab Re 10 000 konstant. Zweitens genug Signalstärke. Die Druckschwankung wächst mit ρ · v². Die Mindestgeschwindigkeit sinkt deshalb mit der Wurzel der Dichte: v<sub>min</sub> = 12 m/s · √(1 / ρ) bei Werkseinstellung, ρ in kg/m³. Das sind rund 0,4 m/s für Wasser und 5,4 m/s für Dampf mit 5 kg/m³.</p>
+                <h3>Reynoldszahl abschätzen</h3>
+                <p>Re = v · D · ρ / η. Wasser bei 20 °C in DN 50 erreicht Re 5000 schon bei 0,1 m/s. Dort begrenzt also meist die Signalstärke. Bei zähen Flüssigkeiten begrenzt dagegen die Reynoldszahl.</p>
+                <h3>Volumen, nicht Masse</h3>
+                <p>Das Gerät misst das Betriebsvolumen. Für Dampf oder Gas in kg/h oder Nm³/h braucht es die Dichte aus Druck und Temperatur. Manche Geräte haben dafür einen Temperaturfühler eingebaut.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Für Dampf, Gas und Flüssigkeit geeignet</li>
-                    <li>Hohe Temperaturen möglich, laut Quelle bis etwa 400 °C</li>
-                    <li>Keine beweglichen Teile, sehr stabiler Nullpunkt</li>
+                    <li>Ein Gerät für Dampf, Gas und Flüssigkeit, der K-Faktor hängt in seinem gültigen Bereich nicht vom Medium ab</li>
+                    <li>Keine beweglichen Teile, laut Hersteller keine Nullpunktdrift</li>
+                    <li>Für hohe Temperaturen geeignet</li>
                     <li>Das Medium muss keinen Strom leiten</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Unter einer Mindestgeschwindigkeit gibt es keine Wirbel und damit keine Messung</li>
-                    <li>Vibrationen der Leitung können Wirbel vortäuschen</li>
-                    <li>Schmutz am Staukörper verändert das Ergebnis</li>
-                    <li>Bei zähen Flüssigkeiten bilden sich keine sauberen Wirbel</li>
+                    <li>Kein Messwert unterhalb der Mindestgeschwindigkeit, auch wenn noch etwas fließt</li>
+                    <li>Zähe Flüssigkeiten erreichen die nötige Reynoldszahl oft nicht</li>
+                    <li>Vibrationen und pulsierende Strömung können in der Nähe der Wirbelfrequenz stören</li>
+                    <li>Beläge oder Abnutzung an den Kanten verändern den K-Faktor</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Lange gerade Einlaufstrecke einplanen. Bögen und Ventile davor stören die Wirbel.</li>
-                    <li>Die Leitung oft eine Nennweite kleiner wählen, damit die Strömung schnell genug ist.</li>
-                    <li>Zeigt das Gerät bei geschlossenem Ventil etwas an, zuerst nach Vibrationen von Pumpen suchen.</li>
+                    <li>Einlaufstrecken einhalten. Beim Prowirl F 200 je nach Störung etwa 15 bis 50 × DN, dahinter 5 × DN. Mit Strömungsgleichrichter oder Korrekturfunktion geht es kürzer.</li>
+                    <li>Nennweite nach der Geschwindigkeit wählen, nicht nach der Rohrleitung. Oft ist das Gerät eine Stufe kleiner.</li>
+                    <li>Bei Anzeige trotz geschlossenem Ventil zuerst Vibration und Erdung prüfen, dann die Schleichmenge.</li>
+                    <li>Bei Dampf die Isolierung nicht über den Messumformerhals ziehen, sonst überhitzt die Elektronik.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Wirbeldurchflussmesser" target="_blank" rel="noopener">Wirbeldurchflussmesser (Wikipedia)</a>, <a href="https://de.wikipedia.org/wiki/Kármánsche_Wirbelstraße" target="_blank" rel="noopener">Kármánsche Wirbelstraße (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Wirbeldurchflussmesser" target="_blank" rel="noopener">Wirbeldurchflussmesser (Wikipedia)</a>, <a href="https://de.wikipedia.org/wiki/Kármánsche_Wirbelstraße" target="_blank" rel="noopener">Kármánsche Wirbelstraße (Wikipedia)</a>, <a href="https://bdih-download.endress.com/files/DLA/005056A500261EEF8BA8B2E19C1A03AF/TI01333DDE_0523-00.pdf" target="_blank" rel="noopener">Endress+Hauser TI01333D, Prowirl F 200</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

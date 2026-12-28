@@ -18,8 +18,10 @@
 .mp-hinweis { font-size: 14px; color: var(--text-secondary); margin: 0 0 26px; }
 .mp-text { max-width: 74ch; font-size: 16px; line-height: 1.6; }
 .mp-text h2 { font-size: 20px; margin: 32px 0 10px; }
+.mp-text h3 { font-size: 16.5px; margin: 18px 0 4px; }
 .mp-text p { margin: 0 0 12px; }
 .mp-text p:not(.mp-hinweis) { color: var(--text-primary); }
+.mp-text p:not(.mp-hinweis, .mp-kern, .mp-formel) { font-size: 16px; line-height: 1.6; }
 .mp-hinweis a { color: inherit; text-decoration: underline; }
 .mp-text .mp-kern { font-size: 18px; line-height: 1.55; }
 .mp-text li { margin: 0 0 8px; }

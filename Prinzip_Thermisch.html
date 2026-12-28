@@ -35,45 +35,56 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="thermisch" data-text="Animation: Thermischer Durchfluss"></div>
-            <p class="mp-hinweis">Rote Teilchen haben am beheizten Fühler Wärme aufgenommen. Die Kurve zeigt den typischen Verlauf, die Prozentwerte sind ein Beispiel.</p>
+            <p class="mp-hinweis">Gezeigt ist das Verfahren mit konstanter Übertemperatur. Rot sind Teilchen, die am Fühler Wärme aufgenommen haben. Sie geben sie stromab wieder ab. Die Kurve folgt dem Kingschen Gesetz mit angenommenen Beiwerten.</p>
             <article class="mp-text">
-                <p class="mp-kern">Wer auf einen heißen Löffel pustet, kühlt ihn ab. Ein thermisches Gerät nutzt genau das: Es heizt einen Fühler und misst, wie viel Leistung nötig ist, damit er trotz Strömung warm bleibt.</p>
+                <p class="mp-kern">Ein thermisches Gerät misst, wie stark das strömende Gas einen beheizten Fühler kühlt. Wie viel Wärme das Gas mitnimmt, hängt von der Masse ab, die am Fühler vorbeiströmt. Deshalb zeigt das Gerät direkt den Massedurchfluss an.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Ein Fühler misst die Temperatur des Gases.</li>
-                    <li>Ein zweiter Fühler wird beheizt und auf einem festen Abstand zur Gastemperatur gehalten.</li>
-                    <li>Strömendes Gas nimmt Wärme mit. Je mehr Gasmasse vorbeikommt, desto stärker muss geheizt werden.</li>
-                    <li>Aus der Heizleistung berechnet das Gerät den Massedurchfluss.</li>
+                    <li>Ein Pt100 misst die Gastemperatur.</li>
+                    <li>Ein zweiter Pt100 dient als Heizelement. Ein Regler hält ihn auf einer festen Übertemperatur gegenüber dem Gas.</li>
+                    <li>Um den Fühler liegt eine dünne warme Grenzschicht. Mehr Massestrom macht sie dünner, die Wärme fließt schneller ab.</li>
+                    <li>Der Regler muss mehr Heizleistung nachliefern. Diese Leistung ist das Messsignal.</li>
+                    <li>Mit den Stoffwerten des Gases rechnet das Gerät sie in den Massedurchfluss um.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">P = (A + B · q<sub>m</sub><sup>n</sup>) · ΔT</p>
-                <p>P ist die Heizleistung, ΔT der Temperaturabstand und q<sub>m</sub> der Massedurchfluss. A, B und n hängen von Fühler und Gas ab, n liegt oft bei etwa 0,5. Deshalb ist die Kurve am Anfang steil und wird dann flacher.</p>
+                <p class="mp-formel">P / ΔT = A + B · (ρ · v)<sup>n</sup></p>
+                <p>Das ist das Kingsche Gesetz. P ist die Heizleistung, ΔT die Übertemperatur und ρ · v der Massestrom pro Fläche. A beschreibt die Wärmeabgabe ohne Strömung. A und B hängen vom Fühler und vom Gas ab, n liegt für einen schlanken Zylinder bei etwa 0,5.</p>
+                <p><strong>Rechenbeispiel:</strong> Mit n = 0,5 steigt der strömungsabhängige Anteil bei doppeltem Massestrom nur auf das 1,41-Fache. Bei vierfachem Massestrom verdoppelt er sich.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Warum kleine Durchflüsse gut messbar sind</h3>
+                <p>Die Kurve ist am Anfang am steilsten, dort bringt wenig Durchfluss viel Signaländerung. Nach oben wird sie flach. Kleine Fehler bei der Leistung bedeuten dort größere Fehler beim Durchfluss.</p>
+                <h3>Warum das Gas bekannt sein muss</h3>
+                <p>In B stecken Wärmeleitfähigkeit, Viskosität und Wärmekapazität. Wasserstoff und Helium leiten Wärme viel besser als Luft und kühlen entsprechend stärker. Moderne Geräte rechnen mit hinterlegten Gasdaten und Gemischen, die Zusammensetzung musst du aber richtig eingeben.</p>
+                <h3>Druck und Temperatur</h3>
+                <p>Der Massestrom wird ohne zusätzliche Druckmessung bestimmt. Die Stoffwerte ändern sich aber leicht mit Druck und Temperatur. Bei großen Abweichungen vom eingestellten Betriebsdruck entsteht deshalb ein kleiner Fehler.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Misst Gasmasse direkt, ohne Druck- und Temperaturkorrektur</li>
-                    <li>Erkennt auch sehr kleine Durchflüsse, gut für die Suche nach Lecks in Druckluft</li>
-                    <li>Kaum Druckverlust</li>
-                    <li>Als Einsteckgerät auch für große Rohre und Kanäle</li>
+                    <li>Massedurchfluss oder Normvolumen direkt, ohne separate Dichtemessung</li>
+                    <li>Sehr große Spanne, beim t-mass I 300 laut Datenblatt 200:1 mit Werkskalibrierung</li>
+                    <li>Geringer Druckverlust</li>
+                    <li>Als Einsteckgerät für große Rohre und rechteckige Kanäle</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Das Gas muss bekannt sein, denn jedes Gas kühlt anders</li>
-                    <li>Feuchte und Tropfen kühlen stark und täuschen zu viel Durchfluss vor</li>
-                    <li>Beläge auf dem Fühler lassen den Wert sinken</li>
+                    <li>Gasart und Zusammensetzung müssen stimmen</li>
+                    <li>Tropfen und Kondensat verdampfen am Fühler. Das kostet viel Leistung und täuscht zu viel Durchfluss vor</li>
+                    <li>Beläge isolieren den Fühler, die Anzeige wird zu niedrig</li>
+                    <li>Empfindlich auf gestörte Strömungsprofile</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Die eingestellte Gasart prüfen, bevor du am Gerät zweifelst.</li>
-                    <li>Plötzliche Spitzen in Druckluft kommen oft von Kondensat. Dann den Trockner prüfen.</li>
-                    <li>Einstecktiefe und Ausrichtung des Fühlers genau nach Anleitung einhalten.</li>
+                    <li>Einlaufstrecken einhalten. Beim t-mass I 300 je nach Störung etwa 20 bis 50 × DN, nach Regelventilen 50 × DN. Für Wasserstoff und Helium verdoppeln.</li>
+                    <li>Bei feuchtem Gas den Fühler schräg einbauen (laut Datenblatt etwa 135°), damit Tropfen ablaufen.</li>
+                    <li>Einstecktiefe und Ausrichtung zur Strömung genau einhalten. Das Gerät misst nur an einer Stelle und rechnet auf den ganzen Querschnitt hoch.</li>
+                    <li>Unterscheiden, ob Betriebs- oder Normkubikmeter angezeigt werden, und welcher Normzustand eingestellt ist.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Thermischer_Massendurchflussmesser" target="_blank" rel="noopener">Thermischer Massendurchflussmesser (Wikipedia)</a>, <a href="https://de.wikipedia.org/wiki/Hitzdrahtanemometer" target="_blank" rel="noopener">Hitzdrahtanemometer (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Thermischer_Massendurchflussmesser" target="_blank" rel="noopener">Thermischer Massendurchflussmesser (Wikipedia)</a>, <a href="https://de.wikipedia.org/wiki/Hitzdrahtanemometer" target="_blank" rel="noopener">Hitzdrahtanemometer (Wikipedia)</a>, <a href="https://bdih-download.endress.com/file/651af27d8fd0975e87b8418df75dba7e/TI01501DEN_0323-00.pdf" target="_blank" rel="noopener">Endress+Hauser TI01501D, t-mass I 300</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

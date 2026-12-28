@@ -35,48 +35,56 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="gef_radar" data-text="Animation: Geführtes Radar"></div>
-            <p class="mp-hinweis">Gelb ist das Echo der Oberfläche, blau der Teil, der im Medium weiterläuft. Die Zahlen gelten für einen 5 m hohen Behälter.</p>
+            <p class="mp-hinweis">Gelb: Sendeimpuls und Oberflächenecho. Blau: Anteil, der im Medium weiterläuft, bei Öl bis zum Sondenende und zurück. Wasser schluckt ihn schnell. Behälter 5 m hoch, die Stärke des Endechos ist angenommen.</p>
             <article class="mp-text">
-                <p class="mp-kern">Geführtes Radar schickt seine Pulse nicht frei durch den Behälter, sondern an einem Stab oder Seil entlang. An der Oberfläche läuft ein Teil des Pulses zurück. Seine Laufzeit zeigt den Abstand.</p>
+                <p class="mp-kern">Geführtes Radar (TDR, Zeitbereichsreflektometrie) schickt kurze Hochfrequenzimpulse an einem Stab oder Seil entlang. Wo die Sonde ins Medium eintaucht, ändert sich ihr Wellenwiderstand. Dort läuft ein Teil des Impulses zurück, und seine Laufzeit ergibt den Abstand.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Das Gerät gibt einen kurzen Puls auf die Sonde.</li>
-                    <li>Der Puls läuft als Welle an der Sonde hinab.</li>
-                    <li>Trifft er auf das Medium, wird je nach DK-Wert ein Teil zurückgeworfen.</li>
-                    <li>Der Rest läuft im Medium langsamer weiter. Er kann an einer Trennschicht oder am Sondenende ein zweites Echo geben.</li>
-                    <li>Aus der Laufzeit des ersten Echos ergibt sich der Füllstand.</li>
+                    <li>Der Impuls wird am Prozessanschluss auf die Sonde eingekoppelt. Dort liegt auch der Referenzpunkt.</li>
+                    <li>Er läuft mit nahezu Lichtgeschwindigkeit an der Sonde hinab. Das Feld bleibt eng um die Sonde.</li>
+                    <li>An der Oberfläche wird je nach DK-Wert ein Teil reflektiert.</li>
+                    <li>Bei kleinem DK-Wert läuft der größere Teil im Medium weiter, verlangsamt um √ε<sub>r</sub>. Er wird an einer Trennschicht oder am Sondenende reflektiert.</li>
+                    <li>Aus der Laufzeit des ersten Echos folgt der Abstand D und daraus der Füllstand L = E − D.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">Füllstand = E − c · t / 2</p>
-                <p>E ist der Abstand vom Messpunkt bis zum leeren Boden, t die Laufzeit hin und zurück und c die Lichtgeschwindigkeit.</p>
+                <p class="mp-formel">D = c · t / 2<br>L = E − D<br>R = ((√ε<sub>r</sub> − 1) / (√ε<sub>r</sub> + 1))²</p>
+                <p>t ist die Laufzeit hin und zurück, E die Leerdistanz und R der reflektierte Anteil der Leistung. Der reflektierte Impuls ist umgepolt, die Echokurve zeigt meist nur seine Stärke.</p>
+                <p><strong>Rechenbeispiel:</strong> Bei 2,75 m Abstand beträgt die Laufzeit 18,3 ns. Öl mit DK 2,2 reflektiert 3,8 % der Leistung. Steht 1 m Öl an der Sonde, erscheint ihr Ende um (√2,2 − 1) · 1 m = 0,48 m zu tief.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Das Sondenende hilft mit</h3>
+                <p>Die Sondenlänge ist bekannt. Aus der scheinbaren Verschiebung des Endes kann das Gerät auf die Füllhöhe schließen, selbst wenn das Echo der Oberfläche sehr schwach ist. Dafür muss der eingestellte DK-Wert stimmen.</p>
+                <h3>Trennschicht</h3>
+                <p>Liegt Öl auf Wasser, gibt die Öloberfläche ein schwaches und das Wasser ein starkes Echo. Das Gerät rechnet die langsamere Laufzeit im Öl heraus. Das obere Medium braucht einen kleinen und bekannten DK-Wert und eine Mindestdicke, sonst verschmelzen beide Echos.</p>
+                <h3>Einfluss des Gases über dem Medium</h3>
+                <p>In Luft bei 1 bar ist der Fehler vernachlässigbar. Hoher Druck und vor allem Dampf bremsen die Welle, und das Gerät misst einen zu großen Abstand. Laut Datenblatt sind es bei Sattdampf mit 10 bar (180 °C) +2,1 % vom Abstand, bei Luft mit 10 bar und 20 °C nur +0,22 %. Für Dampfkessel gibt es Sonden mit einem festen Referenzecho, das diesen Fehler laufend korrigiert.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Einbauten stören kaum, weil die Welle an der Sonde bleibt</li>
-                    <li>Geeignet für enge Behälter, Bypass und Schwallrohr</li>
-                    <li>Kommt auch mit unruhiger Oberfläche und Schaum oft gut zurecht</li>
-                    <li>Kann eine Trennschicht wie Öl auf Wasser erkennen</li>
+                    <li>Einbauten stören wenig, weil die Welle an der Sonde geführt wird</li>
+                    <li>Geeignet für schmale Behälter, Bypass und Schwallrohr</li>
+                    <li>Unabhängig von Dichte und Leitfähigkeit</li>
+                    <li>Trennschichtmessung möglich</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Die Sonde berührt das Medium</li>
-                    <li>Starker Ansatz an der Sonde verfälscht das Echo</li>
-                    <li>Rührwerke und schwere Schüttgüter können Seile beschädigen</li>
-                    <li>Ganz oben und am Sondenende gibt es Bereiche ohne sichere Messung</li>
+                    <li>Die Sonde berührt das Medium. Ansatz und Brücken zur Wand verfälschen das Echo</li>
+                    <li>Seile werden durch Rührwerke und Schüttgut mechanisch belastet</li>
+                    <li>Ganz oben gibt es eine Blockdistanz. Bei Seilsonden und DK unter 7 ist laut Datenblatt auch im Bereich des Straffgewichts (0 bis 250 mm vom Ende) keine Messung möglich</li>
+                    <li>Stab- und Seilsonden brauchen beim Levelflex mindestens DK 1,6, Koaxsonden 1,4</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Die eingestellte Sondenlänge muss zur echten Länge passen, besonders nach dem Kürzen.</li>
-                    <li>Die Sonde darf die Wand und Einbauten nicht berühren.</li>
-                    <li>Metallische Stutzen sollten kurz und nicht zu eng sein, sonst entsteht oben ein Störecho.</li>
-                    <li>Bei Öl zeigt die Kurve ein zusätzliches Echo vom Sondenende, scheinbar tiefer als die Sonde lang ist. Die Welle ist im Öl langsamer.</li>
+                    <li>Nach dem Kürzen die neue Sondenlänge eingeben. Eine falsche Länge verschiebt die Auswertung des Sondenendes.</li>
+                    <li>Stutzen kurz halten. Beim Levelflex FMP51 sind bis 150 mm Durchmesser und bis 150 mm Höhe vorgesehen.</li>
+                    <li>Sonde darf Wand und Einbauten auch bei Bewegung nicht berühren. Lange Seile abspannen.</li>
+                    <li>Springt die Anzeige bei Öl auf fast leer, wird vermutlich das Sondenende als Oberfläche gedeutet. DK-Wert und Echokurve prüfen.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Geführtes Radar (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Geführtes Radar (Wikipedia)</a>, <a href="https://bdih-download.endress.com/file/573353abf08412d953f5848a197d6f08/TI01001FDE_3225-00.pdf" target="_blank" rel="noopener">Endress+Hauser TI01001F, Levelflex FMP51/52/54</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

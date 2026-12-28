@@ -35,46 +35,56 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="coriolis" data-text="Animation: Coriolis-Durchfluss"></div>
-            <p class="mp-hinweis">Gezeigt ist ein gerades Rohr. Die Bewegung ist stark vergrößert und verlangsamt, in Wirklichkeit schwingt das Rohr nur Bruchteile eines Millimeters. Die Zahlen sind ein Beispiel.</p>
+            <p class="mp-hinweis">Gezeigt ist ein gerades Einzelrohr, Bewegung und Zeitversatz sind stark vergrößert. Rote Pfeile: Corioliskraft auf das Rohr, am Einlauf gegen die Bewegung, am Auslauf mit ihr. Frequenz und Zeitversatz sind Beispielwerte.</p>
             <article class="mp-text">
-                <p class="mp-kern">Ein Coriolis-Gerät lässt sein Messrohr schwingen. Fließt etwas hindurch, verdreht sich diese Schwingung ein wenig. Die Verdrehung zeigt direkt, wie viel Kilogramm pro Stunde fließen.</p>
+                <p class="mp-kern">Ein Coriolis-Gerät misst den Massedurchfluss direkt. Es lässt sein Messrohr schwingen, und die strömende Masse verschiebt diese Schwingung zwischen Einlauf und Auslauf um einen kleinen Zeitversatz. Dieser Versatz ist proportional zur Masse pro Zeit.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Ein Erreger in der Mitte bringt das Rohr zum Schwingen, immer auf seiner Eigenfrequenz.</li>
-                    <li>Ohne Durchfluss bewegen sich Einlauf und Auslauf genau gleichzeitig.</li>
-                    <li>Mit Durchfluss muss das Medium am Einlauf seitlich beschleunigt und am Auslauf wieder abgebremst werden. Diese Trägheit hält den Einlauf zurück und schiebt den Auslauf vor.</li>
-                    <li>Zwei Sensoren messen den Zeitunterschied. Doppelte Masse pro Zeit ergibt doppelten Zeitunterschied.</li>
-                    <li>Die Eigenfrequenz verrät nebenbei die Dichte: Ein schweres Medium lässt das Rohr langsamer schwingen.</li>
+                    <li>Eine Erregerspule hält das Rohr auf seiner Resonanzfrequenz. Zwei elektrodynamische Sensoren erfassen die Bewegung am Einlauf und am Auslauf.</li>
+                    <li>Ohne Durchfluss schwingen beide Stellen in Phase.</li>
+                    <li>Mit Durchfluss muss jedes Masseteilchen auf dem Weg zur Rohrmitte immer mehr Querbewegung aufnehmen. Seine Trägheit bremst das Rohr am Einlauf.</li>
+                    <li>Hinter der Mitte gibt das Teilchen diese Bewegung wieder ab und schiebt das Rohr am Auslauf an. Die beiden Kräfte sind entgegengesetzt und verbiegen das Rohr leicht.</li>
+                    <li>Der Auslauf eilt dadurch dem Einlauf voraus. Die Elektronik misst den Zeitversatz zwischen gleichen Punkten beider Signale.</li>
+                    <li>Zusätzlich werden Frequenz (für die Dichte) und Rohrtemperatur (für die Korrektur der Rohrsteifigkeit) gemessen.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">q<sub>m</sub> = K · Δt</p>
-                <p>q<sub>m</sub> ist der Massedurchfluss, Δt der Zeitunterschied zwischen den Sensoren. K ist der Kalibrierfaktor des Geräts.</p>
+                <p class="mp-formel">F<sub>C</sub> = 2 · Δm · (v × ω)<br>q<sub>m</sub> = K · (Δt − Δt<sub>0</sub>)</p>
+                <p>F<sub>C</sub> ist die Corioliskraft auf die Masse Δm, v ihre Geschwindigkeit im Rohr und ω die momentane Drehgeschwindigkeit des Rohrabschnitts. K ist der Kalibrierfaktor, er hängt vor allem von der Steifigkeit des Rohrs ab. Δt<sub>0</sub> ist der Nullpunkt, also der Restversatz ohne Durchfluss.</p>
+                <p><strong>Rechenbeispiel:</strong> Im Beispiel oben sind es 24 µs bei 300 Hz. Das entspricht einem Phasenwinkel von 360° · 300 Hz · 24 µs = 2,6°. Im Bild ist er rund zehnmal so groß dargestellt.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Dichte aus der Frequenz</h3>
+                <p>Rohr und Inhalt bilden zusammen ein Feder-Masse-System: f = 1/(2π) · √(c / (m<sub>Rohr</sub> + m<sub>Medium</sub>)). Schwereres Medium senkt die Frequenz. Der Zeitversatz für den Durchfluss bleibt davon unberührt, das kannst du oben mit dem Dichteregler prüfen.</p>
+                <h3>Warum der Nullpunkt so wichtig ist</h3>
+                <p>Bei kleinen Durchflüssen überwiegt der Nullpunktfehler. Beispiel aus dem Datenblatt Promass 83M, DN 25, Flüssigkeit: ±0,10 % plus 0,9 kg/h Nullpunktstabilität. Bei 8000 kg/h sind das zusammen 0,11 %, bei 100 kg/h schon 1,0 %.</p>
+                <h3>Zwei Rohre oder eines</h3>
+                <p>Viele Geräte haben zwei Rohre, die gegeneinander schwingen. So heben sich Kräfte nach außen auf und Vibrationen der Anlage stören weniger. Das gezeigte Einrohrgerät braucht dafür einen anderen Ausgleich.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Misst Masse direkt, ohne Umrechnung über Dichte oder Temperatur</li>
-                    <li>Liefert Dichte und Temperatur gleich mit</li>
-                    <li>Das Medium muss keinen Strom leiten</li>
-                    <li>Braucht in der Regel keine geraden Ein- und Auslaufstrecken</li>
+                    <li>Massedurchfluss direkt, unabhängig von Temperatur, Druck, Viskosität, Leitfähigkeit und Strömungsprofil</li>
+                    <li>Dichte und Temperatur als weitere Messwerte</li>
+                    <li>Keine Vorgaben für Ein- und Auslaufstrecken</li>
+                    <li>Für Flüssigkeiten und für Gase mit genügend Druck, also genügend Dichte</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Gasblasen in Flüssigkeit stören die Schwingung</li>
-                    <li>Je nach Bauform spürbarer Druckverlust</li>
-                    <li>Bei großen Nennweiten schwer und teuer</li>
+                    <li>Gasblasen in Flüssigkeit erhöhen den Messfehler, weil sie sich gegen die Rohrschwingung bewegen</li>
+                    <li>Kavitation stört die Schwingung, deshalb genug Druck am Gerät halten</li>
+                    <li>Druckverlust steigt bei engen Rohren und zähen Medien deutlich</li>
+                    <li>Große Nennweiten sind schwer und teuer</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Bei Flüssigkeit so einbauen, dass das Rohr immer voll bleibt und keine Luft hängen bleibt. Der höchste Punkt der Leitung ist ungünstig.</li>
-                    <li>Einen Nullpunktabgleich nur bei vollem Rohr und wirklich dichtem Ventil machen.</li>
-                    <li>Springt die Dichteanzeige, ist oft Gas im Medium. Das ist ein guter erster Hinweis bei unruhigem Durchfluss.</li>
+                    <li>Nicht an den höchsten Punkt der Leitung setzen (Luft sammelt sich) und nicht direkt vor einen freien Auslauf in einer Fallleitung.</li>
+                    <li>Einen Nullpunktabgleich nur mit gefülltem Rohr ohne Gas, bei Betriebstemperatur und dicht geschlossenen Ventilen machen. Meist reicht der Werksabgleich.</li>
+                    <li>Schwankt die Dichte und steigt gleichzeitig der Erregerstrom, ist wahrscheinlich Gas im Medium.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Coriolis-Massendurchflussmesser" target="_blank" rel="noopener">Coriolis-Massendurchflussmesser (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Coriolis-Massendurchflussmesser" target="_blank" rel="noopener">Coriolis-Massendurchflussmesser (Wikipedia)</a>, <a href="https://bdih-download.endress.com/file/ddb070604178a34b829f58dbb6cb5162/TI102DEN_0210.pdf" target="_blank" rel="noopener">Endress+Hauser TI102D, Promass 80M/83M</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

@@ -35,46 +35,56 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="us_durchfluss" data-text="Animation: Ultraschall-Durchfluss"></div>
-            <p class="mp-hinweis">Der Zeitunterschied ist im Bild stark übertrieben. Die Zahlen gelten für Wasser in einem Rohr mit 100 mm Innendurchmesser und 45° Schallweg.</p>
+            <p class="mp-hinweis">Gezeigt ist ein Gerät mit Sensoren im Rohr. Beide Pulse sind zum Vergleich gleichzeitig dargestellt, ihr Laufzeitunterschied ist stark übertrieben. Die Zahlen gelten für Wasser mit 1480 m/s, 100 mm Innendurchmesser und α = 45°.</p>
             <article class="mp-text">
-                <p class="mp-kern">Ein Schwimmer kommt flussabwärts schneller voran als flussaufwärts. Mit Schall ist es genauso. Das Gerät schickt ihn in beide Richtungen durch das Rohr und vergleicht die Zeiten.</p>
+                <p class="mp-kern">Das Laufzeitdifferenzverfahren schickt Ultraschall schräg durch die Strömung, einmal mit und einmal gegen sie. Die Strömung addiert sich zur Schallgeschwindigkeit oder zieht sich ab. Aus den beiden Laufzeiten folgt die mittlere Geschwindigkeit entlang des Schallwegs.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Zwei Sensoren sitzen schräg versetzt am Rohr. Jeder kann senden und empfangen.</li>
-                    <li>Der Schall mit der Strömung kommt etwas früher an, der gegen die Strömung etwas später.</li>
-                    <li>Der Unterschied beträgt nur Milliardstelsekunden und wächst mit der Geschwindigkeit.</li>
-                    <li>Weil beide Richtungen verglichen werden, kürzt sich die Schallgeschwindigkeit des Mediums heraus.</li>
+                    <li>Zwei Sensoren sitzen versetzt am Rohr und arbeiten abwechselnd als Sender und Empfänger.</li>
+                    <li>In Strömungsrichtung breitet sich der Schall mit c + v · cos α aus, dagegen mit c − v · cos α.</li>
+                    <li>Das Gerät misst beide Laufzeiten. Der Unterschied liegt im Bereich von Nanosekunden.</li>
+                    <li>Aus der Differenz ergibt sich v, aus der Summe die Schallgeschwindigkeit des Mediums.</li>
+                    <li>Ein Profilfaktor rechnet die Geschwindigkeit auf dem Schallweg in die mittlere Geschwindigkeit im Querschnitt um. Mit der Rohrfläche folgt der Volumendurchfluss.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">v = L / (2 · cos α) · (1/t<sub>1</sub> − 1/t<sub>2</sub>)</p>
-                <p>L ist der Schallweg im Medium, α der Winkel zwischen Schallweg und Rohrachse. t<sub>1</sub> ist die Laufzeit mit, t<sub>2</sub> die gegen die Strömung.</p>
+                <p class="mp-formel">v = L / (2 · cos α) · (t<sub>2</sub> − t<sub>1</sub>) / (t<sub>1</sub> · t<sub>2</sub>)</p>
+                <p>L ist der Schallweg im Medium, α der Winkel zwischen Schallweg und Rohrachse, t<sub>1</sub> die Laufzeit mit und t<sub>2</sub> gegen die Strömung. Die Schallgeschwindigkeit kürzt sich in dieser Formel heraus.</p>
+                <p><strong>Rechenbeispiel:</strong> Wasser mit c = 1480 m/s, Rohr 100 mm innen, α = 45°, v = 2 m/s: L = 141,4 mm, t<sub>1</sub> = 95,46 µs, t<sub>2</sub> = 95,65 µs. Unterschied 183 ns, also nur 0,2 % der Laufzeit.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Warum das Strömungsprofil zählt</h3>
+                <p>In turbulenter Strömung ist die Mitte schneller als der Rand, im Bild an den Teilchen zu sehen. Ein Schallweg durch die Rohrmitte misst deshalb etwas zu viel, der Profilfaktor korrigiert das. Der Faktor gilt nur für ein ungestörtes Profil und hängt von der Reynoldszahl ab.</p>
+                <h3>Clamp-On</h3>
+                <p>Aufgeschnallte Sensoren schicken den Schall durch die Rohrwand. Er wird an Wand und Medium gebrochen, ähnlich wie Licht im Wasser. Der Winkel im Medium und der richtige Sensorabstand folgen deshalb aus Rohrwerkstoff, Wandstärke, Auskleidung und Schallgeschwindigkeit. Häufig wird der Schall an der Gegenwand gespiegelt, beide Sensoren sitzen dann auf derselben Seite.</p>
+                <h3>Genauigkeit in der Praxis</h3>
+                <p>Für den Prosonic Flow 91W nennt das Datenblatt 0,5 % Gerätefehler plus typisch 1,5 % durch den Einbau, in kleinen Rohren mehr. Das gilt ab 0,3 m/s und Re über 10 000.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Als Aufschnallgerät (Clamp-On) ohne Eingriff in die Leitung</li>
+                    <li>Clamp-On ohne Eingriff in die Leitung und ohne Betriebsunterbrechung</li>
                     <li>Kein Druckverlust, keine beweglichen Teile</li>
-                    <li>Auch für Flüssigkeiten, die keinen Strom leiten</li>
-                    <li>Gut für große Rohre und für Vergleichsmessungen</li>
+                    <li>Unabhängig von der Leitfähigkeit, auch für entsalztes Wasser und Öle</li>
+                    <li>Schallgeschwindigkeit als Zusatzwert, damit lassen sich Medien unterscheiden</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Viele Gasblasen oder Feststoffe schlucken den Schall</li>
-                    <li>Bei Clamp-On müssen Rohrwand und Auskleidung den Schall durchlassen</li>
-                    <li>Falsche Rohrdaten führen direkt zu falschen Werten</li>
+                    <li>Gasblasen und viele Feststoffe streuen und dämpfen den Schall</li>
+                    <li>Lose Auskleidungen, dicke Ablagerungen und starker Rost lassen kaum Schall durch</li>
+                    <li>Ein Fehler beim Innendurchmesser geht etwa doppelt in den Durchfluss ein, weil die Fläche mit D² wächst</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Außendurchmesser und Wandstärke wirklich messen, nicht nur aus der Nennweite ableiten.</li>
-                    <li>Farbe, Rost und Schmutz unter den Sensoren entfernen und genug Koppelmittel verwenden.</li>
-                    <li>Bei waagrechten Rohren seitlich messen, nicht oben und unten.</li>
-                    <li>Für stark verschmutzte Medien gibt es Geräte nach dem Doppler-Verfahren. Sie nutzen das Echo an Teilchen und Blasen.</li>
+                    <li>Außendurchmesser und Wandstärke messen und nicht nur aus der Nennweite ableiten.</li>
+                    <li>Bei waagrechten Rohren seitlich montieren. Oben sammelt sich Gas, unten Ablagerungen.</li>
+                    <li>Untergrund blank machen, Koppelmittel ohne Lufteinschlüsse auftragen und nach Monaten kontrollieren.</li>
+                    <li>Gemessene Schallgeschwindigkeit mit dem Tabellenwert des Mediums vergleichen. Weicht sie deutlich ab, stimmen Rohrdaten oder Sensorabstand nicht.</li>
+                    <li>Für stark beladene Medien gibt es das Doppler-Verfahren. Es wertet die Frequenzverschiebung des Echos an Teilchen und Blasen aus.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Ultraschall-Durchflussmesser" target="_blank" rel="noopener">Ultraschall-Durchflussmesser (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Ultraschall-Durchflussmesser" target="_blank" rel="noopener">Ultraschall-Durchflussmesser (Wikipedia)</a>, <a href="https://bdih-download.endress.com/file/005056A5E3831EEEA588B33C15D7D970/TI00105DEN_1423.pdf" target="_blank" rel="noopener">Endress+Hauser TI00105D, Prosonic Flow 91W</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

@@ -35,47 +35,56 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="radar" data-text="Animation: Radar-Füllstand"></div>
-            <p class="mp-hinweis">Der Puls ist milliardenfach verlangsamt. Die Zahlen gelten für einen 5 m hohen Behälter.</p>
+            <p class="mp-hinweis">Zur Anschauung als Puls dargestellt, rund milliardenfach verlangsamt. Gelb: Sendewelle und Oberflächenecho. Blau: Anteil im Medium. Der Kegel hat 8° Öffnungswinkel, der Behälter ist 5 m hoch. Die Höhe des Bodenechos ist angenommen.</p>
             <article class="mp-text">
-                <p class="mp-kern">Radar misst mit Funkwellen, wie weit die Oberfläche entfernt ist. Die Wellen laufen mit Lichtgeschwindigkeit hinunter, werden zurückgeworfen und wieder empfangen. Aus dem Abstand ergibt sich der Füllstand.</p>
+                <p class="mp-kern">Ein freistrahlendes Radar misst den Abstand zur Oberfläche über die Laufzeit von Mikrowellen. An der Grenze zwischen Gas und Medium ändert sich die Dielektrizitätszahl (DK-Wert) sprunghaft. Dort wird ein Teil der Welle zurückgeworfen.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Die Antenne strahlt Mikrowellen in einem schmalen Kegel nach unten.</li>
-                    <li>An der Oberfläche wird ein Teil zurückgeworfen. Wie viel, hängt vom DK-Wert des Mediums ab.</li>
-                    <li>Das Gerät bestimmt die Laufzeit, hier wenige Milliardstelsekunden.</li>
-                    <li>Es berechnet den Abstand und zieht ihn von der Behälterhöhe ab.</li>
-                    <li>Viele heutige Geräte senden durchgehend und verändern dabei die Frequenz (FMCW). Aus dem Frequenzunterschied zwischen Senden und Empfangen ergibt sich dieselbe Laufzeit.</li>
+                    <li>Die Antenne bündelt die Mikrowellen zu einem schmalen Kegel. Höhere Frequenz und größere Antenne ergeben einen kleineren Winkel.</li>
+                    <li>An der Oberfläche wird je nach DK-Wert ein Teil reflektiert. Der Rest dringt ein.</li>
+                    <li>Wasser schluckt den eindringenden Teil nach kurzer Strecke. In Öl läuft er langsamer weiter und kann am Boden ein zweites Echo erzeugen.</li>
+                    <li>Das Gerät bestimmt die Laufzeit des Oberflächenechos und daraus den Abstand D.</li>
+                    <li>Mit der eingestellten Leerdistanz E ergibt sich der Füllstand L = E − D.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">Füllstand = E − c · t / 2</p>
-                <p>E ist der Abstand vom Messpunkt bis zum leeren Boden, t die Laufzeit hin und zurück und c die Lichtgeschwindigkeit.</p>
+                <p class="mp-formel">D = c · Δt / 2<br>L = E − D<br>R = ((√ε<sub>r</sub> − 1) / (√ε<sub>r</sub> + 1))²</p>
+                <p>c ist die Ausbreitungsgeschwindigkeit im Gas, in Luft fast genau die Lichtgeschwindigkeit. R ist der reflektierte Anteil der Leistung an einer glatten, ruhigen Oberfläche, ε<sub>r</sub> der DK-Wert.</p>
+                <p><strong>Rechenbeispiel:</strong> Bei 2,75 m Abstand dauert es hin und zurück 18,3 ns. Ein Millimeter entspricht nur 6,7 Billionstel Sekunden. Reflektiert werden bei Wasser (DK 80) 64 % der Leistung, bei Öl (DK 2,2) nur 3,8 %.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Puls oder FMCW</h3>
+                <p>So kurze Zeiten lassen sich schwer direkt stoppen. FMCW-Geräte wie der Micropilot FMR60B senden deshalb durchgehend und verändern dabei stetig die Frequenz. Während das Echo unterwegs ist, hat sich die Sendefrequenz weiterbewegt. Die Differenz Δf = k · Δt ist proportional zum Abstand. Beispiel mit angenommenen 2 GHz Hub in 1 ms: 18,3 ns ergeben 36,7 kHz, und das ist gut messbar.</p>
+                <h3>Bodenecho bei kleinem DK-Wert</h3>
+                <p>Im Medium läuft die Welle um den Faktor √ε<sub>r</sub> langsamer. Der Boden erscheint deshalb tiefer, als er ist. Ein Meter Öl mit DK 2,2 verschiebt das Bodenecho um 0,48 m. Bei wenig Öl im Tank kann es stärker sein als das Echo der Oberfläche.</p>
+                <h3>Einfluss des Gases über dem Medium</h3>
+                <p>In Luft bei 1 bar ist der Fehler vernachlässigbar. Hoher Druck und vor allem Dampf bremsen die Welle, und das Gerät misst einen zu großen Abstand. Laut Datenblatt sind es bei Sattdampf mit 10 bar (180 °C) +2,1 % vom Abstand, bei Luft mit 10 bar und 20 °C nur +0,22 %. Manche Dämpfe wie Ammoniak oder Aceton schlucken das Signal zusätzlich.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Berührt das Medium nicht</li>
-                    <li>Temperatur, Druck und Dampf über dem Medium stören kaum</li>
-                    <li>Dichte und Leitfähigkeit spielen für die Laufzeit keine Rolle</li>
+                    <li>Berührungslos, daher kaum Verschleiß oder Ansatzprobleme durch das Medium</li>
+                    <li>Dichte, Leitfähigkeit und Temperatur des Mediums beeinflussen die Laufzeit nicht</li>
+                    <li>Auch im Vakuum, bei hohen Temperaturen und Drücken</li>
                     <li>Für Flüssigkeiten und Schüttgüter</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Niedriger DK-Wert gibt nur ein schwaches Echo</li>
-                    <li>Einbauten und Rührwerke im Strahl erzeugen falsche Echos</li>
-                    <li>Dichter Schaum kann das Signal schlucken oder selbst reflektieren</li>
+                    <li>Kleiner DK-Wert und bewegte Oberfläche schwächen das Echo</li>
+                    <li>Einbauten und Rührwerke im Strahlkegel erzeugen Störechos</li>
+                    <li>Schaum kann je nach Dichte und Leitfähigkeit durchlassen, schlucken oder selbst reflektieren</li>
+                    <li>Unterhalb der Stelle, an der der Strahl auf einen gewölbten oder konischen Boden trifft, ist keine Messung möglich</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Nicht in die Mitte des Deckels und nicht zu nah an die Wand setzen. Der Radar-Einbau rechnet den Strahl für dich aus.</li>
-                    <li>Störechos bei möglichst leerem Behälter ausblenden.</li>
-                    <li>Bleibt der Wert auf einer festen Höhe stehen, misst das Gerät oft auf eine Einbaute. Dann die Echokurve ansehen.</li>
-                    <li>Ansatz an der Antenne erzeugt Echos ganz oben in der Kurve.</li>
+                    <li>Nicht in die Mitte des Deckels setzen, dort können Mehrfachechos entstehen. Zur Wand etwa 1/6 des Durchmessers Abstand halten, das prüft der Radar-Einbau.</li>
+                    <li>Störechoausblendung bei möglichst leerem Behälter aufnehmen und nach Umbauten erneuern.</li>
+                    <li>Bleibt der Wert auf fester Höhe stehen, die Echokurve ansehen. Liegt dort ein Einbau, misst das Gerät auf ihn.</li>
+                    <li>Kondensat oder Ansatz an der Antenne verstärkt das Signal im Nahbereich und kann ein hohes Füllstandsignal vortäuschen.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung (Wikipedia)</a>, <a href="https://bdih-download.endress.com/files/DLA/005056A500261EDDAE993E6E644CC4DC/TI01683FDE_0223-00.pdf" target="_blank" rel="noopener">Endress+Hauser, Technische Information Micropilot FMR60B</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung (Wikipedia)</a>, <a href="https://bdih-download.endress.com/files/DLA/005056A500261EDDAE993E6E644CC4DC/TI01683FDE_0223-00.pdf" target="_blank" rel="noopener">Endress+Hauser TI01683F, Micropilot FMR60B</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>
