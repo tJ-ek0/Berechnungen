@@ -192,7 +192,20 @@ module.exports = {
     ],
     Konzentration: [[{ inp_dens: 1.2023 }, { r_conc: [28, 0.2] }]], // H₂SO₄ 28 % bei 20 °C
     Viskositaet: [[{ visk: 1, rho: 998 }, { r_kin: [1.002, 0.001] }], [{ visk: 2, visk_unit: 'Pas', rho: 1000 }, { r_kin: [2000, 0.1] }]],
-    PHWert: [[{ mv1: 176.89, mv2: 0 }, { res_pct: [100, 0.1], idealSlope: [-59.16, 0.01] }]],
+    PHWert: [
+        [{ mv1: 176.89, mv2: 0 }, { urteil: ['In Ordnung'], res_pct: [100, 0.1], idealSlope: [-59.16, 0.01], res_null_ph: ['pH 7,00'] }],
+        [{ ph1: 4, mv1: 175, mv2: 10 }, { res_slope: [-55, 0], res_pct: [93, 0.1], res_null_ph: ['pH 7,18'], urteil: ['Bald reinigen'] }], // 165 / 3 = 55; 10 / 55 = 0,18
+        [{ ph1: 4, mv1: 180, mv2: 0 }, { urteil: ['In Ordnung'], res_pct: [101.4, 0.1] }],
+        [{ ph1: 4, mv1: 215, mv2: 40 }, { urteil: ['Nicht in Ordnung'], statusBar: ['Nullpunkt stark verschoben'] }],
+        [{ mv1: 0, mv2: 0 }, { urteil: ['Nicht in Ordnung'], statusBar: ['reagiert kaum'], res_null_ph: ['—'] }],
+        [{ mv1: -177, mv2: 0 }, { urteil: ['Eingabe prüfen'], statusBar: ['falsch herum'] }],
+        [{ ph1: 40.1, mv1: 177, mv2: 0 }, { statusBar: ['zwischen 0 und 14'] }],
+        [{ ph1: 6.87, mv1: 8, mv2: 0 }, { urteil: ['Unsicher'], statusBar: ['13,0 Prozentpunkte'] }], // 1 / (59,16 · 0,13)
+        [{ ph1: 4, mv1: 174, mv2: 0, ph3: 10, mv3: -141 }, { res_pct1: [98, 0.1], res_pct2: [79.4, 0.1], res_pct: [79.4, 0.1], statusBar: ['pH 7,00 bis 10,00'] }, "setMode('3p')"], // 58 und 47 mV/pH
+        [{ g_steil: 55, g_null: 7.2 }, { res_pct: [93, 0.1], res_nullpunkt: [11, 0], urteil: ['Bald reinigen'] }, "setMode('geraet')"], // 55 · 0,2
+        [{ g_steil: -59.16, g_null: 7 }, { urteil: ['In Ordnung'] }, "setMode('geraet')"],
+        [{ g_steil: 58, g_null: 6.4 }, { res_nullpunkt: [-34.8, 0], urteil: ['Nicht in Ordnung'] }, "setMode('geraet')"],
+    ],
     WHG_Rohrleitungsinhalt: [[{ dn_1: 0, di_1: 50 }, { res_l: [pi / 4 * 0.05 ** 2 * 25 * 1000, 0.01], res_abschnitte: ['1'] }, 'delRow(2)']],
     WHG_Auffangwanne: [[{ wanne_l: 5, wanne_b: 4, wanne_h: 0.5 }, { r_erforderlich: [5, 0], r_wanne_vol: [10, 0] }]],
     WHG_Gefaehrdungsstufe: [ // AwSV § 39

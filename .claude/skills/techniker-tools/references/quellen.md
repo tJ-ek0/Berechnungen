@@ -67,6 +67,12 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Pause so lang wie der Impuls ist unsere Annahme. Sie passt zu den Grenzen der Anleitungen (0,05 ms und 10 000, 5 ms und 100).
 - Werte für den SPS-Eingang (100, 0,5 und 0,05 ms) sind Beispiele ohne Quelle, auf der Seite so genannt.
 
+## pH-Steilheit
+
+- Nernst-Steigung −59,16 mV/pH bei 25 °C, Warngrenzen ab Werk 35,16 mV/pH sowie pH 6,00 und 8,00, Ursachen bei fehlender Steilheit: BA01245C.
+- Nicht belegt: Bewertung 95 bis 105 % und 85 % sowie ±15 und ±30 mV (Richtwerte), Warnung bei weniger als 1 pH Abstand (eigene Grenze).
+- Ob der Messumformer die Steilheit immer auf 25 °C bezieht, steht dort nicht eindeutig. Deshalb bleibt die Temperatur einstellbar.
+
 ## Ex-i-Nachweis
 
 - Rechenweg, 1-%-Schwelle, Halbierung und Obergrenze 600 nF oder 1 µF: Schulungsunterlage der thuba AG zu EN IEC 60079-14 (dort Abschnitt 6.14.3.3) und Broschüre „Intrinsic Safety“ von Pepperl+Fuchs. Die Norm selbst lag nicht vor.

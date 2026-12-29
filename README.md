@@ -41,7 +41,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **Verdünnen und Mischen** | Wie viel Konzentrat und Wasser? Lösungen verdünnen, mischen und Kalibrierlösungen aus Salz ansetzen. |
 | **Dichteberechnung** | Mehrfachwägung, Tara, Streuungsanalyse, 3 Einheiten gleichzeitig |
 | **Dichtetabelle** | Dichte häufiger Medien nach Temperatur |
-| **pH Steilheit** | Nernst-Temperaturkompensation, Steilheit in %, Kennlinien-Chart |
+| **pH Steilheit** | Zustand der Sonde aus 2 oder 3 Puffern oder aus Gerätewerten, Steilheit und Nullpunkt, Kennlinie |
 | **Leitfähigkeit** | Zellkonstante, Temperaturkompensation, TDS-Umrechnung |
 | **Sauerstoff** | % Sättigung ↔ mg/l, Temperatur-/Druckkorrektion, Salzgehalt |
 | **Temperatursensor-Rechner** | Pt100/Pt1000 (Callendar-Van-Dusen) und Thermoelemente Typ K, J, T, E, N |
