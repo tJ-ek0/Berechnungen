@@ -38,6 +38,24 @@
             <p class="mp-hinweis">Die Teilchen folgen einem berechneten Strömungsbild, stark verlangsamt. Das Signal hat eine feste Zeitachse: Schnellere Strömung ergibt dichtere Schwingungen. Beispiel: Staukörper 25 mm, St = 0,2. Die Messgrenze liegt bei 0,4 m/s, wie beim Prowirl F 200 mit Wasser.</p>
             <article class="mp-text">
                 <p class="mp-kern">Ein Vortex-Gerät nutzt die Kármánsche Wirbelstraße. Hinter einem Staukörper lösen sich abwechselnd auf beiden Seiten Wirbel mit entgegengesetztem Drehsinn ab. Ihre Frequenz ist proportional zur Geschwindigkeit und damit zum Volumendurchfluss.</p>
+                <h2>Vom Abreißen der Strömung zum Impuls</h2>
+                <p>Du kennst den Effekt von einer Fahne: Hinter dem Mast lösen sich abwechselnd links und rechts Wirbel ab, und die Fahne flattert. Je stärker der Wind, desto schneller. In vier Schritten siehst du, wie daraus eine Durchflussmessung wird.</p>
+                <h3>Schritt 1: Wie ein Wirbel entsteht</h3>
+                <p>Der Staukörper verengt das Rohr, neben ihm fließt das Medium deshalb schneller. An der scharfen Kante kann die Strömung nicht um die Ecke folgen und reißt ab. Direkt hinter dem Körper steht das Medium fast still.</p>
+                <div class="mp-buehne" data-prinzip="vor_kante" data-text="Animation: Schnelle Strömung neben und fast stillstehendes Medium hinter der Kante rollen sich zu einem Wirbel auf"></div>
+                <p>Zwischen der schnellen und der fast stehenden Schicht rollt sich das Medium ein, ähnlich wie ein Stift zwischen zwei Handflächen. An der oberen Kante dreht der Wirbel rechtsherum, an der unteren linksherum. Im Bild ist die obere Kante stark vergrößert. Die scharfe Kante ist Absicht: Sie legt die Abrissstelle unabhängig vom Medium fest.</p>
+                <h3>Schritt 2: Warum es abwechselnd passiert</h3>
+                <p>Beide Wirbel können nicht gleichzeitig wachsen. Der größere zieht Medium von der anderen Seite quer hinter dem Körper herüber. Dieses Medium dreht andersherum und schneidet ihm den Nachschub ab.</p>
+                <div class="mp-buehne" data-prinzip="vor_wechsel" data-text="Animation: Ein wachsender Wirbel zieht Medium von der anderen Seite herüber, wird abgeschnitten und löst sich"></div>
+                <p>Der Wirbel löst sich und schwimmt weg. Jetzt ist die andere Seite an der Reihe. In jedem Wirbel herrscht Unterdruck. Der Druck am Sensor hinter dem Staukörper wechselt daher im selben Takt die Seite, und das ist das Messsignal.</p>
+                <h3>Schritt 3: Jeder Impuls steht für ein festes Volumen</h3>
+                <p>Fließt es doppelt so schnell, lösen sich die Wirbel doppelt so oft ab, schwimmen aber auch doppelt so schnell weg. Ihr Abstand bleibt gleich. Er hängt nur von der Breite des Staukörpers ab.</p>
+                <div class="mp-buehne" data-prinzip="vor_abstand" data-text="Animation: Wirbel mit festem Abstand laufen an einer Zählstelle vorbei und werden gezählt"></div>
+                <p>Zwischen zwei Wirbeln derselben Seite steckt also immer dasselbe Volumen. Das Gerät muss nur zählen. Verändere die Geschwindigkeit: Die Frequenz ändert sich, Volumen je Impuls und K-Faktor bleiben gleich. Erst ein anderer Staukörper ändert sie. Die Werte gelten vereinfacht für DN 100 und eine Strouhal-Zahl von 0,2. Den echten K-Faktor ermittelt der Hersteller im Werk.</p>
+                <h3>Schritt 4: Wann es nicht mehr funktioniert</h3>
+                <p>Ob brauchbare Wirbel entstehen, beschreibt die Reynoldszahl Re = v · D · ρ / η. Sie vergleicht den Schwung der Strömung mit ihrer Zähigkeit. In zähen oder langsamen Medien schluckt die innere Reibung die Wirbel.</p>
+                <div class="mp-buehne" data-prinzip="vor_re" data-text="Animation: Je nach Reynoldszahl entstehen regelmäßige Wirbel oder keine"></div>
+                <p>Die Grenzen im Bild stammen aus dem Datenblatt des Prowirl F 200: unter Re 5000 kein Messwert, ab 10 000 ein konstanter K-Faktor. Gezeigt ist DN 50 mit der Dichte von Wasser. Stell 1 m/s ein und erhöhe die Viskosität. Schon ab etwa 10 mPa·s, das entspricht dünnem Öl, bricht die Messung ab. Bei sehr langsamer Strömung reichen zwar die Wirbel, aber ihr Druck ist zu schwach für den Sensor.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Die Strömung reißt an den scharfen Kanten des Staukörpers ab.</li>
@@ -98,6 +116,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>

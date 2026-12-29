@@ -38,6 +38,24 @@
             <p class="mp-hinweis">Zur Anschauung als Puls dargestellt, rund milliardenfach verlangsamt. Gelb: Sendewelle und Oberflächenecho. Blau: Anteil im Medium. Der Kegel hat 8° Öffnungswinkel, der Behälter ist 5 m hoch. Die Höhe des Bodenechos ist angenommen.</p>
             <article class="mp-text">
                 <p class="mp-kern">Ein freistrahlendes Radar misst den Abstand zur Oberfläche über die Laufzeit von Mikrowellen. An der Grenze zwischen Gas und Medium ändert sich die Dielektrizitätszahl (DK-Wert) sprunghaft. Dort wird ein Teil der Welle zurückgeworfen.</p>
+                <h2>Von der Radarwelle zum Füllstand</h2>
+                <p>Radar funktioniert wie ein Ruf in den Bergen: Du rufst, wartest auf das Echo und schließt aus der Zeit auf die Entfernung. Nur läuft die Welle hier rund eine Million Mal schneller als Schall. In vier Schritten siehst du, was dafür nötig ist.</p>
+                <h3>Schritt 1: Warum die Oberfläche ein Echo gibt</h3>
+                <p>Im Medium laufen Radarwellen langsamer als in Gas, und zwar um die Wurzel des DK-Werts. An der Grenze passt die Welle deshalb nicht nahtlos weiter. Ein Teil wird zurückgeworfen.</p>
+                <div class="mp-buehne" data-prinzip="rad_grenze" data-text="Animation: Eine Radarwelle trifft auf das Medium, ein Teil läuft zurück, der Rest läuft mit kürzerer Wellenlänge weiter"></div>
+                <p>Je größer der Sprung, desto stärker das Echo. Schieb den DK-Wert von 80 (Wasser) auf 2 (Öl): Aus einem kräftigen Echo wird ein schwaches. Die Wellenhöhe im Bild steht für die Leistung. Entscheidend ist nur der Sprung an der Oberfläche. Dichte und Farbe des Mediums spielen keine Rolle.</p>
+                <h3>Schritt 2: Warum ein schmaler Strahl hilft</h3>
+                <p>Eine Antenne kann Wellen nur bündeln, wenn sie deutlich größer ist als die Wellenlänge. Als Faustformel gilt: Öffnungswinkel ≈ 70° · Wellenlänge / Durchmesser.</p>
+                <div class="mp-buehne" data-prinzip="rad_strahl" data-text="Animation: Strahlkegel einer Antenne bei verschiedenen Frequenzen und Durchmessern"></div>
+                <p>Mit 80 GHz ist die Welle nur knapp 4 mm lang, eine kleine Antenne reicht für einen schmalen Strahl. Mit 6 GHz ist sie 50 mm lang, und der Strahl wird breit. Er trifft dann Rohre, Leitern und die Behälterwand, die alle eigene Echos liefern. Der Winkel ist dort festgelegt, wo die Leistung auf die Hälfte gefallen ist. Etwas Leistung geht also auch noch daneben.</p>
+                <h3>Schritt 3: Wie man Milliardstel Sekunden misst</h3>
+                <p>Für einen Millimeter Abstand braucht die Welle hin und zurück nur 6,7 Billionstel Sekunden. FMCW-Geräte stoppen das nicht direkt. Sie senden eine Welle, deren Frequenz gleichmäßig ansteigt.</p>
+                <div class="mp-buehne" data-prinzip="rad_fmcw" data-text="Animation: Gesendete und empfangene Frequenz steigen versetzt an, die Differenz entspricht dem Abstand"></div>
+                <p>Wenn das Echo ankommt, sendet das Gerät schon eine höhere Frequenz. Der Unterschied Δf ist umso größer, je länger das Echo unterwegs war. Beide Signale werden gemischt, und es entsteht ein langsames Differenzsignal, das sich leicht auswerten lässt. Gibt es mehrere Echos, stecken mehrere Frequenzen darin. Das Gerät zerlegt sie und zeigt sie als Echokurve. Gerechnet ist mit angenommenen 2 GHz Anstieg in 1 ms, der Zeitversatz ist im Bild stark vergrößert.</p>
+                <h3>Schritt 4: Was das Gas über dem Medium ausmacht</h3>
+                <p>Das Gerät rechnet mit der Lichtgeschwindigkeit. In normaler Luft stimmt das praktisch genau. In dichtem Gas und vor allem in Dampf ist die Welle langsamer.</p>
+                <div class="mp-buehne" data-prinzip="gas_tempo" data-text="Animation: Vergleich der Laufzeit im Vakuum und im Gas, das Gerät zeigt einen zu großen Abstand"></div>
+                <p>Das Echo kommt später, das Gerät hält den Abstand für größer und zeigt zu wenig Füllstand an. Die Prozentwerte stammen aus dem Datenblatt des Levelflex. Sie hängen nur vom Gas ab und gelten für freistrahlendes Radar genauso. Die Verzögerung ist im Bild vierfach vergrößert.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Die Antenne bündelt die Mikrowellen zu einem schmalen Kegel. Höhere Frequenz und größere Antenne ergeben einen kleineren Winkel.</li>
@@ -51,8 +69,6 @@
                 <p>c ist die Ausbreitungsgeschwindigkeit im Gas, in Luft fast genau die Lichtgeschwindigkeit. R ist der reflektierte Anteil der Leistung an einer glatten, ruhigen Oberfläche, ε<sub>r</sub> der DK-Wert.</p>
                 <p><strong>Rechenbeispiel:</strong> Bei 2,75 m Abstand dauert es hin und zurück 18,3 ns. Ein Millimeter entspricht nur 6,7 Billionstel Sekunden. Reflektiert werden bei Wasser (DK 80) 64 % der Leistung, bei Öl (DK 2,2) nur 3,8 %.</p>
                 <h2>Genauer betrachtet</h2>
-                <h3>Puls oder FMCW</h3>
-                <p>So kurze Zeiten lassen sich schwer direkt stoppen. FMCW-Geräte wie der Micropilot FMR60B senden deshalb durchgehend und verändern dabei stetig die Frequenz. Während das Echo unterwegs ist, hat sich die Sendefrequenz weiterbewegt. Die Differenz Δf = k · Δt ist proportional zum Abstand. Beispiel mit angenommenen 2 GHz Hub in 1 ms: 18,3 ns ergeben 36,7 kHz, und das ist gut messbar.</p>
                 <h3>Bodenecho bei kleinem DK-Wert</h3>
                 <p>Im Medium läuft die Welle um den Faktor √ε<sub>r</sub> langsamer. Der Boden erscheint deshalb tiefer, als er ist. Ein Meter Öl mit DK 2,2 verschiebt das Bodenecho um 0,48 m. Bei wenig Öl im Tank kann es stärker sein als das Echo der Oberfläche.</p>
                 <h3>Einfluss des Gases über dem Medium</h3>
@@ -98,6 +114,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>

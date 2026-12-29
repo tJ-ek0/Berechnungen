@@ -372,7 +372,7 @@ const PRINZIPIEN = {
             const teile = mpTeilchen(svg, 70, 62, 204, 4, MP.blau);
             teile.forEach(p => { p.warm = 0; });
             [[230, MP.blau], [390, MP.rot]].forEach(([x, f]) => { mpNeu(svg, 'rect', { x: x - 9, y: 22, width: 18, height: 100, fill: MP.wand }); mpNeu(svg, 'rect', { x: x - 7, y: 116, width: 14, height: 36, rx: 6, fill: f }); });
-            mpText(svg, 214, 36, 'Fühler Gastemperatur', { 'text-anchor': 'end' }); mpText(svg, 406, 36, 'Fühler beheizt', { 'text-anchor': 'start' });
+            mpText(svg, 214, 36, 'Gastemperatur', { 'text-anchor': 'end' }); mpText(svg, 406, 36, 'Fühler beheizt', { 'text-anchor': 'start' });
             mpNeu(svg, 'path', { d: 'M150 240V335H600', fill: 'none', stroke: MP.wand, 'stroke-width': 2 });
             mpText(svg, 140, 262, 'Heizleistung', { 'text-anchor': 'end', class: 'leise' }); mpText(svg, 600, 356, 'Massedurchfluss', { 'text-anchor': 'end', class: 'leise' });
             const P = q => .22 + .78 * Math.sqrt(q / 100), gx = q => 150 + q * 4.3, gy = q => 335 - 88 * P(q);
@@ -535,7 +535,7 @@ function mpStart(buehne) {
         e.dataset.nichtMerken = ''; e.dataset.regler = r.id;
         if (r.wahl) r.wahl.forEach(([v, n]) => e.add(new Option(n, v)));
         else Object.assign(e, { type: 'range', min: r.min || 0, max: r.max, step: r.step || 1, value: r.wert });
-        const lies = () => { w[r.id] = r.wahl ? e.value : +e.value; if (!r.wahl) b.textContent = mpDe(w[r.id], r.n || 0) + ' ' + r.einheit; };
+        const lies = () => { w[r.id] = r.wahl ? e.value : +e.value; if (!r.wahl) b.textContent = r.zeig ? r.zeig(w[r.id]) : mpDe(w[r.id], r.n || 0) + ' ' + r.einheit; };
         lies();
         e.addEventListener('input', () => { lies(); zeichne(0); });
         seite.append(l);

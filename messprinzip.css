@@ -37,6 +37,7 @@
 @media print { .mp-seite :is(input, .mp-pause) { display: none; } .mp-buehne { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 /* Kleine Bühnen im Text: Bild oben, Regler darunter */
 .mp-text .mp-buehne { grid-template-columns: minmax(0, 1fr); margin: 14px 0 26px; }
+.mp-text .mp-werte dd { font-size: 18px; }
 @media (min-width: 960px) {
     .mp-text .mp-buehne svg text { font-size: 17px; }
     .mp-text .mp-seite { padding: 6px 24px 22px; }

@@ -38,6 +38,24 @@
             <p class="mp-hinweis">Gelbe Pfeile: elektrisches Feld, es kehrt sich mit der Wechselspannung um. Dickere Linien: mehr gespeicherte Ladung. Bei Wasser steht das Feld nur in der Isolierung (gelber Mantel). Behälter 2 m hoch, 1 m Durchmesser, Maßstab der Sonde vergrößert.</p>
             <article class="mp-text">
                 <p class="mp-kern">Sonde und leitfähige Behälterwand bilden einen Kondensator. Steigt das Medium, ersetzt es die Luft dazwischen, und die Kapazität wächst proportional zur bedeckten Sondenlänge. Ob dabei der DK-Wert zählt, hängt von der Leitfähigkeit des Mediums ab.</p>
+                <h2>Vom Plattenkondensator zum Füllstand</h2>
+                <p>Ein Kondensator speichert elektrische Ladung zwischen zwei Metallflächen. Hier sind das die Sonde und die Behälterwand. In vier Schritten siehst du, wie das Medium die Speicherfähigkeit verändert und warum leitende Medien ein Sonderfall sind.</p>
+                <h3>Schritt 1: Was Kapazität bedeutet</h3>
+                <p>Legt man Spannung an zwei Platten, sammeln sich auf der einen positive und auf der anderen negative Ladungen. Sie ziehen sich über den Spalt an und halten sich gegenseitig fest. Wie viel Ladung je Volt Platz findet, ist die Kapazität.</p>
+                <div class="mp-buehne" data-prinzip="kap_platten" data-text="Animation: Zwei Platten an Wechselspannung werden abwechselnd geladen"></div>
+                <p>Mehr Fläche bietet mehr Platz, weniger Abstand bindet die Ladungen stärker. Es gilt C = ε<sub>0</sub> · A / d. Mit Wechselspannung werden die Platten ständig umgeladen. Dabei fließt ein Strom, der umso größer ist, je größer die Kapazität ist. Diesen Strom misst das Gerät.</p>
+                <h3>Schritt 2: Was das Medium verändert</h3>
+                <p>Schiebt man einen Stoff zwischen die Platten, richten sich seine Moleküle im Feld aus. Ihre positiven Enden zeigen zur negativen Platte. Dadurch schwächen sie das Feld, und die Spannungsquelle schiebt so lange Ladung nach, bis es wieder stimmt.</p>
+                <div class="mp-buehne" data-prinzip="kap_dielektrikum" data-text="Animation: Moleküle richten sich im Wechselfeld aus, die Platten nehmen mehr Ladung auf"></div>
+                <p>Um wie viel die Ladung zunimmt, gibt der DK-Wert an: bei Öl gut das Doppelte, bei Wasser das 80-Fache. Bei Wasser drehen sich fertige Dipole, bei Öl verschieben sich vor allem die Ladungen innerhalb der Moleküle. Die Wirkung ist dieselbe. Bedeckt das Medium nur einen Teil der Sonde, zählt nur dieser Teil. Daher wächst die Kapazität mit dem Füllstand.</p>
+                <h3>Schritt 3: Von der Platte zur Sonde im Behälter</h3>
+                <p>Im Behälter steht ein dünner Stab in einem großen Rohr. Von oben gesehen laufen die Feldlinien sternförmig zur Wand. An der Sonde liegen sie dicht, außen weit auseinander.</p>
+                <div class="mp-buehne" data-prinzip="kap_rund" data-text="Animation: Behälter von oben mit sternförmigem Feld und Kurve der Feldstärke"></div>
+                <p>Das Feld ist an der Sonde am stärksten und fällt mit 1/r ab. Fast die ganze Wirkung spielt sich deshalb nah an der Sonde ab. Rechnet man alle Schichten zusammen, ergibt sich der Logarithmus in der Formel: C = 2π · ε · h / ln(D/d). Der Behälterdurchmesser hat darum wenig Einfluss, Ansatz direkt an der Sonde dagegen viel. Der Stab ist im Bild vergrößert.</p>
+                <h3>Schritt 4: Der Sonderfall leitendes Medium</h3>
+                <p>Die Sonde ist isoliert. Strom muss also durch zwei Kondensatoren hintereinander: erst durch die Isolierung, dann durch das Medium. In leitendem Medium sind Ionen frei beweglich und schieben sich im Takt hin und her. Sie überbrücken das Medium wie ein Draht.</p>
+                <div class="mp-buehne" data-prinzip="kap_leitend" data-text="Animation: Spannungsverlauf durch Isolierung und Medium bei verschiedener Leitfähigkeit"></div>
+                <p>Schieb die Leitfähigkeit hoch und beobachte die rote Kurve. Bei Öl verteilt sich die Spannung auf Isolierung und Medium, der DK-Wert zählt mit. Bei Wasser liegt sie allein an der Isolierung. Die Kapazität hängt dann nur noch von der Sonde und der bedeckten Länge ab. Gerechnet ist mit DK 10 und 500 kHz, der Messfrequenz des Liquicap M. Der Übergang liegt genau in dem Bereich zwischen 1 und 100 µS/cm, vor dem das Datenblatt warnt.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Zwischen Sonde und Wand liegt eine hochfrequente Wechselspannung. Das Gerät misst den Strom und berechnet daraus die Kapazität.</li>
@@ -98,6 +116,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>

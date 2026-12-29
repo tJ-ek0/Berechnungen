@@ -38,6 +38,24 @@
             <p class="mp-hinweis">Links Blick von oben, rechts Querschnitt in Strömungsrichtung gesehen. Kreuze: Magnetfeld zeigt nach unten, vom Betrachter weg. Punkte: nach oben, auf ihn zu. Die Ablenkung der Ionen ist stark übertrieben und das Umschalten verlangsamt. Beispielrohr DN 100 mit angenommenen 5 mT.</p>
             <article class="mp-text">
                 <p class="mp-kern">Ein MID (magnetisch-induktiver Durchflussmesser) nutzt das Induktionsgesetz von Faraday. Die leitfähige Flüssigkeit ist der bewegte Leiter im Magnetfeld. Dabei entsteht zwischen zwei Elektroden eine Spannung, die proportional zur mittleren Fließgeschwindigkeit ist.</p>
+                <h2>Von der Lorentzkraft zum Durchfluss</h2>
+                <p>Ein MID ist im Grunde ein Generator: Ein Leiter bewegt sich durch ein Magnetfeld, und es entsteht Spannung. Nur ist der Leiter hier die Flüssigkeit. In vier Schritten kommst du von einem einzelnen Ion bis zur Anzeige in m³/h.</p>
+                <h3>Schritt 1: Ein Ion im Magnetfeld</h3>
+                <p>In leitfähiger Flüssigkeit schwimmen geladene Teilchen, die Ionen. Bewegt sich ein geladenes Teilchen quer durch ein Magnetfeld, drückt eine Kraft es zur Seite. Das ist die Lorentzkraft F = q · v · B. Sie steht immer senkrecht auf der Fließrichtung und auf dem Magnetfeld.</p>
+                <div class="mp-buehne" data-prinzip="mid_ladung" data-text="Animation: Ein positives und ein negatives Ion werden im Magnetfeld zu entgegengesetzten Seiten gedrückt"></div>
+                <p>Positive und negative Ionen werden in entgegengesetzte Richtungen gedrückt. Drehst du das Magnetfeld um, tauschen sie die Seiten. Steht die Flüssigkeit oder fehlt das Feld, passiert nichts. Die Kraft auf ein Ion ist winzig, dafür sind es sehr viele. Die Ablenkung im Bild ist stark übertrieben.</p>
+                <h3>Schritt 2: Warum sich eine feste Spannung einstellt</h3>
+                <p>Oben sammeln sich positive Ionen, unten negative. Dadurch entsteht ein elektrisches Feld, das die Ionen wieder zurückdrückt. Mit jedem weiteren Ion wird es stärker, bis beide Kräfte gleich groß sind.</p>
+                <div class="mp-buehne" data-prinzip="mid_gleich" data-text="Animation: Ladungen sammeln sich an den Wänden, bis elektrische und magnetische Kraft gleich groß sind"></div>
+                <p>Im Gleichgewicht gilt q · E = q · v · B. Die Ladung q kürzt sich heraus, es bleibt E = v · B. Über den Elektrodenabstand L ergibt das die Spannung U = B · L · v. Deshalb kommt es nicht darauf an, welche und wie viele Ionen in der Flüssigkeit sind, solange es genug sind. In Wirklichkeit stellt sich das Gleichgewicht praktisch sofort ein.</p>
+                <h3>Schritt 3: Warum das Magnetfeld ständig umgepolt wird</h3>
+                <p>An jeder Elektrode entsteht wie in einer Batterie eine elektrochemische Spannung. Sie kann größer sein als das Messsignal und wandert mit der Zeit. Mit einem Dauermagneten ließe sich beides nicht unterscheiden.</p>
+                <div class="mp-buehne" data-prinzip="mid_umpolen" data-text="Animation: Das Magnetfeld wechselt die Richtung, das Nutzsignal wechselt mit, die Störspannung bleibt"></div>
+                <p>Polt das Gerät das Feld um, wechselt nur das Nutzsignal sein Vorzeichen. Die Störung bleibt gleich. Bei Feld + misst das Gerät Störung plus Nutzsignal, bei Feld − Störung minus Nutzsignal. Die halbe Differenz ist genau das Nutzsignal. Verstell die Störspannung: Die Differenz ändert sich nicht.</p>
+                <h3>Schritt 4: Von der Geschwindigkeit zum Volumen</h3>
+                <p>Die Spannung liefert die mittlere Geschwindigkeit. In einer Sekunde schiebt sich ein Pfropfen der Länge v · 1 s durch das Rohr. Sein Volumen ist Querschnitt mal Länge.</p>
+                <div class="mp-buehne" data-prinzip="volumen" data-text="Animation: Ein Flüssigkeitspfropfen schiebt sich in einer Sekunde durch das Rohr"></div>
+                <p>Daraus folgt Q = π/4 · D² · v. Der Durchmesser zählt im Quadrat: Doppelter Durchmesser bedeutet vierfachen Durchfluss bei gleicher Geschwindigkeit. Darum muss das Rohr auch immer ganz voll sein. Das Gerät rechnet stets mit dem vollen Querschnitt.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Zwei Spulen oben und unten am Rohr erzeugen ein Magnetfeld quer zur Strömung.</li>
@@ -98,6 +116,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>

@@ -38,6 +38,24 @@
             <p class="mp-hinweis">Gezeigt ist das Verfahren mit konstanter Übertemperatur. Rot sind Teilchen, die am Fühler Wärme aufgenommen haben. Sie geben sie stromab wieder ab. Die Kurve folgt dem Kingschen Gesetz mit angenommenen Beiwerten.</p>
             <article class="mp-text">
                 <p class="mp-kern">Ein thermisches Gerät misst, wie stark das strömende Gas einen beheizten Fühler kühlt. Wie viel Wärme das Gas mitnimmt, hängt von der Masse ab, die am Fühler vorbeiströmt. Deshalb zeigt das Gerät direkt den Massedurchfluss an.</p>
+                <h2>Von der Abkühlung zum Massestrom</h2>
+                <p>Pustest du auf heißen Kaffee, kühlt er schneller ab. Genau das nutzt dieses Gerät, nur umgekehrt: Es misst, wie viel Wärme das Gas wegträgt, und schließt daraus auf die Gasmenge. In vier Schritten siehst du, warum dabei die Masse herauskommt.</p>
+                <h3>Schritt 1: Warum die Masse zählt</h3>
+                <p>Wärme wird von Teilchen weggetragen. Ein kaltes Gasteilchen trifft auf den heißen Fühler, nimmt Energie auf und fliegt schneller weiter. Je mehr Teilchen pro Sekunde vorbeikommen, desto mehr Wärme geht weg.</p>
+                <div class="mp-buehne" data-prinzip="th_teilchen" data-text="Animation: Kalte Gasteilchen treffen auf den heißen Fühler und tragen Wärme weg"></div>
+                <p>Mehr Teilchen gibt es auf zwei Wegen: schnellere Strömung oder dichteres Gas, zum Beispiel durch höheren Druck. Beides zusammen ist der Massestrom je Fläche, ρ · v. Probier es aus: 2 kg/m³ mit 10 m/s ergibt dieselbe Heizleistung wie 4 kg/m³ mit 5 m/s. Deshalb braucht das Gerät keine eigene Dichtemessung.</p>
+                <h3>Schritt 2: Die warme Grenzschicht</h3>
+                <p>Direkt an der Oberfläche klebt das Gas fast fest. Durch diese dünne Schicht muss die Wärme hindurch, bevor die Strömung sie mitnimmt. Die Schicht wirkt wie eine Jacke.</p>
+                <div class="mp-buehne" data-prinzip="th_schicht" data-text="Animation: Die warme Grenzschicht über einer heißen Oberfläche wird bei mehr Durchfluss dünner"></div>
+                <p>Mehr Durchfluss macht die Jacke dünner, aber nicht im gleichen Maß. Für vierfachen Durchfluss halbiert sich die Dicke, und die abgeführte Wärme verdoppelt sich nur. Daher kommt der Exponent von etwa 0,5 in der Formel. Die Kennlinie ist also gekrümmt: bei kleinem Durchfluss sehr empfindlich, bei großem immer flacher. Gezeigt ist eine ebene Platte, am runden Fühler ist das Prinzip gleich.</p>
+                <h3>Schritt 3: Der Regler macht daraus ein Messsignal</h3>
+                <p>Der Fühler soll immer um denselben Betrag wärmer sein als das Gas. Steigt der Durchfluss, kühlt er kurz ab. Der Regler merkt das und heizt stärker, bis die Übertemperatur wieder stimmt.</p>
+                <div class="mp-buehne" data-prinzip="th_regel" data-text="Animation: Der Durchfluss springt, die Übertemperatur weicht kurz ab und der Regler passt die Heizleistung an"></div>
+                <p>Nach kurzer Zeit ist die Übertemperatur wieder wie vorher, nur die Heizleistung ist höher. Sie ist das Maß für den Massestrom. Das zweite Thermometer misst die Gastemperatur. Ohne diesen Bezug würde eine kalte Leitung wie mehr Durchfluss aussehen. Die 40 K und die Regelgeschwindigkeit sind angenommen.</p>
+                <h3>Schritt 4: Warum das Gerät das Gas kennen muss</h3>
+                <p>Jedes Gas trägt Wärme anders weg. Wasserstoff und Helium leiten Wärme sehr gut, Kohlendioxid schlecht. Bei gleichem Massestrom kühlt der Fühler deshalb verschieden stark ab.</p>
+                <div class="mp-buehne" data-prinzip="th_gas" data-text="Animation: Vergleich der Kühlwirkung verschiedener Gase bei gleichem Massestrom"></div>
+                <p>Ist das Gerät auf Luft eingestellt, es strömt aber Methan, zeigt es viel zu viel an. Weil die Kennlinie gekrümmt ist, wird aus 1,7-facher Kühlwirkung sogar fast die dreifache Anzeige. Die Zahlen sind mit Stoffwerten bei 20 °C überschlagen und zeigen nur die Größenordnung.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Ein Pt100 misst die Gastemperatur.</li>
@@ -98,6 +116,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>

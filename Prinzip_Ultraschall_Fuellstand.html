@@ -38,6 +38,24 @@
             <p class="mp-hinweis">Roter Bereich: Blockdistanz, hier 0,4 m. Stell die Temperatur um und vergleiche die beiden Füllstände: Ohne Ausgleich rechnet das Gerät hier immer mit 20 °C. Behälter 5 m hoch, gleichmäßige Lufttemperatur, 11° Abstrahlwinkel.</p>
             <article class="mp-text">
                 <p class="mp-kern">Der Ultraschallsensor misst die Laufzeit eines Schallpulses durch die Luft bis zur Oberfläche und zurück. Weil die Schallgeschwindigkeit stark von Temperatur und Gas abhängt, gehört ein Temperaturfühler immer dazu.</p>
+                <h2>Von der schwingenden Membran zum Füllstand</h2>
+                <p>Fledermäuse messen Entfernungen mit Ultraschall, dieses Gerät auch. In vier Schritten siehst du, wie der Schall entsteht, warum er zurückkommt und was die Messung stören kann.</p>
+                <h3>Schritt 1: Was Schall eigentlich ist</h3>
+                <p>Die Membran schwingt vor und zurück und schiebt dabei die Luft an. So entstehen Stellen, an denen die Teilchen dichter liegen, und Stellen, an denen sie weiter auseinander sind. Dieses Muster läuft als Welle davon.</p>
+                <div class="mp-buehne" data-prinzip="usf_schall" data-text="Animation: Eine Membran schiebt Luftteilchen an, Verdichtungen laufen als Welle davon"></div>
+                <p>Achte auf das rote Teilchen: Es bleibt an seinem Platz und schwingt nur hin und her. Es wandert der Druck, nicht die Luft. Deshalb braucht Ultraschall immer ein Gas als Träger, im Vakuum geht es nicht. Je höher die Frequenz, desto kürzer die Welle.</p>
+                <h3>Schritt 2: Warum fast alles zurückkommt</h3>
+                <p>Wie gut Schall von einem Stoff in den nächsten übergeht, hängt vom Schallwiderstand ab. Das ist Dichte mal Schallgeschwindigkeit. Wasser hat rund 3600-mal so viel davon wie Luft.</p>
+                <div class="mp-buehne" data-prinzip="usf_grenze" data-text="Animation: Schall trifft aus Luft auf Wasser, Öl oder wärmere Luft"></div>
+                <p>Die leichte Luft kann das schwere Wasser kaum in Bewegung setzen. Über 99,8 % der Leistung kommen zurück, bei Öl ebenso. Der DK-Wert ist egal. Zum Vergleich: An einer Schicht wärmerer Luft geht fast alles einfach durch. Ob das Echo den Sensor auch trifft, ist eine andere Frage. Schaum verschluckt es, und eine schräge oder wellige Oberfläche lenkt es weg.</p>
+                <h3>Schritt 3: Warum die Temperatur so wichtig ist</h3>
+                <p>Schall wird von Teilchen zu Teilchen weitergegeben. In warmer Luft sind sie schneller unterwegs, also läuft auch der Schall schneller. Er folgt der Wurzel aus der absoluten Temperatur.</p>
+                <div class="mp-buehne" data-prinzip="usf_temperatur" data-text="Animation: Schnellere Luftteilchen bei höherer Temperatur und die Kurve der Schallgeschwindigkeit"></div>
+                <p>Rechnet das Gerät mit 20 °C, obwohl es 50 °C warm ist, hält es den Abstand für zu klein und zeigt zu viel Füllstand an. Bei 3 m sind das schon rund 14 cm. Darum sitzt im Sensor ein Temperaturfühler. Er hilft aber nur, wenn die Luft auf dem ganzen Weg etwa gleich warm ist. Das Tempo der Teilchen ist im Bild übertrieben.</p>
+                <h3>Schritt 4: Warum es eine Blockdistanz gibt</h3>
+                <p>Eine angeschlagene Glocke klingt nach. Die Membran auch. Solange sie noch nachschwingt, kann sie kein leises Echo heraushören.</p>
+                <div class="mp-buehne" data-prinzip="usf_block" data-text="Animation: Nachschwingen der Membran über der Zeit, ein zu frühes Echo geht darin unter"></div>
+                <p>Schieb die Oberfläche näher heran. Unter 0,4 m fällt das Echo in den roten Bereich und geht unter. Diese Strecke ist die Blockdistanz. Große Sensoren für weite Entfernungen schwingen langsamer und klingen länger nach, deshalb ist sie dort größer. Beim Prosonic M reicht sie je nach Sensor von 0,25 bis 0,6 m. Die 0,4 m und der Verlauf der Kurve sind ein Beispiel.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Eine Membran wird kurz zum Schwingen angeregt und sendet einen Schallpuls. Beim Prosonic M liegt die Frequenz je nach Sensor zwischen etwa 30 und 70 kHz.</li>
@@ -97,6 +115,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>
