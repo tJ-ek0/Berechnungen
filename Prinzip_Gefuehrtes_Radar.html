@@ -35,48 +35,70 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="gef_radar" data-text="Animation: Geführtes Radar"></div>
-            <p class="mp-hinweis">Gelb ist das Echo der Oberfläche, blau der Teil, der im Medium weiterläuft. Die Zahlen gelten für einen 5 m hohen Behälter.</p>
+            <p class="mp-hinweis">Gelb: Sendeimpuls und Oberflächenecho. Blau: Anteil, der im Medium weiterläuft, bei Öl bis zum Sondenende und zurück. Wasser schluckt ihn schnell. Behälter 5 m hoch, die Stärke des Endechos ist angenommen.</p>
             <article class="mp-text">
-                <p class="mp-kern">Geführtes Radar schickt seine Pulse nicht frei durch den Behälter, sondern an einem Stab oder Seil entlang. An der Oberfläche läuft ein Teil des Pulses zurück. Seine Laufzeit zeigt den Abstand.</p>
+                <p class="mp-kern">Geführtes Radar (TDR, Zeitbereichsreflektometrie) schickt kurze Hochfrequenzimpulse an einem Stab oder Seil entlang. Wo die Sonde ins Medium eintaucht, ändert sich ihr Wellenwiderstand. Dort läuft ein Teil des Impulses zurück, und seine Laufzeit ergibt den Abstand.</p>
+                <h2>Vom Impuls auf der Sonde zum Füllstand</h2>
+                <p>Stell dir ein gespanntes Seil vor, das du einmal kräftig anschlägst. Ein Buckel läuft daran entlang, und wo das Seil an etwas Schwereres geknotet ist, kommt ein Teil zurück. Geführtes Radar macht das mit einem elektrischen Impuls.</p>
+                <h3>Schritt 1: Was an der Oberfläche passiert</h3>
+                <p>Die Sonde und ihre Umgebung bilden eine elektrische Leitung. Ihr Wellenwiderstand hängt vom Stoff rundherum ab. Taucht sie ins Medium ein, sinkt er um die Wurzel des DK-Werts.</p>
+                <div class="mp-buehne" data-prinzip="tdr_puls" data-text="Animation: Ein Impuls läuft auf der Sonde, wird an der Mediumgrenze umgepolt reflektiert und läuft im Medium langsamer weiter"></div>
+                <p>An dieser Stelle teilt sich der Impuls. Ein Teil läuft umgepolt zurück, der Rest läuft langsamer und kürzer im Medium weiter. Stell den DK-Wert auf 1, dann gibt es keinen Sprung und kein Echo. Die Sonde ist hier liegend gezeichnet und die Wellenform vereinfacht.</p>
+                <h3>Schritt 2: Was das Sondenende verrät</h3>
+                <p>Bei kleinem DK-Wert erreicht genug Leistung das Sondenende und kommt von dort zurück. Weil der Impuls im Medium langsamer ist, trifft dieses Echo später ein. Das Ende scheint tiefer zu liegen, als es ist.</p>
+                <div class="mp-buehne" data-prinzip="tdr_ende" data-text="Animation: Echokurve mit scheinbar nach unten verschobenem Sondenende"></div>
+                <p>Je mehr Medium im Behälter steht, desto weiter wandert das Ende scheinbar nach unten. Aus dieser Verschiebung lässt sich der Füllstand berechnen: h = Verschiebung / (√ε<sub>r</sub> − 1). Das hilft, wenn das Echo der Oberfläche zu schwach ist. Voraussetzung ist, dass Sondenlänge und DK-Wert richtig eingestellt sind.</p>
+                <h3>Schritt 3: Zwei Schichten auf einmal messen</h3>
+                <p>Liegt Öl auf Wasser, gibt es zwei Sprünge und damit zwei Echos: ein schwaches vom Öl und ein starkes vom Wasser.</p>
+                <div class="mp-buehne" data-prinzip="tdr_trenn" data-text="Animation: Öl auf Wasser mit zwei Echos in der Echokurve"></div>
+                <p>Das Wasserecho kommt zu spät, weil der Impuls durch das Öl musste. Die Ölschicht wirkt also dicker, als sie ist. Mit dem bekannten DK-Wert des Öls (hier 2,2) rechnet das Gerät das heraus. Wird die Schicht zu dünn, verschmelzen beide Echos. Der Levelflex braucht laut Datenblatt mindestens 60 mm. Umgekehrt, mit Wasser oben, geht es nicht, denn dort endet das Signal.</p>
+                <h3>Schritt 4: Was das Gas über dem Medium ausmacht</h3>
+                <p>Auch auf der Sonde läuft der Impuls nur im Vakuum mit voller Lichtgeschwindigkeit. Dichtes Gas und vor allem Dampf bremsen ihn.</p>
+                <div class="mp-buehne" data-prinzip="gas_tempo" data-text="Animation: Vergleich der Laufzeit im Vakuum und im Gas, das Gerät zeigt einen zu großen Abstand"></div>
+                <p>Das Gerät hält den Abstand für zu groß und zeigt zu wenig Füllstand an. In Dampfkesseln ist das eine echte Gefahr für die Genauigkeit. Eine Lösung ist eine Sonde mit eingebautem Referenzpunkt: Sein Abstand ist bekannt, und aus der gemessenen Laufzeit ergibt sich das wirkliche Tempo im Dampf. Die Prozentwerte stammen aus dem Datenblatt des Levelflex, die Verzögerung ist im Bild vierfach vergrößert.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Das Gerät gibt einen kurzen Puls auf die Sonde.</li>
-                    <li>Der Puls läuft als Welle an der Sonde hinab.</li>
-                    <li>Trifft er auf das Medium, wird je nach DK-Wert ein Teil zurückgeworfen.</li>
-                    <li>Der Rest läuft im Medium langsamer weiter. Er kann an einer Trennschicht oder am Sondenende ein zweites Echo geben.</li>
-                    <li>Aus der Laufzeit des ersten Echos ergibt sich der Füllstand.</li>
+                    <li>Der Impuls wird am Prozessanschluss auf die Sonde eingekoppelt. Dort liegt auch der Referenzpunkt.</li>
+                    <li>Er läuft mit nahezu Lichtgeschwindigkeit an der Sonde hinab. Das Feld bleibt eng um die Sonde.</li>
+                    <li>An der Oberfläche wird je nach DK-Wert ein Teil reflektiert.</li>
+                    <li>Bei kleinem DK-Wert läuft der größere Teil im Medium weiter, verlangsamt um √ε<sub>r</sub>. Er wird an einer Trennschicht oder am Sondenende reflektiert.</li>
+                    <li>Aus der Laufzeit des ersten Echos folgt der Abstand D und daraus der Füllstand L = E − D.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">Füllstand = E − c · t / 2</p>
-                <p>E ist der Abstand vom Messpunkt bis zum leeren Boden, t die Laufzeit hin und zurück und c die Lichtgeschwindigkeit.</p>
+                <p class="mp-formel">D = c · t / 2<br>L = E − D<br>R = ((√ε<sub>r</sub> − 1) / (√ε<sub>r</sub> + 1))²</p>
+                <p>t ist die Laufzeit hin und zurück, E die Leerdistanz und R der reflektierte Anteil der Leistung. Der reflektierte Impuls ist umgepolt, die Echokurve zeigt meist nur seine Stärke.</p>
+                <p><strong>Rechenbeispiel:</strong> Bei 2,75 m Abstand beträgt die Laufzeit 18,3 ns. Öl mit DK 2,2 reflektiert 3,8 % der Leistung. Steht 1 m Öl an der Sonde, erscheint ihr Ende um (√2,2 − 1) · 1 m = 0,48 m zu tief.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Einfluss des Gases über dem Medium</h3>
+                <p>In Luft bei 1 bar ist der Fehler vernachlässigbar. Hoher Druck und vor allem Dampf bremsen die Welle, und das Gerät misst einen zu großen Abstand. Laut Datenblatt sind es bei Sattdampf mit 10 bar (180 °C) +2,1 % vom Abstand, bei Luft mit 10 bar und 20 °C nur +0,22 %. Für Dampfkessel gibt es Sonden mit einem festen Referenzecho, das diesen Fehler laufend korrigiert.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Einbauten stören kaum, weil die Welle an der Sonde bleibt</li>
-                    <li>Geeignet für enge Behälter, Bypass und Schwallrohr</li>
-                    <li>Kommt auch mit unruhiger Oberfläche und Schaum oft gut zurecht</li>
-                    <li>Kann eine Trennschicht wie Öl auf Wasser erkennen</li>
+                    <li>Einbauten stören wenig, weil die Welle an der Sonde geführt wird</li>
+                    <li>Geeignet für schmale Behälter, Bypass und Schwallrohr</li>
+                    <li>Unabhängig von Dichte und Leitfähigkeit</li>
+                    <li>Trennschichtmessung möglich</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Die Sonde berührt das Medium</li>
-                    <li>Starker Ansatz an der Sonde verfälscht das Echo</li>
-                    <li>Rührwerke und schwere Schüttgüter können Seile beschädigen</li>
-                    <li>Ganz oben und am Sondenende gibt es Bereiche ohne sichere Messung</li>
+                    <li>Die Sonde berührt das Medium. Ansatz und Brücken zur Wand verfälschen das Echo</li>
+                    <li>Seile werden durch Rührwerke und Schüttgut mechanisch belastet</li>
+                    <li>Ganz oben gibt es eine Blockdistanz. Bei Seilsonden und DK unter 7 ist laut Datenblatt auch im Bereich des Straffgewichts (0 bis 250 mm vom Ende) keine Messung möglich</li>
+                    <li>Stab- und Seilsonden brauchen beim Levelflex mindestens DK 1,6, Koaxsonden 1,4</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Die eingestellte Sondenlänge muss zur echten Länge passen, besonders nach dem Kürzen.</li>
-                    <li>Die Sonde darf die Wand und Einbauten nicht berühren.</li>
-                    <li>Metallische Stutzen sollten kurz und nicht zu eng sein, sonst entsteht oben ein Störecho.</li>
-                    <li>Bei Öl zeigt die Kurve ein zusätzliches Echo vom Sondenende, scheinbar tiefer als die Sonde lang ist. Die Welle ist im Öl langsamer.</li>
+                    <li>Nach dem Kürzen die neue Sondenlänge eingeben. Eine falsche Länge verschiebt die Auswertung des Sondenendes.</li>
+                    <li>Stutzen kurz halten. Beim Levelflex FMP51 sind bis 150 mm Durchmesser und bis 150 mm Höhe vorgesehen.</li>
+                    <li>Sonde darf Wand und Einbauten auch bei Bewegung nicht berühren. Lange Seile abspannen.</li>
+                    <li>Springt die Anzeige bei Öl auf fast leer, wird vermutlich das Sondenende als Oberfläche gedeutet. DK-Wert und Echokurve prüfen.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Geführtes Radar (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Geführtes Radar (Wikipedia)</a>, Endress+Hauser TI01001F, Levelflex FMP51/52/54. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>
@@ -90,6 +112,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>

@@ -35,47 +35,73 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="us_fuellstand" data-text="Animation: Ultraschall-Füllstand"></div>
-            <p class="mp-hinweis">Der rote Bereich oben ist die Blockdistanz. Stell die Temperatur um und vergleiche beide Füllstände: Ohne Ausgleich rechnet das Gerät hier immer mit 20 °C. Behälterhöhe 5 m.</p>
+            <p class="mp-hinweis">Roter Bereich: Blockdistanz, hier 0,4 m. Stell die Temperatur um und vergleiche die beiden Füllstände: Ohne Ausgleich rechnet das Gerät hier immer mit 20 °C. Behälter 5 m hoch, gleichmäßige Lufttemperatur, 11° Abstrahlwinkel.</p>
             <article class="mp-text">
-                <p class="mp-kern">Eine Fledermaus ruft und hört auf das Echo. Der Ultraschallsensor macht dasselbe: Er schickt einen Schallpuls nach unten und misst, wann das Echo der Oberfläche zurückkommt.</p>
+                <p class="mp-kern">Der Ultraschallsensor misst die Laufzeit eines Schallpulses durch die Luft bis zur Oberfläche und zurück. Weil die Schallgeschwindigkeit stark von Temperatur und Gas abhängt, gehört ein Temperaturfühler immer dazu.</p>
+                <h2>Von der schwingenden Membran zum Füllstand</h2>
+                <p>Fledermäuse messen Entfernungen mit Ultraschall, dieses Gerät auch. In vier Schritten siehst du, wie der Schall entsteht, warum er zurückkommt und was die Messung stören kann.</p>
+                <h3>Schritt 1: Was Schall eigentlich ist</h3>
+                <p>Die Membran schwingt vor und zurück und schiebt dabei die Luft an. So entstehen Stellen, an denen die Teilchen dichter liegen, und Stellen, an denen sie weiter auseinander sind. Dieses Muster läuft als Welle davon.</p>
+                <div class="mp-buehne" data-prinzip="usf_schall" data-text="Animation: Eine Membran schiebt Luftteilchen an, Verdichtungen laufen als Welle davon"></div>
+                <p>Achte auf das rote Teilchen: Es bleibt an seinem Platz und schwingt nur hin und her. Es wandert der Druck, nicht die Luft. Deshalb braucht Ultraschall immer ein Gas als Träger, im Vakuum geht es nicht. Je höher die Frequenz, desto kürzer die Welle.</p>
+                <h3>Schritt 2: Warum fast alles zurückkommt</h3>
+                <p>Wie gut Schall von einem Stoff in den nächsten übergeht, hängt vom Schallwiderstand ab. Das ist Dichte mal Schallgeschwindigkeit. Wasser hat rund 3600-mal so viel davon wie Luft.</p>
+                <div class="mp-buehne" data-prinzip="usf_grenze" data-text="Animation: Schall trifft aus Luft auf Wasser, Öl oder wärmere Luft"></div>
+                <p>Die leichte Luft kann das schwere Wasser kaum in Bewegung setzen. Über 99,8 % der Leistung kommen zurück, bei Öl ebenso. Der DK-Wert ist egal. Zum Vergleich: An einer Schicht wärmerer Luft geht fast alles einfach durch. Ob das Echo den Sensor auch trifft, ist eine andere Frage. Schaum verschluckt es, und eine schräge oder wellige Oberfläche lenkt es weg.</p>
+                <h3>Schritt 3: Warum die Temperatur so wichtig ist</h3>
+                <p>Schall wird von Teilchen zu Teilchen weitergegeben. In warmer Luft sind sie schneller unterwegs, also läuft auch der Schall schneller. Er folgt der Wurzel aus der absoluten Temperatur.</p>
+                <div class="mp-buehne" data-prinzip="usf_temperatur" data-text="Animation: Schnellere Luftteilchen bei höherer Temperatur und die Kurve der Schallgeschwindigkeit"></div>
+                <p>Rechnet das Gerät mit 20 °C, obwohl es 50 °C warm ist, hält es den Abstand für zu klein und zeigt zu viel Füllstand an. Bei 3 m sind das schon rund 14 cm. Darum sitzt im Sensor ein Temperaturfühler. Er hilft aber nur, wenn die Luft auf dem ganzen Weg etwa gleich warm ist. Das Tempo der Teilchen ist im Bild übertrieben.</p>
+                <h3>Schritt 4: Warum es eine Blockdistanz gibt</h3>
+                <p>Eine angeschlagene Glocke klingt nach. Die Membran auch. Solange sie noch nachschwingt, kann sie kein leises Echo heraushören.</p>
+                <div class="mp-buehne" data-prinzip="usf_block" data-text="Animation: Nachschwingen der Membran über der Zeit, ein zu frühes Echo geht darin unter"></div>
+                <p>Schieb die Oberfläche näher heran. Unter 0,4 m fällt das Echo in den roten Bereich und geht unter. Diese Strecke ist die Blockdistanz. Große Sensoren für weite Entfernungen schwingen langsamer und klingen länger nach, deshalb ist sie dort größer. Beim Prosonic M reicht sie je nach Sensor von 0,25 bis 0,6 m. Die 0,4 m und der Verlauf der Kurve sind ein Beispiel.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Eine Membran im Sensor schwingt kurz und sendet einen Schallpuls aus.</li>
-                    <li>Der Schall läuft durch die Luft zur Oberfläche und zurück.</li>
-                    <li>Dieselbe Membran empfängt das Echo. Direkt nach dem Senden schwingt sie noch nach und kann nichts hören. Dieser Bereich heißt Blockdistanz.</li>
-                    <li>Ein Temperaturfühler im Sensor liefert die richtige Schallgeschwindigkeit.</li>
-                    <li>Aus Laufzeit und Schallgeschwindigkeit ergibt sich der Abstand.</li>
+                    <li>Eine Membran wird kurz zum Schwingen angeregt und sendet einen Schallpuls. Beim Prosonic M liegt die Frequenz je nach Sensor zwischen etwa 30 und 70 kHz.</li>
+                    <li>An der Oberfläche wird fast der ganze Schall reflektiert, weil Luft und Flüssigkeit sehr unterschiedliche Schallwiderstände haben. Der DK-Wert spielt keine Rolle.</li>
+                    <li>Dieselbe Membran empfängt das Echo. Nach dem Senden schwingt sie noch nach, in dieser Zeit ist kein Echo auswertbar. Daraus ergibt sich die Blockdistanz.</li>
+                    <li>Der Temperaturfühler im Sensor liefert die Schallgeschwindigkeit c.</li>
+                    <li>Aus D = c · t / 2 und der Leerdistanz E folgt der Füllstand.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">Abstand = c · t / 2, &nbsp; c ≈ 331,3 · √(1 + T / 273,15)</p>
-                <p>c ist die Schallgeschwindigkeit in Luft in m/s, T die Lufttemperatur in °C und t die Laufzeit hin und zurück. Pro Grad ändert sich c um rund 0,6 m/s.</p>
+                <p class="mp-formel">D = c · t / 2<br>c = 331,3 m/s · √(1 + T / 273,15)</p>
+                <p>c gilt für trockene Luft, T ist die Temperatur in °C. Pro Grad ändert sich c um etwa 0,6 m/s oder 0,17 %. Der Luftdruck hat praktisch keinen Einfluss.</p>
+                <p><strong>Rechenbeispiel:</strong> Bei 20 °C ist c = 343 m/s. Für 2,75 m Abstand dauert es 16,0 ms, rund eine Million Mal länger als bei Radar. Liegt die angenommene Temperatur 10 °C daneben, beträgt der Fehler 1,7 % vom Abstand, hier knapp 5 cm.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Grenze des Temperaturausgleichs</h3>
+                <p>Der Fühler misst nur am Sensor. Ist es oben warm und über dem Medium kalt, stimmt die mittlere Schallgeschwindigkeit nicht. Für höhere Genauigkeit setzt man einen externen Fühler in den Schallweg oder nutzt einen festen Referenzabstand.</p>
+                <h3>Andere Gase</h3>
+                <p>In CO₂ ist Schall deutlich langsamer als in Luft, in Methan schneller. Lösemitteldämpfe wirken ähnlich. Schon wechselnde Konzentrationen führen dann zu Fehlern, die kein Temperaturfühler erkennt.</p>
+                <h3>Reichweite</h3>
+                <p>Luft dämpft den Schall, hohe Frequenzen stärker. Sensoren für große Entfernungen arbeiten deshalb tiefer und haben eine größere Blockdistanz: FMU40 reicht bei Flüssigkeiten bis 5 m bei 0,25 m Blockdistanz, FMU43 bis 15 m bei 0,6 m. Wellen, Schaum, Staub und Schüttgut verkürzen die Reichweite.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Berührt das Medium nicht</li>
-                    <li>Unabhängig von DK-Wert, Dichte und Leitfähigkeit</li>
-                    <li>Günstig und einfach, beliebt bei Wasser, Abwasser und offenen Kanälen</li>
+                    <li>Berührungslos und unabhängig von DK-Wert, Dichte und Leitfähigkeit</li>
+                    <li>Günstig, bewährt bei Wasser, Abwasser und offenen Gerinnen</li>
+                    <li>Die schwingende Membran schüttelt leichtes Kondensat meist selbst ab</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Braucht Luft oder Gas zwischen Sensor und Medium, im Vakuum geht es nicht</li>
-                    <li>Lösemitteldampf, andere Gase und Temperaturschichten verändern die Schallgeschwindigkeit</li>
-                    <li>Schaum, Staub und starker Wind schwächen das Echo</li>
-                    <li>Innerhalb der Blockdistanz ist keine Messung möglich</li>
+                    <li>Braucht ein Gas als Träger, im Vakuum geht es nicht. Auch hoher Druck und hohe Temperatur scheiden meist aus</li>
+                    <li>Gasgemische, Dämpfe und Temperaturschichten verfälschen die Laufzeit</li>
+                    <li>Schaum schluckt Schall, starker Wind lenkt ihn ab</li>
+                    <li>Keine Messung innerhalb der Blockdistanz</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Den Sensor so hoch setzen, dass der höchste Füllstand unter der Blockdistanz bleibt.</li>
-                    <li>Direkte Sonne auf dem Sensor verfälscht die Temperaturmessung. Eine Schutzhaube hilft.</li>
-                    <li>Kondenswasser an der Membran dämpft den Schall.</li>
-                    <li>Den Sensor genau senkrecht zur Oberfläche ausrichten.</li>
+                    <li>Montagehöhe so wählen, dass der höchste Füllstand immer unter der Blockdistanz bleibt. Notfalls auf einen Stutzen setzen.</li>
+                    <li>Direkte Sonne vermeiden. Sie heizt den Sensor auf, und die Temperaturmessung passt nicht mehr zur Luft.</li>
+                    <li>Senkrecht zur Oberfläche ausrichten und Abstand zu Wand und Einlauf halten.</li>
+                    <li>Bei Überfüllung in die Blockdistanz kann das Gerät ein Mehrfachecho werten und einen zu niedrigen Füllstand zeigen. Eine separate Überfüllsicherung ist deshalb wichtig.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Ultraschall (Wikipedia)</a>, <a href="https://de.wikipedia.org/wiki/Schallgeschwindigkeit" target="_blank" rel="noopener">Schallgeschwindigkeit (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Ultraschall (Wikipedia)</a>, <a href="https://de.wikipedia.org/wiki/Schallgeschwindigkeit" target="_blank" rel="noopener">Schallgeschwindigkeit (Wikipedia)</a>, Endress+Hauser TI00365F, Prosonic M. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>
@@ -89,6 +115,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>

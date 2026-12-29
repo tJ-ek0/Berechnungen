@@ -35,46 +35,84 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="coriolis" data-text="Animation: Coriolis-Durchfluss"></div>
-            <p class="mp-hinweis">Gezeigt ist ein gerades Rohr. Die Bewegung ist stark vergrößert und verlangsamt, in Wirklichkeit schwingt das Rohr nur Bruchteile eines Millimeters. Die Zahlen sind ein Beispiel.</p>
+            <p class="mp-hinweis">Gezeigt ist ein gerades Einzelrohr, Bewegung und Zeitversatz sind stark vergrößert. Rote Pfeile: Corioliskraft auf das Rohr, am Einlauf gegen die Bewegung, am Auslauf mit ihr. Frequenz und Zeitversatz sind Beispielwerte.</p>
             <article class="mp-text">
-                <p class="mp-kern">Ein Coriolis-Gerät lässt sein Messrohr schwingen. Fließt etwas hindurch, verdreht sich diese Schwingung ein wenig. Die Verdrehung zeigt direkt, wie viel Kilogramm pro Stunde fließen.</p>
+                <p class="mp-kern">Ein Coriolis-Gerät misst den Massedurchfluss direkt. Es lässt sein Messrohr schwingen, und die strömende Masse verschiebt diese Schwingung zwischen Einlauf und Auslauf um einen kleinen Zeitversatz. Dieser Versatz ist proportional zur Masse pro Zeit.</p>
+                <h2>Was ist die Corioliskraft?</h2>
+                <p>Sie tritt auf, sobald sich etwas in einem drehenden System zum Drehpunkt hin oder von ihm weg bewegt. Du kennst das vom Karussell: Gehst du auf der drehenden Scheibe nach außen, drückt es dich zur Seite. In vier Schritten kommst du von dort zum schwingenden Messrohr.</p>
+                <h3>Schritt 1: Kugel im drehenden Rohr</h3>
+                <p>Ein Rohr dreht sich um sein Ende, darin rollt eine Kugel nach außen. Weiter außen ist der Kreis größer, bei gleicher Drehung muss sich die Kugel dort also schneller zur Seite bewegen. Von allein wird sie nicht schneller, das Rohr muss sie seitlich anschieben. Die Kugel hält durch ihre Trägheit dagegen und drückt gegen die Rohrwand. Dieser Druck ist die Corioliskraft.</p>
+                <p>Läuft die Kugel nach innen, ist sie seitlich zu schnell. Jetzt drückt sie das Rohr in Drehrichtung an. Schieb v ins Minus und beobachte den roten Pfeil. Dreht sich nichts oder rollt nichts, gibt es keine Corioliskraft.</p>
+                <div class="mp-buehne" data-prinzip="cor_kreis" data-text="Animation: Kugel rollt in einem drehenden Rohr nach außen und drückt gegen die Rohrwand"></div>
+                <h3>Schritt 2: Woher die 2 in der Formel kommt</h3>
+                <p>In einer kurzen Zeit Δt ändert sich die Geschwindigkeit der Kugel zur Seite aus zwei Gründen:</p>
+                <ol>
+                    <li><strong>Die Richtung dreht sich mit.</strong> Das Rohr dreht sich um den Winkel ω · Δt. Die Geschwindigkeit v zeigt danach in eine andere Richtung. Der Unterschied zur Seite ist v · ω · Δt.</li>
+                    <li><strong>Der Kreis wird größer.</strong> Die Kugel kommt um v · Δt weiter nach außen. Ihre Umfangsgeschwindigkeit ω · r wächst dadurch um ω · v · Δt.</li>
+                </ol>
+                <div class="mp-buehne" data-prinzip="cor_zwei" data-text="Animation: Die Geschwindigkeit dreht sich und die Umfangsgeschwindigkeit wächst, beide Änderungen sind gleich groß"></div>
+                <p>Beide Anteile sind gleich groß und zeigen in dieselbe Richtung. Zusammen ergibt das die Beschleunigung a = 2 · ω · v und mit der Masse die Kraft F<sub>C</sub> = 2 · m · ω · v. Im Beispiel mit 1 kg, 2 rad/s und 0,5 m/s sind das 2 N. Der Radius kommt darin nicht vor.</p>
+                <p>Daneben gibt es die Fliehkraft. Sie wirkt längs zum Rohr und drückt nicht gegen die Wand, deshalb spielt sie hier keine Rolle.</p>
+                <h3>Schritt 3: Pendeln statt Drehen</h3>
+                <p>Ein Messrohr kann sich nicht im Kreis drehen, es ist ja in der Leitung eingebaut. Das muss es auch nicht. Ein Rohr, das hin und her pendelt, fährt immer wieder ein kleines Stück desselben Kreises ab, abwechselnd vor und zurück. In jedem Augenblick hat es eine Drehgeschwindigkeit ω, und in jedem Augenblick gilt F<sub>C</sub> = 2 · m · ω · v.</p>
+                <div class="mp-buehne" data-prinzip="cor_pendel" data-text="Animation: Ein pendelndes Rohr fährt einen Ausschnitt des Kreises ab, die Corioliskraft wechselt mit der Bewegung die Richtung"></div>
+                <p>Beim Pendeln ändert sich ω ständig, und die Kraft macht das mit. In der Mitte bewegt sich das Rohr am schnellsten, dort ist die Kraft am größten. An den Umkehrpunkten steht es kurz still, dort ist sie null. Auf dem Rückweg zeigt sie in die andere Richtung. Aus der gleichmäßigen Drehung mit konstanter Kraft wird so eine Schwingung mit schwingender Kraft.</p>
+                <p>Die Kurven zeigen auch: Die Kraft ist gegenüber dem Ausschlag um eine Viertelschwingung versetzt. Das wird gleich wichtig.</p>
+                <h3>Schritt 4: Das Rohr ist an beiden Enden fest</h3>
+                <p>Im Messgerät ist das Rohr links und rechts eingespannt, und die Mitte schwingt. Stell es dir vereinfacht als zwei Pendel vor. Die linke Hälfte dreht sich um die linke Einspannung, die rechte um die rechte, und zwar immer gegensinnig.</p>
+                <p>In der linken Hälfte strömt das Medium vom Drehpunkt weg, wie die Kugel nach außen. Es muss seitlich schneller werden und bremst das Rohr. In der rechten Hälfte strömt es zum Drehpunkt hin, wie die Kugel nach innen. Es gibt seitliche Bewegung ab und schiebt das Rohr an.</p>
+                <div class="mp-buehne" data-prinzip="cor_haelften" data-text="Animation: Zwei Rohrhälften drehen sich gegensinnig um ihre Einspannung, die Corioliskräfte links und rechts sind entgegengesetzt"></div>
+                <p>Eine Hälfte wird gebremst, die andere angeschoben. Am stärksten ist das genau beim Durchgang durch die Mittellage. Der Einlauf kommt deshalb etwas später durch die Mitte und der Auslauf etwas früher. Das ist der Zeitversatz Δt, den du ganz oben in der Animation siehst. Dort biegt sich das Rohr wie in Wirklichkeit, statt in der Mitte zu knicken.</p>
+                <h3>Warum das Gerät direkt die Masse misst</h3>
+                <p>In einem Rohrstück der Länge L steckt die Masse m, und sie strömt mit v. Das Produkt m · v ist dasselbe wie q<sub>m</sub> · L, also Massedurchfluss mal Länge. Eingesetzt ergibt sich F<sub>C</sub> = 2 · ω · q<sub>m</sub> · L. Dichte und Geschwindigkeit stehen nicht mehr einzeln in der Formel, nur noch der Massedurchfluss.</p>
+                <p><strong>Größenordnung:</strong> Angenommen, es fließen 3600 kg/h (1 kg/s), jede Rohrhälfte ist 25 cm lang und die Mitte schwingt mit 300 Hz um 0,1 mm. Dann ist ω höchstens 0,75 rad/s und die Kraft je Hälfte höchstens 0,38 N. Das entspricht dem Gewicht von knapp 40 g. Deshalb ist auch der Zeitversatz so klein.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Ein Erreger in der Mitte bringt das Rohr zum Schwingen, immer auf seiner Eigenfrequenz.</li>
-                    <li>Ohne Durchfluss bewegen sich Einlauf und Auslauf genau gleichzeitig.</li>
-                    <li>Mit Durchfluss muss das Medium am Einlauf seitlich beschleunigt und am Auslauf wieder abgebremst werden. Diese Trägheit hält den Einlauf zurück und schiebt den Auslauf vor.</li>
-                    <li>Zwei Sensoren messen den Zeitunterschied. Doppelte Masse pro Zeit ergibt doppelten Zeitunterschied.</li>
-                    <li>Die Eigenfrequenz verrät nebenbei die Dichte: Ein schweres Medium lässt das Rohr langsamer schwingen.</li>
+                    <li>Eine Erregerspule hält das Rohr auf seiner Resonanzfrequenz. Zwei elektrodynamische Sensoren erfassen die Bewegung am Einlauf und am Auslauf.</li>
+                    <li>Ohne Durchfluss schwingen beide Stellen in Phase.</li>
+                    <li>Mit Durchfluss muss jedes Masseteilchen auf dem Weg zur Rohrmitte immer mehr Querbewegung aufnehmen. Seine Trägheit bremst das Rohr am Einlauf.</li>
+                    <li>Hinter der Mitte gibt das Teilchen diese Bewegung wieder ab und schiebt das Rohr am Auslauf an. Die beiden Kräfte sind entgegengesetzt und verbiegen das Rohr leicht.</li>
+                    <li>Der Auslauf eilt dadurch dem Einlauf voraus. Die Elektronik misst den Zeitversatz zwischen gleichen Punkten beider Signale.</li>
+                    <li>Zusätzlich werden Frequenz (für die Dichte) und Rohrtemperatur (für die Korrektur der Rohrsteifigkeit) gemessen.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">q<sub>m</sub> = K · Δt</p>
-                <p>q<sub>m</sub> ist der Massedurchfluss, Δt der Zeitunterschied zwischen den Sensoren. K ist der Kalibrierfaktor des Geräts.</p>
+                <p class="mp-formel">F<sub>C</sub> = 2 · Δm · (v × ω) = 2 · ω · q<sub>m</sub> · L<br>q<sub>m</sub> = K · (Δt − Δt<sub>0</sub>)</p>
+                <p>F<sub>C</sub> ist die Corioliskraft auf die Masse Δm, v ihre Geschwindigkeit im Rohr und ω die momentane Drehgeschwindigkeit des Rohrabschnitts. Die zweite Schreibweise gilt für ein Rohrstück der Länge L. K ist der Kalibrierfaktor, er hängt vor allem von der Steifigkeit des Rohrs ab. Δt<sub>0</sub> ist der Nullpunkt, also der Restversatz ohne Durchfluss.</p>
+                <p><strong>Rechenbeispiel:</strong> Im Beispiel oben sind es 24 µs bei 300 Hz. Das entspricht einem Phasenwinkel von 360° · 300 Hz · 24 µs = 2,6°. Im Bild ist er rund zehnmal so groß dargestellt.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Dichte aus der Frequenz</h3>
+                <p>Rohr und Inhalt bilden zusammen ein Feder-Masse-System: f = 1/(2π) · √(c / (m<sub>Rohr</sub> + m<sub>Medium</sub>)). Schwereres Medium senkt die Frequenz. Der Zeitversatz für den Durchfluss bleibt davon unberührt, das kannst du oben mit dem Dichteregler prüfen.</p>
+                <h3>Warum der Nullpunkt so wichtig ist</h3>
+                <p>Bei kleinen Durchflüssen überwiegt der Nullpunktfehler. Beispiel aus dem Datenblatt Promass 83M, DN 25, Flüssigkeit: ±0,10 % plus 0,9 kg/h Nullpunktstabilität. Bei 8000 kg/h sind das zusammen 0,11 %, bei 100 kg/h schon 1,0 %.</p>
+                <h3>Zwei Rohre oder eines</h3>
+                <p>Viele Geräte haben zwei Rohre, die gegeneinander schwingen. So heben sich Kräfte nach außen auf und Vibrationen der Anlage stören weniger. Das gezeigte Einrohrgerät braucht dafür einen anderen Ausgleich.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Misst Masse direkt, ohne Umrechnung über Dichte oder Temperatur</li>
-                    <li>Liefert Dichte und Temperatur gleich mit</li>
-                    <li>Das Medium muss keinen Strom leiten</li>
-                    <li>Braucht in der Regel keine geraden Ein- und Auslaufstrecken</li>
+                    <li>Massedurchfluss direkt, unabhängig von Temperatur, Druck, Viskosität, Leitfähigkeit und Strömungsprofil</li>
+                    <li>Dichte und Temperatur als weitere Messwerte</li>
+                    <li>Keine Vorgaben für Ein- und Auslaufstrecken</li>
+                    <li>Für Flüssigkeiten und für Gase mit genügend Druck, also genügend Dichte</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Gasblasen in Flüssigkeit stören die Schwingung</li>
-                    <li>Je nach Bauform spürbarer Druckverlust</li>
-                    <li>Bei großen Nennweiten schwer und teuer</li>
+                    <li>Gasblasen in Flüssigkeit erhöhen den Messfehler, weil sie sich gegen die Rohrschwingung bewegen</li>
+                    <li>Kavitation stört die Schwingung, deshalb genug Druck am Gerät halten</li>
+                    <li>Druckverlust steigt bei engen Rohren und zähen Medien deutlich</li>
+                    <li>Große Nennweiten sind schwer und teuer</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Bei Flüssigkeit so einbauen, dass das Rohr immer voll bleibt und keine Luft hängen bleibt. Der höchste Punkt der Leitung ist ungünstig.</li>
-                    <li>Einen Nullpunktabgleich nur bei vollem Rohr und wirklich dichtem Ventil machen.</li>
-                    <li>Springt die Dichteanzeige, ist oft Gas im Medium. Das ist ein guter erster Hinweis bei unruhigem Durchfluss.</li>
+                    <li>Nicht an den höchsten Punkt der Leitung setzen (Luft sammelt sich) und nicht direkt vor einen freien Auslauf in einer Fallleitung.</li>
+                    <li>Einen Nullpunktabgleich nur mit gefülltem Rohr ohne Gas, bei Betriebstemperatur und dicht geschlossenen Ventilen machen. Meist reicht der Werksabgleich.</li>
+                    <li>Schwankt die Dichte und steigt gleichzeitig der Erregerstrom, ist wahrscheinlich Gas im Medium.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Coriolis-Massendurchflussmesser" target="_blank" rel="noopener">Coriolis-Massendurchflussmesser (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Coriolis-Massendurchflussmesser" target="_blank" rel="noopener">Coriolis-Massendurchflussmesser (Wikipedia)</a>, Endress+Hauser TI102D, Promass 80M/83M. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

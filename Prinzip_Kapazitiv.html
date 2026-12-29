@@ -35,48 +35,74 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="kapazitiv" data-text="Animation: Kapazitiver Füllstand"></div>
-            <p class="mp-hinweis">Die gelben Linien stehen für das elektrische Feld. Die Zahlen gelten für einen 2 m hohen Behälter mit 1 m Durchmesser und einer 16-mm-Sonde. Bei Wasser ist sie bis 20 mm mit Kunststoff isoliert.</p>
+            <p class="mp-hinweis">Gelbe Pfeile: elektrisches Feld, es kehrt sich mit der Wechselspannung um. Dickere Linien: mehr gespeicherte Ladung. Bei Wasser steht das Feld nur in der Isolierung (gelber Mantel). Behälter 2 m hoch, 1 m Durchmesser, Maßstab der Sonde vergrößert.</p>
             <article class="mp-text">
-                <p class="mp-kern">Sonde und Behälterwand bilden zusammen einen Kondensator. Füllt sich der Behälter, verdrängt das Medium die Luft dazwischen. Dadurch kann der Kondensator mehr Ladung speichern, und genau das misst das Gerät.</p>
+                <p class="mp-kern">Sonde und leitfähige Behälterwand bilden einen Kondensator. Steigt das Medium, ersetzt es die Luft dazwischen, und die Kapazität wächst proportional zur bedeckten Sondenlänge. Ob dabei der DK-Wert zählt, hängt von der Leitfähigkeit des Mediums ab.</p>
+                <h2>Vom Plattenkondensator zum Füllstand</h2>
+                <p>Ein Kondensator speichert elektrische Ladung zwischen zwei Metallflächen. Hier sind das die Sonde und die Behälterwand. In vier Schritten siehst du, wie das Medium die Speicherfähigkeit verändert und warum leitende Medien ein Sonderfall sind.</p>
+                <h3>Schritt 1: Was Kapazität bedeutet</h3>
+                <p>Legt man Spannung an zwei Platten, sammeln sich auf der einen positive und auf der anderen negative Ladungen. Sie ziehen sich über den Spalt an und halten sich gegenseitig fest. Wie viel Ladung je Volt Platz findet, ist die Kapazität.</p>
+                <div class="mp-buehne" data-prinzip="kap_platten" data-text="Animation: Zwei Platten an Wechselspannung werden abwechselnd geladen"></div>
+                <p>Mehr Fläche bietet mehr Platz, weniger Abstand bindet die Ladungen stärker. Es gilt C = ε<sub>0</sub> · A / d. Mit Wechselspannung werden die Platten ständig umgeladen. Dabei fließt ein Strom, der umso größer ist, je größer die Kapazität ist. Diesen Strom misst das Gerät.</p>
+                <h3>Schritt 2: Was das Medium verändert</h3>
+                <p>Schiebt man einen Stoff zwischen die Platten, richten sich seine Moleküle im Feld aus. Ihre positiven Enden zeigen zur negativen Platte. Dadurch schwächen sie das Feld, und die Spannungsquelle schiebt so lange Ladung nach, bis es wieder stimmt.</p>
+                <div class="mp-buehne" data-prinzip="kap_dielektrikum" data-text="Animation: Moleküle richten sich im Wechselfeld aus, die Platten nehmen mehr Ladung auf"></div>
+                <p>Um wie viel die Ladung zunimmt, gibt der DK-Wert an: bei Öl gut das Doppelte, bei Wasser das 80-Fache. Bei Wasser drehen sich fertige Dipole, bei Öl verschieben sich vor allem die Ladungen innerhalb der Moleküle. Die Wirkung ist dieselbe. Bedeckt das Medium nur einen Teil der Sonde, zählt nur dieser Teil. Daher wächst die Kapazität mit dem Füllstand.</p>
+                <h3>Schritt 3: Von der Platte zur Sonde im Behälter</h3>
+                <p>Im Behälter steht ein dünner Stab in einem großen Rohr. Von oben gesehen laufen die Feldlinien sternförmig zur Wand. An der Sonde liegen sie dicht, außen weit auseinander.</p>
+                <div class="mp-buehne" data-prinzip="kap_rund" data-text="Animation: Behälter von oben mit sternförmigem Feld und Kurve der Feldstärke"></div>
+                <p>Das Feld ist an der Sonde am stärksten und fällt mit 1/r ab. Fast die ganze Wirkung spielt sich deshalb nah an der Sonde ab. Rechnet man alle Schichten zusammen, ergibt sich der Logarithmus in der Formel: C = 2π · ε · h / ln(D/d). Der Behälterdurchmesser hat darum wenig Einfluss, Ansatz direkt an der Sonde dagegen viel. Der Stab ist im Bild vergrößert.</p>
+                <h3>Schritt 4: Der Sonderfall leitendes Medium</h3>
+                <p>Die Sonde ist isoliert. Strom muss also durch zwei Kondensatoren hintereinander: erst durch die Isolierung, dann durch das Medium. In leitendem Medium sind Ionen frei beweglich und schieben sich im Takt hin und her. Sie überbrücken das Medium wie ein Draht.</p>
+                <div class="mp-buehne" data-prinzip="kap_leitend" data-text="Animation: Spannungsverlauf durch Isolierung und Medium bei verschiedener Leitfähigkeit"></div>
+                <p>Schieb die Leitfähigkeit hoch und beobachte die rote Kurve. Bei Öl verteilt sich die Spannung auf Isolierung und Medium, der DK-Wert zählt mit. Bei Wasser liegt sie allein an der Isolierung. Die Kapazität hängt dann nur noch von der Sonde und der bedeckten Länge ab. Gerechnet ist mit DK 10 und 500 kHz, der Messfrequenz des Liquicap M. Der Übergang liegt genau in dem Bereich zwischen 1 und 100 µS/cm, vor dem das Datenblatt warnt.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
-                    <li>Zwischen Sonde und Behälterwand liegt eine Wechselspannung.</li>
-                    <li>Im leeren Behälter ist nur Luft dazwischen, die Kapazität ist klein.</li>
-                    <li>Steigt das Medium, wächst die Kapazität gleichmäßig mit der bedeckten Sondenlänge.</li>
-                    <li>Bei nicht leitenden Medien bestimmt der DK-Wert, wie stark sie wächst.</li>
-                    <li>Leitende Medien wirken selbst wie die zweite Elektrode. Die Sonde braucht dann eine Isolierung, und gemessen wird nur über diese dünne Schicht. Der DK-Wert ist dann fast egal.</li>
+                    <li>Zwischen Sonde und Wand liegt eine hochfrequente Wechselspannung. Das Gerät misst den Strom und berechnet daraus die Kapazität.</li>
+                    <li>Bei unbedeckter Sonde ergibt sich die Anfangskapazität C<sub>A</sub>.</li>
+                    <li>Nicht leitende Medien (unter 1 µS/cm, zum Beispiel Öl) wirken als Dielektrikum. Die Kapazität wächst mit Füllhöhe und DK-Wert.</li>
+                    <li>Leitende Medien (ab 100 µS/cm) übernehmen das Potenzial der Wand und liegen direkt an der isolierten Sonde an. Das Feld steht dann nur noch in der dünnen Isolierung.</li>
+                    <li>Dadurch ist die Kapazität viel größer und vom DK-Wert unabhängig. Dazwischen, also von 1 bis 100 µS/cm, hängt der Wert von der Leitfähigkeit ab.</li>
                 </ol>
                 <h2>Die Formel dahinter</h2>
-                <p class="mp-formel">C = 2π · ε<sub>0</sub> · ε<sub>r</sub> · h / ln(D / d)</p>
-                <p>h ist die bedeckte Länge, D der Behälterdurchmesser und d der Sondendurchmesser. ε<sub>r</sub> ist der DK-Wert. Bei leitenden Medien gelten der Durchmesser und der DK-Wert der Isolierung.</p>
+                <p class="mp-formel">C = 2π · ε<sub>0</sub> · h / ( ln(d<sub>i</sub>/d) / ε<sub>i</sub> + ln(D/d<sub>i</sub>) / ε<sub>r</sub> )</p>
+                <p>h ist die bedeckte Länge, d der Durchmesser des Metallstabs, d<sub>i</sub> der Durchmesser über der Isolierung, D der Behälterdurchmesser. ε<sub>i</sub> ist der DK-Wert der Isolierung, ε<sub>r</sub> der des Mediums. Bei leitendem Medium entfällt der zweite Teil unter dem Bruchstrich.</p>
+                <p><strong>Rechenbeispiel:</strong> Stab 16 mm, Isolierung bis 20 mm mit DK 2,1, Behälter 1 m Durchmesser. Je Meter ergeben sich 13,8 pF in Luft, 29,5 pF in Öl mit DK 2,2 und 523 pF in leitendem Wasser.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Folge für den Abgleich</h3>
+                <p>Bei leitenden Medien kann mit Werksabgleich gemessen werden, laut Datenblatt Liquicap M ab 100 µS/cm ohne weiteren Abgleich. Bei nicht leitenden Medien steckt der DK-Wert im Ergebnis. Ändert er sich durch ein anderes Produkt, Temperatur oder Wassergehalt, muss neu abgeglichen werden.</p>
+                <h3>Ansatz an der Sonde</h3>
+                <p>Leitender Ansatz verbindet die Sonde oberhalb des Füllstands mit dem Medium und täuscht mehr Füllstand vor. Eine phasenselektive Messung trennt den Blindstrom des Kondensators vom Wirkstrom durch den Ansatz und kann den Fehler so weitgehend ausgleichen.</p>
+                <h3>Behälterform</h3>
+                <p>Die Formel gilt für eine Sonde in der Mitte eines runden Behälters. Bei schräger Wand oder außermittiger Sonde ändert sich der Abstand mit der Höhe. Bei nicht leitenden Medien ist die Kennlinie dann krumm. Ein Masserohr um die Sonde behebt das.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
                         <ul>
-                    <li>Einfacher Aufbau ohne bewegliche Teile</li>
-                    <li>Schnelle Messung, auch in kleinen Behältern</li>
-                    <li>Funktioniert je nach Sonde auch bei hohem Druck und hoher Temperatur</li>
-                    <li>Auch als Grenzschalter sehr verbreitet</li>
+                    <li>Keine beweglichen Teile und keine Blockdistanz</li>
+                    <li>Schnelle Reaktion, auch in kleinen Behältern</li>
+                    <li>Bei leitenden Medien unabhängig vom DK-Wert</li>
+                    <li>Je nach Sonde für hohe Drücke und Temperaturen, Liquicap M bis 100 bar und 200 °C</li>
                         </ul>
                     </section>
                     <section>
                         <h2>Grenzen</h2>
                         <ul>
-                    <li>Bei nicht leitenden Medien verfälscht jede Änderung des DK-Werts die Messung</li>
-                    <li>Leitfähiger Ansatz täuscht Füllstand vor</li>
-                    <li>Braucht einen Abgleich im Behälter</li>
-                    <li>Kunststoffbehälter brauchen eine zusätzliche Gegenelektrode</li>
+                    <li>Bei nicht leitenden Medien verfälscht jede Änderung des DK-Werts die Anzeige</li>
+                    <li>Medien zwischen 1 und 100 µS/cm sind kritisch</li>
+                    <li>Beschädigte Isolierung führt bei leitendem Medium zum Kurzschluss und damit zum Ausfall</li>
+                    <li>Behälter aus Kunststoff brauchen ein Masserohr als Gegenelektrode</li>
                         </ul>
                     </section>
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Leer- und Vollabgleich mit dem echten Medium machen.</li>
-                    <li>Wechselt das Produkt und leitet es nicht, neu abgleichen.</li>
-                    <li>Die Erdung des Behälters prüfen, denn die Wand gehört zur Messung.</li>
-                    <li>Zeigt das Gerät nach dem Entleeren noch Füllstand an, die Sonde auf Ansatz prüfen.</li>
+                    <li>Vor der Auswahl die Leitfähigkeit klären, das entscheidet über den Abgleich.</li>
+                    <li>Bei nicht leitenden Medien Leer- und Vollabgleich mit dem echten Produkt machen.</li>
+                    <li>Die Behälterwand muss elektrisch gut mit dem Gerät verbunden sein, Dichtungen aus PTFE können isolieren.</li>
+                    <li>Zeigt das Gerät nach dem Entleeren noch Füllstand an, Sonde auf Ansatz und Isolierung auf Schäden prüfen.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Zum Nachlesen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Kapazitive Messung (Wikipedia)</a>. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Kapazitive Messung (Wikipedia)</a>, Endress+Hauser TI00401F, Liquicap M. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>
@@ -90,6 +116,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
 
 </body>
 </html>
