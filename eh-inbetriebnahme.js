@@ -225,7 +225,7 @@ const EH_IBN = [
 
     { key: 'fmg50', name: 'Gammapilot FMG50', gruppe: 'Füllstand', quelle: 'BA01966F, Gammapilot FMG50', teile: [
         ['Strahlenschutz und Einbau', [
-            ['Strahlenschutz einbeziehen', 'Praxistipp: Nur nach Anweisung des Strahlenschutzbeauftragten deines Betriebs arbeiten und den Strahler erst einschalten, wenn die Freigabe da ist. Laut Anleitung zählen drei Dinge: gut abschirmen, kurz bleiben, Abstand halten. Der Zugang zum Strahl muss abgesperrt sein.', ''],
+            ['Strahlenschutz einbeziehen', 'Pflicht, unabhängig von der Anleitung: Nur nach Anweisung des Strahlenschutzbeauftragten deines Betriebs arbeiten und den Strahler erst einschalten, wenn die Freigabe da ist. Laut Anleitung zählen drei Dinge: gut abschirmen, kurz bleiben, Abstand halten. Der Zugang zum Strahl muss abgesperrt sein.', ''],
             IBN_EINBAU, ['Detektor zum Strahl ausrichten', 'Die Markierung für den Messbereich muss dem Strahlengang gegenüberliegen.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Abgleich mit dem Assistenten', [
