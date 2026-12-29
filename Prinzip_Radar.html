@@ -39,7 +39,7 @@
             <article class="mp-text">
                 <p class="mp-kern">Ein freistrahlendes Radar misst den Abstand zur Oberfläche über die Laufzeit von Mikrowellen. An der Grenze zwischen Gas und Medium ändert sich die Dielektrizitätszahl (DK-Wert) sprunghaft. Dort wird ein Teil der Welle zurückgeworfen.</p>
                 <h2>Von der Radarwelle zum Füllstand</h2>
-                <p>Radar funktioniert wie ein Ruf in den Bergen: Du rufst, wartest auf das Echo und schließt aus der Zeit auf die Entfernung. Nur läuft die Welle hier rund eine Million Mal schneller als Schall. In vier Schritten siehst du, was dafür nötig ist.</p>
+                <p>Radar funktioniert wie ein Ruf in den Bergen: Du rufst, wartest auf das Echo und schließt aus der Zeit auf die Entfernung. Nur läuft die Welle hier rund eine Million Mal schneller als Schall. In fünf Schritten siehst du, was dafür nötig ist.</p>
                 <h3>Schritt 1: Warum die Oberfläche ein Echo gibt</h3>
                 <p>Im Medium laufen Radarwellen langsamer als in Gas, und zwar um die Wurzel des DK-Werts. An der Grenze passt die Welle deshalb nicht nahtlos weiter. Ein Teil wird zurückgeworfen.</p>
                 <div class="mp-buehne" data-prinzip="rad_grenze" data-text="Animation: Eine Radarwelle trifft auf das Medium, ein Teil läuft zurück, der Rest läuft mit kürzerer Wellenlänge weiter"></div>
@@ -52,7 +52,13 @@
                 <p>Für einen Millimeter Abstand braucht die Welle hin und zurück nur 6,7 Billionstel Sekunden. FMCW-Geräte stoppen das nicht direkt. Sie senden eine Welle, deren Frequenz gleichmäßig ansteigt.</p>
                 <div class="mp-buehne" data-prinzip="rad_fmcw" data-text="Animation: Gesendete und empfangene Frequenz steigen versetzt an, die Differenz entspricht dem Abstand"></div>
                 <p>Wenn das Echo ankommt, sendet das Gerät schon eine höhere Frequenz. Der Unterschied Δf ist umso größer, je länger das Echo unterwegs war. Beide Signale werden gemischt, und es entsteht ein langsames Differenzsignal, das sich leicht auswerten lässt. Gibt es mehrere Echos, stecken mehrere Frequenzen darin. Das Gerät zerlegt sie und zeigt sie als Echokurve. Gerechnet ist mit angenommenen 2 GHz Anstieg in 1 ms, der Zeitversatz ist im Bild stark vergrößert.</p>
-                <h3>Schritt 4: Was das Gas über dem Medium ausmacht</h3>
+                <h3>Schritt 4: Puls und FMCW im Vergleich</h3>
+                <p>Beide Verfahren nutzen die Laufzeit der Welle. Sie bestimmen sie nur unterschiedlich. Pulsgeräte, oft einfach Time of Flight genannt, senden einen sehr kurzen Puls, schweigen und warten auf das Echo. FMCW-Geräte senden durchgehend und verändern dabei die Frequenz.</p>
+                <div class="mp-buehne" data-prinzip="rad_vergleich" data-text="Animation: links ein kurzer Radarpuls mit gemessener Laufzeit, rechts eine Dauerwelle mit steigender Frequenz und gemessener Frequenzdifferenz"></div>
+                <p><strong>Links:</strong> Gemessen wird direkt die Zeit zwischen Sendepuls und Echo. Weil sie nur Nanosekunden beträgt, sendet das Gerät sehr viele Pulse und tastet jeden ein kleines Stück später ab. So entsteht ein zeitlich gedehntes Bild des Echos, ähnlich wie bei einem Stroboskop.</p>
+                <p><strong>Rechts:</strong> Sender und Empfänger arbeiten gleichzeitig. Das Echo hat noch die Frequenz von vorhin, das Gerät sendet schon eine höhere. Aus dem Unterschied Δf ergibt sich die Laufzeit, gerechnet wie in Schritt 3 mit 2 GHz Anstieg in 1 ms. Weil ständig gesendet wird, kommt mehr Energie zurück. Das hilft bei schwachen Echos, also bei kleinem DK-Wert oder unruhiger Oberfläche. Dafür muss das Gerät mehr rechnen.</p>
+                <p>Am Ende kommt bei beiden derselbe Abstand heraus. Stör- und Bodenechos, Dampf und Ansatz betreffen beide Verfahren.</p>
+                <h3>Schritt 5: Was das Gas über dem Medium ausmacht</h3>
                 <p>Das Gerät rechnet mit der Lichtgeschwindigkeit. In normaler Luft stimmt das praktisch genau. In dichtem Gas und vor allem in Dampf ist die Welle langsamer.</p>
                 <div class="mp-buehne" data-prinzip="gas_tempo" data-text="Animation: Vergleich der Laufzeit im Vakuum und im Gas, das Gerät zeigt einen zu großen Abstand"></div>
                 <p>Das Echo kommt später, das Gerät hält den Abstand für größer und zeigt zu wenig Füllstand an. Die Prozentwerte stammen aus dem Datenblatt des Levelflex. Sie hängen nur vom Gas ab und gelten für freistrahlendes Radar genauso. Die Verzögerung ist im Bild vierfach vergrößert.</p>

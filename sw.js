@@ -2,7 +2,7 @@
 // Strategie: Seiten, Skripte und Stile zuerst aus dem Netz, damit Seite und Skript immer zusammenpassen.
 // Antwortet das Netz nicht binnen 3 s, kommt die gespeicherte Fassung. Schriften, Bilder und Bibliotheken
 // kommen sofort aus dem Speicher. Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v16';
+const CACHE = 'techtools-v17';
 
 const CORE = [
     './',

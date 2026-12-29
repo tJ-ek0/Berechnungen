@@ -30,6 +30,6 @@ server.listen(0, async () => {
     ok(speicher.n.length === 1 && speicher.n[0] !== 'techtools-alt' && !speicher.alt, 'Offline-Speicher enthält die neue Fassung ' + speicher.n);
     online = false; server.closeAllConnections();
     await p.goto(url); await p.waitForTimeout(500); s = await stand(); ok(s.svg === 4, 'Offline: Animationen laufen (' + s.svg + ' von 4)');
-    await p.goto(url.replace('Prinzip_MID', 'Prinzip_Radar')); await p.waitForTimeout(500); s = await stand(); ok(s.svg === 4, 'Offline: nie besuchte Seite läuft (' + s.svg + ' von 4)');
+    await p.goto(url.replace('Prinzip_MID', 'Prinzip_Radar')); await p.waitForTimeout(500); s = await stand(); const soll = await p.locator('.mp-text .mp-buehne').count(); ok(soll > 0 && s.svg === soll, 'Offline: nie besuchte Seite läuft (' + s.svg + ' von ' + soll + ')');
     await b.close(); server.close(); process.exit(fehler ? 1 : 0);
 });
