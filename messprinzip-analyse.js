@@ -14,6 +14,8 @@ const o2Regler = { id: 's', name: 'Sauerstoff, 100 % = an Luft', max: 200, step:
 const mpO2 = g => { const e = mpNeu(g, 'g'); mpSetz(mpPunkt(e, 6, MP.rot), { cx: -5 }); mpSetz(mpPunkt(e, 6, MP.rot), { cx: 5 }); return (x, y, o = 1) => mpSetz(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, opacity: o }); };
 const mpFnu = v => v < 10 ? mpDe(v, 1) + ' FNU' : mpDe(v, 0) + ' FNU';
 
+const mpGrenz = x => { const P = [[2.7, 9], [7, 5.8], [10, 4.85], [20, 3.85], [120, 1.7], [280, .8]]; let i = 0; while (i < P.length - 2 && x > P[i + 1][0]) i++; const [a, b] = [P[i], P[i + 1]]; return a[1] * (x / a[0]) ** (Math.log(b[1] / a[1]) / Math.log(b[0] / a[0])); };
+
 Object.assign(PRINZIPIEN, {
     /* ---------- pH ---------- */
     ph: {
@@ -93,8 +95,8 @@ Object.assign(PRINZIPIEN, {
         bau(svg) {
             mpKasten(svg, 60, 50, 520, 230, MP.wasser, { opacity: .5 }); const E = [40, 580].map(x => mpKasten(svg, x, 40, 20, 250, MP.hell, { rx: 4 })), Z = [mpText(svg, 50, 28, ''), mpText(svg, 590, 28, '')], I = mpReihe(44, i => ({ x: 90 + 460 * mpZufall(i), y: 72 + 186 * mpZufall(i + 50), z: i % 2 ? 1 : -1, e: mpIon(svg, i % 2, MP.rot) })), P = mpPfeil(svg, MP.gelb, 5); mpText(svg, 320, 340, 'elektrisches Feld', { style: 'fill:' + MP.gelb }); let t = 0;
             return (dt, w) => {
-                t += dt; const f = 1 + .02 * (w.T - 25), u = Math.sin(t * 2.6), k25 = 10 ** w.k; Z[0].textContent = u >= 0 ? '+' : '−'; Z[1].textContent = u >= 0 ? '−' : '+'; I.forEach((q, i) => q.e(q.x - q.z * 26 * f * Math.cos(t * 2.6), q.y, i < 3 + 41 * (w.k - 1) / 4 ? 1 : 0)); P(320 - 90 * u, 308, 180 * u, 0, Math.abs(u) > .15 ? 1 : 0);
-                return [['Tatsächlich', mpKappa(k25 * f)], ['Auf 25 °C bezogen', mpKappa(k25)], ['Temperatur bewirkt', mpVz((f - 1) * 100, 0) + ' %'], ['Gerechnet mit', '2 % je Grad']];
+                t += dt; const f = 1 + .021 * (w.T - 25), u = Math.sin(t * 2.6), k25 = 10 ** w.k; Z[0].textContent = u >= 0 ? '+' : '−'; Z[1].textContent = u >= 0 ? '−' : '+'; I.forEach((q, i) => q.e(q.x - q.z * 26 * f * Math.cos(t * 2.6), q.y, i < 3 + 41 * (w.k - 1) / 4 ? 1 : 0)); P(320 - 90 * u, 308, 180 * u, 0, Math.abs(u) > .15 ? 1 : 0);
+                return [['Tatsächlich', mpKappa(k25 * f)], ['Auf 25 °C bezogen', mpKappa(k25)], ['Temperatur bewirkt', mpVz((f - 1) * 100, 0) + ' %'], ['Gerechnet mit', '2,1 % je Grad']];
             };
         }
     },
@@ -114,8 +116,9 @@ Object.assign(PRINZIPIEN, {
             mpKasten(svg, 30, 80, 330, 240, MP.wasser, { opacity: .5 }); [60, 312].forEach(x => mpKasten(svg, x, 60, 18, 240, MP.hell, { rx: 4 })); const V = mpNeu(svg, 'g'); [140, 232].forEach(x => { mpKasten(V, x, 60, 10, 170, MP.gelb, { rx: 4 }); }); mpText(V, 191, 46, 'misst Spannung', { style: 'fill:' + MP.gelb }); const I = mpReihe(26, i => ({ x: 96 + 198 * mpZufall(i), y: 95 + 205 * mpZufall(i + 20), z: i % 2 ? 1 : -1, e: mpPunkt(svg, 6, i % 2 ? MP.rot : MP.blau) })), W = mpReihe(24, i => ({ r: i % 2, y: 76 + (i >> 1) * 19, e: mpPunkt(svg, 6, i % 2 ? MP.rot : MP.blau) }));
             mpAchse(svg, 420, 300, 190, 220); mpTitel(svg, 420, 40, 'Anzeige', MP.gelb); mpTitel(svg, 420, 64, 'Sollwert', MP.blau); mpText(svg, 610, 328, 'Leitfähigkeit', { 'text-anchor': 'end', class: 'leise' }); const L = mpStrich(svg, MP.blau), K = mpKurve(svg, MP.gelb), P = mpPunkt(svg, 8, MP.hell); mpSetz(L, { x1: 420, x2: 610, y1: 296, y2: 86 }); let t = 0;
             return (dt, w) => {
-                // Zelle mit k = 1/cm, Grenzschicht als fester Zusatzwiderstand von 5 Ω angenommen
-                t += dt; const f = k => w.a === '4' ? 10 ** k : 1e6 / (1e6 / 10 ** k + 5), Y = v => 296 - 210 * (Math.log10(v) - 1) / 4.6, u = Math.sin(t * 3), d = mpKlemm((w.k - 2.5) / 3); mpZeig(V, w.a === '4'); K.setAttribute('d', mpLinie(mpReihe(47, i => [420 + 190 * i / 46, Y(f(1 + i / 10))]))); mpSetz(P, { cx: 420 + 190 * (w.k - 1) / 4.6, cy: Y(f(w.k)) }); I.forEach((q, i) => mpSetz(q.e, { cx: q.x + q.z * 16 * u, cy: q.y, opacity: i < 3 + 23 * (w.k - 1) / 4.6 ? 1 : 0 })); W.forEach(q => mpSetz(q.e, { fill: (u > 0) === !!q.r ? MP.rot : MP.blau, cx: q.r ? 304 - 8 * Math.max(0, -u) : 86 + 8 * Math.max(0, -u), cy: q.y + 8, opacity: d * Math.max(.15, Math.abs(u)) }));
+                // Zelle 1 cm lang, Elektroden je 1 cm² aus blankem Nickel, 4 kHz in KCl. Grenzschicht je Elektrode in Ω über mS/cm,
+                // abgelesen aus IMEKO World Congress 2015, TC13-267, Bild 3; außerhalb der Punkte fortgesetzt
+                t += dt; const f = k => w.a === '4' ? 10 ** k : 1e6 / (1e6 / 10 ** k + 2 * mpGrenz(10 ** k / 1000)), Y = v => 296 - 210 * (Math.log10(v) - 1) / 4.6, u = Math.sin(t * 3), d = mpKlemm((w.k - 2.5) / 3); mpZeig(V, w.a === '4'); K.setAttribute('d', mpLinie(mpReihe(47, i => [420 + 190 * i / 46, Y(f(1 + i / 10))]))); mpSetz(P, { cx: 420 + 190 * (w.k - 1) / 4.6, cy: Y(f(w.k)) }); I.forEach((q, i) => mpSetz(q.e, { cx: q.x + q.z * 16 * u, cy: q.y, opacity: i < 3 + 23 * (w.k - 1) / 4.6 ? 1 : 0 })); W.forEach(q => mpSetz(q.e, { fill: (u > 0) === !!q.r ? MP.rot : MP.blau, cx: q.r ? 304 - 8 * Math.max(0, -u) : 86 + 8 * Math.max(0, -u), cy: q.y + 8, opacity: d * Math.max(.15, Math.abs(u)) }));
                 const x = 10 ** w.k, m = f(w.k); return [['Wahrer Wert', mpKappa(x)], ['Anzeige', mpKappa(m)], ['Fehler', mpVz((m / x - 1) * 100, 1) + ' %'], ['Grenzschicht', w.a === '4' ? 'wird umgangen' : 'zählt mit']];
             };
         }
@@ -220,8 +223,8 @@ Object.assign(PRINZIPIEN, {
             const T = mpReihe(70, i => { const e = mpPunkt(svg, 4, '#c9b48a'); mpSetz(e, { cx: 110 + 240 * mpZufall(i), cy: 90 + 200 * mpZufall(i + 80) }); return e; }); mpNeu(svg, 'rect', { x: 100, y: 80, width: 260, height: 220, fill: MP.wasser, opacity: .35 }); const a = mpNeu(svg, 'path', { d: 'M60 180H380', stroke: MP.gelb, 'stroke-width': 14, 'stroke-dasharray': '22 8' }), b = mpNeu(svg, 'path', { d: 'M230 172V70', stroke: MP.gelb, 'stroke-width': 14, 'stroke-dasharray': '22 8' }); mpKasten(svg, 14, 158, 46, 44, MP.gelb, { rx: 6 }); mpKasten(svg, 380, 158, 30, 44, MP.blau, { rx: 6 }); mpKasten(svg, 206, 40, 48, 30, MP.rot, { rx: 6 }); mpText(svg, 230, 28, '90°', { style: 'fill:' + MP.rot }); mpText(svg, 396, 228, '0°', { style: 'fill:' + MP.blau });
             const B = [[446, 'Durchlicht', MP.blau], [560, 'Streulicht', MP.rot]].map(([x, n, f]) => { mpText(svg, x + 22, 334, n, { style: 'fill:' + f }); mpKasten(svg, x, 70, 44, 230, MP.dunkel); return mpKasten(svg, x, 0, 44, 0, f); }); let t = 0;
             return (dt, w) => {
-                // Angenommen: je 100 FNU gehen auf dem kurzen Weg 10 % des Lichts verloren
-                t += dt; const d = .9 ** (w.f / 100), s = w.f / 100; mpSetz(a, { 'stroke-dashoffset': (-t * 60 % 30).toFixed(1), opacity: .35 + .6 * d }); mpSetz(b, { 'stroke-dashoffset': (-t * 60 % 30).toFixed(1), opacity: .9 * Math.sqrt(s) }); T.forEach((e, i) => mpZeig(e, i < .7 * w.f)); [d, s].forEach((v, i) => mpSetz(B[i], { y: 300 - 230 * v, height: 230 * v }));
+                // Formazin bei 860 nm: Extinktion 0,00067 je FNU und cm (Analytik Jena, Kalibrierung 0 bis 40 FNU, darüber fortgesetzt), Weg 1 cm
+                t += dt; const d = 10 ** (-.00067 * w.f), s = w.f / 100; mpSetz(a, { 'stroke-dashoffset': (-t * 60 % 30).toFixed(1), opacity: .35 + .6 * d }); mpSetz(b, { 'stroke-dashoffset': (-t * 60 % 30).toFixed(1), opacity: .9 * Math.sqrt(s) }); T.forEach((e, i) => mpZeig(e, i < .7 * w.f)); [d, s].forEach((v, i) => mpSetz(B[i], { y: 300 - 230 * v, height: 230 * v }));
                 return [['Durchlicht', mpDe(d * 100, 1) + ' %'], ['Streulicht', w.f ? mpDe(w.f, 0) + '-mal so viel wie bei 1 FNU' : 'dunkel'], ['Klares Wasser', 'Streulicht fast null'], ['Vorteil', 'kleiner Wert gut sichtbar']];
             };
         }
@@ -231,12 +234,12 @@ Object.assign(PRINZIPIEN, {
         bau(svg) {
             mpKasten(svg, 20, 90, 350, 240, MP.wasser, { opacity: .45 }); const T = mpReihe(90, i => { const e = mpPunkt(svg, 5, '#c9b48a'); mpSetz(e, { cx: 30 + 330 * mpZufall(i), cy: 104 + 216 * mpZufall(i + 90) }); return e; }), Q = mpReihe(9, i => ({ s: i / 9, r: i, e: mpKurve(svg, MP.gelb, 2.5) })); mpKasten(svg, 60, 50, 50, 38, MP.gelb, { rx: 6 }); mpKasten(svg, 140, 50, 50, 38, MP.blau, { rx: 6 }); mpKasten(svg, 290, 50, 50, 38, MP.rot, { rx: 6 }); mpText(svg, 85, 38, 'LED'); mpText(svg, 165, 38, '135°', { style: 'fill:' + MP.blau }); mpText(svg, 315, 38, '90°', { style: 'fill:' + MP.rot });
             mpAchse(svg, 420, 300, 190, 200); mpText(svg, 610, 328, 'Feststoff', { 'text-anchor': 'end', class: 'leise' }); mpTitel(svg, 420, 60, 'Signal 90°', MP.rot); mpTitel(svg, 420, 86, 'Signal 135°', MP.blau); const K = [mpKurve(svg, MP.rot), mpKurve(svg, MP.blau)], P = [0, 1].map(() => mpPunkt(svg, 7, MP.hell)); let t = 0;
-            // Schematisch: 90° steigt, erreicht bei 30 % den Höchstwert und fällt wieder; 135° steigt durchgehend
-            const f = [c => c / 30 * Math.exp(1 - c / 30), c => 1.35 * c / (c + 45)];
+            // Schematisch: 90° erreicht bei 30 % den Höchstwert, 135° erst bei 85 %. Dass auch 135° fällt, steht in BA00461C
+            const f = [c => c / 30 * Math.exp(1 - c / 30), c => .95 * c / 85 * Math.exp(1 - c / 85)];
             return (dt, w) => {
                 t += dt; T.forEach((e, i) => mpZeig(e, i < 2 + .88 * w.c)); K.forEach((k, j) => { k.setAttribute('d', mpLinie(mpReihe(51, i => [420 + 3.8 * i, 297 - 180 * f[j](i * 2)]))); mpSetz(P[j], { cx: 420 + 1.9 * w.c, cy: 297 - 180 * f[j](w.c) }); });
                 Q.forEach(q => { const z = (t * .45 + q.s) % 1, n = Math.floor(t * .45 + q.s) * 9 + q.r, tief = 175 - 1.25 * w.c, s = 1 + Math.floor(w.c / 16); let x = 76 + 18 * mpZufall(n), y = 90; const pts = [[x, y]]; x += 24 * mpZufall(n + 2); y += tief * (.7 + .5 * mpZufall(n + 1)); pts.push([x, y]); for (let i = 0; i < s; i++) { x = mpKlemm(x + 90 * (mpZufall(n * 7 + i) - .42), 30, 360); y = mpKlemm(y + tief * .7 * (mpZufall(n * 5 + i) - .45), 104, 320); pts.push([x, y]); } if (w.c < 40 || mpZufall(n + 4) < .6) pts.push([w.c > 45 ? 165 : n % 2 ? 315 : 165, 90]); let l = z * (pts.length - 1), k = Math.floor(l), a = pts.slice(0, k + 1), r = l - k; a.push([pts[k][0] + (pts[k + 1][0] - pts[k][0]) * r, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * r]); q.e.setAttribute('d', mpLinie(a)); mpSetz(q.e, { opacity: z > .9 ? (1 - z) * 10 : .85 }); });
-                return [['Signal bei 90°', w.c <= 30 ? 'steigt mit' : 'fällt wieder'], ['Signal bei 135°', 'steigt weiter'], ['Eindringtiefe', w.c < 20 ? 'groß' : w.c < 60 ? 'mittel' : 'sehr klein'], ['Besser geeignet', w.c <= 25 ? '90°' : '135°']];
+                return [['Signal bei 90°', w.c <= 30 ? 'steigt mit' : 'fällt wieder'], ['Signal bei 135°', w.c <= 85 ? 'steigt weiter' : 'fällt auch wieder'], ['Eindringtiefe', w.c < 20 ? 'groß' : w.c < 60 ? 'mittel' : 'sehr klein'], ['Besser geeignet', w.c <= 25 ? '90°' : w.c <= 85 ? '135°' : 'keiner, zu dicht']];
             };
         }
     },

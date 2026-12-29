@@ -35,7 +35,7 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="vibronik" data-text="Animation: Schwinggabel im Behälter, Frequenz sinkt beim Eintauchen"></div>
-            <p class="mp-hinweis">Die Bewegung der Gabel ist stark vergrößert und verlangsamt. In Wirklichkeit schwingt sie nur um Bruchteile eines Millimeters. Die Frequenz ist als Anteil der Frequenz in Luft angegeben. Wie stark sie sinkt, ist ein vereinfachtes Modell, die Lage des Schaltpunkts folgt dem Datenblatt des Liquiphant FTL51B.</p>
+            <p class="mp-hinweis">Die Bewegung der Gabel ist stark vergrößert und verlangsamt. In Wirklichkeit schwingt sie nur um Bruchteile eines Millimeters. Die Frequenz ist als Anteil der Frequenz in Luft angegeben. Wie stark sie bei voll bedeckter Gabel sinkt, folgt aus Abgleichprotokollen des Liquiphant M Dichte. Die Lage des Schaltpunkts folgt dem Datenblatt des Liquiphant FTL51B, der Verlauf dazwischen ist geschätzt.</p>
             <article class="mp-text">
                 <p class="mp-kern">Eine Stimmgabel aus Metall schwingt auf ihrer Eigenfrequenz. Taucht sie in Flüssigkeit ein, muss sie einen Teil davon mitbewegen und wird langsamer. Unterschreitet die Frequenz eine Grenze, meldet das Gerät „bedeckt“.</p>
                 <h2>Vom Federschwinger zum Schaltpunkt</h2>
@@ -47,11 +47,11 @@
                 <h3>Schritt 2: Die Flüssigkeit schwingt mit</h3>
                 <p>Bewegt sich ein Zinken in Flüssigkeit, muss diese ausweichen. Vor ihm wird sie weggeschoben, hinter ihm strömt sie nach. Schieb die Dichte von null nach oben und achte auf die Punkte.</p>
                 <div class="mp-buehne" data-prinzip="vib_mitschwing" data-text="Animation: Zinken bewegt sich quer im Medium und nimmt es mit"></div>
-                <p>Für die Gabel fühlt sich das an, als wäre sie schwerer geworden. Die Härte der Zinken bleibt gleich, die bewegte Masse steigt, also sinkt die Frequenz. Je dichter das Medium, desto stärker. Luft wiegt fast nichts und bremst deshalb kaum. Im Modell kommt bei voll bedeckter Gabel in Wasser die Hälfte der schwingenden Masse hinzu. Dieser Anteil ist angenommen, er hängt von der Bauform ab.</p>
+                <p>Für die Gabel fühlt sich das an, als wäre sie schwerer geworden. Die Härte der Zinken bleibt gleich, die bewegte Masse steigt, also sinkt die Frequenz. Je dichter das Medium, desto stärker. Luft wiegt fast nichts und bremst deshalb kaum. Bei voll bedeckter Gabel in Wasser kommen rund 85 % der schwingenden Masse hinzu. Das ist der Mittelwert aus zwei Abgleichprotokollen des Liquiphant M Dichte. Eine dieser Gabeln schwingt im Vakuum mit 1018,5 Hz, daraus ergeben sich in Wasser rund 742 Hz. Andere Bauformen weichen ab: Eine Gabel in einem Versuch von Texas Instruments fiel in Flüssigkeit von 1368 auf rund 1070 Hz, also auf 78 %.</p>
                 <h3>Schritt 3: Der Schaltpunkt</h3>
                 <p>Die Gabel taucht nicht schlagartig ein. Mit jedem Millimeter schwingt mehr Flüssigkeit mit, bis die Frequenz unter die Schaltgrenze fällt. Verschieb die Eintauchtiefe und dann die Dichte.</p>
                 <div class="mp-buehne" data-prinzip="vib_schalt" data-text="Animation: Frequenz über der Eintauchtiefe mit Schaltgrenze"></div>
-                <p>Beim Liquiphant FTL51B liegt der Schaltpunkt in Wasser etwa 13 mm über der Spitze, wenn er senkrecht von oben eingebaut ist. In leichteren Flüssigkeiten muss die Gabel tiefer eintauchen, in schwereren weniger tief: bei 0,7 g/cm³ rund 4 mm mehr, bei 1,5 g/cm³ gut 2 mm weniger. Der Schaltpunkt im Bild folgt dem Diagramm aus dem Datenblatt, die Form der Kurve ist geschätzt. Für Flüssigkeiten unter 0,7 g/cm³ gibt es am Gerät eine eigene Einstellung ab 0,5 g/cm³.</p>
+                <p>Beim Liquiphant FTL51B liegt der Schaltpunkt in Wasser etwa 13 mm über der Spitze, wenn er senkrecht von oben eingebaut ist. In leichteren Flüssigkeiten muss die Gabel tiefer eintauchen, in schwereren weniger tief: bei 0,7 g/cm³ rund 4 mm mehr, bei 1,5 g/cm³ gut 2 mm weniger. Der Schaltpunkt im Bild folgt dem Diagramm aus dem Datenblatt, ebenso die Frequenz bei voll bedeckter Gabel den Abgleichprotokollen. Die Form der Kurve dazwischen und die genaue Höhe der Schaltgrenze sind geschätzt. Für Flüssigkeiten unter 0,7 g/cm³ gibt es am Gerät eine eigene Einstellung ab 0,5 g/cm³.</p>
                 <h3>Schritt 4: Was die freie Gabel verrät</h3>
                 <p>Die Frequenz ändert sich nicht nur durch Flüssigkeit. Schalte die Zustände durch und vergleiche.</p>
                 <div class="mp-buehne" data-prinzip="vib_stoer" data-text="Animation: Frequenz bei Ansatz, Korrosion und Fremdkörper"></div>
@@ -67,7 +67,7 @@
                 <h2>Die Formel dahinter</h2>
                 <p class="mp-formel">f = 1/(2π) · √( k / (m + m<sub>Medium</sub>) )</p>
                 <p>k ist die Steifigkeit der Zinken, m ihre schwingende Masse und m<sub>Medium</sub> die mitbewegte Masse der Flüssigkeit. Sie wächst mit Dichte und Eintauchtiefe.</p>
-                <p><strong>Rechenbeispiel:</strong> Bewegt die voll bedeckte Gabel in Wasser zusätzlich 50 % ihrer Masse mit, sinkt die Frequenz auf 1/√1,5 = 81,6 % des Werts in Luft. In einer Flüssigkeit mit 1,5 g/cm³ sind es 75 % zusätzliche Masse und 1/√1,75 = 75,6 %.</p>
+                <p><strong>Rechenbeispiel:</strong> Bewegt die voll bedeckte Gabel in Wasser zusätzlich 85 % ihrer Masse mit, sinkt die Frequenz auf 1/√1,85 = 73,5 % des Werts in Luft. In einer Flüssigkeit mit 1,5 g/cm³ sind es 127,5 % zusätzliche Masse und 1/√2,275 = 66,3 %.</p>
                 <h2>Genauer betrachtet</h2>
                 <h3>Warum Leitfähigkeit und DK-Wert egal sind</h3>
                 <p>Die Gabel reagiert nur auf mitbewegte Masse. Ob das Medium Strom leitet, wie es das Radar reflektiert oder welche Farbe es hat, spielt keine Rolle. Darum ist kein Abgleich auf das Medium nötig.</p>
@@ -104,7 +104,7 @@
                     <li>Bei zähem Medium genug Platz im Stutzen lassen, damit zwischen Gabel und Wand nichts stehen bleibt.</li>
                     <li>Bleibt die Meldung „bedeckt“ bei leerem Behälter, zuerst auf Ansatz und Fremdkörper prüfen.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Vibrationsgrenzschalter" target="_blank" rel="noopener">Vibrationsgrenzschalter (Wikipedia)</a>, Endress+Hauser TI01403F, Liquiphant FTL51B. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Vibrationsgrenzschalter" target="_blank" rel="noopener">Vibrationsgrenzschalter (Wikipedia)</a>, Endress+Hauser TI01403F, Liquiphant FTL51B, BA335F, Dichterechner FML621 mit Liquiphant M Dichte, und Texas Instruments SLAAE63. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>

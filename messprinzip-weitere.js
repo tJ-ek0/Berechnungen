@@ -27,12 +27,13 @@ const mpKappa = x => x < 1000 ? mpDe(x, x < 1 ? 2 : x < 100 ? 1 : 0) + ' µS/cm'
 const mpOhm = r => r >= 1e6 ? mpDe(r / 1e6, 1) + ' MΩ' : r >= 1000 ? mpDe(r / 1000, r < 1e5 ? 1 : 0) + ' kΩ' : mpDe(r, r < 10 ? 1 : 0) + ' Ω';
 const GN = 9.80665;
 
-/* Schwinggabel, vereinfachtes Modell: Zinken 40 mm, voll bedeckt mit Wasser kommt die Hälfte der schwingenden Masse dazu (angenommen).
+/* Schwinggabel, vereinfachtes Modell: Zinken 40 mm, voll bedeckt mit Wasser kommen 85 % der schwingenden Masse dazu.
+   Das ist die Dichteempfindlichkeit S aus zwei Abgleichprotokollen in BA335F (0,8128 und 0,8852 cm³/g): f = f0 / √(1 + S·ρ).
    Der Schaltpunkt in mm über der Spitze folgt dem Diagramm „Schaltpunktabweichung über Dichte“ für den Liquiphant FTL51B aus 316L,
    Einstellung über 0,7 g/cm³: abgelesen 0,7 → +4 mm, 1,0 → 13 mm, 1,5 → −2,4 mm, 2,0 → −3,3 mm. Näherung 7,9 + 5,1 / ρ^1,5.
    Unter 9,7 mm (2 g/cm³) gibt das Diagramm nichts her, der Verlauf dort ist geschätzt.
    Daraus ergibt sich, wie stark das Medium bei welcher Eintauchtiefe mitschwingt (Wasser am Schaltpunkt = 1). */
-const GABEL = { punkt: rho => 7.9 + 5.1 / (rho / 1000) ** 1.5, last: t => t <= 9.7 ? .5 * (Math.max(0, t) / 9.7) ** 3.6 : ((t - 7.9) / 5.1) ** (2 / 3), anteil: c => GABEL.last(40 * mpKlemm(c)) / GABEL.last(40), f: (rho, c) => 1 / Math.sqrt(1 + .5 * rho / 1000 * GABEL.anteil(c)) };
+const GABEL = { punkt: rho => 7.9 + 5.1 / (rho / 1000) ** 1.5, last: t => t <= 9.7 ? .5 * (Math.max(0, t) / 9.7) ** 3.6 : ((t - 7.9) / 5.1) ** (2 / 3), anteil: c => GABEL.last(40 * mpKlemm(c)) / GABEL.last(40), f: (rho, c) => 1 / Math.sqrt(1 + .85 * rho / 1000 * GABEL.anteil(c)) };
 GABEL.grenze = GABEL.f(1000, 13 / 40);
 const mpGabel = (svg, x, y, L, halb = 24) => {
     const z = [-1, 1].map(() => mpNeu(svg, 'path', { fill: 'none', stroke: MP.hell, 'stroke-width': 17, 'stroke-linecap': 'round' }));
@@ -54,7 +55,7 @@ Object.assign(PRINZIPIEN, {
         bau(svg) {
             const tank = mpTank(svg), G = mpGabel(svg, 190, 172, 100); mpTitel(svg, 400, 40, 'Schwingung');
             const K = mpKurve(svg, MP.hell, 3); mpTitel(svg, 400, 176, 'Frequenz', MP.gelb);
-            mpKasten(svg, 400, 196, 210, 16, MP.dunkel, { rx: 8 }); const bal = mpKasten(svg, 400, 196, 0, 16, MP.gelb, { rx: 8 }), gr = mpStrich(svg, MP.rot, '4 4'), X = f => 400 + 210 * (f - .7) / .3; mpSetz(gr, { x1: X(GABEL.grenze), x2: X(GABEL.grenze), y1: 188, y2: 222 });
+            mpKasten(svg, 400, 196, 210, 16, MP.dunkel, { rx: 8 }); const bal = mpKasten(svg, 400, 196, 0, 16, MP.gelb, { rx: 8 }), gr = mpStrich(svg, MP.rot, '4 4'), X = f => 400 + 210 * (f - .6) / .4; mpSetz(gr, { x1: X(GABEL.grenze), x2: X(GABEL.grenze), y1: 188, y2: 222 });
             mpText(svg, X(GABEL.grenze), 244, 'Schaltgrenze', { style: 'fill:' + MP.rot }); const L = mpLampe(svg, 412, 300, 'meldet: bedeckt'); let ph = 0;
             return (dt, w) => {
                 const y = tank.setze(dt, w.h / 100), c = mpKlemm((272 - y) / 100), f = GABEL.f(w.rho, c), an = f <= GABEL.grenze + 1e-9; ph += dt * 17 * f;
@@ -79,13 +80,13 @@ Object.assign(PRINZIPIEN, {
         regler: [rhoRegler(0, 1800)],
         bau(svg) {
             const feld = mpGitter(40, 44, 13, 10, 28, 31).map(([x, y]) => ({ x, y, e: mpPunkt(svg, 3.5, MP.blau) })), ring = mpNeu(svg, 'ellipse', { cy: 184, rx: 52, ry: 62, fill: MP.blau }), Z = mpKasten(svg, 0, 146, 34, 76, MP.hell, { rx: 7 });
-            mpTitel(svg, 440, 40, 'Es schwingt:'); mpNeu(svg, 'line', { x1: 440, x2: 610, y1: 300, y2: 300, stroke: MP.wand, 'stroke-width': 2 }); mpKasten(svg, 480, 190, 80, 110, MP.hell); mpText(svg, 520, 252, 'Gabel', { style: 'fill:#10302f' }); const med = mpKasten(svg, 480, 0, 80, 0, MP.blau), mt = mpText(svg, 520, 0, 'Medium', { style: 'fill:' + MP.blau }); let ph = 0;
+            mpTitel(svg, 440, 40, 'Es schwingt:'); mpNeu(svg, 'line', { x1: 440, x2: 610, y1: 300, y2: 300, stroke: MP.wand, 'stroke-width': 2 }); mpKasten(svg, 480, 216, 80, 84, MP.hell); mpText(svg, 520, 264, 'Gabel', { style: 'fill:#10302f' }); const med = mpKasten(svg, 480, 0, 80, 0, MP.blau), mt = mpText(svg, 520, 0, 'Medium', { style: 'fill:' + MP.blau }); let ph = 0;
             return (dt, w) => {
                 const f = GABEL.f(w.rho, 1); ph += dt * 5 * f; const a = 22 * Math.sin(ph), mx = 208 + a; mpSetz(Z, { x: mx - 17 }); mpSetz(ring, { cx: mx, opacity: .32 * w.rho / 1800 });
                 // Potentialströmung um einen quer bewegten Zylinder: vorn und hinten wird Medium mitgeschoben, an den Seiten strömt es zurück
                 feld.forEach(p => { const dx = p.x - 208, dy = p.y - 184, q = dx * dx + dy * dy, k = 1700 / Math.max(q, 1700), c = q ? (dx * dx - dy * dy) / q : 1, s = q ? 2 * dx * dy / q : 0; mpSetz(p.e, { cx: p.x + a * k * c, cy: p.y + a * k * s, opacity: w.rho ? .25 + .5 * w.rho / 1800 : .06 }); });
-                const h = 110 * .5 * w.rho / 1000; mpSetz(med, { y: 190 - h, height: h }); mpSetz(mt, { y: 180 - h }); mpZeig(mt, w.rho > 0);
-                return [['Zusätzliche Masse', mpDe(w.rho * .05, 0) + ' %'], ['Frequenz', mpDe(f * 100, 1) + ' % von Luft'], ['Medium', w.rho ? 'schwingt mit' : 'Luft, kaum Wirkung'], ['Gerechnet mit', 'voll bedeckter Gabel']];
+                const h = 84 * .85 * w.rho / 1000; mpSetz(med, { y: 216 - h, height: h }); mpSetz(mt, { y: 206 - h }); mpZeig(mt, w.rho > 0);
+                return [['Zusätzliche Masse', mpDe(w.rho * .085, 0) + ' %'], ['Frequenz', mpDe(f * 100, 1) + ' % von Luft'], ['Medium', w.rho ? 'schwingt mit' : 'Luft, kaum Wirkung'], ['Gerechnet mit', 'voll bedeckter Gabel']];
             };
         }
     },
@@ -94,7 +95,7 @@ Object.assign(PRINZIPIEN, {
         bau(svg) {
             const med = mpKasten(svg, 20, 0, 180, 0, MP.wasser, { opacity: .75 }), G = mpGabel(svg, 110, 130, 150), D = mpDiagramm(svg, 270, 300, 340, 220, 'Frequenz', 'Eintauchtiefe'), gr = mpStrich(svg, MP.rot), sp = mpStrich(svg, MP.hell); mpText(svg, 610, 60, 'Schaltgrenze', { 'text-anchor': 'end', style: 'fill:' + MP.rot }); let ph = 0;
             return (dt, w) => {
-                const f = GABEL.f(w.rho, w.t / 40), v = x => (x - .68) / .34, s = GABEL.punkt(w.rho); ph += dt * 17 * f; G(10 * Math.sin(ph));
+                const f = GABEL.f(w.rho, w.t / 40), v = x => (x - .58) / .44, s = GABEL.punkt(w.rho); ph += dt * 17 * f; G(10 * Math.sin(ph));
                 const y = 280 - 150 * w.t / 40 + 1.5 * Math.sin(ph * .13); mpSetz(med, { y, height: 340 - y }); const Y = D(u => v(GABEL.f(w.rho, u)), w.t / 40), g = Y(v(GABEL.grenze)); mpSetz(gr, { x1: 270, x2: 610, y1: g, y2: g });
                 mpSetz(sp, { x1: 270 + 340 * s / 40, x2: 270 + 340 * s / 40, y1: g, y2: 300 });
                 return [['Frequenz', mpDe(f * 100, 1) + ' % von Luft'], ['Schaltpunkt', mpDe(s, 1) + ' mm'], ['Meldung', f <= GABEL.grenze + 1e-9 ? 'bedeckt' : 'frei'], ['Einstellung', w.rho < 700 ? 'zu leicht, umstellen' : 'über 0,7 g/cm³']];
@@ -219,7 +220,7 @@ Object.assign(PRINZIPIEN, {
                 t += dt; const u = w.p / 100, a = 26 * u, y = x => 226 - a * Math.max(0, Math.cos((x - 200) / 160 * Math.PI / 2)) ** 2, Cm = 20 * w.e / (1 - .3 * u), Cr = 20 * w.e, z = .6 + .4 * Math.abs(Math.cos(t * 2)); M.setAttribute('d', mpLinie(mpReihe(35, i => [30 + 10 * i, y(30 + 10 * i) + 10])));
                 F.forEach(l => mpSetz(l.e, { x1: l.x, x2: l.x, y1: 139, y2: y(l.x), 'stroke-width': 1.5 + 3 * u, opacity: z })); R.forEach(l => mpSetz(l.e, { x1: l.x, x2: l.x, y1: 139, y2: y(l.x), 'stroke-width': 1.5, opacity: z })); P.forEach((e, i) => e(80 + i * 60, 300, 0, -44 * u));
                 [Cm, Cr].forEach((c, i) => mpSetz(saeule[i], { y: 295 - c * 7, height: c * 7 }));
-                return [['Messkapazität', mpDe(Cm, 1) + ' pF'], ['Referenz', mpDe(Cr, 1) + ' pF'], ['(Mess − Ref) / Mess', mpDe((1 - Cr / Cm) * 100, 1) + ' %'], ['Angezeigter Druck', mpDe((1 - Cr / Cm) / .3 * 100, 0) + ' %']];
+                return [['Messkapazität', mpDe(Cm * 5, 0) + ' %'], ['Referenz', mpDe(Cr * 5, 0) + ' %'], ['(Mess − Ref) / Mess', mpDe((1 - Cr / Cm) * 100, 1) + ' %'], ['Angezeigter Druck', mpDe((1 - Cr / Cm) / .3 * 100, 0) + ' %']];
             };
         }
     },
