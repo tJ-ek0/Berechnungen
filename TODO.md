@@ -14,6 +14,7 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 
 ### Danach
 
+- [x] Hüllkurven-Trainer (`kurven-trainer.js`): fragt die Skizzen aus `kurvenbilder.js` mit wechselnden Echolagen ab.
 - [x] Behälterzeichnung: Levelflex mit Sondenart, Sperrbereiche und Gerätenamen nach Datenblatt.
 - [x] Checklisten Levelflex, Micropilot FMR51/FMR52 und Prosonic S: Montagemaße, Stutzen, Sensorkabel.
 - [ ] Vibronik: Soliphant für Schüttgut ergänzen (TI00392F), er wertet die Dämpfung aus.

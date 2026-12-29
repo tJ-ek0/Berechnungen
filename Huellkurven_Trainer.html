@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hüllkurven-Trainer – Techniker Berechnungstools</title>
+    <meta name="description" content="Hüllkurven von Levelflex, Micropilot und Prosonic lesen üben: Kurve ansehen, Fehler erkennen, Lösung mit Abhilfe.">
+    <meta property="og:title" content="Hüllkurven-Trainer – Techniker Berechnungstools">
+    <meta property="og:description" content="Hüllkurven von Levelflex, Micropilot und Prosonic lesen üben: Kurve ansehen, Fehler erkennen, Lösung mit Abhilfe.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .tr-stand { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: 15px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+        .tr-balken { height: 6px; margin: 0 0 20px; border-radius: 3px; background: var(--bg-inset); overflow: hidden; }
+        .tr-balken div { height: 100%; width: 0; background: var(--accent-fg); }
+        .tr-frage { display: grid; gap: 20px 32px; }
+        .tr-frage > * { min-width: 0; }
+        .tr-frage h2, .tr-ende h2 { margin: 0 0 12px; font-size: 20px; color: var(--text-primary); }
+        .tr-frage .kb-karte svg { max-width: none; }
+        .tr-frage .kb-legende { margin: 12px 0 0; }
+        .tr-antworten { display: grid; gap: 8px; }
+        .container .tr-antworten button { width: 100%; min-height: 50px; padding: 10px 16px; text-align: left; font: 500 16px/1.3 var(--font-sans); color: var(--text-primary); background: var(--bg-default); border: 2px solid transparent; border-radius: var(--radius-md); box-shadow: none; cursor: pointer; }
+        .container .tr-antworten button:hover:enabled { border-color: var(--accent-fg); filter: none; }
+        .container .tr-antworten button:disabled { opacity: 1; cursor: default; color: var(--text-secondary); }
+        .container .tr-antworten button.richtig { border-color: var(--text-success); color: var(--text-primary); font-weight: 600; }
+        .container .tr-antworten button.falsch { border-color: var(--text-danger); color: var(--text-primary); }
+        .tr-antworten small { display: block; font-size: 13.5px; font-weight: 600; }
+        .tr-antworten .richtig small { color: var(--text-success); } .tr-antworten .falsch small { color: var(--text-danger); }
+        .tr-text { font-size: 16px; line-height: 1.5; color: var(--text-primary); max-width: 70ch; }
+        .tr-text p { margin: 0 0 10px; }
+        .tr-text ul { margin: 0 0 16px; padding-left: 20px; }
+        .container .tr-weiter { width: auto; min-height: 50px; padding: 10px 26px; margin: 8px 8px 0 0; font-size: 16px; }
+        .container .tr-tipp { width: auto; min-height: 44px; margin-top: 12px; padding: 8px 16px; font-size: 15px; background: none; color: var(--accent-fg); border: 1px solid var(--border-default); box-shadow: none; }
+        .tr-hinweis { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-primary); }
+        [hidden] { display: none !important; }
+        @media (min-width: 900px) { .tr-frage { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } .tr-loesung { grid-column: 1 / -1; } .tr-frage .kb-karte text { font-size: 9px; } }
+        @media (max-width: 480px) { .tr-wahl button { font-size: 14px; padding: 0 2px; } }
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="hk_trainer" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
+                <span id="themeIcon"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link">
+            <svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg>
+            Zurück zur Übersicht
+        </a>
+    </div>
+
+    <div class="page-container">
+        <div class="container" data-voll>
+            <div class="description">
+                Du siehst eine Hüllkurve und wählst, was los ist. Danach kommt die Lösung mit der passenden Abhilfe. Eine Hüllkurve zeigt, wie stark das Signal aus welcher Entfernung zurückkommt.<br><br>
+                <strong>Map:</strong> Die Ausblendungskurve. In ihr sind feste Störechos gespeichert.<br>
+                <strong>Bewertungskurve und Echoschwelle:</strong> Ein Echo muss darüber liegen, damit es zählt.<br>
+                <strong>Schwarzer Punkt:</strong> Das Echo, das das Gerät gerade als Füllstand nimmt.<br><br>
+                Alle Kurven sind vereinfachte Skizzen, keine Messungen. Die Echos liegen jedes Mal woanders. An einer echten Messstelle können mehrere Ursachen zusammenkommen. Eine Runde hat 10 Fragen, gespeichert wird nichts.
+            </div>
+
+            <p class="seg-frage" id="wahlFrage">Womit willst du üben?</p>
+            <div class="seg tr-wahl" id="wahl" role="group" aria-labelledby="wahlFrage"></div>
+
+            <div class="tr-stand"><span id="nummer"></span><span id="punkte"></span></div>
+            <div class="tr-balken" aria-hidden="true"><div id="balken"></div></div>
+
+            <div class="tr-frage" id="frage">
+                <div>
+                    <h2 id="frageTitel" tabindex="-1">Was ist hier los?</h2>
+                    <div class="kb-karte kb-farben" id="bild"></div>
+                </div>
+                <div>
+                    <div class="tr-antworten" id="antworten" role="group" aria-labelledby="frageTitel"></div>
+                    <button type="button" class="tr-tipp" id="tipp">Tipp: Was fällt am Gerät auf?</button>
+                    <p class="tr-hinweis" id="hinweis" role="status"></p>
+                </div>
+                <div class="tr-loesung tr-text" id="loesung" hidden>
+                    <div id="loesungText" role="status"></div>
+                    <button type="button" class="tr-weiter" id="weiter"></button>
+                </div>
+            </div>
+
+            <div class="tr-ende tr-text" id="ende" hidden>
+                <h2 id="endeTitel" tabindex="-1"></h2>
+                <div id="endeText"></div>
+                <button type="button" class="tr-weiter" id="nochmal">Fehler wiederholen</button>
+                <button type="button" class="tr-weiter" id="neu">Neue Runde</button>
+            </div>
+
+            <p class="kb-fuss" id="quelle"></p>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="kurvenbilder.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="kurven-trainer.js"></script>
+</body>
+</html>

@@ -708,6 +708,7 @@ const _TOOL_META = {
     mp_lot:          { title: 'Elektromechanisches Lot', href: 'Prinzip_Lot.html', ic: 'weight' },
     csv:             { title: 'CSV-Umwandler',           href: 'csv.html',               ic: 'list' },
     csvvisu:         { title: 'CSV-Visualisierung',      href: 'csvauswertung.html',     ic: 'chart' },
+    hk_trainer:      { title: 'Hüllkurven-Trainer',      href: 'Huellkurven_Trainer.html', ic: 'activity' },
     huellkurve:      { title: 'Hüllkurven-Viewer',       href: 'Huellkurven.html',       ic: 'activity' },
 };
 
@@ -793,7 +794,8 @@ const _TOOL_RELATIONS = {
     mp_lot:          ['mp_radar', 'tank', 'mp_gef_radar'],
     csv:             ['csvvisu', 'abweichung', 'kalibrierprotokoll'],
     csvvisu:         ['csv', 'abweichung', 'impuls'],
-    huellkurve:      ['mp_gef_radar', 'mp_radar', 'eh_fehlersuche'],
+    huellkurve:      ['hk_trainer', 'mp_gef_radar', 'eh_fehlersuche'],
+    hk_trainer:      ['huellkurve', 'mp_radar', 'eh_fehlersuche'],
 };
 
 function injectRelatedTools(toolId) {
@@ -915,6 +917,7 @@ const TOOL_STICHWORTE = {
     kalibrierprotokoll: 'Zertifikat Nachweis Dokumentation As-Found As-Left PDF',
     csv: 'Excel Tabelle Export Trennzeichen konvertieren',
     csvvisu: 'Diagramm Graph Trend Datenlogger Memograph MultiRecorder',
+    hk_trainer: 'Quiz Übung lernen Schulung Echokurve Levelflex Micropilot Prosonic Map Störecho Mehrfachecho Ansatz Fehlerbild',
     huellkurve: 'Echokurve Echo curves crv FieldCare DeviceCare ToF Tool Levelflex Micropilot Prosonic Map Ausblendung Radar Fehlerbild Kurvenbild Mehrfachecho Störecho',
 };
 

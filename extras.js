@@ -85,6 +85,7 @@ const PRUEFSTAND = {
     kalibrierprotokoll: ['g', 'Abweichung und Urteil nachgerechnet. Kein DAkkS-Kalibrierschein.'],
     csv: ['t', 'Mit selbst erstellten Dateien getestet, auch mit Umlauten, Vorspann und 200.000 Zeilen.'],
     csvvisu: ['t', 'Statistik mit Beispieldateien nachgerechnet. Die feste Spaltenzuordnung für den MultiRecorder ist nicht belegt.'],
+    hk_trainer: ['r', 'Ursachen und Abhilfen nach den Betriebsanleitungen. Die Kurven sind vereinfachte Skizzen, keine Messungen.'],
     huellkurve: ['t', 'Mit echten Dateien vom Levelflex FMP55 und Micropilot FMR67 geprüft. Der Prosonic ist noch nicht getestet. Die typischen Kurvenbilder sind Skizzen nach den Anleitungen.'],
 };
 const PRUEF_NAMEN = { g: 'Nachgerechnet', t: 'Teilweise geprüft', r: 'Richtwerte' };
