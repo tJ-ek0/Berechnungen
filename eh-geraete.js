@@ -3,8 +3,8 @@
 const EH_GERAETE = [
     // Name, Fehlercodes, Inbetriebnahme, Einlaufstrecken, Messprinzip (auch mehrere)
     ['Promag P 300', 'promagP', 'promag', 'promag', 'MID'],
-    ['Promag W 400', 'promagW400', null, 'promagW', 'MID'],
-    ['Promag W 10', 'promagW10', null, 'promagW', 'MID'],
+    ['Promag W 400', 'promagW400', 'promagW400', 'promagW', 'MID'],
+    ['Promag W 10', 'promagW10', 'promagW10', 'promagW', 'MID'],
     ['Promass F 300', 'promass', 'promass', 'promass', 'Coriolis'],
     ['Prowirl F 200', 'prowirl', 'prowirl', 'prowirl', 'Vortex'],
     ['t-mass I 300', 'tmass', 'tmass', 'tmass', 'Thermisch'],
@@ -22,7 +22,7 @@ const EH_GERAETE = [
     ['Liquiphant FTL51B', 'ftl51b', 'ftl51b', null, 'Vibronik'],
     ['Liquipoint T FTW31', 'ftw31', 'ftw31', null, 'Konduktiv'],
     ['Cerabar PMP71B', 'pmp71b', 'pmp71b', null, 'Druck', 'Hydrostatik'],
-    ['Cerabar PMC71B', 'pmc71b', null, null, 'Druck', 'Hydrostatik'],
+    ['Cerabar PMC71B', 'pmc71b', 'pmc71b', null, 'Druck', 'Hydrostatik'],
     ['Deltabar PMD75B', 'pmd75b', 'pmd75b', null, 'Druck', 'Hydrostatik'],
     ['Cerabar M, Deltabar M, Deltapilot M', 'cerabarM', 'cerabarM', null, 'Druck', 'Hydrostatik'],
     ['iTEMP TMT82', 'tmt82', 'tmt82', null, 'Temperatur'],

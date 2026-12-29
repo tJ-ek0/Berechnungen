@@ -72,16 +72,16 @@ ibn.forEach(g => {
     };
     // Von Hand festgelegt: Gerätename im Ziel muss zum Ausgangsgerät passen
     const SOLL = [
-        ['EH_Fehlercodes', 'promagP', ['Promag P 300', 'Promag P 300', 'MID']], ['EH_Fehlercodes', 'promagW400', ['W 400', 'MID']], ['EH_Fehlercodes', 'promagW10', ['W 10', 'MID']],
+        ['EH_Fehlercodes', 'promagP', ['Promag P 300', 'Promag P 300', 'MID']], ['EH_Fehlercodes', 'promagW400', ['W 400', 'W 400', 'MID']], ['EH_Fehlercodes', 'promagW10', ['W 10', 'W 10', 'MID']], ['Inbetriebnahme', 'promagW400', ['Promag W 400', 'W 400', 'MID']], ['Inbetriebnahme', 'promagW10', ['Promag W 10', 'W 10', 'MID']],
         ['EH_Fehlercodes', 'promass', ['Promass', 'Promass', 'Coriolis']], ['EH_Fehlercodes', 'prowirl', ['Prowirl', 'Prowirl', 'Vortex']], ['EH_Fehlercodes', 'tmass', ['t-mass', 't-mass', 'Thermisch']],
         ['EH_Fehlercodes', 'prosonicP500', ['P 500', 'P 500', 'Ultraschall']], ['EH_Fehlercodes', 'prosonicW400', ['W 400', 'Flow W 400', 'Ultraschall']], ['EH_Fehlercodes', '', []],
         ['Inbetriebnahme', 'promag', ['Promag P 300', 'Promag P 300', 'MID']], ['Inbetriebnahme', 'prosonicflow', ['P 500', 'W 400', 'P 500', 'W 400', 'Ultraschall']], 
         ...[['fmr60b', 'FMR60B', 'Radar-Füllstand'], ['fmr5x', 'FMR51', 'Radar-Füllstand'], ['fmr20', 'FMR20', 'Radar-Füllstand'], ['fmp5x', 'FMP51', 'Geführtes'], ['fmu4x', 'FMU4', 'Ultraschall-Füllstand'], ['fmu90', 'FMU90', 'Ultraschall-Füllstand'],
             ['fmi5x', 'FMI51', 'Kapazitiv'], ['fmg50', 'FMG50', 'Radiometr'], ['fmm50', 'FMM50', 'Lot'], ['ftl51b', 'FTL51B', 'Vibronik'], ['ftw31', 'FTW31', 'Konduktiv'], ['pmp71b', 'PMP71B', 'Druckmessung', 'Hydrostat'],
             ['pmd75b', 'PMD75B', 'Druckmessung', 'Hydrostat'], ['cerabarM', 'Cerabar M', 'Druckmessung', 'Hydrostat'], ['tmt82', 'TMT82', 'Temperatur']].flatMap(([k, ...s]) => [['EH_Fehlercodes', k, s], ['Inbetriebnahme', k, s]]),
-        ['EH_Fehlercodes', 'pmc71b', ['Druckmessung', 'Hydrostat']], ['EH_Fehlercodes', 'cm44x', ['CM44x', 'pH', 'Leitfähig', 'Sauerstoff', 'Trübung']], ['EH_Fehlercodes', 'memosens', ['CM44x', 'pH', 'Leitfähig', 'Sauerstoff', 'Trübung']],
+        ...['EH_Fehlercodes', 'Inbetriebnahme'].map(s => [s, 'pmc71b', ['PMC71B', 'Druckmessung', 'Hydrostat']]), ['EH_Fehlercodes', 'cm44x', ['CM44x', 'pH', 'Leitfähig', 'Sauerstoff', 'Trübung']], ['EH_Fehlercodes', 'memosens', ['CM44x', 'pH', 'Leitfähig', 'Sauerstoff', 'Trübung']],
         ['Inbetriebnahme', 'cm44x', ['CM442', 'Memosens', 'pH', 'Leitfähig', 'Sauerstoff', 'Trübung']],
-        ['Einbaulaengen', 'promagW', ['Promag W 400', 'Promag W 10', 'MID']], ['Einbaulaengen', 'tmass', ['t-mass', 't-mass', 'Thermisch']], ['Einbaulaengen', 'orifice', []],
+        ['Einbaulaengen', 'promagW', ['Promag W 400', 'Promag W 10', 'Promag W 400', 'Promag W 10', 'MID']], ['Einbaulaengen', 'tmass', ['t-mass', 't-mass', 'Thermisch']], ['Einbaulaengen', 'orifice', []],
     ];
     geraete.forEach(g => pruefe(SOLL.some(s => s[0] === 'EH_Fehlercodes' && s[1] === g.key), g.key + ': ohne Sollwert für Knöpfe'));
     ibn.forEach(g => pruefe(SOLL.some(s => s[0] === 'Inbetriebnahme' && s[1] === g.key) || /^(promass|prowirl|tmass)$/.test(g.key), g.key + ': ohne Sollwert für Knöpfe'));
