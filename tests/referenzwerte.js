@@ -108,6 +108,8 @@ module.exports = {
     Einbaulaengen: [ // Strecken in × DN aus den Betriebsanleitungen (siehe Quelle je Gerät auf der Seite)
         [{ meterType: 'promag', disturbance: 'bend90', dn: 100 }, { res_up: [0.5, 0], res_down: [0.2, 0] }],
         [{ meterType: 'promagW', variant: 'jk', disturbance: 'pump', dn: 100 }, { res_up: [0.2, 0], res_down: ['keine'] }],
+        [{ meterType: 'promagW', variant: 'chi', disturbance: 'bend90', dn: 100 }, { res_up: ['keine'], res_down: ['keine'] }],
+        [{ meterType: 'promagW', variant: 'std', disturbance: 'bend90', dn: 200 }, { res_up: [1, 0], res_down: [0.4, 0] }],
         [{ meterType: 'promass', disturbance: 'pump', dn: 100 }, { res_up: ['keine'] }],
         [{ meterType: 'prowirl', disturbance: 'bend2r', dn: 80, have: 2000 }, { res_up: [3.2, 0], res_down: [0.4, 0], status: ['es fehlen 1,20 m'] }],
         [{ meterType: 'prowirl', disturbance: 'exp', dn: 100, step_h: 20 }, { res_up: [1.86, 0], res_down: [0.5, 0] }], // 17 · 100 + 8 · 20 mm

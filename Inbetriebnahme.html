@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inbetriebnahme – Techniker Berechnungstools</title>
-    <meta name="description" content="Checklisten für die Inbetriebnahme von 21 Gerätefamilien von Endress+Hauser, vom Einbau bis zur Prüfung, zum Abhaken.">
+    <meta name="description" content="Checklisten für die Inbetriebnahme von 24 Gerätefamilien von Endress+Hauser, vom Einbau bis zur Prüfung, zum Abhaken.">
     <meta property="og:title" content="Inbetriebnahme – Techniker Berechnungstools">
-    <meta property="og:description" content="Checklisten für die Inbetriebnahme von 21 Gerätefamilien von Endress+Hauser, vom Einbau bis zur Prüfung, zum Abhaken.">
+    <meta property="og:description" content="Checklisten für die Inbetriebnahme von 24 Gerätefamilien von Endress+Hauser, vom Einbau bis zur Prüfung, zum Abhaken.">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
@@ -53,14 +53,15 @@
             <button class="action-btn" onclick="resetCurrent()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Haken entfernen</button>
             <button class="action-btn" onclick="exportPagePDF('Inbetriebnahme-Checkliste')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
         </div>
-        <div class="description">Wähle dein Gerät und hake die Schritte ab. Der Stand bleibt auf diesem Gerät gespeichert. Die Schritte stammen aus den Betriebsanleitungen von Endress+Hauser und sind in eigenen Worten zusammengefasst. Je nach Softwareversion heißen Menüpunkte etwas anders.</div>
+        <div class="description">Wähle dein Gerät und hake die Schritte ab. Der Stand bleibt auf diesem Gerät gespeichert. Die Schritte stammen aus den Betriebsanleitungen von Endress+Hauser und sind in eigenen Worten zusammengefasst. „Praxistipp“ heißt: allgemeine Erfahrung, steht so nicht in der Anleitung. Je nach Softwareversion heißen Menüpunkte etwas anders.</div>
 
         <label class="ibn-wahl">Gerät<select class="input-field" id="ibn_geraet"></select></label>
+        <nav id="eh_knoepfe" hidden></nav>
         <div class="progress-label" id="prog_label" role="status"></div>
         <div class="progress-bar"><div class="progress-fill" id="prog_fill"></div></div>
         <div id="checklist"></div>
         <p class="ibn-hinweis" id="ibn_quelle"></p>
-        <p class="ibn-hinweis">Die Liste ersetzt die Anleitung nicht. Bei Ex-Bereichen, SIL und Eichpflicht gelten zusätzlich die eigenen Unterlagen dafür.</p>
+        <p class="ibn-hinweis">Die Liste ersetzt die Anleitung nicht. „Praxistipp“ kennzeichnet Hinweise, die nicht daraus stammen. Bei Ex-Bereichen, SIL und Eichpflicht gelten zusätzlich die eigenen Unterlagen dafür.</p>
     </div></div>
 
     <footer class="bottom-header"><p>Keine Gewähr. Gerätespezifische Inbetriebnahmeanleitung (BA) stets beachten.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
@@ -68,6 +69,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="eh-inbetriebnahme.js"></script>
+    <script src="eh-geraete.js"></script>
     <script>
     const SPEICHER = 'ibn_state_v2'; // { geraet, haken: { Gerät: [Titel der erledigten Schritte] } }
     const $ = id => document.getElementById(id);
@@ -107,6 +109,7 @@
                 });
                 return b;
             })]));
+        ehKnoepfe($('eh_knoepfe'), 'ibn', g.key);
         $('ibn_quelle').textContent = 'Quelle: ' + g.quelle + '.';
         fortschritt();
     }
@@ -115,6 +118,7 @@
         sichern();
         render();
     }
+    ehAuswahlMerken($('ibn_geraet'));
     $('ibn_geraet').addEventListener('change', () => { stand.geraet = $('ibn_geraet').value; sichern(); render(); });
     render();
     </script>

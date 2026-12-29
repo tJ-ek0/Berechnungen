@@ -59,7 +59,9 @@ const SCHRITTE = {
         await p.goto(url);
         const bild = () => p.evaluate(() => document.querySelector('.mp-buehne > svg').innerHTML);
         const bewegt = async () => { const a = await bild(); await p.waitForTimeout(400); return a !== await bild(); };
-        ok(await bewegt(), n + ': bewegt sich nicht');
+        // Unter Last kommt das nächste Bild später: bis zu 5 s auf eine Änderung warten
+        const aendert = async f => { const a = await f(); for (let i = 0; i < 50; i++) { await p.waitForTimeout(100); if (a !== await f()) return true; } return false; };
+        ok(await aendert(bild), n + ': bewegt sich nicht');
         await p.click('.mp-pause'); ok(!await bewegt(), n + ': läuft trotz Anhalten');
         const setze = w => p.evaluate(w => { for (const k in w) { const e = document.querySelector(`[data-regler="${k}"]`); e.value = w[k]; e.dispatchEvent(new Event('input')); } return document.querySelector('.mp-werte').innerText; }, w);
         const text = await setze(SOLL[n][0]);
@@ -71,7 +73,7 @@ const SCHRITTE = {
         for (const e of await p.$$('.mp-text .mp-buehne')) {
             const name = n + '/' + await e.getAttribute('data-prinzip'), lage = () => e.evaluate(x => x.querySelector('svg').innerHTML);
             await e.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
-            const vorher = await lage(); await p.waitForTimeout(400); ok(vorher !== await lage(), name + ': bewegt sich nicht');
+            ok(await aendert(lage), name + ': bewegt sich nicht');
             const t = await e.evaluate(x => { let t = ''; const r = [...x.querySelectorAll('[data-regler]')]; for (const a of [0, 1]) for (const b of [0, 1]) { r.forEach((s, i) => { s.value = s.options ? s.options[(i ? b : a) ? s.options.length - 1 : 0].value : (i ? b : a) ? s.max : s.min; s.dispatchEvent(new Event('input')); }); t += x.innerText + x.querySelector('svg').innerHTML; } return t; });
             ok(!/NaN|Infinity|undefined/.test(t), name + ': kaputte Endstellung');
             const soll = SCHRITTE[name.split('/')[1]]; if (!soll) continue;

@@ -76,6 +76,7 @@
             <label>Gerät<select class="input-field" id="dev_filter"></select></label>
             <label>Nummer oder Stichwort<input class="input-field" type="text" id="search" placeholder="z. B. 962 oder Leerrohr" autocomplete="off"></label>
         </div>
+        <nav id="eh_knoepfe" hidden></nav>
         <div class="cat-row" id="cat_row"></div>
         <p class="geraet-info" id="geraet_info"></p>
         <div id="led_list"></div>
@@ -100,6 +101,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="eh-codes.js"></script>
+    <script src="eh-geraete.js"></script>
     <script>
         const SEITE = 60; // so viele Karten auf einmal
         const BUCHSTABEN = { F: 'F Ausfall', C: 'C Funktionskontrolle', S: 'S Außerhalb der Spezifikation', M: 'M Wartungsbedarf', A: 'A Alarm', W: 'W Warnung', E: 'E Einstellbar' };
@@ -145,6 +147,7 @@
                 return b;
             }));
             $('cat_row').hidden = vorhanden.size < 2;
+            ehKnoepfe($('eh_knoepfe'), 'codes', wahl);
             $('geraet_info').textContent = g ? 'Quelle: ' + g.quelle + '.' + (g.key === 'fmu90' ? ' Im Display stehen zwischen Buchstabe und Nummer noch zwei Stellen für den Kanal, zum Beispiel „E 01 641“ für Sensor 1. „00“ heißt: kein bestimmter Kanal.' : g.key === 'memosens' ? ' Gemeint sind Meldungen der angeschlossenen Sensoren. Meldungen des Messumformers stehen unter Liquiline.' : '') : '';
             $('led_list').replaceChildren(...(g && !s.nr && !s.wort && !buchstabe ? g.led : []).map(([a, b, c]) => neu('div', 'led', neu('strong', '', a), b + '. ' + c + (c.endsWith('.') ? '' : '.'))));
 
@@ -167,6 +170,7 @@
         }
 
         ['input', 'change'].forEach(t => ['dev_filter', 'search'].forEach(id => $(id).addEventListener(t, () => { grenze = SEITE; render(); })));
+        ehAuswahlMerken($('dev_filter'));
         $('mehr').addEventListener('click', () => { grenze += SEITE; render(); });
         render();
     </script>
