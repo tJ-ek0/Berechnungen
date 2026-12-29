@@ -1,6 +1,6 @@
 // Checklisten für die Inbetriebnahme von Geräten von Endress+Hauser.
 // Schritte und Zahlen stammen aus der genannten Unterlage, die Texte sind eigene Kurzfassungen.
-// Schritt: [Titel, Erklärung, Menüweg oder '']
+// Schritt: [Titel, Erklärung, Menüweg oder '', Tabelle { kopf, zeilen, unter } falls nötig]
 'use strict';
 
 const IBN_VERDRAHTUNG = [
@@ -133,8 +133,11 @@ const EH_IBN = [
         ['Einbau', [IBN_EINBAU,
             ['Strahl freihalten', 'Keine Leiter, kein Rührwerk und kein Befüllstrom im Strahlkegel. Das Tool „Radar-Einbau“ berechnet den Kegel.', ''],
             ['Antenne senkrecht zur Oberfläche', 'Schief montiert geht ein Teil des Echos verloren.', ''],
-            ['Stutzenhöhe prüfen', 'Die zulässige Höhe hängt von Antenne und Stutzendurchmesser ab. Gekapselte Antenne aus PVDF, 40 mm: 600 mm bei 50 bis 80 mm Durchmesser, 1000 mm bei 80 bis 100 mm, 1250 mm bei 100 bis 150 mm, 1850 mm ab 150 mm. Integrierte Antenne aus PEEK, 40 mm: 400 mm bei 40 bis 50 mm Durchmesser, 550 mm bei 50 bis 80 mm, 850 mm bei 80 bis 100 mm, 1050 mm bei 100 bis 150 mm, 1600 mm ab 150 mm.', ''],
-            ['Drehmoment beachten', 'Am Sechskant drehen, nie am Gehäuse. Gekapselte PVDF-Antenne mit 40 mm höchstens 30 Nm, die Antennen aus PEEK (20 und 40 mm) und die Drip-off-Antenne aus PTFE (50 mm) höchstens 50 Nm.', '']]],
+            ['Stutzenhöhe prüfen', 'Gemeint ist die Länge des Stutzens. Die zulässige Höhe hängt von Antenne und Stutzendurchmesser ab. Ist der Stutzen höher als in der Tabelle, misst das Gerät schlechter. Dann vorher beim Hersteller nachfragen. Das Stutzenende muss glatt und ohne Grat sein.', '',
+                { kopf: ['Durchmesser', 'PVDF 40 mm', 'PTFE 50 mm', 'PEEK 20 mm', 'PEEK 40 mm'], unter: 'Größte Stutzenhöhe in mm je Antenne. PVDF: gekapselt, PTFE: Drip-off, PEEK: integriert. Ein Strich heißt: In der Anleitung steht dafür kein Wert.',
+                    zeilen: [['40–50 mm', '–', '–', '200', '400'], ['50–80 mm', '600', '750', '300', '550'], ['80–100 mm', '1000', '1150', '450', '850'], ['100–150 mm', '1250', '1450', '550', '1050'], ['ab 150 mm', '1850', '2200', '850', '1600']] }],
+            ['Drehmoment beachten', 'Am Sechskant drehen, nie am Gehäuse. Diese Werte nicht überschreiten.', '',
+                { kopf: ['Antenne', 'Höchstens', 'Schlüssel'], zeilen: [['PVDF 40 mm, gekapselt', '30 Nm', '50 mm'], ['PTFE 50 mm, Drip-off', '50 Nm', '55 mm'], ['PEEK 20 mm, integriert', '50 Nm', '36 mm'], ['PEEK 40 mm, integriert', '50 Nm', '55 mm']] }]]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
             ['Assistent starten', 'Ihn ganz bis zum Ende durchgehen. Nach einem Abbruch sind die Einstellungen unklar, dann auf Werkseinstellung zurücksetzen.', 'Benutzerführung → Inbetriebnahme'],

@@ -8,7 +8,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 60 Rechner und Nachschlagewerke sowie 9 Erklärseiten in 11 Kategorien
+## 61 Rechner und Nachschlagewerke sowie 20 Erklärseiten in 12 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
@@ -100,6 +100,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **Rohrklassen (ASME)** | ASME B36.10 Wanddicken und Innendurchmesser (Schedule 5–XXS) |
 | **Prozessanschlüsse** | Übersicht messtechnischer Prozessanschlüsse und Dichtflächen |
 | **E+H Fehlercodes** | Diagnosemeldungen für 26 Gerätefamilien mit Bedeutung, Abhilfe und Verhalten ab Werk |
+| **Fehlersuche nach Symptom** | Prüfschritte der Reihe nach für 14 Durchfluss- und Füllstandgeräte, auch ohne Fehlercode |
 
 ### Strahlenschutz
 | Tool | Beschreibung |

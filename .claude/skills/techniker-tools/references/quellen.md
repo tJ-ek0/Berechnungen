@@ -50,6 +50,25 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Deltatop: Tabelle der Einlaufstrecken auch mit BA368P/00/de/07.08 verglichen, alle Werte gleich.
 - Levelflex: Ein befestigtes Seil muss mindestens 10 mm je Meter durchhängen, nie „straff“ schreiben.
 - Checklisten, nicht aus den Anleitungen und deshalb mit „Praxistipp“ gekennzeichnet, unter anderem: Strom mit 4, 12 und 20 mA simulieren, Anzeige bei Stillstand prüfen, Strahlenschutzbeauftragter beim FMG50 (dort als Pflicht statt als Praxistipp gekennzeichnet) und der Hinweis zum Luftdruck bei Absolutdruckgeräten.
+- FTW31: „Rote LED blinkt bei bedeckter Sonde, Empfindlichkeit zu hoch“ steht in TI00375F.
+- FMR60B, Stutzenhöhen und Schlüsselweiten: BA02247F 06.25, Kapitel 5.3. Dort steht einmal „1000 mm (24 in)“, die Zollangabe ist ein Druckfehler.
+
+## Fehlersuche nach Symptom
+
+- Daten in `eh-fehlersuche.js`, Unterlage je Gerät wie bei den Fehlercodes. Ohne Kennzeichen: Tabelle zur Störungsbehebung. `k`: anderes Kapitel derselben Anleitung, Zuordnung zum Symptom ist von uns. `p`: Praxistipp.
+- Bei Durchflussgeräten kennt die Tabelle nur „Gerät misst falsch“. „Springt“, „zeigt null“ und „zeigt Durchfluss bei Stillstand“ sind deshalb eigene Zuordnungen.
+- Prosonic Flow W 400: Die Tabelle nennt Elektroden- und Spulenkabel, vermutlich vom Promag übernommen. Bei uns steht „Kabel zu den Sensoren“.
+- Noch ohne Symptomliste: Druck, Temperatur, Analyse, Liquicap, Gammapilot, Silopilot und die Grenzschalter.
+
+## Ex-i-Nachweis
+
+- Rechenweg, 1-%-Schwelle, Halbierung und Obergrenze 600 nF oder 1 µF: Schulungsunterlage der thuba AG zu EN IEC 60079-14 (dort Abschnitt 6.14.3.3) und Broschüre „Intrinsic Safety“ von Pepperl+Fuchs. Die Norm selbst lag nicht vor.
+- Beide schreiben „größer als 1 %“, das Tool halbiert schon ab genau 1 %, also auf der sicheren Seite.
+- Laut Pepperl+Fuchs stand die Obergrenze früher nur in Teil 25, laut thuba jetzt auch in Teil 14.
+- Echte Werte im Test: RN221N nach XA02242K.
+
+## Nicht nach Endress+Hauser
+
 - Turbinenzähler: keine Unterlage von Endress+Hauser, deshalb nicht enthalten.
 
 ## Nicht belegt, auf den Seiten so gekennzeichnet

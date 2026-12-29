@@ -14,6 +14,15 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <style>
+        .ibn-felder{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .ibn-felder label{font-size:14px;font-weight:600;color:var(--text-primary);min-width:0}
+        .ibn-felder :is(input,textarea){width:100%;margin-top:6px;box-sizing:border-box;font:inherit;font-weight:400}
+        .ibn-felder .breit{grid-column:1/-1}
+        .ibn-tab{background:var(--bg-default);border-radius:var(--radius-md);padding:10px 12px;margin:-2px 0 6px;font-size:13px;line-height:1.4;color:var(--text-secondary)}
+        .ibn-tab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+        .ibn-tab :is(th,td){padding:5px 4px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border-default);background:none}
+        .ibn-tab th{color:var(--text-primary)}
+        .ibn-tab p{margin:8px 0 0}
         .action-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
         .action-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:13px;font-weight:500;border-radius:var(--radius-md);border:1px solid var(--border-default);background:var(--bg-default);color:var(--text-secondary);cursor:pointer;font-family:var(--font-sans)}
         .action-btn:hover{background:var(--bg-subtle);color:var(--text-primary)}
@@ -51,15 +60,19 @@
     <div class="page-container"><div class="container">
         <div class="action-bar">
             <button class="action-btn" onclick="resetCurrent()"><svg viewBox="0 0 16 16"><path d="M3.38 8A4.62 4.62 0 0 1 8 3.38 4.63 4.63 0 0 1 12.1 6.5H9.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 0-1.5 0v1.743A6.13 6.13 0 0 0 8 1.88 6.12 6.12 0 0 0 1.88 8 6.12 6.12 0 0 0 8 14.12 6.13 6.13 0 0 0 13.646 10a.75.75 0 0 0-1.39-.57A4.63 4.63 0 0 1 8 12.62 4.62 4.62 0 0 1 3.38 8Z"/></svg> Haken entfernen</button>
-            <button class="action-btn" onclick="exportPagePDF('Inbetriebnahme-Checkliste')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+            <button class="action-btn" onclick="exportPagePDF('Inbetriebnahme-Protokoll')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> Protokoll als PDF</button>
         </div>
-        <div class="description">Wähle dein Gerät und hake die Schritte ab. Der Stand bleibt auf diesem Gerät gespeichert. Die Schritte stammen aus den Betriebsanleitungen von Endress+Hauser und sind in eigenen Worten zusammengefasst. „Praxistipp“ heißt: allgemeine Erfahrung, steht so nicht in der Anleitung. Je nach Softwareversion heißen Menüpunkte etwas anders.</div>
+        <div class="description">Wähle dein Gerät und hake die Schritte ab. Unten trägst du Messstelle und Werte ein und speicherst alles als PDF. Haken und Angaben bleiben nur auf deinem Handy oder PC. Die Schritte stammen aus den Betriebsanleitungen von Endress+Hauser und sind in eigenen Worten zusammengefasst. „Praxistipp“ heißt: allgemeine Erfahrung, steht so nicht in der Anleitung. Je nach Softwareversion heißen Menüpunkte etwas anders.</div>
 
         <label class="ibn-wahl">Gerät<select class="input-field" id="ibn_geraet"></select></label>
         <nav id="eh_knoepfe" hidden></nav>
         <div class="progress-label" id="prog_label" role="status"></div>
         <div class="progress-bar"><div class="progress-fill" id="prog_fill"></div></div>
         <div id="checklist"></div>
+        <h2 class="ibn-teil">Angaben für das Protokoll</h2>
+        <div class="ibn-felder" id="felder"></div>
+        <p class="ibn-hinweis">Die Angaben werden nicht übertragen und stehen auch nicht im geteilten Link. Je Gerätetyp wird ein Protokoll gemerkt. Speichere also erst das PDF und beginne dann das nächste Protokoll.</p>
+        <button class="action-btn" type="button" id="neues_protokoll" style="margin-top:12px">Neues Protokoll beginnen</button>
         <p class="ibn-hinweis" id="ibn_quelle"></p>
         <p class="ibn-hinweis">Die Liste ersetzt die Anleitung nicht. „Praxistipp“ kennzeichnet Hinweise, die nicht daraus stammen. Bei Ex-Bereichen, SIL und Eichpflicht gelten zusätzlich die eigenen Unterlagen dafür.</p>
     </div></div>
@@ -71,9 +84,12 @@
     <script src="eh-inbetriebnahme.js"></script>
     <script src="eh-geraete.js"></script>
     <script>
-    const SPEICHER = 'ibn_state_v2'; // { geraet, haken: { Gerät: [Titel der erledigten Schritte] } }
+    const SPEICHER = 'ibn_state_v2'; // { geraet, haken: { Gerät: [Titel der erledigten Schritte] }, felder: { Gerät: { Feld: Text } } }
     const $ = id => document.getElementById(id);
-    let stand = { geraet: '', haken: {} };
+    let stand = { geraet: '', haken: {}, felder: {} };
+    const FELDER = [['stelle', 'Messstelle', 'z. B. FT-101'], ['sn', 'Seriennummer', 'vom Typenschild'], ['datum', 'Datum', '', 'date'], ['name', 'Bearbeitet von', ''],
+        ['w4', 'Wert bei 4 mA', 'mit Einheit'], ['w20', 'Wert bei 20 mA', 'mit Einheit'], ['daempfung', 'Dämpfung', 'z. B. 2 s'], ['fehlerstrom', 'Fehlerstrom', 'z. B. 3,6 mA'],
+        ['werte', 'Weitere eingestellte Werte', 'z. B. Leer 5 m, Voll 4,5 m', 'lang'], ['bem', 'Bemerkung', '', 'lang']];
     try { stand = Object.assign(stand, JSON.parse(localStorage.getItem(SPEICHER))); } catch (e) { /* leerer Stand */ }
     const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { /* ohne Speicher weiter */ } };
     const span = (klasse, text) => Object.assign(document.createElement('span'), { className: klasse, textContent: text });
@@ -89,11 +105,33 @@
         $('prog_label').textContent = fertig + ' von ' + alle.length + ' Schritten erledigt';
         $('prog_fill').style.width = fertig / alle.length * 100 + '%';
     }
+    function tabelleBauen({ kopf, zeilen, unter }) {
+        const kasten = Object.assign(document.createElement('div'), { className: 'ibn-tab' }), t = document.createElement('table');
+        [kopf, ...zeilen].forEach((z, i) => t.insertRow().append(...z.map(w => Object.assign(document.createElement(i ? 'td' : 'th'), { textContent: w }))));
+        kasten.append(t);
+        if (unter) kasten.append(Object.assign(document.createElement('p'), { textContent: unter }));
+        return kasten;
+    }
+    $('felder').append(...FELDER.map(([id, name, beispiel, art]) => {
+        const f = document.createElement(art === 'lang' ? 'textarea' : 'input'), l = document.createElement('label');
+        if (art === 'lang') { f.rows = 3; l.className = 'breit'; } else f.type = art || 'text';
+        Object.assign(f, { id: 'p_' + id, className: 'input-field', placeholder: beispiel, autocomplete: 'off' });
+        f.dataset.nichtMerken = '';
+        f.addEventListener('input', () => { (stand.felder[aktiv().key] = stand.felder[aktiv().key] || {})[id] = f.value; sichern(); });
+        l.append(name, f);
+        return l;
+    }));
+    function pdfInhalt() {
+        const g = aktiv(), haken = stand.haken[g.key] || [], w = stand.felder[g.key] || {};
+        return [['titel', g.name], ...FELDER.map(([id, name, , art]) => ['feld', name, (art === 'date' ? (w[id] || '').split('-').reverse().join('.') : w[id]) || '-']),
+            ['text', $('prog_label').textContent + '. Grundlage: ' + g.quelle + '.'],
+            ...g.teile.flatMap(([titel, schritte]) => [['titel', titel], ...schritte.map(([name]) => ['haken', name, haken.includes(name)])])];
+    }
     function render() {
         const g = aktiv();
         $('checklist').replaceChildren(...g.teile.flatMap(([titel, schritte]) => [
             Object.assign(document.createElement('h2'), { className: 'ibn-teil', textContent: titel }),
-            ...schritte.map(([name, text, weg]) => {
+            ...schritte.flatMap(([name, text, weg, tabelle]) => {
                 const b = Object.assign(document.createElement('button'), { type: 'button', className: 'check-item' }), t = span('ci-text', '');
                 t.append(span('ci-title', name), span('ci-sub', text));
                 if (weg) t.append(span('ci-weg', weg));
@@ -107,8 +145,9 @@
                     sichern();
                     fortschritt();
                 });
-                return b;
+                return tabelle ? [b, tabelleBauen(tabelle)] : [b];
             })]));
+        FELDER.forEach(([id]) => { $('p_' + id).value = (stand.felder[g.key] || {})[id] || ''; });
         ehKnoepfe($('eh_knoepfe'), 'ibn', g.key);
         $('ibn_quelle').textContent = 'Quelle: ' + g.quelle + '.';
         fortschritt();
@@ -118,6 +157,11 @@
         sichern();
         render();
     }
+    $('neues_protokoll').addEventListener('click', () => {
+        if (!confirm('Alle Haken und Angaben für ' + aktiv().name + ' löschen?')) return;
+        delete stand.felder[aktiv().key];
+        resetCurrent();
+    });
     ehAuswahlMerken($('ibn_geraet'));
     $('ibn_geraet').addEventListener('change', () => { stand.geraet = $('ibn_geraet').value; sichern(); render(); });
     render();

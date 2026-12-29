@@ -45,6 +45,15 @@ module.exports = {
         [{ li: 0.1 }, { r_len: [182, 0], statusBar: ['50-%-Regel'] }, 'loadExample()'], // (41,5 − 5) ÷ 0,2 = 182,5 m
         [{ len: 400 }, { statusBar: ['Kapazität'] }, 'loadExample()'],
         [{ niv_g: 'ib', zone: 0 }, { statusBar: ['Schutzniveau'] }, 'loadExample()'], [{ gr_g: 2 }, { statusBar: ['Gasgruppe'] }, 'loadExample()'],
+        // RN221N nach XA02242K: Uo 27,3 V, Io 87,6 mA, Po 597 mW, IIC 86 nF und 5,2 mH. (86 − 5) nF ÷ 200 nF/km = 405 m
+        [{ uo: 27.3, io: 87.6, po: 597, co: 86, lo: 5.2, ui: 30, ii: 300, pi_: 1000, ci: 5, li: 0, len: 400 }, { r_erg: ['Passt zusammen'], r_len: [405, 0] }, 'loadExample()'],
+        // Dieselbe Barriere, IIB 683 nF und 18,9 mH: (683 − 5) ÷ 200 = 3390 m
+        [{ uo: 27.3, io: 87.6, po: 597, co: 683, lo: 18.9, ui: 30, ii: 300, pi_: 1000, ci: 5, li: 0, len: 400, gr_b: 2 }, { r_len: [3390, 0] }, 'loadExample()'],
+        // Durchgerechnetes Beispiel 3 aus der Broschüre „Intrinsic Safety“ von Pepperl+Fuchs, 200 m Kabel: 0,04 + 0,3 µF und 0,2 + 5 mH, Co auf 600 nF begrenzt
+        [{ uo: 10.5, io: 13, po: 34, co: 2410, lo: 210, ui: 16, ii: 52, pi_: 169, ci: 300, li: 5, len: 200 }, { r_erg: ['Passt zusammen'], r_c: [340, 0], r_l: [5.2, 0], r_len: [1500, 0], statusBar: ['50-%-Regel'] }, 'loadExample()'],
+        // Obergrenze nach dem Halbieren: IIC 600 nF, (600 − 20) ÷ 200 = 2900 m; IIB 1000 nF, (1000 − 30) ÷ 200 = 4850 m
+        [{ co: 1500, lo: 10, ci: 20, li: 0.1 }, { r_len: [2900, 0] }, 'loadExample()'],
+        [{ co: 3000, lo: 20, ci: 30, li: 0.2, gr_b: 2 }, { r_len: [4850, 0] }, 'loadExample()'],
     ],
     Kv_Wert: [
         [{}, { r_haupt: [10, 0], r_kvs: [16, 0], r_art: ['normal'] }], // Definition: 10 m³/h Wasser bei 1 bar

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fehlersuche nach Symptom – Techniker Berechnungstools</title>
+    <meta name="description" content="Messwert springt, steht oder ist null? Prüfschritte der Reihe nach für 14 Durchfluss- und Füllstandgeräte von Endress+Hauser.">
+    <meta property="og:title" content="Fehlersuche nach Symptom – Techniker Berechnungstools">
+    <meta property="og:description" content="Messwert springt, steht oder ist null? Prüfschritte der Reihe nach für 14 Durchfluss- und Füllstandgeräte von Endress+Hauser.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+        .action-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:13px;font-weight:500;border-radius:var(--radius-md);border:1px solid var(--border-default);background:var(--bg-default);color:var(--text-secondary);cursor:pointer;font-family:var(--font-sans)}
+        .action-btn:hover{background:var(--bg-subtle);color:var(--text-primary)}
+        .action-btn svg{width:14px;height:14px;fill:currentColor}
+        .section-title{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px 0}
+        .sy-wahl{font-size:14px;font-weight:600;color:var(--text-primary);display:block;margin-bottom:14px}
+        .sy-wahl select{width:100%;margin-top:6px;box-sizing:border-box}
+        .geraet-info{font-size:14px;line-height:1.5;color:var(--text-secondary);margin:14px 0}
+        .err-card{background:var(--bg-default);border-radius:var(--radius-md);margin-bottom:8px}
+        .err-card summary{display:flex;gap:12px;align-items:center;padding:13px 14px;cursor:pointer;list-style:none}
+        .err-card summary::-webkit-details-marker{display:none}
+        .err-card summary::after{content:"";margin-left:auto;flex-shrink:0;width:8px;height:8px;border:solid var(--text-tertiary);border-width:0 2px 2px 0;transform:rotate(45deg)}
+        .err-card[open] summary::after{transform:rotate(225deg)}
+        .err-title{font-size:15px;font-weight:600;color:var(--text-primary);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+        .err-innen{margin:0;padding:0 14px 6px 34px;font-size:14.5px;line-height:1.5;color:var(--text-secondary)}
+        .err-innen li{margin:0 0 12px;padding-left:4px}
+        .err-innen strong{color:var(--text-primary);display:block}
+        .herkunft{display:block;font-size:13px;color:var(--text-tertiary)}
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="eh_fehlersuche" data-no-twocol>
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right"><button class="theme-toggle" id="themeToggle"><span id="themeIcon"></span></button></div>
+    </header>
+    <div class="back-bar"><a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a></div>
+
+    <div class="page-container"><div class="container">
+        <div class="action-bar">
+            <button class="action-btn" onclick="exportPagePDF('Fehlersuche')"><svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> PDF</button>
+        </div>
+
+        <div class="description">Kein Fehlercode, aber der Messwert springt, steht oder ist null? Wähle dein Gerät und tippe auf das Symptom. Arbeite die Schritte von oben nach unten ab. Sie sind in eigenen Worten zusammengefasst.</div>
+
+        <label class="sy-wahl">Gerät<select class="input-field" id="sy_geraet"><option value="">Bitte wählen</option></select></label>
+        <nav id="eh_knoepfe" hidden></nav>
+        <div id="symptome"></div>
+        <p class="geraet-info" id="sy_quelle" role="status"></p>
+        <p class="geraet-info"><strong>Woher die Schritte kommen:</strong> Ohne Zusatz stehen sie in der Tabelle zur Störungsbehebung der Betriebsanleitung. „Anderes Kapitel“ heißt: Der Hinweis steht in derselben Anleitung, die Zuordnung zum Symptom ist von uns. „Praxistipp“ ist allgemeine Erfahrung und steht nicht in der Anleitung.</p>
+        <p class="geraet-info"><strong>Vor dem Öffnen:</strong> Gerät spannungsfrei schalten. Im Ex-Bereich gelten die eigenen Ex-Unterlagen. Leitungen vor dem Ausbau drucklos machen. Hängt eine Regelung oder Abschaltung am Messwert, vorher mit der Anlage absprechen.</p>
+    </div></div>
+
+    <footer class="bottom-header"><p>Keine Gewähr. Vor Arbeiten am Gerät immer die Betriebsanleitung (BA) beachten.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="eh-codes.js"></script>
+    <script src="eh-fehlersuche.js"></script>
+    <script src="eh-geraete.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        const neu = (tag, klasse, ...kinder) => { const e = document.createElement(tag); if (klasse) e.className = klasse; e.append(...kinder); return e; };
+        const HERKUNFT = { k: 'Anderes Kapitel', p: 'Praxistipp' };
+        const gruppen = {};
+        EH_SUCHE.forEach(g => (gruppen[g.prinzip] = gruppen[g.prinzip] || Object.assign(neu('optgroup'), { label: g.prinzip })).append(new Option(g.name, g.key)));
+        $('sy_geraet').append(...Object.values(gruppen));
+
+        const aktiv = () => EH_SUCHE.find(g => g.key === $('sy_geraet').value);
+        function render() {
+            const g = aktiv();
+            $('symptome').replaceChildren(...(g ? g.liste : []).map(({ symptom, schritte }) => neu('details', 'err-card',
+                neu('summary', '', neu('span', 'err-title', symptom)),
+                neu('ol', 'err-innen', ...schritte.map(([ursache, tun, woher]) => neu('li', '', neu('strong', '', ursache), tun, ...(woher ? [neu('span', 'herkunft', HERKUNFT[woher])] : [])))))));
+            $('sy_quelle').textContent = g ? 'Quelle: ' + g.quelle + '.' : 'Es gibt Listen für ' + EH_SUCHE.length + ' Durchfluss- und Füllstandgeräte.';
+            ehKnoepfe($('eh_knoepfe'), 'suche', g && g.key);
+        }
+        // Offene Symptome kommen ins PDF, sonst alle
+        function pdfInhalt() {
+            const g = aktiv();
+            if (!g) return [['text', 'Kein Gerät gewählt.']];
+            const offen = [...document.querySelectorAll('.err-card')].map(d => d.open), alle = !offen.includes(true);
+            return [['titel', g.name], ['text', 'Quelle: ' + g.quelle], ...g.liste.filter((s, i) => alle || offen[i]).flatMap(s => [['titel', s.symptom],
+                ...s.schritte.map(([ursache, tun, woher]) => ['haken', ursache + ': ' + tun + (woher ? ' (' + HERKUNFT[woher] + ')' : ''), false])])];
+        }
+        $('sy_geraet').addEventListener('change', render);
+        $('sy_geraet').addEventListener('input', render);
+        ehAuswahlMerken($('sy_geraet'));
+        render();
+    </script>
+</body>
+</html>

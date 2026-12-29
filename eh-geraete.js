@@ -1,5 +1,7 @@
-// Knöpfe zwischen Fehlercodes, Inbetriebnahme, Einlaufstrecken und Messprinzip.
+// Knöpfe zwischen Fehlercodes, Fehlersuche, Inbetriebnahme, Einlaufstrecken und Messprinzip.
 // Neues Gerät: eine Zeile ergänzen. null heißt, dort gibt es das Gerät nicht, dann erscheint auch kein Knopf.
+// Für diese Geräte gibt es Symptomlisten in eh-fehlersuche.js, mit demselben Schlüssel wie bei den Fehlercodes
+const EH_MIT_SUCHE = ['promagP', 'promagW400', 'promagW10', 'promass', 'prowirl', 'tmass', 'prosonicP500', 'prosonicW400', 'fmr60b', 'fmr5x', 'fmr20', 'fmp5x', 'fmu4x', 'fmu90'];
 const EH_GERAETE = [
     // Name, Fehlercodes, Inbetriebnahme, Einlaufstrecken, Messprinzip (auch mehrere)
     ['Promag P 300', 'promagP', 'promag', 'promag', 'MID'],
@@ -28,19 +30,20 @@ const EH_GERAETE = [
     ['iTEMP TMT82', 'tmt82', 'tmt82', null, 'Temperatur'],
     ['CM44x', 'cm44x', 'cm44x', null, 'pH', 'Leitfaehigkeit', 'Sauerstoff', 'Truebung'],
     ['Memosens', 'memosens', 'cm44x', null, 'pH', 'Leitfaehigkeit', 'Sauerstoff', 'Truebung'],
-].map(([name, codes, ibn, einlauf, ...prinzip]) => ({ name, codes, ibn, einlauf, prinzip }));
+].map(([name, codes, ibn, einlauf, ...prinzip]) => ({ name, codes, suche: EH_MIT_SUCHE.includes(codes) ? codes : null, ibn, einlauf, prinzip }));
 
 const EH_PRINZIPNAMEN = { Leitfaehigkeit: 'Leitfähigkeit', Truebung: 'Trübung', Hydrostatik: 'Füllstand über Druck' };
 
 const EH_ZIELE = [
     ['ibn', 'Inbetriebnahme', k => 'Inbetriebnahme.html?ibn_geraet=' + k],
     ['codes', 'Fehlercodes', k => 'EH_Fehlercodes.html?dev_filter=' + k],
+    ['suche', 'Fehlersuche', k => 'Fehlersuche.html?sy_geraet=' + k],
     // Ausführung mitgeben, sonst gälte die zuletzt bei einem anderen Gerät gewählte
     ['einlauf', 'Einlaufstrecken', k => 'Einbaulaengen.html?meterType=' + k + '&variant=std'],
     ['prinzip', 'Messprinzip', k => 'Prinzip_' + k + '.html'],
 ];
 
-// seite: 'codes', 'ibn' oder 'einlauf'; key: dort gewähltes Gerät
+// seite: 'codes', 'suche', 'ibn' oder 'einlauf'; key: dort gewähltes Gerät
 function ehKnoepfe(kasten, seite, key) {
     const dabei = EH_GERAETE.filter(g => key && g[seite] === key);
     kasten.className = 'eh-knoepfe';
