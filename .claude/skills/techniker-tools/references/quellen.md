@@ -29,7 +29,7 @@ Zuletzt abgeglichen im Dezember 2026. Die Unterlagen liegen auf dem Dokumentense
 
 Die Unterlage je Gerät steht in den Daten selbst: `eh-codes.js` (Feld `quelle`), `eh-inbetriebnahme.js` (Feld `quelle`) und `Einbaulaengen.html` (Objekt `GERAETE`).
 
-Codes des Promag P 300: Stand ist die neuere englische Ausgabe BA01393D/06/EN/05.22. Die ältere deutsche Ausgabe 04.19 weicht bei 143, 302 und 599 ab. Die deutsche Modbus-Anleitung BA01395D/06/DE/05.22 bestätigt den neueren Stand.
+Codes des Promag P 300: Stand ist die deutsche Ausgabe BA01393D/06/DE/05.22. Die ältere Ausgabe 04.19 weicht bei 143, 302 und 599 ab.
 
 Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraete.js`. Daraus entstehen die Knöpfe zwischen den Seiten.
 
@@ -39,8 +39,10 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - t-mass: Der zusätzliche Messfehler ist aus einem Diagramm abgelesen und nur ein Anhaltswert.
 - Deltabar PMD75B: Beim Befüllen bleibt das Ausgleichsventil laut Anleitung geschlossen.
 - Liquicap M: Stand ist die deutsche Ausgabe BA00298F/00/DE/14.17.
-- Deutsche Menünamen geprüft mit: BA01001F/00/DE/22.20, BA02247F/00/DE/01.22, BA01993D/06/DE/02.21, BA01894F/00/DE/05.23, BA02136P/00/DE/01.21 sowie den Kurzanleitungen KA01030P, KA01027P und KA01422F. Neuer und nur englisch gelesen: BA01001F 25.24, BA02247F 05.24, BA01993D 03.23, BA00382P 21.22, BA00237F 13.12.
-- Bei Widerspruch gilt die neuere Ausgabe. Beispiel FMR60B: PVDF-Antenne 40 mm früher 50 Nm, seit 05.24 nur noch 30 Nm. Der In-situ-Abgleich beim t-mass steht erst in 03.23.
+- Deutsche Ausgaben, mit denen Checklisten und Menünamen geprüft sind: BA00237F 13.12, BA00382P 21.22, BA01001F 22.20, BA01393D 05.22, BA01894F 05.23, BA01993D 03.23, BA02247F 06.25. Beim Levelflex gibt es englisch schon 25.24, die Codes sind gleich.
+- Neueste deutsche Ausgaben finden: Produktseite auf www.de.endress.com, dort stehen die Dateinamen (zum Beispiel BA02247FDE_0625-00). Die Websuche kennt sie oft nicht.
+- Prosonic M: Die deutsche Ausgabe schreibt E281 und E661, die englische A281 und A661. Beide sind eingetragen.
+- Bei Widerspruch gilt die neuere Ausgabe. Beispiel FMR60B: PVDF-Antenne 40 mm früher 50 Nm, seit 05.24 nur noch 30 Nm. Die Vor-Ort-Justierung beim t-mass steht erst in 03.23.
 - FMR60B: Es gibt zwei Antennen mit 40 mm (PVDF und PEEK) mit verschiedenen Stutzenhöhen und Drehmomenten.
 - Deltatop: Tabelle der Einlaufstrecken auch mit BA368P/00/de/07.08 verglichen, alle Werte gleich.
 - Levelflex: Ein befestigtes Seil muss mindestens 10 mm je Meter durchhängen, nie „straff“ schreiben.

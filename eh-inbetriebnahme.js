@@ -112,7 +112,7 @@ const EH_IBN = [
             ['Rohr eintragen', 'Rundes oder rechteckiges Rohr, dazu Innendurchmesser oder Höhe und Breite. Ein falscher Wert verfälscht den Durchfluss direkt.', 'Setup → Sensorabgleich'],
             ['Einbaurichtung und Installationsfaktor', 'Nur ändern, wenn der Einbau davon abweicht.', 'Setup → Sensorabgleich'],
             ['Ausgänge und Schleichmenge einstellen', 'Messgröße und Bereich eintragen, dann die Schleichmenge.', 'Setup']]],
-        ['Prüfen', [['Bei schlechtem Einlauf vor Ort abgleichen', 'Reichen die Strecken nicht, kann ein Abgleich mit einer Vergleichsmessung helfen (In-situ-Abgleich).', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Bei schlechtem Einlauf vor Ort abgleichen', 'Reichen die Strecken nicht, kann ein Abgleich mit einer Vergleichsmessung helfen. In der Anleitung heißt er Vor-Ort-Justierung.', 'Experte → Sensor → Vor-Ort-Justierung'], ...IBN_ENDE]]] },
 
     { key: 'prosonicflow', name: 'Prosonic Flow P 500 und W 400', gruppe: 'Durchfluss', quelle: 'BA02025D und BA02086D, Prosonic Flow P 500 und W 400', teile: [
         ['Einbau', [IBN_EINBAU,
@@ -142,7 +142,7 @@ const EH_IBN = [
             ['Bei DK unter 2 den Nullpunkt anheben', '50 bis 80 mm über dem Behälterboden. Sonst kann das Echo des Bodens den Füllstand überdecken.', ''],
             ['Distanz bestätigen', 'Angezeigte Distanz mit einer Handmessung vergleichen. Dann nimmt das Gerät die Ausblendung fester Störechos auf.', 'Benutzerführung → Inbetriebnahme'],
             ['Stromausgang prüfen', 'Wer die ausgegebene Größe ändert, muss auch die Werte für 4 und 20 mA neu setzen.', '']]],
-        ['Prüfen', [['Echokurve als Referenz sichern', 'Die Option „Kunden-Referenzkurve“ wählen. So lässt sich später vergleichen, was sich verändert hat, zum Beispiel durch Ansatz.', 'Diagnose → Echokurve → Sicherung Referenzkurve'], ...IBN_ENDE]]] },
+        ['Prüfen', [['Echokurve als Referenz sichern', 'Die Option „Kundenreferenzkurve“ wählen. So lässt sich später vergleichen, was sich verändert hat, zum Beispiel durch Ansatz.', 'Diagnose → Echokurve → Sicherung Referenzkurve'], ...IBN_ENDE]]] },
 
     { key: 'fmr5x', name: 'Micropilot FMR51 und FMR52', gruppe: 'Füllstand', quelle: 'BA01049F, Micropilot FMR51 und FMR52', teile: [
         ['Einbau', [IBN_EINBAU, ['Strahl freihalten', 'Keine Einbauten und kein Befüllstrom im Strahlkegel. Antenne senkrecht zur Oberfläche.', '']]],
