@@ -5,7 +5,7 @@ const assert = require('assert');
 const dir = path.join(__dirname, '..');
 const stub = { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [] };
 const S = new Function('window', 'document', 'localStorage', 'navigator', fs.readFileSync(path.join(dir, 'shared.js'), 'utf8') +
-    '; return { formatDE, dezimalKomma, parseZahlDE, toolSuche, TOOL_STICHWORTE, _TOOL_META };')({}, stub, {}, {});
+    '; return { formatDE, dezimalKomma, parseZahlDE, toolSuche, TOOL_STICHWORTE, _TOOL_META };')(stub, stub, {}, {});
 const index = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 const cut = (from, to) => index.slice(index.indexOf(from), index.indexOf(to));
 const { DEFAULT_TOOLS, KATEGORIEN } = new Function(cut('const DEFAULT_TOOLS', 'let toolOrder') + '; return { DEFAULT_TOOLS, KATEGORIEN };')();

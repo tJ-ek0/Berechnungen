@@ -35,11 +35,11 @@ const EH_GERAETE = [
 const EH_PRINZIPNAMEN = { Leitfaehigkeit: 'Leitfähigkeit', Truebung: 'Trübung', Hydrostatik: 'Füllstand über Druck' };
 
 const EH_ZIELE = [
-    ['ibn', 'Inbetriebnahme', k => 'Inbetriebnahme.html?ibn_geraet=' + k],
-    ['codes', 'Fehlercodes', k => 'EH_Fehlercodes.html?dev_filter=' + k],
-    ['suche', 'Fehlersuche', k => 'Fehlersuche.html?sy_geraet=' + k],
+    ['ibn', 'Inbetriebnahme', k => 'Inbetriebnahme.html#ibn_geraet=' + k],
+    ['codes', 'Fehlercodes', k => 'EH_Fehlercodes.html#dev_filter=' + k],
+    ['suche', 'Fehlersuche', k => 'Fehlersuche.html#sy_geraet=' + k],
     // Ausführung mitgeben, sonst gälte die zuletzt bei einem anderen Gerät gewählte
-    ['einlauf', 'Einlaufstrecken', k => 'Einbaulaengen.html?meterType=' + k + '&variant=std'],
+    ['einlauf', 'Einlaufstrecken', k => 'Einbaulaengen.html#meterType=' + k + '&variant=std'],
     ['prinzip', 'Messprinzip', k => 'Prinzip_' + k + '.html'],
 ];
 
@@ -62,5 +62,5 @@ function ehKnoepfe(kasten, seite, key) {
 
 // Wer nach dem Öffnen über einen Knopf ein anderes Gerät wählt, soll es nach dem Neuladen behalten
 function ehAuswahlMerken(select) {
-    select.addEventListener('change', e => { if (e.isTrusted && location.search) history.replaceState(null, '', location.pathname); });
+    select.addEventListener('change', e => { if (e.isTrusted && (location.search || location.hash)) history.replaceState(null, '', location.pathname); });
 }

@@ -243,7 +243,7 @@ function saveUnitPresets(toolId) {
 
 function loadUnitPresets(toolId) {
     try {
-        const urlParams = new URLSearchParams(window.location.search);
+        const urlParams = linkWerte();
         const presets = JSON.parse(localStorage.getItem('techtools_units_' + toolId) || '{}');
         Object.entries(presets).forEach(([id, value]) => {
             if (urlParams.has(id)) return; // Share-Link/Verkettung hat Vorrang vor gemerkter Einheit
@@ -323,13 +323,22 @@ function eingabenSetzen(data) {
 }
 
 // ============ SHARE LINK ============
+// Werte stehen hinter dem #: Diesen Teil schickt der Browser nicht an den Server.
+// Ältere Links und QR-Codes haben sie hinter dem ? und gelten weiter.
+function linkWerte() {
+    const { hash, search } = window.location;
+    return new URLSearchParams(hash.includes('=') ? hash.slice(1) : search);
+}
+// Link mit anderen Werten zur schon offenen Seite: Der Browser lädt dann nicht von selbst neu
+window.addEventListener('hashchange', () => { if (window.location.hash.includes('=')) window.location.reload(); });
+
 // name: Messstelle, die beim Öffnen angezeigt wird (QR-Code)
 function teilenLink(name) {
     const { _m, _r, _f, ...felder } = eingabenLesen();
     const params = new URLSearchParams(Object.entries(felder).filter(([, v]) => v !== ''));
     if (_m || _r || _f) params.set('_x', JSON.stringify({ _m, _r, _f }));
     if (name) params.set('_n', name);
-    return window.location.origin + window.location.pathname + '?' + params.toString();
+    return window.location.origin + window.location.pathname + '#' + params.toString();
 }
 
 function generateShareLink() {
@@ -346,7 +355,7 @@ function generateShareLink() {
 }
 
 function loadFromShareLink() {
-    const { _x, _n, ...felder } = Object.fromEntries(new URLSearchParams(window.location.search));
+    const { _x, _n, ...felder } = Object.fromEntries(linkWerte());
     if (!_x && !Object.keys(felder).length) return;
     let extra = {};
     try { extra = JSON.parse(_x || '{}') || {}; } catch (e) {}
@@ -1311,11 +1320,11 @@ function _sortTable(table, col, th) {
 
 // ============ „WEITERRECHNEN MIT" — TOOL-VERKETTUNG ============
 // Link-Button, der ein Ziel-Tool mit vorbefüllten Feldern öffnet
-// (Share-Link-Infrastruktur: URL-Parameter = Feld-IDs im Ziel-Tool)
+// (Share-Link-Infrastruktur: Werte hinter dem # = Feld-IDs im Ziel-Tool)
 function chainButton(label, targetHref, params) {
     const a = document.createElement('a');
     a.className = 'chain-btn';
-    a.href = targetHref + '?' + new URLSearchParams(params).toString();
+    a.href = targetHref + '#' + new URLSearchParams(params).toString();
     a.textContent = '→ ' + label;
     a.title = 'Wert übernehmen und in „' + label + '" weiterrechnen';
     return a;

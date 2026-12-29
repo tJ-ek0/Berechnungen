@@ -170,7 +170,7 @@ function initMessstellen(id) {
     const qrFeld = _neu('div', { className: 'stelle-qr', hidden: true });
     const zeile = _neu('div', { className: 'stelle-zeile' }, wahl, speichern, qrKnopf, loeschen);
     const feld = _neu('div', { className: 'messstellen' }, zeile, form, meldung, qrFeld);
-    const ausLink = (new URLSearchParams(location.search).get('_n') || '').slice(0, 40);
+    const ausLink = (linkWerte().get('_n') || '').slice(0, 40);
     if (ausLink) meldung.textContent = 'Werte für „' + ausLink + '“ aus dem Link geladen.';
 
     const zeigen = (aktiv = '') => {
@@ -229,7 +229,7 @@ function initMessstellen(id) {
         k.addEventListener('click', () => {
             const w = INS_PROTOKOLL[id]();
             if (!w || w.f_lrv === '' || w.f_urv === '' || +w.f_lrv === +w.f_urv) { meldung.textContent = 'Erst einen gültigen Messbereich eingeben.'; return; }
-            location.href = 'Kalibrierprotokoll.html?' + new URLSearchParams({ neu: 1, f_tag: wahl.value, ...w });
+            location.href = 'Kalibrierprotokoll.html#' + new URLSearchParams({ neu: 1, f_tag: wahl.value, ...w });
         });
         meldung.before(k);
     }

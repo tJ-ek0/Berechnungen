@@ -52,7 +52,7 @@ const CORE = [
     'Dichteberechnung.html', 'Dichtetabelle.html', 'DKWerte.html', 'Dosisleistung.html',
     'DPDurchfluss.html', 'Druckkalibrierung.html', 'EH_Fehlercodes.html', 'Fehlersuche.html', 'Einbaulaengen.html',
     'Einheiten.html', 'Elektro_Grundlagen.html', 'Flansch.html', 'Fliessgeschwindigkeit.html',
-    'Impressum.html', 'Impulswertigkeit.html', 'Inbetriebnahme.html', 'Isotopdaten.html',
+    'Impressum.html', 'Datenschutz.html', 'Impulswertigkeit.html', 'Inbetriebnahme.html', 'Isotopdaten.html',
     'Kabelquerschnitt.html', 'Kalibrierprotokoll.html', 'Kalibrierpunkte.html', 'Kontakt.html',
     'Konzentration.html', 'Leitfaehigkeit.html', 'Loop_Diagnose.html', 'Messwertabweichung.html',
     'MID_Leitfaehigkeit.html', 'Normdurchfluss.html', 'PHWert.html', 'Prozessanschluesse.html',
