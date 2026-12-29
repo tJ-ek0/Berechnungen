@@ -26,8 +26,8 @@ const linie = f => Array.from({ length: 41 }, (_, i) => [i / 10 - 1, f(i / 10 - 
 const spitze = (m, h) => x => Math.max(0, h * (1 - Math.abs(x - m) / 0.3));
 const BESCHREIBUNG = '<EnvelopeCurve xmlns="urn:test"><Measurement xUnit="m" yUnit="mV"/><Curve uniqueId="crvRawEcho" kind="smCurve" displayMode="byDefault" label="EnvelopeCurve" description="H"><Markers><Marker uniqueId="mrkLn"/></Markers></Curve><Curve uniqueId="crvMap" kind="smCurve" displayMode="byDefault" label="Map" description="M"/><Curve uniqueId="crvThresholdEndOfProbe" kind="smCurve" displayMode="onDemand" label="ThresholdEOP" description="S"/><Marker uniqueId="mrkLn" kind="x" label="LN" description="LN_TT"/><Marker uniqueId="mrkLevel" kind="xy"/>'
     + '<Localizations>' + [['EnvelopeCurve', 'Hüllkurve'], ['Map', 'Map'], ['ThresholdEOP', 'Schwelle Sondenende'], ['LN', 'LN'], ['LN_TT', 'Sondenlänge']].map(([k, t]) => '<Localization key="' + k + '"><Text locale="en">x</Text><Text locale="de">' + t + '</Text></Localization>').join('') + '</Localizations></EnvelopeCurve>';
-const satz = (nr, echo, zusatz = {}) => ({
-    ['Content/SequentialRecords/Record' + nr + '/Record.xml']: '\ufeff<?xml version="1.0" encoding="utf-8"?><Record><Info DeviceName="TESTGERÄT" TagName="&lt;img src=x onerror=alert(1)&gt;" SerialNumber="0000" Comment="" RecTime="2024-02-01T08:00:' + String(nr).padStart(2, '0') + '.123+01:00" XUnit="' + (zusatz.einheit || 'm') + '"/>'
+const satz = (nr, echo, zusatz = {}) => ({ // zusatz.geraet: anderer Gerätename
+    ['Content/SequentialRecords/Record' + nr + '/Record.xml']: '\ufeff<?xml version="1.0" encoding="utf-8"?><Record><Info DeviceName="' + (zusatz.geraet || 'TESTGERÄT') + '" TagName="&lt;img src=x onerror=alert(1)&gt;" SerialNumber="0000" Comment="" RecTime="2024-02-01T08:00:' + String(nr).padStart(2, '0') + '.123+01:00" XUnit="' + (zusatz.einheit || 'm') + '"/>'
         + '<Parameters><Parameter Id="Parameters.SB_FilteredDistance_1" Unit="m" Type="Float4" Quality="Readable" Value="' + echo + '" Label="a|99_DistanceX"/><Parameter Id="Parameters.SB_TankType_1" Unit="" Type="UInt16" Quality="Readable" Value="32816" Enum="b|BypassPipe" Label="c|TankType"/><Parameter Id="Parameters.X" Unit="" Type="Float4" Quality="Invalid" Value="7" Label="d|Hidden"/></Parameters>'
         + '<Markers><Marker Id="mrkLn" XValue="2.5" YValue="0"/><Marker Id="mrkLevel" XValue="' + echo + '" YValue="200"/><Marker Id="mrkWeit" XValue="9" YValue="0"/></Markers></Record>',
     ['Content/SequentialRecords/Record' + nr + '/Curves.xml']: '<CurveData><Curves><Curve Id="crvRawEcho" Points1="' + (zusatz.hex || hex(linie(spitze(echo, 200)))) + '" Points2=""/><Curve Id="crvThresholdEndOfProbe" Points1="" Points2="' + hex([[1.5, -90], [3, -80]]) + '"/></Curves></CurveData>',
@@ -93,7 +93,7 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
     };
     const handy = async () => {
         const p = await auf([['a.curves', normal], ['b.curves', datei([satz(1, 1, { einheit: 'ft' })], '2.0')]], { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-        pruefe('zwei Dateien', [await p.locator('#satz option').count(), await text(p, 'hinweise')], [4, 'b.curves hat die Dateiversion 2.0. Geprüft ist nur 1.00.02. Vergleiche die Kurve mit FieldCare oder DeviceCare.']);
+        pruefe('zwei Dateien', [await p.locator('#satz option').count(), await text(p, 'hinweise')], [4, 'b.curves hat die Dateiversion 2.0. Geprüft ist nur 1.00.02. Vergleiche die Kurve mit FieldCare oder DeviceCare.TESTGERÄT: Dieser Viewer ist nur mit einer Datei vom Levelflex geprüft. Vergleiche Kurven und Werte mit FieldCare oder DeviceCare.']);
         await p.selectOption('#vergleich', '3');
         pruefe('verschiedene Einheiten', /verschiedene Einheiten/.test(await text(p, 'hinweise')), true);
         await p.click('.hk-mehr summary');
@@ -104,6 +104,14 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
         const [von, bis] = await bereich(p);
         pruefe('Zwei Finger', bis - von > 1.7 && bis - von < 2.3, true); // halber Bereich von 4 m
         await p.context().close();
+    };
+    const geraete = async () => {
+        for (const [g, titel, satzteil, warnung] of [['FMP51', 'Levelflex', /zieht die Map von der Hüllkurve ab/, false], ['FMR51', 'Micropilot', /10 dB über der Schwelle/, true], ['FMU90', 'Prosonic', /nicht abgezogen/, true]]) {
+            const p = await auf([['g.curves', datei([satz(1, 1, { geraet: g })])]]);
+            const t = await text(p, 'lesen');
+            pruefe('Erklärung ' + g, [t.includes('(' + titel + ')'), satzteil.test(t), /nur mit einer Datei vom Levelflex/.test(await text(p, 'hinweise'))], [true, true, warnung]);
+            await p.context().close();
+        }
     };
     const kaputt = async () => {
         for (const [name, inhalt, soll] of [
@@ -117,7 +125,7 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
             await p.context().close();
         }
     };
-    await Promise.all([pc, handy, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
+    await Promise.all([pc, handy, geraete, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
     await browser.close(); server.close();
     console.log(gut + ' Prüfungen bestanden, ' + fehler + ' Fehler');
     process.exit(fehler ? 1 : 0);

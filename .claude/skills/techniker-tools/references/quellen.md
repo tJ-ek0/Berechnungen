@@ -84,6 +84,8 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Format .curves aus einer echten Datei vom Levelflex FMP55 abgeleitet (Dateiversion 1.00.02, Beschreibung 1.3). Die Datei gehört dem Nutzer und bleibt aus dem Repository, Tests bauen eine eigene.
 - Aufbau: ZIP mit `Content/SequentialRecords/RecordN/Record.xml` (Marken, Werte) und `Curves.xml` (Punkte als Hex, je 4 Byte Float Little Endian, Distanz und Amplitude), dazu `ECDescription.xml` mit deutschen Namen.
 - Belegt an der Datei: Differenzkurve = Hüllkurve − Map (Abweichung höchstens 2 mV), Anfang und Ende stimmen mit XMin und XMax überein.
+- Auswertung je Messprinzip nicht vermischen: Abziehen der Map ist nur beim Levelflex belegt (Datei). Ultraschall: nur Echos über der Ausblendungskurve zählen, FAC und Echoqualität nach der BA zum Prosonic S FMU90. Radar: Echo mindestens 10 oder 5 dB über der Echoschwelle nach den BA zu FMR51 und FMR20.
+- Nicht belegt: wie Radar Map und Schwelle intern verrechnet und ob Dateien von Micropilot und Prosonic gleich aufgebaut sind.
 - Annahme: Steht nur `Points2` da, ist das die Kurve. Unterscheiden sich `Points1` und `Points2`, werden beide gezeigt.
 - Nicht getestet: andere Geräte, .crv aus dem ToF Tool (BA224F nennt nur den CSV-Export).
 

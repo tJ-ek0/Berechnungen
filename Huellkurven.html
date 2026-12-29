@@ -65,6 +65,8 @@
         .hk-kurven button[aria-pressed="false"] svg { opacity: .35; }
         .hk-kurven svg { width: 26px; height: 8px; flex: none; }
         .hk-titel { font-size: 18px; font-weight: 600; margin: 24px 0 10px; color: var(--text-primary); }
+        .hk-lesen { font-size: 15px; line-height: 1.5; color: var(--text-primary); max-width: 75ch; }
+        .hk-lesen p { margin: 0 0 8px; }
         .hk-tab { width: 100%; border-collapse: collapse; font-size: 14px; }
         .hk-tab th, .hk-tab td { padding: 8px 10px; border-bottom: 1px solid var(--border-muted); text-align: left; }
         .hk-tab :is(th, td).zahl { text-align: right; white-space: nowrap; font-family: var(--font-mono); }
@@ -101,13 +103,12 @@
             <div class="description">
                 Zeigt Hüllkurven, die du mit FieldCare oder DeviceCare als .curves gespeichert hast. Eine Hüllkurve zeigt, wie stark das Signal aus welcher Entfernung zurückkommt. Jede Spitze ist ein Echo.<br><br>
                 <strong>Hüllkurve:</strong> Das Signal, wie es das Gerät empfängt.<br>
-                <strong>Map:</strong> Die Ausblendung. In ihr sind feste Störechos gespeichert, zum Beispiel vom Stutzen.<br>
-                <strong>Differenzkurve:</strong> Beim Levelflex die Hüllkurve abzüglich der Map.<br>
-                <strong>Schwelle Echo:</strong> Die Schwelle, mit der das Gerät die Echos bewertet.<br><br>
+                <strong>Map:</strong> Die Ausblendungskurve. In ihr sind feste Störechos gespeichert, zum Beispiel von Einbauten oder vom Stutzen.<br><br>
+                <strong>Je nach Messprinzip liest du die Kurven anders:</strong> Beim Levelflex wird die Map von der Hüllkurve abgezogen. Bei Micropilot und Prosonic zählt, wie weit das Echo über eine Vergleichslinie hinausragt. Die passende Erklärung steht unter dem Diagramm, sobald eine Datei offen ist.<br><br>
                 <strong>Vergleichen:</strong> Du kannst mehrere Dateien gleichzeitig öffnen, zum Beispiel vor und nach einer Reinigung.<br>
                 <strong>Zoom am PC:</strong> Bereich mit der Maus aufziehen, oder Strg halten und das Mausrad drehen.<br>
                 <strong>Zoom am Handy:</strong> Zwei Finger auf dem Diagramm auseinanderziehen.<br><br>
-                <strong>Geprüft mit:</strong> einer Datei vom Levelflex FMP55 mit HART. Andere Geräte sind noch nicht getestet. Vergleiche die Werte dann mit FieldCare oder DeviceCare.<br><br>
+                <strong>Geprüft mit:</strong> einer Datei vom Levelflex FMP55 mit HART. Dateien von Micropilot und Prosonic sind noch nicht getestet. Vergleiche die Werte dann mit FieldCare oder DeviceCare.<br><br>
                 <strong>.crv aus dem ToF Tool:</strong> Dieses ältere Format kann die Seite nicht lesen. Das ToF Tool kann die Kurve als CSV exportieren.
             </div>
 
@@ -139,9 +140,10 @@
                     <button type="button" class="action-btn" id="messbereich" onclick="sicht(true)">Nur Messbereich</button>
                 </div>
                 <div class="chart-wrap"><canvas id="bild" role="img" aria-label="Hüllkurve"></canvas></div>
+                <div class="hk-lesen" id="lesen"></div>
                 <div class="hk-titel">Marken</div>
                 <table class="a-data hk-tab" id="marken"></table>
-                <div class="hk-titel">Werte aus dem Gerät</div>
+                <div class="hk-titel" id="werteTitel">Werte aus dem Gerät</div>
                 <table class="a-data hk-tab" id="werte"></table>
                 <details class="hk-mehr"><summary>Alle Werte aus der Datei</summary><p>Namen und Auswahltexte stehen in der Datei auf Englisch.</p><table class="a-data hk-tab" id="alleWerte"></table></details>
                 <div class="hk-titel">Speichern</div>
@@ -179,7 +181,21 @@
         };
         const REST = [['#0b7f86', '#6fd3da', [2, 4]], ['#8a5a00', '#e0b45c', [7, 4]], ['#7c3fb5', '#c9a0f0', []]];
         const VERGLEICH = ['#c77700', '#ffb454', []];
-        const MARKEN = { mrkLevel: 'Füllstand', mrkInterface: 'Trennschicht', mrkStaticDyn: 'Map-Ende' }; // ohne Namen in der Datei
+        const MARKEN = { mrkLevel: 'Füllstand', mrkInterface: 'Trennschicht' }; // ohne Namen in der Datei
+        // Auswertung je Messprinzip. Quellen: Datei vom FMP55, BA zu FMU90, Prosonic M, FMR51 und FMR20
+        const PRINZIP = {
+            tdr: { muster: /\bFMP|Levelflex/i, titel: 'So liest du die Kurve: geführtes Radar (Levelflex)', text: [
+                'Das Gerät zieht die Map von der Hüllkurve ab. Übrig bleibt die Differenzkurve. An ihr siehst du, ob ein Störecho wirklich ausgeblendet ist.',
+                'Die Amplitude steht in mV und kann auch negativ sein. Das Echo vom Sondenende heißt EOP.'] },
+            radar: { muster: /\bFMR|Micropilot/i, titel: 'So liest du die Kurve: freistrahlendes Radar (Micropilot)', text: [
+                'Hier zählt der Abstand zwischen der Echospitze und der Echoschwelle. Die Differenzkurve gehört zum Levelflex.',
+                'Mindestens 10 dB über der Schwelle ist das Echo stark, mindestens 5 dB mittel, darunter schwach.',
+                'Die Map ist eine eigene Linie. Sie zeigt, wo Störechos ausgeblendet sind.'] },
+            ultraschall: { muster: /\bFMU|\bFDU|Prosonic/i, titel: 'So liest du die Kurve: Ultraschall (Prosonic)', text: [
+                'Die Map wird nicht abgezogen. Das Gerät wertet nur Echos aus, die über der Map liegen. Ein Störecho darunter zählt nicht.',
+                'Die Bewertungskurve heißt hier auch FAC. Der Abstand der Echospitze zu dieser Kurve ist die Echoqualität.'] },
+        };
+        const prinzip = s => Object.keys(PRINZIP).find(k => PRINZIP[k].muster.test(s.geraet + ' ' + s.typ)) || '';
         // Wichtige Werte mit deutschem Namen, der Rest steht mit englischem Namen in der langen Liste
         const WERTE = {
             LE_PrimLevOut_Val_1: 'Füllstand', LE_ScndLevOut_Val_1: 'Trennschicht', SB_FilteredDistance_1: 'Distanz', SB_FilteredInterfaceDistance_1: 'Distanz Trennschicht',
@@ -206,6 +222,7 @@
             if (!saetze.length) { if (!probleme.length) { $('fehler').textContent = 'In der Datei sind keine Messpunkte.'; $('fehler').classList.remove('is-hidden'); } return; }
 
             const namen = [...new Set(saetze.map(s => s.datei))];
+            [...new Set(saetze.filter(s => prinzip(s) !== 'tdr').map(s => s.geraet || s.typ || 'Unbekanntes Gerät'))].forEach(g => hinweise.push(g + ': Dieser Viewer ist nur mit einer Datei vom Levelflex geprüft. Vergleiche Kurven und Werte mit FieldCare oder DeviceCare.'));
             dateiName = namen[0];
             $('fileInfo').style.display = 'flex';
             $('fileName').textContent = namen.join(', ');
@@ -244,7 +261,7 @@
         const hoehe = (y, s) => formatDE(y, 1) + (s.yEinheit ? ' ' + s.yEinheit : '');
         const info = (s, k) => s.b.kurven[k.id.replace(/ 2$/, '')] || {};
         const kurvenName = (s, k) => (info(s, k).name || k.id.replace(/^crv/, '')) + (/ 2$/.test(k.id) ? ' 2' : '');
-        const markenName = (s, m) => { const b = s.b.marken[m.id] || {}; return { kurz: MARKEN[m.id] || b.name || m.id.replace(/^mrk/, ''), lang: MARKEN[m.id] ? '' : b.lang || '' }; };
+        const markenName = (s, m) => { const b = s.b.marken[m.id] || {}; if (m.id === 'mrkStaticDyn' && prinzip(s) === 'tdr') return { kurz: 'Map-Ende', lang: '' }; return { kurz: MARKEN[m.id] || b.name || m.id.replace(/^mrk/, ''), lang: MARKEN[m.id] ? '' : b.lang || '' }; };
         const wertText = w => w.text || (w.kommazahl ? formatSig(parseFloat(w.wert), 4) : w.wert) + (w.einheit ? ' ' + w.einheit : '');
         function aussehen(s, k) {
             const dunkel = document.documentElement.getAttribute('data-theme') === 'dark' ? 1 : 0;
@@ -394,7 +411,10 @@
             $('messbereich').style.display = marke(s, 'mrkEmpty') || marke(s, 'mrkLn') ? '' : 'none';
 
             tabelle($('marken'), ['Marke', 'Distanz', 'Amplitude'], markenZeilen(s));
-            tabelle($('werte'), ['Wert', 'Anzeige'], wichtigeWerte(s));
+            const wichtig = wichtigeWerte(s), hilfe = PRINZIP[prinzip(s)];
+            tabelle($('werte'), ['Wert', 'Anzeige'], wichtig);
+            $('werteTitel').hidden = !wichtig.length;
+            $('lesen').innerHTML = hilfe ? '<div class="hk-titel">' + hilfe.titel + '</div>' + hilfe.text.map(t => '<p>' + t + '</p>').join('') : '';
             tabelle($('alleWerte'), ['Name', 'Wert'], s.werte.map(w => [[w.name.replace(/([a-z])([A-Z])/g, '$1 $2'), ''], wertText(w)]));
         }
         onThemeChanged(() => { if (saetze.length) anzeigen(true); });

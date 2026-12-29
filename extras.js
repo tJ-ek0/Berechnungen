@@ -85,7 +85,7 @@ const PRUEFSTAND = {
     kalibrierprotokoll: ['g', 'Abweichung und Urteil nachgerechnet. Kein DAkkS-Kalibrierschein.'],
     csv: ['t', 'Mit selbst erstellten Dateien getestet, auch mit Umlauten, Vorspann und 200.000 Zeilen.'],
     csvvisu: ['t', 'Statistik mit Beispieldateien nachgerechnet. Die feste Spaltenzuordnung für den MultiRecorder ist nicht belegt.'],
-    huellkurve: ['t', 'Mit einer echten Datei vom Levelflex FMP55 geprüft. Andere Geräte sind noch nicht getestet.'],
+    huellkurve: ['t', 'Mit einer echten Datei vom Levelflex FMP55 geprüft. Micropilot und Prosonic sind noch nicht getestet.'],
 };
 const PRUEF_NAMEN = { g: 'Nachgerechnet', t: 'Teilweise geprüft', r: 'Richtwerte' };
 
