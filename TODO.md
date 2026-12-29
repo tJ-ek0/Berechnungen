@@ -6,7 +6,7 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 
 ### Wartet auf Beispieldateien
 
-- [ ] **Hüllkurven-Viewer, Micropilot:** `.curves`-Datei prüfen. Aufbau, Einheit, Namen der Kurven und Marken, Rolle der Map.
+- [x] **Hüllkurven-Viewer, Micropilot:** `.curves`-Datei vom FMR67 geprüft. Offen: andere Baureihen (FMR5x, FMR60B) und ein Bild derselben Kurve aus FieldCare.
 - [ ] **Hüllkurven-Viewer, Prosonic:** `.curves`-Datei prüfen. Dasselbe, dazu die Bewertungskurve (FAC).
 - [ ] **Hüllkurven-Viewer, Levelflex:** Bild derselben Kurve aus FieldCare oder DeviceCare mit dem Viewer vergleichen.
 - [ ] **Hüllkurven-Viewer, ToF Tool:** `.crv`-Datei ansehen und entscheiden, ob sich das Einlesen lohnt.
@@ -14,8 +14,8 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 
 ### Danach
 
-- [ ] Hinweis „nur mit einer Datei vom Levelflex geprüft“ für die geprüften Geräte entfernen.
-- [ ] Abstand der Echospitze zur Echoschwelle oder Bewertungskurve in dB anzeigen (Micropilot, Prosonic).
+- [ ] Hinweis „nur mit Dateien von … geprüft“ für weitere geprüfte Geräte entfernen (`GEPRUEFT` in `Huellkurven.html`). FMP und FMR6x sind erledigt.
+- [ ] Abstand der Echospitze zur Bewertungskurve in dB anzeigen: beim Micropilot erledigt, beim Prosonic offen.
 
 ### Prüfen
 

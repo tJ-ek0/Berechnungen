@@ -104,11 +104,11 @@
                 Zeigt Hüllkurven, die du mit FieldCare oder DeviceCare als .curves gespeichert hast. Eine Hüllkurve zeigt, wie stark das Signal aus welcher Entfernung zurückkommt. Jede Spitze ist ein Echo.<br><br>
                 <strong>Hüllkurve:</strong> Das Signal, wie es das Gerät empfängt.<br>
                 <strong>Map:</strong> Die Ausblendungskurve. In ihr sind feste Störechos gespeichert, zum Beispiel von Einbauten oder vom Stutzen.<br><br>
-                <strong>Je nach Messprinzip liest du die Kurven anders:</strong> Beim Levelflex wird die Map von der Hüllkurve abgezogen. Bei Micropilot und Prosonic zählt, wie weit das Echo über eine Vergleichslinie hinausragt. Die passende Erklärung steht unter dem Diagramm, sobald eine Datei offen ist.<br><br>
+                <strong>Je nach Messprinzip liest du die Kurven anders:</strong> Beim Levelflex wird die Map von der Hüllkurve abgezogen. Bei Micropilot und Prosonic zählt, wie weit das Echo über eine Vergleichslinie hinausragt. Die Map wird dort nicht abgezogen. Die passende Erklärung steht unter dem Diagramm, sobald eine Datei offen ist.<br><br>
                 <strong>Vergleichen:</strong> Du kannst mehrere Dateien gleichzeitig öffnen, zum Beispiel vor und nach einer Reinigung.<br>
                 <strong>Zoom am PC:</strong> Bereich mit der Maus aufziehen, oder Strg halten und das Mausrad drehen.<br>
                 <strong>Zoom am Handy:</strong> Zwei Finger auf dem Diagramm auseinanderziehen.<br><br>
-                <strong>Geprüft mit:</strong> einer Datei vom Levelflex FMP55 mit HART. Dateien von Micropilot und Prosonic sind noch nicht getestet. Vergleiche die Werte dann mit FieldCare oder DeviceCare.<br><br>
+                <strong>Geprüft mit:</strong> je einer Datei vom Levelflex FMP55 und vom Micropilot FMR67, beide mit HART. Andere Geräte wie der Prosonic sind noch nicht getestet. Vergleiche die Werte dann mit FieldCare oder DeviceCare.<br><br>
                 <strong>.crv aus dem ToF Tool:</strong> Dieses ältere Format kann die Seite nicht lesen. Das ToF Tool kann die Kurve als CSV exportieren.
             </div>
 
@@ -182,25 +182,35 @@
         const REST = [['#0b7f86', '#6fd3da', [2, 4]], ['#8a5a00', '#e0b45c', [7, 4]], ['#7c3fb5', '#c9a0f0', []]];
         const VERGLEICH = ['#c77700', '#ffb454', []];
         const MARKEN = { mrkLevel: 'Füllstand', mrkInterface: 'Trennschicht' }; // ohne Namen in der Datei
-        // Auswertung je Messprinzip. Quellen: Datei vom FMP55, BA zu FMU90, Prosonic M, FMR51 und FMR20
+        // Auswertung je Messprinzip. Quellen: Dateien vom FMP55 und FMR67, GP01101F zum FMR6x, BA zu FMU90, Prosonic M, FMR51 und FMR20
         const PRINZIP = {
             tdr: { muster: /\bFMP|Levelflex/i, titel: 'So liest du die Kurve: geführtes Radar (Levelflex)', text: [
                 'Das Gerät zieht die Map von der Hüllkurve ab. Übrig bleibt die Differenzkurve. An ihr siehst du, ob ein Störecho wirklich ausgeblendet ist.',
                 'Die Amplitude steht in mV und kann auch negativ sein. Das Echo vom Sondenende heißt EOP.'] },
             radar: { muster: /\bFMR|Micropilot/i, titel: 'So liest du die Kurve: freistrahlendes Radar (Micropilot)', text: [
-                'Hier zählt der Abstand zwischen der Echospitze und der Echoschwelle. Die Differenzkurve gehört zum Levelflex.',
-                'Mindestens 10 dB über der Schwelle ist das Echo stark, mindestens 5 dB mittel, darunter schwach.',
-                'Die Map ist eine eigene Linie. Sie zeigt, wo Störechos ausgeblendet sind.'] },
+                'Hier zählt, wie weit die Echospitze über der Bewertungskurve liegt. Das Gerät nennt diesen Abstand relative Echoamplitude. Die Differenzkurve gehört zum Levelflex.',
+                'Mindestens 10 dB Abstand gilt als starkes Echo, mindestens 5 dB als mittel, darunter als schwach. Diese Stufen stehen in den Anleitungen zu FMR51 und FMR20.',
+                'Die Amplitude steht in dB und ist negativ. Je näher an 0, desto stärker ist das Signal: −20 dB ist viel stärker als −60 dB.'] },
             ultraschall: { muster: /\bFMU|\bFDU|Prosonic/i, titel: 'So liest du die Kurve: Ultraschall (Prosonic)', text: [
                 'Die Map wird nicht abgezogen. Das Gerät wertet nur Echos aus, die über der Map liegen. Ein Störecho darunter zählt nicht.',
                 'Die Bewertungskurve heißt hier auch FAC. Der Abstand der Echospitze zu dieser Kurve ist die Echoqualität.'] },
         };
         const prinzip = s => Object.keys(PRINZIP).find(k => PRINZIP[k].muster.test(s.geraet + ' ' + s.typ)) || '';
+        const GEPRUEFT = /\bFMP|Levelflex|\bFMR6[0-7x]\b/i; // FMR60B und Verwandte sind eine andere Bauart
+        // Der Auswertemodus entscheidet beim Micropilot, ob die Map mitzählt (GP01101F)
+        const MODUS = {
+            HistoryOff: ['Keine Historie', 'Auswertemodus „Keine Historie“: Echos unterhalb der Map ignoriert das Gerät. Ein Füllstandecho muss also auch über die Map ragen.'],
+            ShortTimeHistory: ['Kurzzeithistorie', 'Auswertemodus „Kurzzeithistorie“: Das Gerät verfolgt die Echos über die Zeit. Die Map berücksichtigt es dabei nicht. Nur am Anfang, solange der Verlauf noch fehlt, zählt sie mit.'],
+        };
+        const ECHOS = { LevelX: 'Füllstand', None: 'keine', InterfaceAndEOP: 'Trennschicht und Sondenende' };
+        const wert = (s, id) => s.werte.find(w => w.id.replace(/^[A-Z]+_/, '') === id);
+        const keinEcho = s => (wert(s, 'FoundTargets_1') || {}).text === 'None';
         // Wichtige Werte mit deutschem Namen, der Rest steht mit englischem Namen in der langen Liste
         const WERTE = {
-            LE_PrimLevOut_Val_1: 'Füllstand', LE_ScndLevOut_Val_1: 'Trennschicht', SB_FilteredDistance_1: 'Distanz', SB_FilteredInterfaceDistance_1: 'Distanz Trennschicht',
-            SB_AbsoluteEchoAmplitude_1: 'Absolute Echoamplitude', SB_RelativeEchoAmplitude_1: 'Relative Echoamplitude', SB_AbsoluteInterfaceAmplitude_1: 'Absolute Amplitude Trennschicht', SB_AbsoluteEopAmplitude_1: 'Absolute Amplitude Sondenende',
-            SB_HighBlockDistance_1: 'Blockdistanz', SB_UpperMediumDCValueDrag_1: 'Berechneter DK-Wert', SPV_OperationHoursSinceReset_1: 'Betriebszeit seit Neustart',
+            // Ohne Vorsilbe: Sie heißt beim Levelflex SB_, beim Micropilot FMR6x SMR_
+            PrimLevOut_Val_1: 'Füllstand', ScndLevOut_Val_1: 'Trennschicht', FilteredDistance_1: 'Distanz', FilteredInterfaceDistance_1: 'Distanz Trennschicht', FoundTargets_1: 'Gefundene Echos',
+            AbsoluteEchoAmplitude_1: 'Absolute Echoamplitude', RelativeEchoAmplitude_1: 'Relative Echoamplitude', AbsoluteInterfaceAmplitude_1: 'Absolute Amplitude Trennschicht', AbsoluteEopAmplitude_1: 'Absolute Amplitude Sondenende',
+            HighBlockDistance_1: 'Blockdistanz', UpperMediumDCValueDrag_1: 'Berechneter DK-Wert', TargetingMode_1: 'Auswertemodus', OperationHoursSinceReset_1: 'Betriebszeit seit Neustart',
         };
 
         csvDateiwahl((erste, alle) => oeffnen([...alle]));
@@ -222,7 +232,7 @@
             if (!saetze.length) { if (!probleme.length) { $('fehler').textContent = 'In der Datei sind keine Messpunkte.'; $('fehler').classList.remove('is-hidden'); } return; }
 
             const namen = [...new Set(saetze.map(s => s.datei))];
-            [...new Set(saetze.filter(s => prinzip(s) !== 'tdr').map(s => s.geraet || s.typ || 'Unbekanntes Gerät'))].forEach(g => hinweise.push(g + ': Dieser Viewer ist nur mit einer Datei vom Levelflex geprüft. Vergleiche Kurven und Werte mit FieldCare oder DeviceCare.'));
+            [...new Set(saetze.filter(s => !GEPRUEFT.test(s.geraet || s.typ)).map(s => s.geraet || s.typ || 'Unbekanntes Gerät'))].forEach(g => hinweise.push(g + ': Dieser Viewer ist nur mit Dateien vom Levelflex FMP55 und Micropilot FMR67 geprüft. Vergleiche Kurven und Werte mit FieldCare oder DeviceCare.'));
             dateiName = namen[0];
             $('fileInfo').style.display = 'flex';
             $('fileName').textContent = namen.join(', ');
@@ -260,7 +270,7 @@
         const laenge = (x, s) => formatDE(x, s.xEinheit === 'mm' ? 0 : 3) + ' ' + s.xEinheit;
         const hoehe = (y, s) => formatDE(y, 1) + (s.yEinheit ? ' ' + s.yEinheit : '');
         const info = (s, k) => s.b.kurven[k.id.replace(/ 2$/, '')] || {};
-        const kurvenName = (s, k) => (info(s, k).name || k.id.replace(/^crv/, '')) + (/ 2$/.test(k.id) ? ' 2' : '');
+        const kurvenName = (s, k) => (info(s, k).name || k.id.replace(/^crv/, '')) + (k.id === 'crvFirstEchoFactor 2' ? ' minus Faktor' : / 2$/.test(k.id) ? ' 2' : '');
         const markenName = (s, m) => { const b = s.b.marken[m.id] || {}; if (m.id === 'mrkStaticDyn' && prinzip(s) === 'tdr') return { kurz: 'Map-Ende', lang: '' }; return { kurz: MARKEN[m.id] || b.name || m.id.replace(/^mrk/, ''), lang: MARKEN[m.id] ? '' : b.lang || '' }; };
         const wertText = w => w.text || (w.kommazahl ? formatSig(parseFloat(w.wert), 4) : w.wert) + (w.einheit ? ' ' + w.einheit : '');
         function aussehen(s, k) {
@@ -328,7 +338,7 @@
                     let r = 0;
                     while (r < 4 && reihen[r] > mitte - b) r++;
                     reihen[r] = mitte + b;
-                    return { px, t, b, mitte, oben: f.top - 8 - r * 16, py: (s.b.marken[m.id] || {}).kind === 'xy' ? y.getPixelForValue(m.y) : NaN };
+                    return { px, t, b, mitte, oben: f.top - 8 - r * 16, py: (s.b.marken[m.id] || {}).kind === 'xy' && !keinEcho(s) ? y.getPixelForValue(m.y) : NaN };
                 }).filter(Boolean);
                 ctx.strokeStyle = farbe('--text-secondary');
                 ctx.lineWidth = 1;
@@ -384,6 +394,10 @@
 
             const alle = [...s.kurven, ...(v && !fremd ? [hauptkurve(v)] : [])], schrift = farbe('--text-secondary'), gitter = farbe('--border-default');
             const von = Math.min(...alle.map(k => k.punkte[0].x)), bis = Math.max(...alle.map(k => k.punkte[k.punkte.length - 1].x));
+            // In dB fallen Map und Bewertungskurve stellenweise weit ab. Die Skala richtet sich deshalb nach den Hüllkurven,
+            // und zwar aller Aufzeichnungen, damit sie beim Blättern nicht springt.
+            const db = s.yEinheit === 'dB' ? saetze.filter(q => q.yEinheit === 'dB').flatMap(q => hauptkurve(q).punkte.map(k => k.y)).filter(y => y !== null) : [];
+            const [unten, oben] = db.length ? [Math.floor(db.reduce((x, y) => Math.min(x, y)) / 10 - 0.5) * 10, Math.ceil(db.reduce((x, y) => Math.max(x, y)) / 10) * 10] : [];
             if (chart) chart.destroy();
             const canvas = $('bild').cloneNode(); // neue Fläche, damit sich die Zoom-Handgriffe nicht sammeln
             $('bild').replaceWith(canvas);
@@ -396,7 +410,7 @@
                     layout: { padding: { top: 84, right: 6 } },
                     scales: {
                         x: { type: 'linear', min: von, max: bis, title: { display: true, text: 'Distanz in ' + s.xEinheit, color: schrift }, afterBuildTicks: achsenMarken, ticks: { color: schrift, maxRotation: 0, autoSkip: false, callback: w => formatSig(w, 6) }, grid: { color: gitter } },
-                        y: { title: { display: true, text: 'Amplitude' + (s.yEinheit ? ' in ' + s.yEinheit : ''), color: schrift }, ticks: { color: schrift, callback: w => formatSig(w, 6) }, grid: { color: gitter } },
+                        y: { min: unten, suggestedMax: oben, title: { display: true, text: 'Amplitude' + (s.yEinheit ? ' in ' + s.yEinheit : ''), color: schrift }, ticks: { color: schrift, callback: w => formatSig(w, 6) }, grid: { color: gitter } },
                     },
                     plugins: {
                         legend: { display: false },
@@ -414,16 +428,32 @@
             const wichtig = wichtigeWerte(s), hilfe = PRINZIP[prinzip(s)];
             tabelle($('werte'), ['Wert', 'Anzeige'], wichtig);
             $('werteTitel').hidden = !wichtig.length;
-            $('lesen').innerHTML = hilfe ? '<div class="hk-titel">' + hilfe.titel + '</div>' + hilfe.text.map(t => '<p>' + t + '</p>').join('') : '';
+            $('lesen').innerHTML = hilfe ? '<div class="hk-titel">' + hilfe.titel + '</div>' + [...befund(s), ...hilfe.text].map(t => '<p>' + t + '</p>').join('') : '';
             tabelle($('alleWerte'), ['Name', 'Wert'], s.werte.map(w => [[w.name.replace(/([a-z])([A-Z])/g, '$1 $2'), ''], wertText(w)]));
         }
         onThemeChanged(() => { if (saetze.length) anzeigen(true); });
 
         const markenZeilen = s => [...s.marken].sort((a, b) => a.x - b.x).map(m => {
             const n = markenName(s, m), xy = (s.b.marken[m.id] || {}).kind === 'xy';
-            return [[n.kurz, [n.lang !== n.kurz && n.lang, chart && (m.x > chart.bis || m.x < chart.von) && 'außerhalb der aufgezeichneten Kurve'].filter(Boolean).join(', ')], laenge(m.x, s), xy ? hoehe(m.y, s) : ''];
+            return [[n.kurz, [n.lang !== n.kurz && n.lang, chart && (m.x > chart.bis || m.x < chart.von) && 'außerhalb der aufgezeichneten Kurve'].filter(Boolean).join(', ')], laenge(m.x, s), !xy ? '' : keinEcho(s) ? 'kein Echo' : hoehe(m.y, s)];
         });
-        const wichtigeWerte = s => Object.keys(WERTE).map(id => [WERTE[id], s.werte.find(w => w.id === id)]).filter(([, w]) => w).map(([n, w]) => [[n, ''], wertText(w)]);
+        const wichtigeWerte = s => Object.keys(WERTE).map(id => [id, wert(s, id)]).filter(([, w]) => w).map(([id, w]) => {
+            const name = id === 'AbsoluteEopAmplitude_1' && prinzip(s) === 'radar' ? 'Absolute Amplitude Tankboden' : WERTE[id];
+            // Ohne Echo meldet das Gerät genau 0 dB
+            const leer = /Amplitude/.test(id) && w.einheit === 'dB' && parseFloat(w.wert) === 0;
+            return [[name, ''], leer ? 'kein Echo' : id === 'FoundTargets_1' && ECHOS[w.text] || id === 'TargetingMode_1' && (MODUS[w.text] || [])[0] || wertText(w)];
+        });
+        // Was die gezeigte Aufzeichnung beim Micropilot aussagt
+        function befund(s) {
+            if (prinzip(s) !== 'radar') return [];
+            const rel = wert(s, 'RelativeEchoAmplitude_1'), modus = MODUS[(wert(s, 'TargetingMode_1') || {}).text], db = rel && rel.einheit === 'dB' ? parseFloat(rel.wert) : 0;
+            return [
+                keinEcho(s) ? '<strong>In dieser Aufzeichnung hat das Gerät kein Echo gefunden.</strong> Verlass dich bei dieser Kurve nicht auf die Werte für Füllstand und Distanz.'
+                    : db ? '<strong>In dieser Aufzeichnung liegt das Echo ' + formatDE(db, 1) + ' dB über der Bewertungskurve.</strong>' : '',
+                modus ? modus[1] : 'Ob die Map mitzählt, hängt vom Auswertemodus des Geräts ab.',
+                s.kurven.some(k => info(s, k).art === 'Map') ? 'Läuft die Map unten aus dem Bild, ist in diesem Bereich nichts ausgeblendet.' : '',
+            ].filter(Boolean);
+        }
 
         // Texte aus der Datei nur als Text einsetzen, nie als HTML
         function tabelle(t, kopf, zeilen) {

@@ -28,12 +28,12 @@ const BESCHREIBUNG = '<EnvelopeCurve xmlns="urn:test"><Measurement xUnit="m" yUn
     + '<Localizations>' + [['EnvelopeCurve', 'Hüllkurve'], ['Map', 'Map'], ['ThresholdEOP', 'Schwelle Sondenende'], ['LN', 'LN'], ['LN_TT', 'Sondenlänge']].map(([k, t]) => '<Localization key="' + k + '"><Text locale="en">x</Text><Text locale="de">' + t + '</Text></Localization>').join('') + '</Localizations></EnvelopeCurve>';
 const satz = (nr, echo, zusatz = {}) => ({ // zusatz.geraet: anderer Gerätename
     ['Content/SequentialRecords/Record' + nr + '/Record.xml']: '\ufeff<?xml version="1.0" encoding="utf-8"?><Record><Info DeviceName="' + (zusatz.geraet || 'TESTGERÄT') + '" TagName="&lt;img src=x onerror=alert(1)&gt;" SerialNumber="0000" Comment="" RecTime="2024-02-01T08:00:' + String(nr).padStart(2, '0') + '.123+01:00" XUnit="' + (zusatz.einheit || 'm') + '"/>'
-        + '<Parameters><Parameter Id="Parameters.SB_FilteredDistance_1" Unit="m" Type="Float4" Quality="Readable" Value="' + echo + '" Label="a|99_DistanceX"/><Parameter Id="Parameters.SB_TankType_1" Unit="" Type="UInt16" Quality="Readable" Value="32816" Enum="b|BypassPipe" Label="c|TankType"/><Parameter Id="Parameters.X" Unit="" Type="Float4" Quality="Invalid" Value="7" Label="d|Hidden"/></Parameters>'
+        + '<Parameters><Parameter Id="Parameters.SB_FilteredDistance_1" Unit="m" Type="Float4" Quality="Readable" Value="' + echo + '" Label="a|99_DistanceX"/><Parameter Id="Parameters.SB_TankType_1" Unit="" Type="UInt16" Quality="Readable" Value="32816" Enum="b|BypassPipe" Label="c|TankType"/><Parameter Id="Parameters.X" Unit="" Type="Float4" Quality="Invalid" Value="7" Label="d|Hidden"/>' + (zusatz.werte || '') + '</Parameters>'
         + '<Markers><Marker Id="mrkLn" XValue="2.5" YValue="0"/><Marker Id="mrkLevel" XValue="' + echo + '" YValue="200"/><Marker Id="mrkWeit" XValue="9" YValue="0"/></Markers></Record>',
     ['Content/SequentialRecords/Record' + nr + '/Curves.xml']: '<CurveData><Curves><Curve Id="crvRawEcho" Points1="' + (zusatz.hex || hex(linie(spitze(echo, 200)))) + '" Points2=""/><Curve Id="crvThresholdEndOfProbe" Points1="" Points2="' + hex([[1.5, -90], [3, -80]]) + '"/></Curves></CurveData>',
 });
-const datei = (saetze, version = '1.00.02') => zip({
-    'Content/GeneralInfo.txt': '\ufeffContentVersion=' + version, 'Content/GlobalInfo.xml': '<GlobalInfo DtmType="Testgerät / HART"/>', 'Content/ECDescription.xml': BESCHREIBUNG,
+const datei = (saetze, version = '1.00.02', beschreibung = BESCHREIBUNG) => zip({
+    'Content/GeneralInfo.txt': '\ufeffContentVersion=' + version, 'Content/GlobalInfo.xml': '<GlobalInfo DtmType="Testgerät / HART"/>', 'Content/ECDescription.xml': beschreibung,
     ...Object.assign({}, ...saetze), 'Content/SpecialRecords/crvMap/Record.xml': '<Record><Info/></Record>', 'Content/SpecialRecords/crvMap/Curves.xml': '<CurveData><Curve Id="crvMap" Points1="' + hex([[0, -50], [2, -5]]) + '" Points2=""/></CurveData>',
 });
 // Record10 muss nach Record2 kommen
@@ -93,7 +93,7 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
     };
     const handy = async () => {
         const p = await auf([['a.curves', normal], ['b.curves', datei([satz(1, 1, { einheit: 'ft' })], '2.0')]], { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-        pruefe('zwei Dateien', [await p.locator('#satz option').count(), await text(p, 'hinweise')], [4, 'b.curves hat die Dateiversion 2.0. Geprüft ist nur 1.00.02. Vergleiche die Kurve mit FieldCare oder DeviceCare.TESTGERÄT: Dieser Viewer ist nur mit einer Datei vom Levelflex geprüft. Vergleiche Kurven und Werte mit FieldCare oder DeviceCare.']);
+        pruefe('zwei Dateien', [await p.locator('#satz option').count(), await text(p, 'hinweise')], [4, 'b.curves hat die Dateiversion 2.0. Geprüft ist nur 1.00.02. Vergleiche die Kurve mit FieldCare oder DeviceCare.TESTGERÄT: Dieser Viewer ist nur mit Dateien vom Levelflex FMP55 und Micropilot FMR67 geprüft. Vergleiche Kurven und Werte mit FieldCare oder DeviceCare.']);
         await p.selectOption('#vergleich', '3');
         pruefe('verschiedene Einheiten', /verschiedene Einheiten/.test(await text(p, 'hinweise')), true);
         await p.click('.hk-mehr summary');
@@ -106,12 +106,29 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
         await p.context().close();
     };
     const geraete = async () => {
-        for (const [g, titel, satzteil, warnung] of [['FMP51', 'Levelflex', /zieht die Map von der Hüllkurve ab/, false], ['FMR51', 'Micropilot', /10 dB über der Schwelle/, true], ['FMU90', 'Prosonic', /nicht abgezogen/, true]]) {
+        for (const [g, titel, satzteil, warnung] of [['FMP51', 'Levelflex', /zieht die Map von der Hüllkurve ab/, false], ['FMR51', 'Micropilot', /10 dB Abstand/, true], ['FMR67', 'Micropilot', /10 dB Abstand/, false], ['FMR60B', 'Micropilot', /10 dB Abstand/, true], ['FMU90', 'Prosonic', /nicht abgezogen/, true]]) {
             const p = await auf([['g.curves', datei([satz(1, 1, { geraet: g })])]]);
             const t = await text(p, 'lesen');
-            pruefe('Erklärung ' + g, [t.includes('(' + titel + ')'), satzteil.test(t), /nur mit einer Datei vom Levelflex/.test(await text(p, 'hinweise'))], [true, true, warnung]);
+            pruefe('Erklärung ' + g, [t.includes('(' + titel + ')'), satzteil.test(t), /nur mit Dateien vom Levelflex/.test(await text(p, 'hinweise'))], [true, true, warnung]);
             await p.context().close();
         }
+    };
+    // Micropilot: Skala in dB, Echo 26,5 dB über der Bewertungskurve, danach eine Aufzeichnung ohne Echo
+    const radar = async () => {
+        const w = (id, wert, einheit, text = '') => '<Parameter Id="Parameters.SMR_' + id + '_1" Unit="' + einheit + '" Type="Float4" Quality="Readable" Value="' + wert + '" Enum="' + (text && 'e|' + text) + '" Label="l|' + id + '"/>';
+        const werte = (abs, rel, echo, modus) => w('AbsoluteEchoAmplitude', abs, 'dB') + w('RelativeEchoAmplitude', rel, 'dB') + w('AbsoluteEopAmplitude', 0, 'dB') + w('FoundTargets', 1, '', echo) + w('TargetingMode', 2, '', modus);
+        const kurve = h => hex(linie(x => spitze(1, h)(x) - 62));
+        const p = await auf([['r.curves', datei([satz(1, 1, { geraet: 'FMR67', hex: kurve(40), werte: werte(-22, 26.5, 'LevelX', 'ShortTimeHistory') }), satz(2, 1, { geraet: 'FMR67', hex: kurve(3), werte: werte(0, 0, 'None', 'HistoryOff') })], '1.00.02', BESCHREIBUNG.replace('yUnit="mV"', 'yUnit="dB"'))]]);
+        const stand = async () => [await p.$$eval('#werte tbody tr', l => l.map(r => [...r.cells].map(c => c.textContent).join(': '))), await p.$eval('#lesen p', x => x.textContent), await p.$eval('#marken tbody tr td:nth-child(3)', x => x.textContent), await p.evaluate(() => chart.scales.y.min)];
+        // tiefster Punkt −62 dB, darunter mindestens 5 dB Luft, auf Zehner gerundet
+        pruefe('Radar mit Echo', await stand(), [['Distanz: 1 m', 'Gefundene Echos: Füllstand', 'Absolute Echoamplitude: -22 dB', 'Relative Echoamplitude: 26,5 dB', 'Absolute Amplitude Tankboden: kein Echo', 'Auswertemodus: Kurzzeithistorie'], 'In dieser Aufzeichnung liegt das Echo 26,5 dB über der Bewertungskurve.', '200,0 dB', -70]);
+        pruefe('Kurzzeithistorie', /Die Map berücksichtigt es dabei nicht/.test(await text(p, 'lesen')), true);
+        await p.click('#weiter');
+        const [zeilen, satz1, marke] = await stand();
+        await p.click('#kurven button:has-text("Map")'); // die Map der Testdatei reicht bis −5
+        pruefe('Skala bleibt beim Blättern', await p.evaluate(() => [chart.scales.y.min, chart.scales.y.max]), [-70, -20]); // stärkste Spitze der ersten Aufzeichnung: 40 − 62 = −22 dB
+        pruefe('Radar ohne Echo', [zeilen.slice(1, 4), /kein Echo gefunden/.test(satz1), marke, /unterhalb der Map ignoriert/.test(await text(p, 'lesen'))], [['Gefundene Echos: keine', 'Absolute Echoamplitude: kein Echo', 'Relative Echoamplitude: kein Echo'], true, 'kein Echo', true]);
+        await p.context().close();
     };
     const kaputt = async () => {
         for (const [name, inhalt, soll] of [
@@ -125,7 +142,7 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
             await p.context().close();
         }
     };
-    await Promise.all([pc, handy, geraete, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
+    await Promise.all([pc, handy, geraete, radar, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
     await browser.close(); server.close();
     console.log(gut + ' Prüfungen bestanden, ' + fehler + ' Fehler');
     process.exit(fehler ? 1 : 0);

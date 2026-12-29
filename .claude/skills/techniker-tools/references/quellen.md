@@ -85,7 +85,12 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Aufbau: ZIP mit `Content/SequentialRecords/RecordN/Record.xml` (Marken, Werte) und `Curves.xml` (Punkte als Hex, je 4 Byte Float Little Endian, Distanz und Amplitude), dazu `ECDescription.xml` mit deutschen Namen.
 - Belegt an der Datei: Differenzkurve = Hüllkurve − Map (Abweichung höchstens 2 mV), Anfang und Ende stimmen mit XMin und XMax überein.
 - Auswertung je Messprinzip nicht vermischen: Abziehen der Map ist nur beim Levelflex belegt (Datei). Ultraschall: nur Echos über der Ausblendungskurve zählen, FAC und Echoqualität nach der BA zum Prosonic S FMU90. Radar: Echo mindestens 10 oder 5 dB über der Echoschwelle nach den BA zu FMR51 und FMR20.
-- Nicht belegt: wie Radar Map und Schwelle intern verrechnet und ob Dateien von Micropilot und Prosonic gleich aufgebaut sind.
+- Micropilot FMR67 (echte Datei, Firmware 01.00.zz): gleicher Aufbau, Amplitude in dB, Werte heißen `SMR_…` statt `SB_…`. Es gibt keine Differenzkurve.
+- Am FMR67 nachgerechnet: relative Echoamplitude = absolute Echoamplitude − Bewertungskurve an der Echospitze (2 Aufzeichnungen, Abweichung unter 0,1 dB). Schwelle Tankboden = Bewertungskurve + 3 dB. Die zweite Erstechokurve liegt um den Erstechofaktor tiefer (dort 5 dB).
+- Rolle der Map beim FMR6x nach GP01101F 01.17, Abschnitte 3.3.10 und 3.3.12: „Keine Historie“ (`HistoryOff`) ignoriert Echos unter der Map, „Kurzzeithistorie“ (`ShortTimeHistory`) berücksichtigt die Map nicht, „Echo track.“ berücksichtigt sie. Der Dateiname für „Echo track.“ ist nicht bekannt.
+- Findet das Gerät kein Echo (`FoundTargets` = `None`), stehen beide Amplituden auf genau 0 dB. Der Viewer schreibt dann „kein Echo“.
+- Die Stufen 10 dB und 5 dB stehen nicht in den Unterlagen zum FMR6x, nur in denen zu FMR51 und FMR20.
+- Nicht belegt: ob Dateien vom Prosonic und von anderen Micropilot-Reihen gleich aufgebaut sind.
 - Annahme: Steht nur `Points2` da, ist das die Kurve. Unterscheiden sich `Points1` und `Points2`, werden beide gezeigt.
 - Nicht getestet: andere Geräte, .crv aus dem ToF Tool (BA224F nennt nur den CSV-Export).
 
