@@ -46,7 +46,7 @@ const EH_BASIS = {
     '421': 'HART: Strom steht fest|Multidrop-Betrieb prüfen;Prüfen, ob eine Stromsimulation läuft|Der Ausgang folgt dem Messwert nicht.',
     '431': 'Nachabgleich nötig|Nachabgleich ausführen',
     '435': 'Linearisierung fehlerhaft|Linearisierungstabelle prüfen',
-    '437': 'Einstellungen passen nicht zum Gerät|Gerät neu starten;Firmware aktualisieren;Auf Werkseinstellung zurücksetzen oder Service rufen|Vor dem Zurücksetzen die Einstellungen sichern.',
+    '437': 'Einstellungen passen nicht zum Gerät|Gerät neu starten;Bleibt die Meldung: Service rufen',
     '438': 'Datensatz weicht ab|Datei mit den Einstellungen prüfen;Einstellungen am Gerät prüfen;Neue Einstellungen übertragen',
     '441': 'Stromausgang außerhalb des Bereichs|Prozesswert prüfen;Messbereich (4 und 20 mA) prüfen|Der Messwert liegt jenseits des Bereichs, den der Stromausgang abbilden kann.',
     '442': 'Frequenzausgang außerhalb des Bereichs|Prozesswert prüfen;Einstellung des Frequenzausgangs prüfen',
@@ -159,7 +159,7 @@ const EH_TEXTE = {
         '170': 'Verbindung zur Druckmesszelle defekt|Steckverbindungen prüfen;Druckmesszelle ersetzen',
         '171': 'Umgebung zu kalt|Umgebungstemperatur erhöhen',
         '172': 'Umgebung zu warm|Umgebungstemperatur senken',
-        '173': 'Bereich der Druckmesszelle überschritten|Prozessbedingungen prüfen;Systemdruck anpassen',
+        '173': 'Bereich der Druckmesszelle überschritten|Prozessbedingungen prüfen;Systemdruck erhöhen',
         '174': 'Elektronik der Druckmesszelle defekt|Druckmesszelle ersetzen',
         '175': 'Druckmesszelle ausgeschaltet|Druckmesszelle einschalten',
         '277': 'Elektronik defekt|Vorverstärker tauschen;Hauptelektronik tauschen',
@@ -236,7 +236,7 @@ const EH_TEXTE = {
         '003': 'Sonde gebrochen|Ausblendung prüfen;Sonde prüfen',
         '046': 'Ansatz an der Sonde|Sonde reinigen',
         '104': 'HF-Kabel feucht oder gestört|Steckverbindung des HF-Kabels trocknen und Dichtung prüfen;HF-Kabel tauschen|Das HF-Kabel verbindet Sonde und Elektronik.',
-        '105': 'HF-Kabel locker|Steckverbindung des HF-Kabels festziehen;Sonde prüfen;HF-Kabel tauschen',
+        '105': 'HF-Kabel locker|Steckverbindung des HF-Kabels prüfen;Sonde prüfen;HF-Kabel tauschen',
         '106': 'Sonde gestört|Sonde prüfen;HF-Kabel prüfen;Service rufen',
         '151': 'Sensorelektronik ausgefallen|Gerät neu starten;Service rufen',
         '168': 'Ansatz an der Antenne|Prozessbedingungen prüfen, Antenne bei Bedarf reinigen',
@@ -280,13 +280,13 @@ const EH_TEXTE = {
         'W691': 'Befüllgeräusch erkannt|Nichts zu tun, die Anstiegsrampe ist aktiv',
     },
     fmu90: {
-        'A100': 'Software passt nicht zur Hardware|Service rufen',
+        'A100': 'Software passt nicht zur Hardware|Service rufen|Eigener Hinweis, die Anleitung nennt keine Maßnahme.',
         'A101,A102,A110,A152': 'Prüfsummenfehler|Totalreset ausführen;Danach neu abgleichen',
         'W103,W153': 'Gerät startet|Verschwindet die Meldung nach einigen Sekunden nicht: Elektronik tauschen',
         'A106': 'Download läuft|Abwarten',
         'A111,A112,A114,A115': 'Elektronik defekt|Gerät aus- und wieder einschalten;Bleibt der Fehler: Service rufen',
         'A116': 'Fehler beim Download|Download wiederholen',
-        'A117': 'Hardware nach Tausch nicht erkannt|Eingebaute Leiterplatten prüfen;Service rufen',
+        'A117': 'Hardware nach Tausch nicht erkannt|Eingebaute Leiterplatten prüfen;Service rufen|Eigener Hinweis, die Anleitung nennt keine Maßnahme.',
         'A121': 'Stromausgang nicht kalibriert|Service rufen',
         'A125,A155,A164,A171': 'Elektronik defekt|Elektronik tauschen',
         'A180': 'Synchronisation fehlerhaft|Anschluss der Synchronisation prüfen',
@@ -296,9 +296,9 @@ const EH_TEXTE = {
         'A281': 'Temperaturmessung im Sensor gestört|Anschluss des Sensors prüfen',
         'W501': 'Kein Sensor gewählt|Sensor im Menü Füllstand oder Durchfluss wählen',
         'A502': 'Sensor nicht erkannt|Sensortyp von Hand eingeben (Grundabgleich)',
-        'A511': 'Kein Werksabgleich vorhanden|Service rufen',
+        'A511': 'Kein Werksabgleich vorhanden|Service rufen|Eigener Hinweis, die Anleitung nennt keine Maßnahme.',
         'A512': 'Ausblendung wird aufgenommen|Abwarten',
-        'W521': 'Neuer Sensor erkannt|Sensorwahl und Grundabgleich prüfen',
+        'W521': 'Neuer Sensor erkannt|Sensorwahl und Grundabgleich prüfen|Eigener Hinweis, die Anleitung nennt keine Maßnahme.',
         'W601': 'Linearisierung Füllstand steigt nicht stetig|Tabelle im Menü Füllstand neu eingeben',
         'W602,W603': 'Linearisierung Durchfluss steigt nicht stetig|Tabelle im Menü Durchfluss neu eingeben',
         'A604': 'Abgleich Füllstand fehlerhaft|Abgleich im Menü Füllstand berichtigen',
@@ -308,11 +308,11 @@ const EH_TEXTE = {
         'W620': 'Impulswertigkeit zu klein|Zähleinheit prüfen (Durchflusszähler)|Die Relais müssten schneller schalten, als sie können.',
         'E641': 'Kein brauchbares Echo|Grundabgleich des Sensors prüfen',
         'A651': 'Sicherheitsabstand erreicht|Tatsächlichen Füllstand prüfen;Bei Selbsthaltung „Reset Selbsthalt“ ausführen|Überfüllgefahr. Die Meldung geht weg, sobald der Füllstand sinkt.',
-        'E661': 'Sensor zu heiß|Temperatur am Sensor prüfen',
+        'E661': 'Sensor zu heiß|Temperatur am Sensor prüfen|Eigener Hinweis, die Anleitung nennt keine Maßnahme.',
         'W682': 'Strom außerhalb des Bereichs|Grundabgleich ausführen;Linearisierung prüfen',
         'W691': 'Befüllgeräusch erkannt|Hinweis, keine Maßnahme angegeben',
-        'W692': 'Rückstau erkannt|Gerinne stromabwärts prüfen|Nur bei eingeschalteter Rückstauerkennung. Der Durchfluss stimmt dann nicht.',
-        'W693': 'Verschmutzung erkannt|Gerinne prüfen und reinigen|Nur bei eingeschalteter Verschmutzungserkennung.',
+        'W692': 'Rückstau erkannt|Gerinne stromabwärts prüfen|Nur bei eingeschalteter Rückstauerkennung. Der Durchfluss stimmt dann nicht. Eigener Hinweis, die Anleitung nennt keine Maßnahme.',
+        'W693': 'Verschmutzung erkannt|Gerinne prüfen und reinigen|Nur bei eingeschalteter Verschmutzungserkennung. Eigener Hinweis, die Anleitung nennt keine Maßnahme.',
         'W70y': 'Betriebsstunden einer Pumpe erreicht|Pumpe warten;Betriebsstunden zurücksetzen|Das y steht für die Nummer der Pumpe.',
         'W71y': 'Störung an einer Pumpe|Pumpe prüfen;Danach Pumpensteuerung zurücksetzen oder Gerät aus- und einschalten|Das y steht für die Nummer der Pumpe.',
         'W801': 'Simulation Füllstand läuft|Simulation im Menü Füllstand ausschalten',
@@ -335,7 +335,7 @@ const EH_TEXTE = {
         'A1121': 'Stromausgang nicht kalibriert|Service rufen',
         'A400': 'Kapazität zu hoch|Messbereich umstellen;Sonde prüfen',
         'A403': 'Kapazität zu niedrig|Sonde prüfen',
-        'W420': 'Kein Sensor-DAT vorhanden|Sensor tauschen',
+        'W420': 'Kein Sensor-DAT vorhanden|Sensor tauschen|In der deutschen Anleitung steht diese Nummer als Alarm (A 420).',
         'A428': 'Isolation der Sonde durchgebrochen|Sonde prüfen',
         'W425': 'Isolation auffällig|Isolation der Sonde prüfen',
         'W429': 'Funktionstest läuft|Abwarten, bis der Test fertig ist',
@@ -343,9 +343,9 @@ const EH_TEXTE = {
         'A1604': 'Abgleich fehlerhaft|Abgleich berichtigen',
         'W1611': 'Zu wenig Linearisierungspunkte|Weitere Punkte eingeben',
         'W1662': 'Elektronikeinsatz zu heiß|Umgebungstemperatur senken',
-        'A430': 'Sonde und Elektronikeinsatz passen nicht zusammen|Sonde prüfen;Totalreset ausführen',
+        'A430': 'Sonde und Elektronikeinsatz passen nicht zusammen|Sonde prüfen;Totalreset ausführen|In der deutschen Anleitung steht diese Nummer als Warnung (W 430).',
         'W1671': 'Linearisierungstabelle falsch eingegeben|Tabelle berichtigen',
-        'W1681': 'Strom außerhalb des Bereichs|Grundabgleich ausführen;Linearisierung prüfen',
+        'W1681': 'Strom außerhalb des Bereichs|Grundabgleich prüfen;Linearisierung prüfen',
         'A1682': 'Einstellung des Strombereichs fehlerhaft|Spreizung des Stroms (Turn down) berichtigen',
         'W1683': 'Abgleich des Strombereichs fehlerhaft|Abgleich wiederholen',
         'W1801': 'Simulation Füllstand läuft|Simulation ausschalten',
@@ -357,7 +357,7 @@ const EH_TEXTE = {
         '007': 'Sensor defekt|Sensorelektronik ersetzen',
         '008': 'Sensor defekt|Gerät neu starten;Service rufen',
         '064': 'Impulsrate außerhalb des Bereichs|Prozess prüfen;Umgebung auf fremde Strahler prüfen;Service rufen, bevor das Gerät getauscht wird|Zu viel oder zu wenig Strahlung löst die Meldung aus.',
-        '270,273': 'Hauptelektronik defekt|Hinweise im Notbetrieb der Anzeige beachten;Hauptelektronik ersetzen',
+        '270': 'Hauptelektronik defekt|Hauptelektronik ersetzen',
         '434': 'Echtzeituhr defekt|Sensorelektronik ersetzen|Ohne Uhr stimmt die Zerfallskompensation nicht.',
         '436': 'Datum oder Uhrzeit falsch|Datum und Uhrzeit prüfen|Das Gerät braucht das Datum, um den Zerfall des Strahlers auszugleichen.',
         '440': 'Gerät nicht abgeglichen|Gerät abgleichen|Nach dem ersten Einschalten und nach einem Reset ist das normal.',
@@ -377,10 +377,10 @@ const EH_TEXTE = {
         'A124': 'Fehler beim Laden der Linearisierung|Linearisierungstabelle prüfen;Tabelle bei Bedarf neu eingeben',
         'A130,A131,A132,A133,A134': 'Fehler beim Speichern von Daten|Hardware-Reset ausführen;Elektrische Störungen (EMV) vermeiden;Bleibt der Alarm: Service rufen',
         'A200,A201': 'Motorsteuerung gestört|Hardware-Reset ausführen;Elektrische Störungen (EMV) vermeiden;Bleibt der Alarm: Service rufen',
-        'A202': 'Schwerer Motorfehler|Hardware-Reset ausführen;Bleibt der Alarm: Service rufen|Deutet auf einen schweren Schaden an Elektronik oder Motor hin.',
+        'A202': 'Schwerer Motorfehler|Hardware-Reset ausführen;Elektrische Störungen (EMV) vermeiden;Bleibt der Alarm: Service rufen|Deutet auf einen schweren Schaden an Elektronik oder Motor hin.',
         'A203,A205': 'Motor zu heiß oder Strom zu hoch|Hardware-Reset ausführen;Mindestzeit zwischen zwei Messungen, Umgebungstemperatur und Gewicht des Fühlgewichts prüfen;Bleibt der Alarm: Motor tauschen lassen',
-        'A204': 'Netzspannung zu niedrig|Hardware-Reset ausführen;Versorgungsspannung mit dem Typenschild vergleichen;Nach einem Elektroniktausch prüfen, ob das richtige Ersatzteil steckt',
-        'A207': 'Netzspannung zu hoch|Hardware-Reset ausführen;Versorgungsspannung mit dem Typenschild vergleichen;Nach einem Elektroniktausch prüfen, ob das richtige Ersatzteil steckt',
+        'A204': 'Netzspannung zu niedrig|Hardware-Reset ausführen;Versorgungsspannung mit dem Typenschild vergleichen;Nach einem Elektroniktausch prüfen, ob das richtige Ersatzteil steckt;Bleibt der Alarm: Service rufen',
+        'A207': 'Netzspannung zu hoch|Hardware-Reset ausführen;Versorgungsspannung mit dem Typenschild vergleichen;Nach einem Elektroniktausch prüfen, ob das richtige Ersatzteil steckt;Bleibt der Alarm: Service rufen',
         'A206': 'Motortreiber defekt|Hardware-Reset ausführen;Bleibt der Alarm: Elektronik tauschen lassen',
         'A220': 'Temperatur zu hoch|Umgebungstemperatur prüfen;Zeit zwischen zwei Messungen prüfen',
         'A330': 'Messung dauert zu lange|Abstreifer prüfen, er muss ganz nach oben fahren;Kommt der Alarm nach mehreren Messungen wieder: Service rufen|Die Grenze liegt bei etwa 10 Minuten.',
@@ -412,8 +412,8 @@ const EH_TEXTE = {
         '502': 'Temperatur jenseits der Alarmgrenze|Prozesstemperatur prüfen;Eingestellte Alarmgrenzen prüfen',
         '503': 'Nullpunktabgleich auffällig|Messbereich prüfen;Lageabgleich prüfen',
         '841': 'Druck außerhalb des Arbeitsbereichs|Druckwert prüfen;Service rufen',
-        '900': 'Signal rauscht stark|Impulsleitung prüfen;Ventilstellung prüfen;Prozess prüfen|Das Gerät vergleicht das Rauschen mit dem gespeicherten Normalzustand.',
-        '901,902': 'Signal rauscht auffällig wenig|Impulsleitung prüfen;Ventilstellung prüfen;Prozess prüfen|Ein zu ruhiges Signal kann auf eine verstopfte Impulsleitung hinweisen.',
+        '900': 'Signal rauscht stark|Impulsleitung prüfen;Stellung des Rückschlagventils prüfen;Prozess prüfen|Das Gerät vergleicht das Rauschen mit dem gespeicherten Normalzustand.',
+        '901,902': 'Signal rauscht auffällig wenig|Impulsleitung prüfen;Stellung des Rückschlagventils prüfen;Prozess prüfen|Ein zu ruhiges Signal kann auf eine verstopfte Impulsleitung hinweisen.',
         '906': 'Signal außerhalb des gewohnten Bereichs|Prozess prüfen;Bei gewollter Änderung neuen Normalzustand (Baseline) aufnehmen;Grenzen des Signalbereichs anpassen',
     },
     druckalt: {
@@ -440,7 +440,7 @@ const EH_TEXTE = {
         'M431': 'Abgleich außerhalb des Sensorbereichs|Messbereich prüfen;Lagekorrektur prüfen;Einstellung prüfen',
         'M434': 'Messanfang und Messende passen nicht|Messbereich prüfen;Einstellung prüfen;Service rufen|Die Werte liegen zu eng beisammen oder außerhalb des Sensorbereichs.',
         'M438': 'Datensatz unstimmig|Einstellung prüfen;Gerät neu starten;Elektronik ersetzen',
-        'M515': 'Größter Durchfluss außerhalb des Sensorbereichs|Gerät neu abgleichen;Gerät neu starten',
+        'M515': 'Größter Durchfluss außerhalb des Sensorbereichs|Gerät neu abgleichen;Reset ausführen',
         'M882': 'Externer Messwert mit Warnung|Bus prüfen;Sendendes Gerät prüfen;Einstellung prüfen',
         'S110': 'Temperatur außerhalb des Bereichs|Prozesstemperatur prüfen;Temperaturbereich prüfen',
         'S822': 'Sensortemperatur außerhalb des Bereichs|Temperatur prüfen;Einstellung prüfen',
@@ -511,8 +511,8 @@ const EH_TEXTE = {
         '461': 'Stromausgang überschritten|Einbau prüfen: Sensor an Luft, Luftpolster, falsche Anströmung;Sensor reinigen;Bereich des Stromausgangs anpassen',
         '502': 'Textkatalog fehlt|Service rufen',
         '503': 'Sprachwechsel gescheitert|Service rufen',
-        '530': 'Logbuch zu 80 % voll|Logbuch auf SD-Karte sichern und im Gerät löschen;Oder auf Ringspeicher stellen',
-        '531': 'Logbuch voll|Logbuch auf SD-Karte sichern und im Gerät löschen;Oder auf Ringspeicher stellen',
+        '530': 'Logbuch zu 80 % voll|Logbuch auf SD-Karte sichern und im Gerät löschen;Oder auf Ringspeicher stellen;Oder das Logbuch ausschalten',
+        '531': 'Logbuch voll|Logbuch auf SD-Karte sichern und im Gerät löschen;Oder auf Ringspeicher stellen;Oder das Logbuch ausschalten',
         '532': 'Lizenzfehler|Service rufen',
         '540': 'Einstellungen nicht gespeichert|Speichern wiederholen',
         '541': 'Einstellungen geladen|Nichts zu tun',
@@ -548,7 +548,7 @@ const EH_TEXTE = {
     },
     memosens: {
         '002,004': 'Sensor unbekannt oder defekt|Sensor austauschen',
-        '005': 'Sensordaten ungültig|Prüfen, ob Firmware von Sensor und Messumformer zusammenpassen;Sensor auf Werkseinstellung setzen, trennen und neu verbinden',
+        '005': 'Sensordaten ungültig|Prüfen, ob Firmware von Sensor und Messumformer zusammenpassen;Sensor auf Werkseinstellung setzen, trennen und neu verbinden;Datum am Messumformer richtigstellen;Sensor austauschen',
         '010,081': 'Sensor startet|Abwarten',
         '012': 'Schreiben in den Sensor gescheitert|Schreiben wiederholen;Sensor austauschen',
         '013': 'Falscher Sensortyp|Passenden Sensor anschließen;Oder das Gerät auf den neuen Typ umstellen',
@@ -656,8 +656,50 @@ const EH_TEXTE = {
 };
 
 // Abweichungen einzelner Geräte von ihrer Textfamilie
+const EH_ABW = {
+    module: { '082': 'Datenspeicher passt nicht|Steckverbindungen der Module prüfen;Elektronikmodule tauschen|Der Speicher mit den Sensordaten und die Elektronik passen nicht zusammen oder haben keinen Kontakt.' },
+    tausch: { '270,273': 'Hauptelektronik defekt|Hauptelektronik tauschen' },
+    steckung: { '262': 'Verbindung zwischen Modulen unterbrochen|Steckverbindungen der Module prüfen;Elektronikmodule tauschen' },
+    rueck: { '283': 'Speicherinhalt unstimmig|Gerät neu starten;Gerät zurücksetzen|Vor dem Zurücksetzen die Einstellungen sichern.' },
+    daten: { '283': 'Speicherinhalt unstimmig|Daten übertragen oder Gerät zurücksetzen;Bleibt die Meldung: Service rufen|Vor dem Zurücksetzen die Einstellungen sichern.' },
+    tdat: { '383': 'Inhalt des T-DAT unstimmig|Gerät zurücksetzen|Im T-DAT liegen die Einstellungen des Messumformers.' },
+    isem: { '378': 'Versorgung der Sensorelektronik gestört|Versorgungsspannung der Sensorelektronik (ISEM) prüfen' },
+    werk: { '437': 'Einstellungen passen nicht zum Gerät|Firmware aktualisieren;Auf Werkseinstellung zurücksetzen|Vor dem Zurücksetzen die Einstellungen sichern.' },
+    emv: { '938': 'Elektromagnetische Störung (EMV)|Umgebung auf starke elektrische Störer prüfen;Diagnosemeldung ausschalten' },
+    druck: {
+        '273': 'Hauptelektronik defekt|Daten übertragen oder Gerät zurücksetzen;Bleibt die Meldung: Service rufen|Vor dem Zurücksetzen die Einstellungen sichern.',
+        '435': 'Linearisierung fehlerhaft|Linearisierungstabelle prüfen',
+    },
+};
 const EH_AUSNAHMEN = {
-    promagW10: { '842': 'Prozesswert überschritten|Prozesswert senken;Anwendung prüfen;Sensor prüfen' },
+    promagP: { ...EH_ABW.steckung, ...EH_ABW.tdat, ...EH_ABW.werk },
+    promagW400: { ...EH_ABW.module, ...EH_ABW.tausch, ...EH_ABW.rueck, ...EH_ABW.isem, ...EH_ABW.emv },
+    promagW10: {
+        ...EH_ABW.isem, ...EH_ABW.emv,
+        '201': 'Elektronik gestört|Gerät neu starten;Bleibt die Meldung: Service rufen',
+        '283': 'Speicherinhalt unstimmig|Gerät zurücksetzen;Bleibt die Meldung: Service rufen|Vor dem Zurücksetzen die Einstellungen sichern.',
+        '373': 'Sensorelektronik (ISEM) gestört|Service rufen',
+        '842': 'Prozesswert überschritten|Prozesswert senken;Anwendung prüfen;Sensor prüfen',
+    },
+    promass: {
+        ...EH_ABW.tdat, ...EH_ABW.werk,
+        '062': 'Verbindung zum Sensor gestört|Falls vorhanden: Verbindungskabel zwischen Sensor und Messumformer prüfen;Sensorelektronikmodul (ISEM) prüfen oder ersetzen;Sensor ersetzen',
+    },
+    prowirl: {
+        ...EH_ABW.steckung, ...EH_ABW.daten,
+        '083': 'Speicherinhalt unstimmig|Gerät neu starten;Daten wiederherstellen;Sensor tauschen|Die Kalibrierdaten des Sensors lassen sich nicht sauber lesen.',
+        '270': 'Hauptelektronik defekt|Hauptelektronik tauschen',
+    },
+    tmass: { ...EH_ABW.module, ...EH_ABW.tausch, ...EH_ABW.rueck, ...EH_ABW.isem },
+    prosonicP500: { ...EH_ABW.tdat, ...EH_ABW.werk },
+    prosonicW400: { ...EH_ABW.module, ...EH_ABW.tausch, ...EH_ABW.rueck, ...EH_ABW.isem },
+    fmr60b: { '270,273': 'Hauptelektronik defekt|Hauptelektronik oder Gerät ersetzen', ...EH_ABW.werk },
+    fmr5x: { ...EH_ABW.steckung, ...EH_ABW.daten, '270': 'Hauptelektronik defekt|Hauptelektronik tauschen' },
+    fmp5x: { ...EH_ABW.steckung, ...EH_ABW.daten, '270': 'Hauptelektronik defekt|Hauptelektronik tauschen' },
+    fmg50: { ...EH_ABW.daten },
+    pmp71b: { ...EH_ABW.werk },
+    pmc71b: { ...EH_ABW.druck, ...EH_ABW.daten },
+    pmd75b: { ...EH_ABW.druck, ...EH_ABW.daten },
 };
 
 // LED- und Anzeigebilder von Geräten ohne (oder zusätzlich zu) Nummern: [Anzeige, Bedeutung, Abhilfe]
@@ -718,15 +760,15 @@ const EH_CODES = [
     ['memosens', 'Memosens-Sensoren', 'Analyse', 'memosens', 'BA01245C, Memosens-Eingänge am Liquiline', '002F 004F 005F 010F 012F 013F 018F 022F 061F 062F 081F 100F 101F 102M 103M 104M 105M 106F 107C 108M 109M 110F 111M 113F 114M 115M 116M 117M 118F 119M 120F 121M 122F 123M 124M 125F 126M 127M 128F 129F 130F 131M 132M 133F 134M 135S 136S 137F 138F 140F 141F 142F 143F 144S 146S 147F 148F 149F 151F 152M 153F 154M 155F 156F 157M 158F 159F 160F 161F 162M 163M 164M 168S 169M 170M 171M 172F 173F 174F 175F 176M 177M 178M 179M 180M 181M 182M 183M 184M 185M 186M 187M 188M 189M 190M 191M 192M 193M 194M 195M 196M 197M 198M 199M 215C 408M 500M 501M 505M 507M 509M 511M 513M 515M 517M 518M 520M 522M 534M 535M 550S 551S 552S 553S 554S 555S 556S 557S 558S 559S 560S 561S 566C 720M 722F 723M 724F 725M 734M 740F 771F 772M 773F 774F 832S 841S 842S 843S 844S 904F 914M 915M 934S 935S 942S 943S 944S 945S 946S 950F 951F 952F 953F 954F 955F 983F 984S 985F 987M'],
 ].map(([key, name, prinzip, texte, quelle, liste]) => ({ key, name, prinzip, texte, quelle, liste, led: EH_LED[key] || [] }));
 
-function ehTextTabelle(name) {
+function ehTextTabelle(texte) {
     const raus = {};
-    Object.entries(EH_TEXTE[name] || {}).forEach(([nummern, text]) => nummern.split(',').forEach(n => { raus[n] = text; }));
+    Object.entries(texte || {}).forEach(([nummern, text]) => nummern.split(',').forEach(n => { raus[n] = text; }));
     return raus;
 }
 
 // Alle Meldungen eines Geräts: { nr, sig, verhalten, aenderbar, titel, schritte, info }
 function ehMeldungen(g) {
-    const eigene = { ...ehTextTabelle(g.texte), ...EH_AUSNAHMEN[g.key] };
+    const eigene = { ...ehTextTabelle(EH_TEXTE[g.texte]), ...ehTextTabelle(EH_AUSNAHMEN[g.key]) };
     const eintrag = (nr, sig, verhalten, aenderbar, text) => {
         const [titel, schritte, info] = text.split('|');
         return { nr, sig, verhalten, aenderbar, titel, schritte: schritte.split(';'), info: info || '' };

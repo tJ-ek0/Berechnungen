@@ -41,6 +41,9 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Liquicap M: Stand ist die deutsche Ausgabe BA00298F/00/DE/14.17.
 - Deutsche Ausgaben, mit denen Checklisten und Menünamen geprüft sind: BA00237F 13.12, BA00382P 21.22, BA01001F 22.20, BA01393D 05.22, BA01894F 05.23, BA01993D 03.23, BA02247F 06.25. Beim Levelflex gibt es englisch schon 25.24, die Codes sind gleich.
 - Neueste deutsche Ausgaben finden: Produktseite auf www.de.endress.com, dort stehen die Dateinamen (zum Beispiel BA02247FDE_0625-00). Die Websuche kennt sie oft nicht.
+- Abhilfen: Mit den Anleitungen verglichen sind alle Geräte mit Nummern. Gleiche Nummer heißt nicht gleiche Abhilfe, Unterschiede stehen in `EH_AUSNAHMEN`.
+- Eigene Hinweise, weil die Anleitung nur die Meldung nennt: Prosonic S FMU90 A100, A117, A511, W521, E661, W692 und W693.
+- Widersprüche der Anleitungen: Liquicap 420 und 430 sind deutsch A und W, englisch umgekehrt. A1682 steht nur in der englischen Ausgabe. Promass 842 heißt „unterschritten“, die Abhilfe sagt „reduzieren“. Cerabar M M515 verlangt deutsch einen Reset, englisch einen Neustart.
 - Prosonic M: Die deutsche Ausgabe schreibt E281 und E661, die englische A281 und A661. Beide sind eingetragen.
 - Bei Widerspruch gilt die neuere Ausgabe. Beispiel FMR60B: PVDF-Antenne 40 mm früher 50 Nm, seit 05.24 nur noch 30 Nm. Die Vor-Ort-Justierung beim t-mass steht erst in 03.23.
 - FMR60B: Es gibt zwei Antennen mit 40 mm (PVDF und PEEK) mit verschiedenen Stutzenhöhen und Drehmomenten.

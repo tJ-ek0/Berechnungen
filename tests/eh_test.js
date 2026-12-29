@@ -63,6 +63,21 @@ ibn.forEach(g => {
     pruefe(await p.inputValue('#ibn_geraet') === 'pmd75b' && await p.locator('.check-item[aria-checked="true"]').count() === 1, 'Haken und Gerät bleiben nach dem Neuladen');
     await p.locator('button', { hasText: 'Haken entfernen' }).first().click();
     pruefe(await p.locator('.check-item[aria-checked="true"]').count() === 0, 'Haken entfernen');
+    // Abhilfen, die sich je Gerät unterscheiden. Sollwerte von Hand aus den Anleitungen.
+    const ABHILFE = [
+        ['promagP', '437', 'Firmware aktualisieren;Auf Werkseinstellung zurücksetzen'], ['promagW400', '437', 'Gerät neu starten;Bleibt die Meldung: Service rufen'],
+        ['promagW10', '938', 'Umgebung auf starke elektrische Störer prüfen;Diagnosemeldung ausschalten'], ['promagW10', '373', 'Service rufen'],
+        ['promass', '383', 'Gerät zurücksetzen'], ['promagW400', '383', 'Gerät neu starten;T-DAT über „Gerät zurücksetzen“ löschen;T-DAT ersetzen'],
+        ['prowirl', '083', 'Gerät neu starten;Daten wiederherstellen;Sensor tauschen'], ['prowirl', '273', 'Hinweise im Notbetrieb der Anzeige beachten;Hauptelektronik tauschen'],
+        ['fmr60b', '273', 'Hauptelektronik oder Gerät ersetzen'], ['fmg50', '270', 'Hauptelektronik ersetzen'],
+        ['pmp71b', '273', 'Hauptelektronik ersetzen'], ['pmc71b', '273', 'Daten übertragen oder Gerät zurücksetzen;Bleibt die Meldung: Service rufen'],
+        ['pmp71b', '435', 'Datenpunkte und Mindestspanne prüfen'], ['pmd75b', '435', 'Linearisierungstabelle prüfen'],
+    ];
+    await p.goto(basis + 'EH_Fehlercodes.html');
+    for (const [geraet, nr, soll] of ABHILFE) {
+        const ist = await p.evaluate(([k, n]) => ehMeldungen(EH_CODES.find(g => g.key === k)).find(m => m.nr === n).schritte.join(';'), [geraet, nr]);
+        pruefe(ist === soll, `Abhilfe ${geraet} ${nr}: ${ist}`);
+    }
     // Knöpfe zwischen den Seiten: jeder muss mit dem richtigen Gerät ankommen
     const FELD = { EH_Fehlercodes: '#dev_filter', Inbetriebnahme: '#ibn_geraet', Einbaulaengen: '#meterType' };
     const knoepfe = async (seite, geraet) => {
