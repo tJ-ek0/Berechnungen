@@ -1,0 +1,11 @@
+// Drei Zeitpunkte je Bühne als ein Bild: node buehne.js Ausgabe bühne[:regler=wert,…] …
+const WURZEL=require('path').join(__dirname,'../../../..');process.chdir(WURZEL);
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const S=require('path').join(require('os').tmpdir(),'prinzip-bilder'),[aus,...N]=process.argv.slice(2),b=(fs.mkdirSync(S,{recursive:true}),await chromium.launch()),p=await b.newPage({viewport:{width:1500,height:900}});p.on('pageerror',e=>console.log('FEHLER',e.message));
+const h=fs.readFileSync('Prinzip_MID.html',"utf8").replace("<script src=\"messprinzip-schritte.js\"></script>","<script src=\"messprinzip-schritte.js\"></script><script src=\"messprinzip-weitere.js\"></script><script src=\"messprinzip-analyse.js\"></script>").replace(/<div class="page-container">[\s\S]*?<footer/,'<div class="page-container"><div class="mp-text" style="max-width:none;display:grid;grid-template-columns:repeat(3,480px);gap:6px">'+N.map(n=>[0,1,2].map(()=>`<div class="mp-buehne" style="margin:0" data-prinzip="${n.split(':')[0]}"></div>`).join('')).join('')+'</div></div><footer');
+fs.writeFileSync('_probe'+aus+'.html',h);try{await p.goto('file://'+process.cwd()+'/_probe'+aus+'.html');await p.addStyleTag({content:'.mp-regler,.mp-pause,header,.back-bar,h1,.tool-status{display:none!important}.mp-text .mp-seite{padding:0 10px 6px!important}.mp-text .mp-werte dd{font-size:14px!important}.mp-text .mp-werte dt{font-size:11px!important}'});
+await p.evaluate(()=>{window.IntersectionObserver=class{observe(){}}});
+await p.evaluate(N=>N.forEach((n,i)=>{const r=n.split(':')[1];if(r)r.split(',').forEach(x=>{const[k,v]=x.split('=');for(let j=0;j<3;j++){const e=document.querySelectorAll('.mp-buehne')[i*3+j].querySelector(`[data-regler="${k}"]`);e.value=v;e.dispatchEvent(new Event('input'))}})}),N);
+await p.setViewportSize({width:1500,height:360*N.length+100});
+// drei Zeitpunkte: Bühnen nacheinander anhalten
+for(let j=0;j<3;j++){await p.waitForTimeout(j?1100:700);await p.evaluate(j=>document.querySelectorAll('.mp-buehne').forEach((e,i)=>{if(i%3===j)e.querySelector('.mp-pause').click()}),j)}
+await p.locator('.page-container .mp-text').screenshot({path:`${S}/${aus}.png`})}finally{fs.unlinkSync('_probe'+aus+'.html')}console.log(`${S}/${aus}.png`);await b.close()})()
