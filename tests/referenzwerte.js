@@ -150,13 +150,30 @@ module.exports = {
         [{ messbereich_max: 400, signalwert: 12 }, { messwert_calc: [200, 0] }],
         [{ messbereich_min: -50, messbereich_max: 150, signalbereich: '0-10V', signalwert: 2.5 }, { messwert_calc: [0, 0.001] }],
         [{ messbereich_max: 400, richtung: 'messwert', messwert: 100 }, { signal_calc: [8, 0] }],
+        [{ messbereich_max: 0.5, messbereich_einheit: 'bar', signalwert: 4.1 }, { messwert_calc: ['0,0031'] }], // 0,1 ÷ 16 · 0,5 = 0,003125
+        [{ messbereich_max: 400, signalwert: 3.5 }, { messwert_calc: ['Ungültig'], statusText: ['Gerätefehler'] }],
+        [{ messbereich_max: 400, richtung: 'messwert', messwert: 500 }, { signal_calc: [24, 0], statusText: ['Außerhalb des Messbereichs'] }],
+        [{ messbereich_min: 5, messbereich_max: 5 }, { messwert_calc: ['—'], statusText: ['verschieden'] }],
+        [{ messbereich_min: 400, messbereich_max: 0, signalwert: 8 }, { messwert_calc: [300, 0] }],
     ],
     Normdurchfluss: [
         [{ qb: 100, pb: 3, tb: 20 }, { r_qn_m3h: [100 * 3 / 1.01325 * 273.15 / 293.15, 0.01] }],
         [{ qb: 1, qb_unit: '60', pb: 0, pb_type: 'ue', tb: 0 }, { r_qn_m3h: [60, 0.01] }], // 1 m³/min
         [{ qb: 1, qb_unit: '3.6', pb: 1013.25, pb_unit: '100', tb: 0 }, { r_qn_m3h: [3.6, 0.01] }], // 1 l/s, mbar
     ],
-    Impulswertigkeit: [[{ durchfluss: 45, impulswertigkeit: 10 }, { impulse_sek: [1.25, 0], impulse_h: [4500, 0], total_menge: [1080, 0] }]],
+    Impulswertigkeit: [
+        [{ durchfluss: 45, impulswertigkeit: 10 }, { urteil: ['Passt'], impulse_sek: [1.25, 0], impulse_h: [4500, 0], total_menge: [1080, 0], grenze: [5, 0], statusBar: ['25 %'] }],
+        [{ durchfluss: 162, impulswertigkeit: 10 }, { urteil: ['Knapp'], impulse_sek: [4.5, 0] }], // 4,5 von 5
+        [{ durchfluss: 200, impulswertigkeit: 10 }, { urteil: ['Passt nicht'], statusBar: ['Zu viele Impulse'] }],
+        [{ durchfluss: 360, impulswertigkeit: 10, sps_min_pb: 0.5 }, { urteil: ['Passt nicht'], grenze: [5, 0], statusBar: ['verkürzen'] }], // schnelle SPS hilft bei 100 ms nicht
+        [{ durchfluss: 360, impulswertigkeit: 10, sps_min_pb: 0.5, device_pb: 5 }, { urteil: ['Passt'], impulse_sek: [10, 0], grenze: [100, 0] }],
+        [{ device_max_freq: 100, device_pb: 0.5, sps_min_pb: 0.5 }, { grenze: [100, 0] }], // Prowirl, BA01686D: höchstens 100 Impulse/s
+        [{ device_pb: 50 }, { urteil: ['Passt nicht'], statusBar: ['zu kurz'] }],
+        [{ aufgabe: 'finden', durchfluss: 45 }, { rev_result: [3.125, 0], rev_vorschlag: ['5 l/Imp'], rev_freq: [2.5, 0], statusBar: ['50 %'] }], // 12,5 l/s ÷ 4 Imp/s
+        [{ aufgabe: 'finden', durchfluss: 45, rev_impulse: 2 }, { rev_result: [6.25, 0], rev_vorschlag: ['10 l/Imp'], rev_freq: [1.25, 0] }],
+        [{ aufgabe: 'finden', device_pb: 50 }, { rev_vorschlag: ['—'], statusBar: ['zu kurz'] }],
+        [{ aufgabe: 'maximum', impulswertigkeit: 10 }, { max_durchfluss_result: [180, 0], max_freq_result: [5, 0] }], // 5 · 3600 · 10 l
+    ],
     Dosisleistung: [[{ nuklid: 'Cs-137', aktivitaet: 100, abstand: 2 }, { resDosis: [0.0925 * 100 / 4, 0.001] }]],
     Abschirmung: [[{ h0: 1000, hziel: 125 }, { resN: [3, 0.001], resReduktion: [8, 0] }]],
     Abstandsquadrat: [[{ h1: 1000, r1: 1, r2: 3 }, { resMain: [111.11, 0.01], resSperr: ['0,58'] }]], // Sperrbereich ab 3 mSv/h

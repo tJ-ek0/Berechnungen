@@ -60,6 +60,13 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Prosonic Flow W 400: Die Tabelle nennt Elektroden- und Spulenkabel, vermutlich vom Promag übernommen. Bei uns steht „Kabel zu den Sensoren“.
 - Noch ohne Symptomliste: Druck, Temperatur, Analyse, Liquicap, Gammapilot, Silopilot und die Grenzschalter.
 
+## Impulsausgang
+
+- Impulsbreite ab Werk 100 ms: BA01393D, BA01063D, Promass F 300, BA01686D und Prosonic Flow P 500. Bei t-mass und Prosonic Flow W 400 nennt die Anleitung keinen Wert, der Doppelimpulsausgang steht auf 0,5 ms.
+- Höchste Impulsrate: 10 000 pro Sekunde, beim Prowirl nur 100 (BA01686D) und mindestens 5 ms Impulsbreite.
+- Pause so lang wie der Impuls ist unsere Annahme. Sie passt zu den Grenzen der Anleitungen (0,05 ms und 10 000, 5 ms und 100).
+- Werte für den SPS-Eingang (100, 0,5 und 0,05 ms) sind Beispiele ohne Quelle, auf der Seite so genannt.
+
 ## Ex-i-Nachweis
 
 - Rechenweg, 1-%-Schwelle, Halbierung und Obergrenze 600 nF oder 1 µF: Schulungsunterlage der thuba AG zu EN IEC 60079-14 (dort Abschnitt 6.14.3.3) und Broschüre „Intrinsic Safety“ von Pepperl+Fuchs. Die Norm selbst lag nicht vor.

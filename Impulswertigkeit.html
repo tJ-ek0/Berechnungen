@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impulswertigkeitsberechnung – Techniker Berechnungstools</title>
-    <meta name="description" content="Impulswertigkeit, Totalizer, Rückrechnung und Max. Durchfluss berechnen.">
+    <meta name="description" content="Impulsausgang prüfen, passende Impulswertigkeit finden und größten Durchfluss berechnen.">
     <meta property="og:title" content="Impulswertigkeitsberechnung – Techniker Berechnungstools">
-    <meta property="og:description" content="Impulswertigkeit, Totalizer, Rückrechnung und Max. Durchfluss berechnen.">
+    <meta property="og:description" content="Impulsausgang prüfen, passende Impulswertigkeit finden und größten Durchfluss berechnen.">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
@@ -35,36 +35,6 @@
         .status-warn .status-dot { background: var(--text-attention); }
         .status-error .status-dot { background: var(--text-danger); }
         .status-idle .status-dot { background: var(--text-tertiary); }
-
-        /* Section separator */
-        .section-divider { border: none; border-top: 1px solid var(--border-default); margin: 24px 0; }
-
-        /* Geräte-Limits Box */
-        .limits-box { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 20px; }
-        .limits-box h4 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
-        .limits-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-        .limits-row label { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
-        .limits-row input { max-width: 100px; }
-
-        /* Totalizer Box */
-        .totalizer-box { background: var(--bg-accent); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px 20px; margin-top: 16px; }
-        .totalizer-box h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary); }
-        .totalizer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-        .totalizer-item { text-align: center; }
-        .totalizer-value { font-size: 18px; font-weight: 600; color: var(--accent-fg); font-family: var(--font-mono); }
-        .totalizer-label { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
-
-        /* Reverse calc section (einklappbar) */
-        .reverse-section { margin-top: 4px; }
-        .reverse-section table { margin-bottom: 0; }
-        .reverse-section summary {
-            cursor: pointer; user-select: none;
-            font-size: 14px; font-weight: 600; color: var(--text-primary);
-            padding: 8px 0; list-style-position: inside;
-        }
-        .reverse-section summary:hover { color: var(--accent-fg); }
-        /* Titel-th bleibt für PDF-Export im DOM, Summary übernimmt die Anzeige */
-        .reverse-section table tr:first-child { display: none; }
 
         /* Frequenz-Auslastungsbalken */
         .freq-gauge { margin: -8px 0 20px; }
@@ -110,6 +80,11 @@
            Ampel + Karten + Messpunkte + Diagramm ohne Scrollen passen */
         .col-results .result-group tbody { display: grid; grid-template-columns: 1fr 1fr; }
         .col-results .result-group tbody tr { border-bottom: none; }
+        [hidden] { display: none !important; }
+        .seg-frage { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--text-primary); }
+        .mehr-info { background: var(--bg-default); border-radius: var(--radius-md); margin-top: 16px; }
+        .mehr-info summary { padding: 14px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .mehr-info > :not(summary) { margin: 0 12px 12px; }
     </style>
     <link rel="stylesheet" href="design.css">
 </head>
@@ -155,106 +130,82 @@
                 </button>
             </div>
 
-            <div class="description">
-                Prüft, ob Messgerät und SPS-Eingang die Impulse bei größtem Durchfluss verarbeiten, und schlägt eine passende Impulswertigkeit vor.<br><br>
-                <strong>Impulsbreite:</strong> Ohne Vorgabe wird mit gleich langem Impuls und gleich langer Pause gerechnet. Ist am Gerät eine feste Impulsbreite eingestellt, trag sie ein. Die Pause muss dann mindestens so lang sein wie der Impuls.<br><br>
-                Die Grenzwerte der Geräte sind Voreinstellungen. Es gilt das Datenblatt.
+<div class="description">
+                Prüft, ob Messgerät und SPS-Eingang alle Impulse schaffen, findet eine passende Impulswertigkeit oder den größten möglichen Durchfluss.<br><br>
+                <strong>Impulswertigkeit:</strong> So viel Menge steht für einen Impuls, zum Beispiel 10 Liter.<br><br>
+                <strong>Impulsbreite:</strong> So lange dauert ein Impuls. Promag, Promass, Prowirl und Prosonic Flow P 500 stehen meist ab Werk auf 100 ms. Die Pause wird mit derselben Länge gerechnet. Bei 100 ms sind deshalb höchstens 5 Impulse pro Sekunde möglich. Ist das zu wenig, größere Impulswertigkeit wählen oder die Impulsbreite kürzer einstellen.<br><br>
+                Höchste Impulsrate laut Betriebsanleitung: Promag, Promass, t-mass und Prosonic Flow 10 000 pro Sekunde, Prowirl 100 pro Sekunde. Die Werte für den SPS-Eingang sind Beispiele. Es gilt das Datenblatt der Karte.
+            </div>
+            <div class="a-disp" data-ganz>
+                <div data-aufgabe="pruefen"><div class="result-grid" id="grid">
+                    <div class="result-card is-main"><div class="result-card-value" id="urteil">—</div><div class="result-card-label">Ergebnis</div></div>
+                    <div class="result-card"><div class="result-card-value" id="impulse_sek">—</div><div class="result-card-label">Impulse pro Sekunde (Hz)</div></div>
+                    <div class="result-card"><div class="result-card-value" id="grenze">—</div><div class="result-card-label">Höchstens möglich (Hz)</div></div>
+                    <div class="result-card"><div class="result-card-value" id="impulse_min">—</div><div class="result-card-label">Impulse pro Minute</div></div>
+                    <div class="result-card"><div class="result-card-value" id="impulse_h">—</div><div class="result-card-label">Impulse pro Stunde</div></div>
+                    <div class="result-card"><div class="result-card-value" id="total_tag">—</div><div class="result-card-label">Impulse pro Tag</div></div>
+                    <div class="result-card"><div class="result-card-value" id="total_menge">—</div><div class="result-card-label">Menge pro Tag</div></div>
+                </div><p class="disp-empty">Durchfluss, Impulswertigkeit und Grenzen eingeben, größer als 0.</p></div>
+                <div data-aufgabe="finden" hidden><div class="result-grid" id="rev_grid">
+                    <div class="result-card is-main"><div class="result-card-value" id="rev_vorschlag">—</div><div class="result-card-label">Einstellen</div></div>
+                    <div class="result-card"><div class="result-card-value" id="rev_freq">—</div><div class="result-card-label">Impulse pro Sekunde (Hz)</div></div>
+                    <div class="result-card"><div class="result-card-value" id="rev_result">—</div><div class="result-card-label">Vor dem Runden</div></div>
+                </div><p class="disp-empty">Durchfluss und Grenzen eingeben, größer als 0.</p></div>
+                <div data-aufgabe="maximum" hidden><div class="result-grid" id="max_grid">
+                    <div class="result-card is-main"><div class="result-card-value" id="max_durchfluss_result">—</div><div class="result-card-label">Größter Durchfluss</div></div>
+                    <div class="result-card"><div class="result-card-value" id="max_freq_result">—</div><div class="result-card-label">Impulse pro Sekunde (Hz)</div></div>
+                </div><p class="disp-empty">Impulswertigkeit und Grenzen eingeben, größer als 0.</p></div>
+                <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
             </div>
 
-        <section class="a-block">
-        <h2 class="a-kopf">Impulsausgang prüfen</h2>
-        <table>
-            <tr>
-                <td colspan="2">Gezählt wird</td>
-                <td colspan="4"><select class="input-field" id="typ"><option value="volumen">Volumen</option><option value="masse">Masse</option></select> <span class="field-hint">gilt für die ganze Seite</span></td>
-            </tr>
-            <tr>
-                <td colspan="2">Größter Durchfluss</td>
-                <td colspan="4"><input class="input-field" type="number" id="durchfluss" value="45" step="any"><select class="input-field" id="durchfluss_einheit"></select></td>
-            </tr>
-            <tr>
-                <td colspan="2">Impulswertigkeit</td>
-                <td colspan="4"><input class="input-field" type="number" id="impulswertigkeit" value="10" step="any"><select class="input-field" id="impulswertigkeit_einheit"></select></td>
-            </tr>
-            <tr>
-                <td colspan="2">Messgerät: höchste Frequenz</td>
-                <td colspan="4"><input class="input-field" type="number" id="device_max_freq" value="10000" step="any"> Hz<div class="puffer-btns"><button type="button" class="puffer-btn" onclick="setzeWert('device_max_freq',10000)">Promag, Promass</button><button type="button" class="puffer-btn" onclick="setzeWert('device_max_freq',1000)">Prowirl</button></div></td>
-            </tr>
-            <tr>
-                <td colspan="2">SPS-Eingang: kürzester Impuls</td>
-                <td colspan="4"><input class="input-field" type="number" id="sps_min_pb" value="100" step="any"> ms<div class="puffer-btns"><button type="button" class="puffer-btn" onclick="setzeWert('sps_min_pb',100)">langsam</button><button type="button" class="puffer-btn" onclick="setzeWert('sps_min_pb',0.5)">Standard</button><button type="button" class="puffer-btn" onclick="setzeWert('sps_min_pb',0.05)">schnell</button></div></td>
-            </tr>
-            <tr>
-                <td colspan="2">Feste Impulsbreite am Gerät</td>
-                <td colspan="4"><input class="input-field" type="number" id="device_pb" value="" step="any" placeholder="optional"> ms <span class="field-hint">leer: Impuls und Pause gleich lang</span></td>
-            </tr>
-        </table>
-        <div class="result-grid" id="grid">
-            <div class="result-card is-main"><div class="result-card-value" id="impulse_sek">—</div><div class="result-card-label">Frequenz (Hz)</div></div>
-            <div class="result-card"><div class="result-card-value" id="impulsbreite">—</div><div class="result-card-label">Impulsbreite (ms)</div></div>
-            <div class="result-card"><div class="result-card-value" id="impulse_min">—</div><div class="result-card-label">Impulse pro Minute</div></div>
-            <div class="result-card"><div class="result-card-value" id="impulse_h">—</div><div class="result-card-label">Impulse pro Stunde</div></div>
-            <div class="result-card"><div class="result-card-value" id="total_tag">—</div><div class="result-card-label">Impulse pro Tag</div></div>
-            <div class="result-card"><div class="result-card-value" id="total_menge">—</div><div class="result-card-label">Menge pro Tag</div></div>
-            <div class="result-card"><div class="result-card-value" id="grenze">—</div><div class="result-card-label">Höchstens zulässig (Hz)</div></div>
-        </div>
-        <p class="disp-empty">Durchfluss, Impulswertigkeit und Gerätegrenzen eingeben, größer als 0.</p>
-        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
-        <div class="freq-gauge" data-pane="results" id="gauge">
-            <div class="freq-gauge-top"><span>Auslastung</span><span id="gaugeLabel"></span></div>
-            <div class="freq-gauge-track"><div class="freq-gauge-fill" id="gaugeFill" style="width:0%"></div></div>
-        </div>
-        <table class="ref-table" id="mpTable" data-breit data-toolbar="off">
-            <thead><tr><th>Durchfluss</th><th>Menge</th><th>Frequenz</th><th>Impulsbreite</th><th>Bewertung</th></tr></thead>
-            <tbody id="mpBody"></tbody>
-        </table>
-        <div class="chart-wrap" id="chartWrap" data-breit><canvas id="freqChart"></canvas></div>
-        </section>
+            <!-- Das Auswahlfeld merkt sich die Aufgabe (Teilen, Verlauf), bedient wird es über die Knöpfe -->
+            <p class="seg-frage" id="segFrage">Was möchtest du wissen?</p>
+            <div class="seg" role="group" aria-labelledby="segFrage">
+                <button type="button" data-aufgabe-knopf="pruefen">Passt es?</button>
+                <button type="button" data-aufgabe-knopf="finden">Wertigkeit</button>
+                <button type="button" data-aufgabe-knopf="maximum">Durchfluss</button>
+            </div>
+            <select id="aufgabe" hidden aria-label="Aufgabe"><option value="pruefen">Einstellung prüfen</option><option value="finden">Passende Impulswertigkeit finden</option><option value="maximum">Größten Durchfluss berechnen</option></select>
 
-        <section class="a-block">
-        <h2 class="a-kopf">Größter messbarer Durchfluss</h2>
-        <table>
-            <tr>
-                <td colspan="2">Impulswertigkeit</td>
-                <td colspan="4"><input class="input-field" type="number" id="max_iw" value="10" step="any"><select class="input-field" id="max_iw_einheit"></select></td>
-            </tr>
-            <tr>
-                <td colspan="2">Kürzester Impuls</td>
-                <td colspan="4"><input class="input-field" type="number" id="max_pulsbreite" value="100" step="any"> ms</td>
-            </tr>
-        </table>
-        <div class="result-grid" id="max_grid">
-            <div class="result-card is-main"><div class="result-card-value" id="max_durchfluss_result">—</div><div class="result-card-label">Größter Durchfluss</div></div>
-            <div class="result-card"><div class="result-card-value" id="max_freq_result">—</div><div class="result-card-label">Frequenz dabei (Hz)</div></div>
-        </div>
-        <p class="disp-empty">Impulswertigkeit und Impulsbreite eingeben, größer als 0.</p>
-        </section>
+            <table>
+                <tr>
+                    <td colspan="2">Gezählt wird</td>
+                    <td colspan="4"><select class="input-field" id="typ"><option value="volumen">Volumen</option><option value="masse">Masse</option></select></td>
+                </tr>
+                <tr class="breit" data-aufgabe="pruefen finden">
+                    <td colspan="2">Größter Durchfluss</td>
+                    <td colspan="4"><input class="input-field" type="number" id="durchfluss" value="45" step="any"><select class="input-field" id="durchfluss_einheit"></select></td>
+                </tr>
+                <tr class="breit" data-aufgabe="pruefen maximum">
+                    <td colspan="2">Impulswertigkeit</td>
+                    <td colspan="4"><input class="input-field" type="number" id="impulswertigkeit" value="10" step="any"><select class="input-field" id="impulswertigkeit_einheit"></select></td>
+                </tr>
+                <tr class="breit" data-aufgabe="finden" hidden>
+                    <td colspan="2">Gewünschte Impulse</td>
+                    <td colspan="4"><input class="input-field" type="number" id="rev_impulse" value="" step="any" placeholder="optional"><select class="input-field" id="rev_einheit"><option value="sek">Imp/s</option><option value="min">Imp/min</option><option value="h">Imp/h</option></select> <span class="field-hint">leer: so viele wie möglich, mit 20 % Reserve</span></td>
+                </tr>
+                <tr class="breit">
+                    <td colspan="2">Impulsbreite am Messgerät</td>
+                    <td colspan="4"><input class="input-field" type="number" id="device_pb" value="100" step="any" placeholder="gleich lang wie die Pause"> ms <span class="field-hint">ab Werk meist 100 ms. Leer: Impuls und Pause immer gleich lang</span></td>
+                </tr>
+                <tr class="breit">
+                    <td colspan="2">Kürzester Impuls, den die SPS erkennt</td>
+                    <td colspan="4"><input class="input-field" type="number" id="sps_min_pb" value="100" step="any"> ms<div class="puffer-btns"><button type="button" class="puffer-btn" onclick="setzeWert('sps_min_pb',100)">langsam: 100</button><button type="button" class="puffer-btn" onclick="setzeWert('sps_min_pb',0.5)">mittel: 0,5</button><button type="button" class="puffer-btn" onclick="setzeWert('sps_min_pb',0.05)">schnell: 0,05</button></div></td>
+                </tr>
+                <tr class="breit">
+                    <td colspan="2">Höchste Impulsrate des Messgeräts</td>
+                    <td colspan="4"><input class="input-field" type="number" id="device_max_freq" value="10000" step="any"> Hz<div class="puffer-btns"><button type="button" class="puffer-btn" onclick="setzeWert('device_max_freq',10000)">Promag, Promass: 10 000</button><button type="button" class="puffer-btn" onclick="setzeWert('device_max_freq',100)">Prowirl: 100</button></div></td>
+                </tr>
+            </table>
 
-        <section class="a-block">
-        <h2 class="a-kopf">Passende Impulswertigkeit finden</h2>
-        <table>
-            <tr>
-                <td colspan="2">Größter Durchfluss</td>
-                <td colspan="4"><input class="input-field" type="number" id="rev_durchfluss" value="45" step="any"><select class="input-field" id="rev_durchfluss_einheit"></select></td>
-            </tr>
-            <tr>
-                <td colspan="2">Gewünschte Impulse</td>
-                <td colspan="4"><input class="input-field" type="number" id="rev_impulse" value="2" step="any"><select class="input-field" id="rev_einheit"><option value="sek">Imp/s</option><option value="min">Imp/min</option><option value="h">Imp/h</option></select></td>
-            </tr>
-            <tr>
-                <td colspan="2">Anzeigen in</td>
-                <td colspan="4"><select class="input-field" id="rev_iw_einheit"></select></td>
-            </tr>
-        </table>
-        <div class="result-grid" id="rev_grid">
-            <div class="result-card is-main"><div class="result-card-value" id="rev_vorschlag">—</div><div class="result-card-label">Glatter Wert zum Einstellen</div></div>
-            <div class="result-card"><div class="result-card-value" id="rev_result">—</div><div class="result-card-label">Genau berechnet</div></div>
-            <div class="result-card"><div class="result-card-value" id="rev_freq">—</div><div class="result-card-label">Frequenz mit glattem Wert (Hz)</div></div>
-            <div class="result-card"><div class="result-card-value" id="rev_pulsbreite">—</div><div class="result-card-label">Impulsbreite dabei (ms)</div></div>
-        </div>
-        <p class="disp-empty">Durchfluss und Impulse eingeben, größer als 0.</p>
-        <div class="status-bar status-idle" id="rev_status"><div class="status-dot"></div><span></span></div>
-        </section>
+            <details class="mehr-info" id="verlauf" data-breit data-aufgabe="pruefen">
+                <summary>Verhalten bei kleinerem und größerem Durchfluss</summary>
+                <table class="ref-table" id="mpTable" data-toolbar="off">
+                    <thead><tr><th>Durchfluss</th><th>Impulse/s</th><th>Bewertung</th></tr></thead>
+                    <tbody id="mpBody"></tbody>
+                </table>
+                <div class="chart-wrap" id="chartWrap"><canvas id="freqChart"></canvas></div>
+            </details>
 
             <div class="shortcuts-hint">
                 <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
@@ -291,8 +242,8 @@
             const fuelle = (ids, namen) => ids.forEach(id => {
                 document.getElementById(id).innerHTML = Object.keys(namen).map((n, i) => '<option' + (i ? '' : ' selected') + '>' + n + '</option>').join('');
             });
-            fuelle(['durchfluss_einheit', 'rev_durchfluss_einheit'], FLUSS[typ()]);
-            fuelle(['impulswertigkeit_einheit', 'max_iw_einheit', 'rev_iw_einheit'], WERTIGKEIT[typ()]);
+            fuelle(['durchfluss_einheit'], FLUSS[typ()]);
+            fuelle(['impulswertigkeit_einheit'], WERTIGKEIT[typ()]);
         }
 
         // Kleinster Wert der 1-2-5-Reihe ≥ v (Aufrunden senkt die Frequenz → sicher)
@@ -309,76 +260,80 @@
         }
 
         // ============ FORMAT-HELPER ============
-        // Höchste Frequenz, die Messgerät und SPS zusammen erlauben
+        // Höchste Impulsrate, die Messgerät und SPS zusammen erlauben
         function grenzen() {
             const geraet = feldZahl('device_max_freq'), sps = feldZahl('sps_min_pb');
             const fest = feldZahl('device_pb') > 0 ? feldZahl('device_pb') : null;
             if (!(geraet > 0 && sps > 0)) return null;
-            // Pause mindestens so lang wie der Impuls: f ≤ 1000 / (2 · Breite)
+            // Pause so lang wie der Impuls: f ≤ 1000 / (2 · Breite)
             const ausBreite = 1000 / (2 * (fest || sps));
-            return { max: Math.min(geraet, ausBreite), sps, fest, engpass: ausBreite < geraet ? (fest ? 'die feste Impulsbreite' : 'der SPS-Eingang') : 'das Messgerät' };
+            return {
+                max: Math.min(geraet, ausBreite), geraet,
+                zuKurz: fest && fest < sps ? 'Impulsbreite ' + formatSig(fest) + ' ms ist zu kurz: Die SPS erkennt Impulse erst ab ' + formatSig(sps) + ' ms.' : '',
+                engpass: ausBreite >= geraet ? 'Das Messgerät' : fest ? 'Die Impulsbreite' : 'Der SPS-Eingang',
+                kuerzer: fest && fest > sps && ausBreite < geraet, // kürzerer Impuls würde helfen
+            };
         }
-        const breiteBei = (hz, lim) => lim.fest || 1000 / (2 * hz);
+        const aufgabe = () => document.getElementById('aufgabe').value;
+        function zeigeAufgabe() {
+            document.querySelectorAll('[data-aufgabe]').forEach(el => { el.hidden = !el.dataset.aufgabe.split(' ').includes(aufgabe()); });
+            document.querySelectorAll('[data-aufgabe-knopf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aufgabeKnopf === aufgabe())));
+        }
+        const status = (klasse, text) => statusZeigen('statusBar', klasse, text);
 
-        function berechneImpulse() {
-            const q = fluss('durchfluss'), iw = wertigkeit('impulswertigkeit'), lim = grenzen();
-            const ok = q > 0 && iw > 0 && lim;
-            ['gauge', 'mpTable', 'chartWrap'].forEach(id => { document.getElementById(id).style.display = ok ? '' : 'none'; });
-            if (!ok) { zeigeErgebnis('grid', null); statusZeigen('statusBar', 'idle', ''); return; }
-
-            const hz = q / iw / 3600, breite = breiteBei(hz, lim), pct = hz / lim.max * 100;
+        function pruefe(lim) {
+            const q = fluss('durchfluss'), iw = wertigkeit('impulswertigkeit'), ok = q > 0 && iw > 0 && lim;
+            document.getElementById('verlauf').hidden = !ok;
+            if (!ok) { zeigeErgebnis('grid', null); return status('idle', ''); }
+            const hz = q / iw / 3600, pct = hz / lim.max * 100, zuSchnell = pct > 100 + 1e-9;
+            const urteil = lim.zuKurz || zuSchnell ? 'Passt nicht' : pct > 80 ? 'Knapp' : 'Passt';
             zeigeErgebnis('grid', {
-                impulse_sek: formatSig(hz, 4), impulsbreite: formatSig(breite, 4), impulse_min: formatSig(hz * 60, 4), impulse_h: formatSig(hz * 3600, 4),
+                urteil, impulse_sek: formatSig(hz, 4), impulse_min: formatSig(hz * 60, 4), impulse_h: formatSig(hz * 3600, 4),
                 total_tag: formatSig(hz * 86400, 6), total_menge: mengeText(q * 24, ''), grenze: formatSig(lim.max, 4),
             });
-            if (lim.fest && lim.fest < lim.sps) statusZeigen('statusBar', 'error', 'Feste Impulsbreite ist kürzer, als der SPS-Eingang erkennt');
-            else if (hz > lim.max) statusZeigen('statusBar', 'error', 'Zu schnell: ' + lim.engpass + ' lässt höchstens ' + formatSig(lim.max, 4) + ' Hz zu. Impulswertigkeit erhöhen.');
-            else if (pct > 80) statusZeigen('statusBar', 'warn', 'Wenig Reserve: ' + formatDE(pct, 0) + ' % der zulässigen Frequenz');
-            else statusZeigen('statusBar', 'ok', '✓ Passt, ' + formatDE(pct, 0) + ' % der zulässigen Frequenz');
-
-            const fill = document.getElementById('gaugeFill');
-            fill.style.width = Math.min(pct, 100) + '%';
-            fill.className = 'freq-gauge-fill' + (pct > 100 ? ' error' : pct > 80 ? ' warn' : '');
-            document.getElementById('gaugeLabel').textContent = formatDE(pct, 0) + ' %';
+            if (lim.zuKurz) status('error', lim.zuKurz);
+            else if (zuSchnell) status('error', 'Zu viele Impulse. ' + lim.engpass + ' lässt höchstens ' + formatSig(lim.max, 4) + ' pro Sekunde zu. Impulswertigkeit erhöhen' + (lim.kuerzer ? ' oder Impulsbreite verkürzen.' : '.'));
+            else if (pct > 80) status('warn', 'Wenig Reserve: ' + formatDE(pct, 0) + ' % ausgelastet');
+            else status('ok', (pct < 1 ? 'Unter 1' : formatDE(pct, 0)) + ' % ausgelastet, Messgerät und SPS schaffen alle Impulse');
 
             const einheit = document.getElementById('durchfluss_einheit').value;
             document.getElementById('mpBody').innerHTML = [10, 25, 50, 75, 100, 110].map(p => {
                 const f = hz * p / 100;
-                const [cls, text] = f > lim.max ? ['error', 'Zu schnell'] : f > 0.8 * lim.max ? ['warn', 'Wenig Reserve'] : ['ok', 'Passt'];
-                return '<tr' + (p === 100 ? ' class="highlight"' : '') + '><td>' + p + ' %</td><td>' + formatSig(feldZahl('durchfluss') * p / 100, 4) + ' ' + einheit + '</td><td>' + formatSig(f, 4) +
-                    ' Hz</td><td>' + formatSig(breiteBei(f, lim), 4) + ' ms</td><td class="' + cls + '-text">' + text + '</td></tr>';
+                const [cls, text] = lim.zuKurz ? ['error', 'Zu kurz'] : f > lim.max * (1 + 1e-9) ? ['error', 'Zu schnell'] : f > 0.8 * lim.max ? ['warn', 'Knapp'] : ['ok', 'Passt'];
+                return '<tr' + (p === 100 ? ' class="highlight"' : '') + '><td>' + p + ' %: ' + formatSig(feldZahl('durchfluss') * p / 100, 4) + ' ' + einheit + '</td><td>' + formatSig(f, 4) +
+                    '</td><td class="' + cls + '-text">' + text + '</td></tr>';
             }).join('');
             updateChart(hz, lim.max);
         }
 
-        function berechneMaxDurchfluss() {
-            const iw = wertigkeit('max_iw'), breite = feldZahl('max_pulsbreite'), geraet = feldZahl('device_max_freq');
-            if (!(iw > 0 && breite > 0)) return zeigeErgebnis('max_grid', null);
-            const hz = Math.min(1000 / (2 * breite), geraet > 0 ? geraet : Infinity);
-            zeigeErgebnis('max_grid', { max_durchfluss_result: mengeText(hz * 3600 * iw, '/h'), max_freq_result: formatSig(hz, 4) });
+        function berechneMaxDurchfluss(lim) {
+            const iw = wertigkeit('impulswertigkeit');
+            if (!(iw > 0 && lim)) { zeigeErgebnis('max_grid', null); return status('idle', ''); }
+            if (lim.zuKurz) { zeigeErgebnis('max_grid', { max_durchfluss_result: '—', max_freq_result: '—' }); return status('error', lim.zuKurz); }
+            zeigeErgebnis('max_grid', { max_durchfluss_result: mengeText(lim.max * 3600 * iw, '/h'), max_freq_result: formatSig(lim.max, 4) });
+            status('ok', lim.engpass + ' begrenzt. Das ist die Grenze, plane etwas Reserve ein.');
         }
 
-        function berechneRueckwaerts() {
-            const q = fluss('rev_durchfluss');
-            const hz = feldZahl('rev_impulse') / { sek: 1, min: 60, h: 3600 }[document.getElementById('rev_einheit').value];
-            const einheit = document.getElementById('rev_iw_einheit').value, faktor = WERTIGKEIT[typ()][einheit];
-            if (!(q > 0 && hz > 0)) { zeigeErgebnis('rev_grid', null); statusZeigen('rev_status', 'idle', ''); return; }
-            const genau = q / 3600 / hz / faktor;
-            const glatt = nextNice(genau); // aufgerundet, damit die Frequenz sinkt
-            const f = q / 3600 / (glatt * faktor), lim = grenzen();
-            zeigeErgebnis('rev_grid', { rev_vorschlag: formatSig(glatt) + ' ' + einheit, rev_result: formatSig(genau, 4) + ' ' + einheit, rev_freq: formatSig(f, 4), rev_pulsbreite: lim ? formatSig(breiteBei(f, lim), 4) : '—' });
-            if (!lim) statusZeigen('rev_status', 'idle', '');
-            else if (f > lim.max) statusZeigen('rev_status', 'error', 'Zu schnell für die Grenzen oben (höchstens ' + formatSig(lim.max, 4) + ' Hz)');
-            else statusZeigen('rev_status', 'ok', '✓ Passt zu den Grenzen oben');
+        function findeWertigkeit(lim) {
+            const q = fluss('durchfluss'), wunsch = feldZahl('rev_impulse') / { sek: 1, min: 60, h: 3600 }[document.getElementById('rev_einheit').value];
+            if (!(q > 0 && lim) || wunsch <= 0) { zeigeErgebnis('rev_grid', null); return status('idle', ''); }
+            if (lim.zuKurz) { zeigeErgebnis('rev_grid', { rev_vorschlag: '—', rev_freq: '—', rev_result: '—' }); return status('error', lim.zuKurz); }
+            const genau = q / 3600 / (wunsch > 0 ? wunsch : 0.8 * lim.max);
+            const glatt = nextNice(genau), f = q / 3600 / glatt, pct = f / lim.max * 100; // aufgerundet, damit die Impulsrate sinkt
+            zeigeErgebnis('rev_grid', { rev_vorschlag: mengeText(glatt, '/Imp'), rev_result: mengeText(genau, '/Imp'), rev_freq: formatSig(f, 4) });
+            if (pct > 100 + 1e-9) status('error', 'So viele Impulse gehen nicht. ' + lim.engpass + ' lässt höchstens ' + formatSig(lim.max, 4) + ' pro Sekunde zu.');
+            else if (pct > 80 + 1e-9) status('warn', 'Wenig Reserve: ' + formatDE(pct, 0) + ' % ausgelastet');
+            else status('ok', 'Passt, ' + (pct < 1 ? 'unter 1' : formatDE(pct, 0)) + ' % ausgelastet');
         }
 
-        function berechneAlles() { berechneImpulse(); berechneMaxDurchfluss(); berechneRueckwaerts(); }
+        function berechneAlles() {
+            zeigeAufgabe();
+            ({ pruefen: pruefe, finden: findeWertigkeit, maximum: berechneMaxDurchfluss })[aufgabe()](grenzen());
+        }
         function setzeWert(id, wert) { document.getElementById(id).value = wert; berechneAlles(); }
 
         let _chart = null;
         function updateChart(impSek100, maxFreq) {
-            const wrap = document.getElementById('chartWrap');
-            wrap.style.display = '';
             const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             const akzent = getComputedStyle(document.documentElement).getPropertyValue('--accent-fg').trim();
             const gridCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
@@ -439,6 +394,11 @@
         // ============ EVENT LISTENERS ============
         document.getElementById('typ').addEventListener('change', aendereEinheiten);
         document.querySelectorAll('.container input, .container select').forEach(el => ['input', 'change'].forEach(e => el.addEventListener(e, berechneAlles)));
+        document.querySelectorAll('[data-aufgabe-knopf]').forEach(b => b.addEventListener('click', () => {
+            const sel = document.getElementById('aufgabe');
+            sel.value = b.dataset.aufgabeKnopf;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }));
         aendereEinheiten();
         onThemeChanged(berechneAlles);
         berechneAlles();

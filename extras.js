@@ -42,7 +42,7 @@ const PRUEFSTAND = {
     leitfaehigkeit: ['g', 'Formeln nachgerechnet. Der Temperaturkoeffizient hängt vom Medium ab.'],
     sauerstoff: ['g', 'Sättigung nach Benson & Krause nachgerechnet.'],
     tempsensor: ['g', 'Mit Tabellenwerten nach IEC 60751 und ITS-90 verglichen.'],
-    impuls: ['g', 'Impulse und Mengen von Hand nachgerechnet.'],
+    impuls: ['g', 'Impulse und Mengen von Hand nachgerechnet, Gerätegrenzen aus den Betriebsanleitungen.'],
     fliess: ['g', 'Geschwindigkeit nachgerechnet. Empfohlene Bereiche sind Richtwerte.'],
     einbau: ['r', 'Werte aus den genannten Betriebsanleitungen. Für andere Geräte gilt deren eigene Anleitung.'],
     blende: ['t', 'Formel nachgerechnet, aber mit festem Durchflusskoeffizienten. Ersetzt keine Auslegung nach ISO 5167.'],
