@@ -1,0 +1,53 @@
+# Quellen der Messprinzip-Seiten
+
+Zuletzt abgeglichen im Dezember 2026. Die Unterlagen liegen auf dem Dokumentenserver von Endress+Hauser und sind über die Dokumentnummer zu finden. Vor einer Änderung die neueste Ausgabe nehmen.
+
+| Seite | Unterlagen |
+|---|---|
+| Coriolis | TI102D, Promass 80M/83M |
+| Druck | TI00436P, Cerabar M PMC51 und PMP51 |
+| Gefuehrtes_Radar | TI01001F, Levelflex FMP51/52/54 |
+| Hydrostatik | TI00436P, Cerabar M |
+| Kapazitiv | TI00401F, Liquicap M |
+| Konduktiv | TI00375F, Liquipoint T FTW31 und FTW32 |
+| Leitfaehigkeit | TI00085C, Condumax CLS21D, TI00182C, Indumax CLS50D, BA00401C, Smartec CLD134, BA01245C, Memosens-Eingänge, CP01313C sowie IMEKO World Congress 2015, Beitrag TC13-267 |
+| Lot | TI00395F, Silopilot FMM50 |
+| MID | TI048D, Promag 50H/53H |
+| pH | TI00028C, Orbisint CPS11D |
+| Radar | TI01683F, Micropilot FMR60B, und TI01001F, Levelflex |
+| Radiometrie | TI01462F und BA01966F, Gammapilot FMG50 |
+| Sauerstoff | BA00460C, Oxymax COS61D |
+| Temperatur | TI01411T, iTHERM TS211, und TI01446T, iTHERM TM101 |
+| Thermisch | TI01501D, t-mass I 300 |
+| Truebung | BA01275C, Turbimax CUS52D, BA00461C, Turbimax CUS51D, und Analytik Jena, Applikationsschrift zu DIN EN ISO 7027-1 |
+| Ultraschall_Durchfluss | TI00105D, Prosonic Flow 91W |
+| Ultraschall_Fuellstand | TI00365F, Prosonic M |
+| Vibronik | TI01403F, Liquiphant FTL51B, BA335F, Dichterechner FML621 mit Liquiphant M Dichte, und Texas Instruments SLAAE63 |
+| Vortex | TI01333D, Prowirl F 200 |
+
+## Nicht belegt, auf den Seiten so gekennzeichnet
+
+- Vibronik: Verlauf der Frequenz zwischen frei und bedeckt, Höhe der Schaltgrenze, Zahlen zu Ansatz und Korrosion
+- Druck: Größe der Kapazitätsänderung und Brückenspannung
+- Trübung: Form der Streukeule, Lage der Höchstwerte, Zahlen zu Wand und Luftblasen
+- Konduktiv: Widerstand von Ansatz
+- Radar: 2 GHz Frequenzanstieg, Höhe des Bodenechos
+- Geführtes Radar: Stärke des Endechos
+- Ultraschall Füllstand: Verlauf des Ausschwingens
+
+## Fachwissen ohne Fundstelle in den Unterlagen
+
+- pH: Lagerung in KCl-Lösung
+- MID: Abstand zur Dosierung von Chemikalien
+- Temperatur: Eintauchtiefe vom Zehnfachen des Schutzrohrdurchmessers (das Datenblatt TM101 verlangt mindestens die Rohrmitte)
+- Konduktiv: Abstandshalter bei langen Stäben
+
+## Stolperstellen
+
+- Cerabar M: Überlast hängt vom Sensor ab, siehe Tabelle „Messbereich“, nicht die Vorteilsliste.
+- Liquicap M: Höchstdruck und Höchsttemperatur gelten nicht zusammen, siehe Diagramm.
+- Prosonic M: Blockdistanz und Abstrahlwinkel gehören je Sensor zusammen, die Animation folgt dem FMU42.
+- Prosonic Flow 91W: Zum prozentualen Fehler kommt ein fester Anteil in mm/s.
+- Liquipoint T: misst zwischen eigenen Stäben, nicht gegen die Behälterwand.
+- Gammapilot FMG50: Das Verhalten bei Gammagraphie steht in der Betriebsanleitung, nicht im Datenblatt.
+- Dampf: Micropilot und Levelflex nennen für Sattdampf bei 1 bar verschiedene Werte, bei 10 bar dieselben.
