@@ -12,27 +12,31 @@
     <meta name="theme-color" content="#e4ebea">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <script src="lib/chart.umd.min.js"></script>
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <style>
-        .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
-        .stat-card { background: var(--bg-default); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px; text-align: center; }
-        .stat-card-value { font-size: 28px; font-weight: 700; color: var(--accent-fg); font-family: var(--font-mono); }
-        .stat-card-label { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
-
-        .section-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; margin-top: 24px; }
-
-        .tool-stats-table { width: 100%; }
-        .tool-stats-table th { text-align: left; font-size: 12px; color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
-        .tool-stats-table td { padding: 8px 12px; font-size: 13px; }
-        .tool-stats-table .tool-name { font-weight: 500; color: var(--text-primary); }
-        .tool-stats-table .tool-count { font-family: var(--font-mono); color: var(--accent-fg); font-weight: 600; }
-        .tool-stats-table .tool-last { font-size: 12px; color: var(--text-tertiary); }
-
-        .chart-wrap { background: var(--bg-default); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px; margin-bottom: 20px; }
-        .chart-wrap canvas { width: 100% !important; height: 250px !important; }
-
-        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-tertiary); font-size: 14px; }
+        [hidden] { display: none !important; }
+        .st-satz { margin: 0 0 6px; font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--text-primary); max-width: 40ch; }
+        .st-klein { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-secondary); max-width: 65ch; }
+        .container .st-titel { margin: 36px 0 14px; font-size: 18px; border: none; padding: 0; color: var(--text-primary); }
+        .st-tage { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; max-width: 720px; margin: 0; padding: 0; list-style: none; }
+        .st-tage li { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+        .st-tage .saeule { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%; height: 130px; border-bottom: 1px solid var(--border-default); }
+        .st-tage .saeule b { font-weight: 600; color: var(--text-primary); }
+        .st-tage .saeule i { display: block; width: 100%; max-width: 24px; background: var(--accent-fg); border-radius: 4px 4px 0 0; }
+        .st-tage span { margin-top: 6px; } .st-tage .heute { font-weight: 700; color: var(--text-primary); }
+        .st-liste { margin: 0; padding: 0; list-style: none; max-width: 720px; }
+        .st-liste a { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 2px 14px; padding: 10px 0; color: var(--text-primary); text-decoration: none; font-size: 16px; }
+        .st-liste a:hover .name { text-decoration: underline; }
+        .st-liste .zahl { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .st-liste .strich { height: 8px; align-self: center; border-radius: 0 4px 4px 0; background: var(--accent-fg); min-width: 4px; }
+        .st-liste .wann { text-align: right; font-size: 13.5px; color: var(--text-secondary); }
+        .st-neu { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+        .st-neu a { display: inline-block; padding: 9px 14px; border-radius: var(--radius-md); background: var(--bg-inset); color: var(--text-primary); text-decoration: none; font-size: 15px; }
+        .st-neu a:hover { text-decoration: underline; }
+        .container .st-knopf { width: auto; min-height: 44px; margin: 12px 0 0; padding: 8px 18px; font-size: 15px; background: var(--bg-inset); color: var(--text-primary); border: none; box-shadow: none; }
+        .st-mehr summary { cursor: pointer; padding: 8px 0; font-size: 18px; font-weight: 600; color: var(--text-primary); }
+        .st-mehr { margin-top: 30px; }
+        @media (max-width: 480px) { .st-tage li:nth-child(odd) span { visibility: hidden; } .st-tage span { white-space: nowrap; } }
     </style>
     <link rel="stylesheet" href="design.css">
 </head>
@@ -59,39 +63,27 @@
 
     <div class="page-container">
         <div class="container">
-            <h2 style="margin-bottom:4px;">Nutzungsstatistiken</h2>
-            <p style="font-size:13px;color:var(--text-tertiary);margin-bottom:20px;">Lokale Statistiken deiner Nutzung — alle Daten werden nur in deinem Browser gespeichert.</p>
+            <h2>Deine Nutzung</h2>
+            <p class="st-satz" id="satz"></p>
+            <p class="st-klein">Diese Zahlen liegen nur in diesem Browser und werden nicht übertragen.</p>
 
-            <!-- Übersicht -->
-            <div class="stat-cards" id="overviewCards"></div>
+            <div id="daten">
+                <h3 class="st-titel">Geöffnete Tools in den letzten 14 Tagen</h3>
+                <ol class="st-tage" id="tage"></ol>
 
-            <!-- Besuche Chart -->
-            <div class="chart-wrap" id="visitChartWrap" style="display:none;">
-                <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:10px;">Seitenaufrufe (letzte 14 Tage)</div>
-                <canvas id="visitChart"></canvas>
+                <h3 class="st-titel">Am häufigsten benutzt</h3>
+                <ol class="st-liste" id="liste"></ol>
+                <button type="button" class="st-knopf" id="alle"></button>
             </div>
 
-            <!-- Tool-Nutzung Chart -->
-            <div class="chart-wrap" id="toolChartWrap" style="display:none;">
-                <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:10px;">Aufrufe pro Tool</div>
-                <canvas id="toolChart"></canvas>
+            <details class="st-mehr" id="neuBox"><summary id="neuTitel"></summary><ul class="st-neu" id="neu"></ul></details>
+
+            <div id="loeschBox">
+                <h3 class="st-titel">Statistik löschen</h3>
+                <p class="st-klein">Löscht die Zähler und die Liste „Zuletzt benutzt“ auf der Startseite. Messstellen, Favoriten und Protokolle bleiben erhalten.</p>
+                <button type="button" class="st-knopf" id="loeschen">Statistik löschen</button>
             </div>
-
-            <!-- Tool-Tabelle -->
-            <div class="section-title">Tool-Details</div>
-            <table class="tool-stats-table" id="toolTable">
-                <thead>
-                    <tr>
-                        <th>Tool</th>
-                        <th>Aufrufe</th>
-                        <th>Berechnungen</th>
-                        <th>Zuletzt verwendet</th>
-                    </tr>
-                </thead>
-                <tbody id="toolTableBody"></tbody>
-            </table>
-            <div class="empty-state" id="emptyState" style="display:none;">Noch keine Nutzungsdaten vorhanden. Verwende die Tools und komm dann hierher zurück!</div>
-
+            <p class="st-klein" id="meldung" role="status" style="margin-top: 12px"></p>
         </div>
     </div>
 
@@ -103,202 +95,64 @@
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script>
-        // Aus der zentralen Tool-Liste in shared.js generiert — keine doppelte Pflege
-        const TOOL_NAMES = {};
-        Object.entries(_TOOL_META).forEach(([id, meta]) => { TOOL_NAMES[id] = meta.title; });
+    (() => {
+        const $ = id => document.getElementById(id), KURZ = 10;
+        const neu = (tag, eig = {}, ...kinder) => { const e = Object.assign(document.createElement(tag), eig); e.append(...kinder); return e; };
+        const mal = n => n.toLocaleString('de-DE') + '\u00a0Mal', deutsch = tag => tag.split('-').reverse().join('.');
+        const wann = ts => {
+            const tag = tagLokal(new Date(ts));
+            return tag === tagLokal() ? 'zuletzt heute' : tag === tagLokal(tageZurueck(1)) ? 'zuletzt gestern' : 'zuletzt am ' + deutsch(tag);
+        };
+        // Mittags rechnen, sonst springt der Tag bei der Zeitumstellung
+        const tageZurueck = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+        let offen = false;
 
-        function getChartColors() {
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            return {
-                grid: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-                tick: isDark ? '#8b949e' : '#57606a',
-                bar: isDark ? '#58a6ff' : '#0969da',
-                barBg: isDark ? 'rgba(88,166,255,0.3)' : 'rgba(9,105,218,0.2)'
-            };
-        }
+        function zeigen() {
+            const { stats = {}, lastUsed = {} } = getGlobalState(), tools = Object.entries(_TOOL_META);
+            const benutzt = tools.filter(([id]) => lastUsed[id]?.count > 0).map(([id, m]) => ({ ...m, ...lastUsed[id] })).sort((a, b) => b.count - a.count || b.timestamp - a.timestamp);
+            const summe = benutzt.reduce((s, t) => s + t.count, 0), da = benutzt.length > 0;
+            $('satz').textContent = da
+                ? 'Du hast ' + benutzt.length + ' von ' + tools.length + ' Tools benutzt und zusammen ' + mal(summe) + ' geöffnet' + (stats.seit ? ', gezählt seit ' + deutsch(stats.seit) : '') + '.'
+                : 'Noch keine Zahlen da. Öffne ein Tool, dann zählt es hier mit.';
+            $('daten').hidden = $('loeschBox').hidden = !da;
 
-        let visitChartInst = null;
-        let toolChartInst = null;
-
-        function loadStats() {
-            const state = getGlobalState();
-            const stats = state.stats || {};
-            const lastUsed = state.lastUsed || {};
-
-            const totalVisits = stats.totalVisits || 0;
-            const totalCalc = stats.totalCalculations || 0;
-            const toolCount = Object.keys(lastUsed).length;
-
-            // First use date
-            let firstDate = '—';
-            if (stats.visits) {
-                const allDates = [];
-                Object.values(stats.visits).forEach(pages => {
-                    Object.keys(pages).forEach(d => allDates.push(d));
-                });
-                if (allDates.length > 0) {
-                    allDates.sort();
-                    firstDate = formatDate(allDates[0]);
-                }
-            }
-
-            // Overview cards
-            const cards = document.getElementById('overviewCards');
-            cards.innerHTML =
-                '<div class="stat-card"><div class="stat-card-value">' + totalVisits + '</div><div class="stat-card-label">Seitenaufrufe gesamt</div></div>' +
-                '<div class="stat-card"><div class="stat-card-value">' + totalCalc + '</div><div class="stat-card-label">Berechnungen gesamt</div></div>' +
-                '<div class="stat-card"><div class="stat-card-value">' + toolCount + '</div><div class="stat-card-label">Tools verwendet</div></div>' +
-                '<div class="stat-card"><div class="stat-card-value" style="font-size:16px;">' + firstDate + '</div><div class="stat-card-label">Erste Nutzung</div></div>';
-
-            if (totalVisits === 0 && totalCalc === 0 && toolCount === 0) {
-                document.getElementById('emptyState').style.display = 'block';
-                document.getElementById('toolTable').style.display = 'none';
-                return;
-            }
-
-            document.getElementById('emptyState').style.display = 'none';
-            document.getElementById('toolTable').style.display = '';
-
-            // Visit chart (last 14 days)
-            renderVisitChart(stats.visits || {});
-
-            // Tool usage chart
-            renderToolChart(lastUsed, stats.calculations || {});
-
-            // Tool table
-            renderToolTable(lastUsed, stats.calculations || {});
-        }
-
-        function formatDate(dateStr) {
-            const d = new Date(dateStr);
-            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-        }
-
-        function formatDateTime(ts) {
-            return new Date(ts).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        }
-
-        function renderVisitChart(visits) {
-            const wrap = document.getElementById('visitChartWrap');
-            const colors = getChartColors();
-
-            // Build last 14 days
-            const labels = [];
-            const data = [];
-            for (let i = 13; i >= 0; i--) {
-                const d = new Date();
-                d.setDate(d.getDate() - i);
-                const key = d.toISOString().slice(0, 10);
-                labels.push(d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }));
-                let dayTotal = 0;
-                Object.values(visits).forEach(pages => {
-                    if (pages[key]) dayTotal += pages[key];
-                });
-                data.push(dayTotal);
-            }
-
-            if (data.some(v => v > 0)) {
-                wrap.style.display = 'block';
-                if (visitChartInst) visitChartInst.destroy();
-                visitChartInst = new Chart(document.getElementById('visitChart').getContext('2d'), {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            label: 'Aufrufe',
-                            data: data,
-                            backgroundColor: colors.barBg,
-                            borderColor: colors.bar,
-                            borderWidth: 1,
-                            borderRadius: 3
-                        }]
-                    },
-                    options: {
-                        responsive: true, maintainAspectRatio: false,
-                        scales: {
-                            x: { ticks: { color: colors.tick }, grid: { color: colors.grid } },
-                            y: { beginAtZero: true, ticks: { color: colors.tick, stepSize: 1 }, grid: { color: colors.grid } }
-                        },
-                        plugins: { legend: { display: false } }
-                    }
-                });
-            }
-        }
-
-        function renderToolChart(lastUsed, calculations) {
-            const wrap = document.getElementById('toolChartWrap');
-            const colors = getChartColors();
-
-            const toolIds = Object.keys(TOOL_NAMES);
-            const labels = [];
-            const data = [];
-
-            toolIds.forEach(id => {
-                const count = lastUsed[id]?.count || 0;
-                if (count > 0) {
-                    labels.push(TOOL_NAMES[id]);
-                    data.push(count);
-                }
+            const seiten = new Set(tools.map(([, m]) => m.href));
+            const tage = Array.from({ length: 14 }, (_, i) => {
+                const d = tageZurueck(13 - i), tag = tagLokal(d);
+                return { d, n: Object.entries(stats.visits || {}).reduce((s, [seite, t]) => s + (seiten.has(seite) ? t[tag] || 0 : 0), 0) };
             });
+            const hoch = Math.max(1, ...tage.map(t => t.n));
+            $('tage').replaceChildren(...tage.map(({ d, n }, i) => {
+                const balken = neu('i'), name = d.toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' });
+                balken.style.height = n / hoch * 105 + 'px';
+                const zeile = neu('li', {}, neu('div', { className: 'saeule' }, ...(n ? [neu('b', { textContent: n })] : []), balken), neu('span', { textContent: i === 13 ? 'heute' : name, className: i === 13 ? 'heute' : '' }));
+                zeile.title = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + ': ' + mal(n);
+                return zeile;
+            }));
 
-            if (labels.length > 0) {
-                wrap.style.display = 'block';
-                if (toolChartInst) toolChartInst.destroy();
-                toolChartInst = new Chart(document.getElementById('toolChart').getContext('2d'), {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            label: 'Aufrufe',
-                            data: data,
-                            backgroundColor: colors.barBg,
-                            borderColor: colors.bar,
-                            borderWidth: 1,
-                            borderRadius: 3
-                        }]
-                    },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: true, maintainAspectRatio: false,
-                        scales: {
-                            x: { beginAtZero: true, ticks: { color: colors.tick, stepSize: 1 }, grid: { color: colors.grid } },
-                            y: { ticks: { color: colors.tick }, grid: { display: false } }
-                        },
-                        plugins: { legend: { display: false } }
-                    }
-                });
-            }
+            $('liste').replaceChildren(...benutzt.slice(0, offen ? undefined : KURZ).map(t => {
+                const strich = neu('div', { className: 'strich' });
+                strich.style.width = t.count / benutzt[0].count * 100 + '%';
+                return neu('li', {}, neu('a', { href: t.href }, neu('span', { className: 'name', textContent: t.title }), neu('span', { className: 'zahl', textContent: mal(t.count) }), strich, neu('span', { className: 'wann', textContent: wann(t.timestamp) })));
+            }));
+            $('alle').hidden = benutzt.length <= KURZ;
+            $('alle').textContent = offen ? 'Weniger zeigen' : 'Alle ' + benutzt.length + ' zeigen';
+
+            const fehlt = tools.filter(([id]) => !lastUsed[id]?.count).sort((a, b) => a[1].title.localeCompare(b[1].title, 'de'));
+            $('neuBox').hidden = !fehlt.length;
+            $('neuTitel').textContent = 'Noch nicht ausprobiert (' + fehlt.length + ')';
+            $('neu').replaceChildren(...fehlt.map(([, m]) => neu('li', {}, neu('a', { href: m.href, textContent: m.title }))));
         }
-
-        function renderToolTable(lastUsed, calculations) {
-            const tbody = document.getElementById('toolTableBody');
-            tbody.innerHTML = '';
-
-            const toolIds = Object.keys(TOOL_NAMES);
-
-            // Sort by usage count desc
-            toolIds.sort((a, b) => (lastUsed[b]?.count || 0) - (lastUsed[a]?.count || 0));
-
-            toolIds.forEach(id => {
-                const usage = lastUsed[id];
-                const calcCount = calculations[id] || 0;
-                const count = usage?.count || 0;
-                const last = usage?.timestamp ? formatDateTime(usage.timestamp) : '—';
-
-                const tr = document.createElement('tr');
-                tr.innerHTML =
-                    '<td class="tool-name">' + TOOL_NAMES[id] + '</td>' +
-                    '<td class="tool-count">' + count + '</td>' +
-                    '<td class="tool-count">' + calcCount + '</td>' +
-                    '<td class="tool-last">' + last + '</td>';
-                tbody.appendChild(tr);
-            });
-        }
-
-        // Theme change re-render
-        onThemeChanged(loadStats);
-
-        loadStats();
+        $('alle').addEventListener('click', () => { offen = !offen; zeigen(); });
+        $('loeschen').addEventListener('click', () => {
+            if (!confirm('Statistik und „Zuletzt benutzt“ löschen? Das lässt sich nicht rückgängig machen.')) return;
+            saveGlobalState({ stats: {}, lastUsed: {} });
+            offen = false;
+            zeigen();
+            $('meldung').textContent = 'Statistik gelöscht.';
+        });
+        zeigen();
+    })();
     </script>
 
 </body>

@@ -213,7 +213,6 @@
         const [von,bis]={AA:[-50,250],A:[-100,450],B:[-196,600],C:[-196,600]}[cls];
             if(t<von||t>bis)statusZeigen('rtd_status','warn','Klasse '+cls+' gilt nur von '+von+' bis '+bis+' °C (drahtgewickelte Sensoren)');
             else statusZeigen('rtd_status','ok',(r0===100?'Pt100':'Pt1000')+', Klasse '+cls);
-        if(typeof trackCalculation==='function')trackCalculation('tempsensor');
     }
     function hRTD(text,fehler){document.getElementById('rtd_results').style.display='none';statusZeigen('rtd_status',fehler?'error':'idle',text||'Werte eingeben');}
 

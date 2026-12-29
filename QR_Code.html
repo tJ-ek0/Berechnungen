@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR-Code-Generator – Techniker Berechnungstools</title>
+    <meta name="description" content="QR-Codes für Links, Geräte, WLAN und Kontakte erstellen und als Etikett drucken, auch ohne Netz.">
+    <meta property="og:title" content="QR-Code-Generator – Techniker Berechnungstools">
+    <meta property="og:description" content="QR-Codes für Links, Geräte, WLAN und Kontakte erstellen und als Etikett drucken, auch ohne Netz.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        [hidden] { display: none !important; }
+        .qr-seite { display: grid; gap: 28px 40px; }
+        .qr-seite > * { min-width: 0; }
+        .qr-feld { display: block; margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .container .qr-feld :is(input, select, textarea) { display: block; width: 100%; max-width: none; margin: 6px 0 0; font-weight: 400; }
+        .container .qr-feld textarea { min-height: 120px; padding: 12px 14px; resize: vertical; font-family: inherit; line-height: 1.45; }
+        .qr-paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0 14px; align-items: end; }
+        .qr-haken { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; font-size: 15px; color: var(--text-primary); }
+        .qr-haken input { width: 22px; height: 22px; flex: none; }
+        .qr-klein { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); max-width: 65ch; }
+        .qr-vorschau { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 18px; max-height: 560px; overflow: auto; background: var(--bg-inset); border-radius: var(--radius-lg); }
+        .qr-vorschau .qr-etikett { width: 170px; --b: 170px; }
+        .qr-vorschau.einzeln .qr-etikett { width: 260px; --b: 260px; }
+        .qr-leer { margin: 60px 0; text-align: center; font-size: 15px; color: var(--text-secondary); }
+        .qr-etikett { box-sizing: border-box; padding: calc(var(--b) * .02) calc(var(--b) * .02) calc(var(--b) * .05); background: #fff; color: #000; text-align: center; }
+        .qr-etikett svg { display: block; width: 100%; height: auto; }
+        .qr-etikett div { font: 600 calc(var(--b) * .085)/1.2 var(--font-sans); overflow-wrap: anywhere; padding: 0 calc(var(--b) * .05); }
+        .qr-meldung { margin: 14px 0; padding: 10px 14px; border-radius: var(--radius-md); font-size: 15px; line-height: 1.45; background: var(--bg-inset); color: var(--text-primary); }
+        .qr-meldung.warn { background: var(--bg-attention); color: var(--text-attention); }
+        .qr-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+        .container .qr-knoepfe button { width: auto; min-height: 48px; padding: 8px 20px; font-size: 16px; }
+        .container .qr-knoepfe .zweit { background: var(--bg-inset); color: var(--text-primary); border: none; box-shadow: none; }
+        .qr-inhalt summary { cursor: pointer; padding: 8px 0; font-weight: 600; font-size: 15px; color: var(--text-primary); }
+        .qr-inhalt pre { margin: 6px 0 0; padding: 12px 14px; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 var(--font-mono); background: var(--bg-inset); border-radius: var(--radius-md); color: var(--text-primary); }
+        @media (min-width: 900px) { .qr-seite { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .qr-rechts { position: sticky; top: 90px; align-self: start; } }
+        @media (max-width: 480px) { .qr-art button { font-size: 14px; padding: 0 2px; } }
+        #qrBogen { display: none; }
+        @media print {
+            @page { margin: 10mm; }
+            body.druck-bogen > :not(#qrBogen) { display: none !important; }
+            body.druck-bogen { background: #fff !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+            body.druck-bogen #qrBogen { display: block; font-size: 0; line-height: 0; orphans: 1; widows: 1; }
+            #qrBogen .qr-etikett { display: inline-block; vertical-align: top; width: var(--b); break-inside: avoid; border: .2mm dashed #999; }
+            #qrBogen.einzeln .qr-etikett { border: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="qr" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
+                <span id="themeIcon"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link">
+            <svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg>
+            Zurück zur Übersicht
+        </a>
+    </div>
+
+    <div class="page-container">
+        <div class="container" data-voll>
+            <div class="description">
+                Erstellt QR-Codes für Links, Geräte, WLAN und Kontakte. Du kannst sie als Bild speichern oder als Etikett drucken, auch einen ganzen Bogen auf einmal.<br><br>
+                Der Code entsteht auf deinem Gerät. Deine Eingaben werden nicht gespeichert und nicht übertragen.<br><br>
+                <strong>Gut zu wissen:</strong> Der Inhalt eines gedruckten Codes lässt sich nicht ändern. Jeder mit einem Handy kann ihn lesen. Manche Handys bieten bei reinem Text eine Websuche an. Tippst du darauf, geht der Text an die Suchmaschine.
+            </div>
+
+            <p class="seg-frage" id="artFrage">Was soll in den Code?</p>
+            <div class="seg qr-art" id="art" role="group" aria-labelledby="artFrage">
+                <button type="button" data-art="text" aria-pressed="true">Text</button>
+                <button type="button" data-art="geraet" aria-pressed="false">Gerät</button>
+                <button type="button" data-art="wlan" aria-pressed="false">WLAN</button>
+                <button type="button" data-art="kontakt" aria-pressed="false">Kontakt</button>
+                <button type="button" data-art="liste" aria-pressed="false">Liste</button>
+            </div>
+
+            <div class="qr-seite">
+                <div id="eingaben">
+                    <div data-fuer="text">
+                        <label class="qr-feld">Text oder Link<textarea class="input-field" id="t_text" data-nicht-merken placeholder="https://…"></textarea></label>
+                    </div>
+                    <div data-fuer="geraet" hidden>
+                        <label class="qr-feld">Messstelle<input class="input-field" type="text" id="g_stelle" data-nicht-merken autocomplete="off" placeholder="LT-101"></label>
+                        <div class="qr-paar"><label class="qr-feld">Gerät<input class="input-field" type="text" id="g_geraet" data-nicht-merken autocomplete="off" ></label><label class="qr-feld">Seriennummer<input class="input-field" type="text" id="g_sn" data-nicht-merken autocomplete="off" ></label></div>
+                        <div class="qr-paar"><label class="qr-feld">Letzte Kalibrierung<input class="input-field" type="date" id="g_letzte" data-nicht-merken autocomplete="off" ></label><label class="qr-feld">Nächste Kalibrierung<input class="input-field" type="date" id="g_naechste" data-nicht-merken autocomplete="off" ></label></div>
+                        <label class="qr-feld">Bemerkung<input class="input-field" type="text" id="g_bem" data-nicht-merken autocomplete="off" ></label>
+                    </div>
+                    <div data-fuer="wlan" hidden>
+                        <label class="qr-feld">Name des WLANs<input class="input-field" type="text" id="w_name" data-nicht-merken autocomplete="off" ></label>
+                        <label class="qr-feld">Verschlüsselung<select class="input-field" id="w_art" data-nicht-merken><option value="WPA">WPA, WPA2 oder WPA3</option><option value="nopass">Offen, ohne Passwort</option></select></label>
+                        <div id="w_passZeile"><label class="qr-feld">Passwort<input class="input-field" type="text" id="w_pass" data-nicht-merken autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+                        <label class="qr-haken"><input type="checkbox" id="w_versteckt" data-nicht-merken>WLAN-Name ist versteckt</label>
+                        <p class="qr-klein">Das Passwort steht lesbar im Code. Nimm am besten ein Gäste-WLAN.</p>
+                    </div>
+                    <div data-fuer="kontakt" hidden>
+                        <div class="qr-paar"><label class="qr-feld">Vorname<input class="input-field" type="text" id="k_vor" data-nicht-merken autocomplete="off" ></label><label class="qr-feld">Nachname<input class="input-field" type="text" id="k_nach" data-nicht-merken autocomplete="off" ></label></div>
+                        <label class="qr-feld">Firma<input class="input-field" type="text" id="k_firma" data-nicht-merken autocomplete="off" ></label>
+                        <div class="qr-paar"><label class="qr-feld">Telefon<input class="input-field" type="tel" id="k_tel" data-nicht-merken autocomplete="off" ></label><label class="qr-feld">E-Mail<input class="input-field" type="email" id="k_mail" data-nicht-merken autocomplete="off" ></label></div>
+                    </div>
+                    <div data-fuer="liste" hidden>
+                        <label class="qr-feld">Eine Zeile je Etikett<textarea class="input-field" id="l_liste" data-nicht-merken style="min-height: 200px" placeholder="LT-101; https://…&#10;PT-205; Druck Vorlauf"></textarea></label>
+                        <p class="qr-klein">Vor dem Semikolon steht die Überschrift, dahinter der Inhalt des Codes. Ohne Semikolon ist beides gleich. Zwei Spalten aus Excel kannst du direkt einfügen.</p>
+                    </div>
+                    <div id="titelZeile"><label class="qr-feld">Überschrift auf dem Etikett<input class="input-field" type="text" id="titel" data-nicht-merken autocomplete="off" ></label></div>
+                    <div class="qr-paar">
+                        <label class="qr-feld">Breite des Etiketts<select class="input-field" id="breite" data-nicht-merken><option value="25">25 mm</option><option value="35">35 mm</option><option value="50" selected>50 mm</option><option value="70">70 mm</option><option value="90">90 mm</option></select></label>
+                        <label class="qr-feld" id="anzahlZeile">Drucken<select class="input-field" id="anzahl" data-nicht-merken><option value="1">1 Etikett</option><option value="6">6 Stück</option><option value="12">12 Stück</option><option value="24">24 Stück</option></select></label>
+                    </div>
+                    <label class="qr-haken"><input type="checkbox" id="robust" data-nicht-merken>Robuster Code, auch bei Schmutz und Kratzern lesbar</label>
+                </div>
+
+                <div class="qr-rechts">
+                    <div class="qr-vorschau einzeln" id="vorschau" tabindex="0" role="region" aria-label="Vorschau"></div>
+                    <p class="qr-klein" id="mehr" hidden style="margin-top: 10px"></p>
+                    <p class="qr-meldung" id="meldung" role="status" hidden></p>
+                    <div class="qr-knoepfe" id="knoepfe" hidden style="margin-top: 14px">
+                        <button type="button" id="drucken">Drucken</button>
+                        <button type="button" class="zweit" id="bild">Bild speichern</button>
+                    </div>
+                    <p class="qr-klein" id="druckHinweis" hidden>Stelle im Druckfenster die Größe auf 100 %, sonst stimmt die Breite nicht.</p>
+                    <details class="qr-inhalt" id="inhaltBox" hidden><summary>Was im Code steht</summary><pre id="codeText"></pre></details>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Datenschutz.html">Datenschutz</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <div id="qrBogen"></div>
+    <script src="shared.js"></script>
+    <script src="lib/qrcode.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="qr-generator.js"></script>
+</body>
+</html>

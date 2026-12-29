@@ -2,7 +2,7 @@
 // Strategie: Seiten, Skripte und Stile zuerst aus dem Netz, damit Seite und Skript immer zusammenpassen.
 // Antwortet das Netz nicht binnen 3 s, kommt die gespeicherte Fassung. Schriften, Bilder und Bibliotheken
 // kommen sofort aus dem Speicher. Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v23';
+const CACHE = 'techtools-v24';
 
 const CORE = [
     './',
@@ -27,7 +27,7 @@ const CORE = [
     'messprinzip-analyse.js',
     'messprinzip.css',
     'sicherung.js',
-    'lib/qrcode.js',
+    'lib/qrcode.js', 'qr-generator.js',
     'fonts/geologica-latin-wght-normal.woff2',
     'fonts/geologica-greek-wght-normal.woff2',
     'manifest.json',
@@ -57,7 +57,7 @@ const CORE = [
     'Konzentration.html', 'Leitfaehigkeit.html', 'Loop_Diagnose.html', 'Messwertabweichung.html',
     'MID_Leitfaehigkeit.html', 'Normdurchfluss.html', 'PHWert.html', 'Prozessanschluesse.html',
     'Rohrklassen.html', 'Sauerstoff.html', 'Schallgeschwindigkeit.html', 'Schutzarten.html',
-    'SIL_PFD.html', 'Statistiken.html', 'Stromausgang.html', 'Tankinhalt.html', 'Taupunkt.html',
+    'QR_Code.html', 'SIL_PFD.html', 'Statistiken.html', 'Stromausgang.html', 'Tankinhalt.html', 'Taupunkt.html',
     'Temperatursensor.html', 'Viskositaet.html', 'VolumenMasse.html', 'Waermetechnik.html',
     'WHG_Auffangwanne.html', 'WHG_Gefaehrdungsstufe.html', 'WHG_Rohrleitungsinhalt.html', 'WHG_WGK.html',
     'Zerfall.html'

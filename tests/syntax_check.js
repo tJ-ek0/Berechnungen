@@ -20,5 +20,11 @@ fs.readdirSync(dir).filter(f => f.endsWith('.html')).forEach(f => {
 });
 checkSource(fs.readFileSync(path.join(dir, 'shared.js'), 'utf8'), 'shared.js');
 
-console.log(checked + ' Skriptblöcke geprüft, ' + fail + ' Syntaxfehler');
+// Jede Seite lädt style.css und danach design.css, sonst fehlt die Gestaltung
+fs.readdirSync(dir).filter(f => f.endsWith('.html')).forEach(f => {
+  const t = fs.readFileSync(path.join(dir, f), 'utf8'), a = t.indexOf('href="style.css"'), b = t.indexOf('href="design.css"');
+  if (a < 0 || b < a) { fail++; console.log('GESTALTUNG FEHLT  ' + f); }
+});
+
+console.log(checked + ' Skriptblöcke geprüft, ' + fail + ' Fehler');
 process.exit(fail > 0 ? 1 : 0);

@@ -28,6 +28,7 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 
 ### Prüfen
 
+- [ ] QR-Code-Generator: gedruckte Etiketten mit iPhone und Android scannen (Text, WLAN, Kontakt), kleinste Breite prüfen.
 - [ ] Neue Seiten auf einem echten Handy testen.
 - [ ] Ex-i-Nachweis von einer befähigten Person prüfen lassen (siehe auch unten).
 - [ ] pH-Steilheit: Bezieht der Messumformer die Steilheit immer auf 25 °C?
