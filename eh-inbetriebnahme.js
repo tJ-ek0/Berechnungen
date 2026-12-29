@@ -101,16 +101,16 @@ const EH_IBN = [
     { key: 'tmass', name: 't-mass I 300', gruppe: 'Durchfluss', quelle: 'BA01993D, t-mass I 300', teile: [
         ['Einbau', [IBN_EINBAU,
             ['Schutzkappe ab, Leitung sauber', 'Die Kappe vom Messfühler nehmen. In der Leitung dürfen keine Schweißreste oder Späne liegen.', ''],
-            ['Einbautiefe berechnen', 'Einbautiefe = 0,3 × A + B + C1 + C2, mindestens 100 mm. A ist der Innendurchmesser, B die Wandstärke, C1 ist das Montageset und C2 die Klemmverschraubung.', ''],
+            ['Einstecktiefe berechnen', 'Einstecktiefe = 0,3 × A + B + C1 + C2, mindestens 100 mm. A ist der Innendurchmesser, B die Wandstärke, C1 ist das Montageset und C2 die Rohrverschraubung des Messaufnehmers. Vor dem Festziehen genau nachmessen: Metallische Klemmringe legen die Tiefe beim ersten Mal endgültig fest.', ''],
             ['Fühler zur Strömung ausrichten', 'Der Pfeil zeigt in Strömungsrichtung. Bei Geräten für beide Richtungen auf 3° genau ausrichten.', ''],
             ['Bei feuchtem Gas schräg einbauen', 'Etwa 135° geneigt, damit keine Tropfen am Fühler hängen bleiben.', ''],
             ['Gerade Strecken einhalten', '20 bis 50 × DN davor, bei Helium und Wasserstoff das Doppelte. Dahinter 5 × DN.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
             ['Sprache, Messstelle und Einheiten', 'Masse- oder Normvolumenfluss wählen. Bei Normvolumen die Bezugswerte prüfen.', 'Setup'],
-            ['Gas genau auswählen', 'Das Messprinzip hängt stark vom Gas ab. Bei Gemischen die Anteile eintragen.', 'Setup'],
+            ['Gas genau auswählen', 'Das Messprinzip hängt stark vom Gas ab. Bei Gemischen die Anteile eintragen.', 'Setup → Messmodus'],
             ['Rohr eintragen', 'Rundes oder rechteckiges Rohr, dazu Innendurchmesser oder Höhe und Breite. Ein falscher Wert verfälscht den Durchfluss direkt.', 'Setup → Sensorabgleich'],
-            ['Einbaurichtung und Einbaufaktor', 'Nur ändern, wenn der Einbau davon abweicht.', 'Setup → Sensorabgleich'],
+            ['Einbaurichtung und Installationsfaktor', 'Nur ändern, wenn der Einbau davon abweicht.', 'Setup → Sensorabgleich'],
             ['Ausgänge und Schleichmenge einstellen', 'Messgröße und Bereich eintragen, dann die Schleichmenge.', 'Setup']]],
         ['Prüfen', [['Bei schlechtem Einlauf vor Ort abgleichen', 'Reichen die Strecken nicht, kann ein Abgleich mit einer Vergleichsmessung helfen (In-situ-Abgleich).', ''], ...IBN_ENDE]]] },
 
@@ -133,8 +133,8 @@ const EH_IBN = [
         ['Einbau', [IBN_EINBAU,
             ['Strahl freihalten', 'Keine Leiter, kein Rührwerk und kein Befüllstrom im Strahlkegel. Das Tool „Radar-Einbau“ berechnet den Kegel.', ''],
             ['Antenne senkrecht zur Oberfläche', 'Schief montiert geht ein Teil des Echos verloren.', ''],
-            ['Stutzenhöhe prüfen', 'Die zulässige Höhe hängt von Antenne und Stutzendurchmesser ab. Antenne 40 mm: 600 mm bei 50 bis 80 mm Durchmesser, 1000 mm bei 80 bis 100 mm, 1250 mm bei 100 bis 150 mm, 1850 mm ab 150 mm.', ''],
-            ['Drehmoment beachten', 'Am Sechskant drehen, nie am Gehäuse. Antenne 40 mm höchstens 30 Nm, Antenne 50 mm höchstens 50 Nm.', '']]],
+            ['Stutzenhöhe prüfen', 'Die zulässige Höhe hängt von Antenne und Stutzendurchmesser ab. Gekapselte Antenne aus PVDF, 40 mm: 600 mm bei 50 bis 80 mm Durchmesser, 1000 mm bei 80 bis 100 mm, 1250 mm bei 100 bis 150 mm, 1850 mm ab 150 mm. Integrierte Antenne aus PEEK, 40 mm: 400 mm bei 40 bis 50 mm Durchmesser, 550 mm bei 50 bis 80 mm, 850 mm bei 80 bis 100 mm, 1050 mm bei 100 bis 150 mm, 1600 mm ab 150 mm.', ''],
+            ['Drehmoment beachten', 'Am Sechskant drehen, nie am Gehäuse. Gekapselte PVDF-Antenne mit 40 mm höchstens 30 Nm, die Antennen aus PEEK (20 und 40 mm) und die Drip-off-Antenne aus PTFE (50 mm) höchstens 50 Nm.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
             ['Assistent starten', 'Ihn ganz bis zum Ende durchgehen. Nach einem Abbruch sind die Einstellungen unklar, dann auf Werkseinstellung zurücksetzen.', 'Benutzerführung → Inbetriebnahme'],
@@ -142,7 +142,7 @@ const EH_IBN = [
             ['Bei DK unter 2 den Nullpunkt anheben', '50 bis 80 mm über dem Behälterboden. Sonst kann das Echo des Bodens den Füllstand überdecken.', ''],
             ['Distanz bestätigen', 'Angezeigte Distanz mit einer Handmessung vergleichen. Dann nimmt das Gerät die Ausblendung fester Störechos auf.', 'Benutzerführung → Inbetriebnahme'],
             ['Stromausgang prüfen', 'Wer die ausgegebene Größe ändert, muss auch die Werte für 4 und 20 mA neu setzen.', '']]],
-        ['Prüfen', [['Hüllkurve als Referenz sichern', 'So lässt sich später vergleichen, was sich verändert hat, zum Beispiel durch Ansatz.', 'Diagnose → Hüllkurve → Referenzkurve sichern'], ...IBN_ENDE]]] },
+        ['Prüfen', [['Echokurve als Referenz sichern', 'Die Option „Kunden-Referenzkurve“ wählen. So lässt sich später vergleichen, was sich verändert hat, zum Beispiel durch Ansatz.', 'Diagnose → Echokurve → Sicherung Referenzkurve'], ...IBN_ENDE]]] },
 
     { key: 'fmr5x', name: 'Micropilot FMR51 und FMR52', gruppe: 'Füllstand', quelle: 'BA01049F, Micropilot FMR51 und FMR52', teile: [
         ['Einbau', [IBN_EINBAU, ['Strahl freihalten', 'Keine Einbauten und kein Befüllstrom im Strahlkegel. Antenne senkrecht zur Oberfläche.', '']]],
@@ -174,7 +174,7 @@ const EH_IBN = [
         ['Einstellen', [
             ['Messstelle, Betriebsart und Längeneinheit', 'Bei der Betriebsart zwischen Füllstand und Trennschicht wählen, falls dein Gerät beides kann.', 'Setup'],
             ['Tanktyp wählen', 'Bei Bypass oder Schwallrohr zusätzlich den Rohrdurchmesser eintragen.', 'Setup → Tanktyp'],
-            ['Mediengruppe wählen', '„Wasserbasiert“ ab DK 4, sonst „Sonstige“.', 'Setup → Mediengruppe'],
+            ['Mediengruppe wählen', '„Wässrig“ ab DK 4, sonst „Sonstiges“.', 'Setup → Mediengruppe'],
             ['Abgleich Leer (E)', 'Distanz vom Referenzpunkt bis 0 %. Bei Seilsonden und DK unter 7 höchstens Sondenlänge minus 250 mm, weil im Bereich des Gewichts keine Messung möglich ist.', 'Setup → Abgleich Leer'],
             ['Abgleich Voll (F)', 'Strecke von 0 bis 100 %.', 'Setup → Abgleich Voll'],
             ['Distanz bestätigen', 'Angezeigte Distanz mit der wirklichen vergleichen, danach die Ausblendung aufnehmen.', 'Setup → Ausblendung → Bestätigung Distanz'],
@@ -189,7 +189,7 @@ const EH_IBN = [
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
             ['Sprache und Längeneinheit', 'Vor dem Grundabgleich einstellen.', ''],
-            ['Tank, Medium und Messbedingungen', 'Tankform, Art des Mediums und zum Beispiel „ruhig“ oder „Rührwerk“ wählen.', 'Grundabgleich, Funktionen 002, 003 und 004'],
+            ['Tank, Medium und Messbedingungen', 'Tankgeometrie, Medium Eigenschaften und Messbedingungen wählen, zum Beispiel „Oberfl. ruhig“ oder „zus. Rührwerk“.', 'Grundabgleich, Funktionen 002, 003 und 004'],
             ['Abgleich leer und voll', 'Leer ist die Distanz von der Sensormembran bis 0 %, voll die Höhe von 0 bis 100 %.', 'Grundabgleich, Funktionen 005 und 006'],
             ['Distanz prüfen', 'Angezeigte Distanz mit der wirklichen vergleichen.', 'Funktionen 008 und 051'],
             ['Störechos ausblenden', 'Der Bereich endet 0,5 m vor dem Echo des Füllstands. Dann die Aufnahme starten.', 'Funktionen 052 und 053']]],
@@ -210,18 +210,18 @@ const EH_IBN = [
             ['Distanz prüfen und ausblenden', 'Am besten bei möglichst leerem Behälter, dann erfasst die Ausblendung alle Einbauten.', 'Füllstand → Grundabgleich']]],
         ['Prüfen', [['Relais und Steuerung prüfen', 'Praxistipp: Jeden Schaltpunkt einmal simulieren und beobachten, ob Pumpe oder Alarm richtig reagiert.', ''], ...IBN_ENDE]]] },
 
-    { key: 'fmi5x', name: 'Liquicap M FMI51 und FMI52', gruppe: 'Füllstand', quelle: 'BA298F, Liquicap M FMI51 und FMI52', teile: [
+    { key: 'fmi5x', name: 'Liquicap M FMI51 und FMI52', gruppe: 'Füllstand', quelle: 'BA00298F, Liquicap M FMI51 und FMI52', teile: [
         ['Einbau', [IBN_EINBAU,
             ['Prüfen, ob ein Neuabgleich nötig ist', 'Ab Werk ist die Sonde für Flüssigkeiten ab 100 µS/cm abgeglichen. Neu abgleichen musst du bei anderen Punkten für 0 und 100 %, bei weniger als 250 mm Wandabstand oder bei nicht leitenden Stoffen.', '']]],
         ['Anschluss', [...IBN_VERDRAHTUNG, ['Grüne LED ansehen', 'Sie zeigt durch Blinken, dass das Gerät arbeitet.', '']]],
         ['Abgleich mit Schalter und Tasten', [
             ['Messbereich nur nach Tausch der Elektronik wählen', 'Ab Werk passt er zur bestellten Sonde. Sitzt der Elektronikeinsatz in einer anderen Sonde: Taste − für 2000 pF bei Sonden unter 6 m, Taste + für 4000 pF bei Sonden über 6 m.', 'Schalterstellung 5'],
-            ['Ansatz einstellen', 'Taste + bei Stoffen, die Ansatz bilden. Taste − bei sauberen Stoffen, so steht es ab Werk.', 'Schalterstellung 4'],
+            ['Ansatz einstellen', 'Taste + („Anhaftend“) bei leitfähigen Stoffen, die Ansatz bilden. Taste − („Nicht anhaftend“) bei allen anderen, so steht es ab Werk. Immer vor dem Leer- und Vollabgleich einstellen.', 'Schalterstellung 4'],
             ['Leerabgleich', 'Behälter leer. Tasten − und + zusammen etwa 2 Sekunden drücken.', 'Schalterstellung 2'],
             ['Vollabgleich', 'Behälter voll. Tasten − und + zusammen etwa 2 Sekunden drücken.', 'Schalterstellung 3'],
             ['Falls der Behälter nicht ganz leer oder voll wird', 'Mit den Tasten den Strom zum bekannten Füllstand einstellen, 0,16 mA je Prozent. Leer sollte unter 30 % liegen, voll über 70 %.', ''],
             ['Schalter zurück auf Betrieb', 'Sonst misst das Gerät nicht normal.', 'Schalterstellung 1']]],
-        ['Prüfen', [['Selbsttest', 'Er läuft etwa 35 Sekunden und fährt den Strom von 4 auf 22 mA. Zum Starten Tasten − und + zusammen drücken. Vorher die Steuerung absichern. Danach geht das Gerät von selbst zurück in den Messbetrieb.', 'Schalterstellung 6'], ...IBN_ENDE]]] },
+        ['Prüfen', [['Selbsttest', 'Er läuft etwa 40 Sekunden und fährt den Strom von 4 auf 22 mA. Zum Starten Tasten − und + zusammen drücken. Vorher die Steuerung absichern. Danach geht das Gerät von selbst zurück in den Messbetrieb. Vor und nach dem Test prüfen, ob der angezeigte Füllstand stimmt. Den Test gibt es ab Firmware 01.03.00.', 'Schalterstellung 6'], ...IBN_ENDE]]] },
 
     { key: 'fmg50', name: 'Gammapilot FMG50', gruppe: 'Füllstand', quelle: 'BA01966F, Gammapilot FMG50', teile: [
         ['Strahlenschutz und Einbau', [
@@ -256,9 +256,9 @@ const EH_IBN = [
             ['Einbau in Stutzen', 'Bei dünnflüssigen Stoffen unter 2000 mPa·s darf die Gabel im Stutzen sitzen. Bei zähen Stoffen bis 10 000 mPa·s muss sie frei im Behälter sein.', '']]],
         ['Anschluss und Einstellen', [...IBN_VERDRAHTUNG,
             ['Sicherheitsschaltung wählen', 'MAX für Überfüllschutz, MIN für Trockenlaufschutz. So fällt der Ausgang auch bei einer Störung in die sichere Richtung.', 'Schalter am Elektronikeinsatz'],
-            ['Dichtebereich wählen', 'Für leichte Flüssigkeiten den niedrigen Bereich einstellen.', 'Schalter am Elektronikeinsatz']]],
+            ['Dichtebereich wählen', 'Ab Werk steht der Schalter auf > 0,7 g/cm³. Für leichtere Flüssigkeiten auf > 0,5 g/cm³ stellen.', 'Schalter am Elektronikeinsatz']]],
         ['Prüfen', [
-            ['Funktionstest auslösen', 'Taste T im Gutzustand mindestens 1 Sekunde drücken. Der Ausgang wechselt dann für mindestens 10 Sekunden. Vorher die Steuerung absichern.', ''],
+            ['Funktionstest auslösen', 'Taster T im Gut-Zustand mindestens 1 Sekunde drücken. Der Ausgang wechselt dann für mindestens 10 Sekunden. Gut-Zustand heißt: Gabel frei bei MAX, Gabel bedeckt bei MIN. Vorher die Steuerung absichern.', ''],
             ['Schaltpunkt prüfen', 'In Wasser schaltet das Gerät etwa 13 mm von der Gabelspitze entfernt, wenn es senkrecht von oben eingebaut ist.', ''],
             ['Leitsystem prüfen', 'Praxistipp: Kommt das Signal richtig an und schaltet Pumpe oder Ventil in die sichere Richtung?', '']]]] },
 
@@ -325,9 +325,9 @@ const EH_IBN = [
         ['Einstellen', [
             ['Sprache, Betriebsart und Einheit', 'Druck, Füllstand oder bei Deltabar auch Durchfluss wählen. Wer die Betriebsart später ändert, muss Messanfang und Messende neu prüfen.', 'Setup'],
             ['Lagekorrektur bei Relativ- und Differenzdruck', 'Gerät drucklos machen und die Lagekorrektur übernehmen.', 'Setup → Lagekorrektur (007)'],
-            ['Lagekorrektur bei Absolutdruck', 'Hier musst du den wirklichen Druck kennen. Trage die Differenz zwischen Anzeige und wirklichem Druck ein.', 'Lageoffset (192 oder 008)'],
-            ['Messanfang und Messende', 'Werte für 4 und 20 mA eintragen oder mit anliegendem Druck übernehmen.', 'Setup'],
-            ['Druck nach Lagekorrektur ablesen', 'Drucklos muss hier null stehen.', 'Druck nach Lagekorrektur (172)']]],
+            ['Lagekorrektur bei Absolutdruck', 'Hier musst du den wirklichen Druck kennen. Trage die Differenz zwischen Anzeige und wirklichem Druck ein.', 'Setup → Lageoffset (192 oder 008)'],
+            ['Messanfang und Messende', 'Werte für 4 und 20 mA eintragen oder mit anliegendem Druck übernehmen.', 'Setup → Erweitert. Setup → Stromausgang'],
+            ['Druck nach Lagekorrektur ablesen', 'Drucklos muss hier null stehen.', 'Setup → Druck n. Lagekorr. (172)']]],
         ['Prüfen', IBN_ENDE]] },
 
     { key: 'tmt82', name: 'iTEMP TMT82', gruppe: 'Temperatur', quelle: 'BA01028T, iTEMP TMT82', teile: [

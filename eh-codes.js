@@ -704,7 +704,7 @@ const EH_CODES = [
     ['fmp5x', 'Levelflex FMP51/FMP52/FMP54', 'Geführtes Radar', 'radar', 'BA01001F, Levelflex FMP51, FMP52 und FMP54', '003F 046F 104F 105F 106F 242F 252F 261F 262F 270F 271F 272F 273F 275F 276F 282F 283F 311M 410F 411C 412C 431C 435F 437F 438M 441S 484Ca 485C 491C 494C 495C 585C 801S 803F 825S/F 921S 936F 941F* 942Sa* 943S 944S 950M*'],
     ['fmu4x', 'Prosonic M FMU4x', 'Ultraschall-Füllstand', 'fmu4x', 'BA00237F, Prosonic M FMU40 bis FMU44', ''],
     ['fmu90', 'Prosonic S FMU90', 'Ultraschall-Füllstand', 'fmu90', 'BA00288F, Prosonic S FMU90', ''],
-    ['fmi5x', 'Liquicap M FMI51/FMI52', 'Kapazitiv', 'liquicap', 'BA298F, Liquicap M FMI51 und FMI52', ''],
+    ['fmi5x', 'Liquicap M FMI51/FMI52', 'Kapazitiv', 'liquicap', 'BA00298F, Liquicap M FMI51 und FMI52', ''],
     ['fmg50', 'Gammapilot FMG50', 'Radiometrisch', 'radiometrie', 'BA01966F, Gammapilot FMG50', '007F 008F 062F 064C 082F 242F 252F 270F 272F 273F 282F 283F 287M 311M 410F 412C 431C 434Ca 435F 436Ma 437F 438M 440F 441S 484Ca 490C 491C 495C 538Ma 544C 586Ma 593C 801F 802S 803M 805F 825S 826S 927Ca 955C* 956M'],
     ['ftl51b', 'Liquiphant FTL51B', 'Vibronik', '', 'BA01894F, Liquiphant FTL51B', ''],
     ['ftw31', 'Liquipoint T FTW31', 'Konduktiv', '', 'TI00375F, Liquipoint T FTW31', ''],
