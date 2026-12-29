@@ -15,6 +15,7 @@ const CORE = [
     'extras.js',
     'eh-codes.js',
     'eh-inbetriebnahme.js',
+    'eh-geraete.js',
     'messprinzip.js',
     'messprinzip-schritte.js',
     'messprinzip-weitere.js',

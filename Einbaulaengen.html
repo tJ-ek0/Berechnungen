@@ -111,6 +111,7 @@
             <!-- Visuelle Darstellung -->
             <div class="visual-pipe" id="pipeVisual"></div>
 
+            <nav id="eh_knoepfe" hidden></nav>
             <div class="info-box">
                 <strong id="hinweisTitel"></strong>
                 <ul id="hinweise" style="margin:8px 0 0;padding-left:20px"></ul>
@@ -147,6 +148,7 @@
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script src="extras.js"></script>
+    <script src="eh-geraete.js"></script>
     <script>
         // ============ DATA: upstream DN multiples per [meter][disturbance] ============
         // Sources: E+H Operating Instructions (Promag, Promass, Prowirl, Prosonic), ISO 5167
@@ -225,6 +227,7 @@
             const { g, v } = gewaehlt(), typ = feld('meterType').value, art = v[0], davor = feld('disturbance').value, dn = feldZahl('dn');
             const stufe = typ === 'prowirl' && art === 'std' && davor === 'exp', h = feldZahl('step_h'), da = feld('have').value.trim();
             feld('row_h').hidden = !stufe;
+            ehKnoepfe(feld('eh_knoepfe'), 'einlauf', typ);
             feld('hinweisTitel').textContent = 'Das sagt die Anleitung zum ' + g.name;
             feld('hinweise').replaceChildren(...[...(v[4] || []), ...g.hinweise].map(t => Object.assign(document.createElement('li'), { textContent: t })));
             feld('quelle').textContent = 'Quelle: ' + g.quelle;
@@ -288,6 +291,7 @@
         Object.entries(GERAETE).forEach(([k, g]) => (gruppen[g.gruppe] = gruppen[g.gruppe] || Object.assign(document.createElement('optgroup'), { label: g.gruppe })).append(new Option(g.name, k)));
         feld('meterType').append(...Object.values(gruppen));
         auswahlAnpassen();
+        ehAuswahlMerken(feld('meterType'));
         ['meterType', 'variant'].forEach(id => feld(id).addEventListener('change', auswahlAnpassen));
         document.querySelectorAll('.container table select').forEach(el => el.addEventListener('change', calc));
         ['step_h', 'have'].forEach(id => feld(id).addEventListener('input', calc));

@@ -31,6 +31,8 @@ Die Unterlage je Gerät steht in den Daten selbst: `eh-codes.js` (Feld `quelle`)
 
 Codes des Promag P 300: Stand ist die neuere englische Ausgabe BA01393D/06/EN/05.22. Die ältere deutsche Ausgabe 04.19 weicht bei 143, 302 und 599 ab.
 
+Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraete.js`. Daraus entstehen die Knöpfe zwischen den Seiten, bisher nur für Durchfluss.
+
 - Dieselbe Diagnosenummer bedeutet je Gerät etwas anderes. Texte deshalb nur innerhalb einer Gerätefamilie teilen.
 - Einlaufstrecken: „kein Wert“ bleibt `null`. Nie von einem anderen Gerät übernehmen.
 - Prowirl: Bei der Erweiterung kommt 8 × h dazu, h ist die Stufe an der Rohrwand.

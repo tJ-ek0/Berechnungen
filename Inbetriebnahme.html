@@ -56,6 +56,7 @@
         <div class="description">Wähle dein Gerät und hake die Schritte ab. Der Stand bleibt auf diesem Gerät gespeichert. Die Schritte stammen aus den Betriebsanleitungen von Endress+Hauser und sind in eigenen Worten zusammengefasst. Je nach Softwareversion heißen Menüpunkte etwas anders.</div>
 
         <label class="ibn-wahl">Gerät<select class="input-field" id="ibn_geraet"></select></label>
+        <nav id="eh_knoepfe" hidden></nav>
         <div class="progress-label" id="prog_label" role="status"></div>
         <div class="progress-bar"><div class="progress-fill" id="prog_fill"></div></div>
         <div id="checklist"></div>
@@ -68,6 +69,7 @@
     <script src="design.js"></script>
     <script src="extras.js"></script>
     <script src="eh-inbetriebnahme.js"></script>
+    <script src="eh-geraete.js"></script>
     <script>
     const SPEICHER = 'ibn_state_v2'; // { geraet, haken: { Gerät: [Titel der erledigten Schritte] } }
     const $ = id => document.getElementById(id);
@@ -107,6 +109,7 @@
                 });
                 return b;
             })]));
+        ehKnoepfe($('eh_knoepfe'), 'ibn', g.key);
         $('ibn_quelle').textContent = 'Quelle: ' + g.quelle + '.';
         fortschritt();
     }
@@ -115,6 +118,7 @@
         sichern();
         render();
     }
+    ehAuswahlMerken($('ibn_geraet'));
     $('ibn_geraet').addEventListener('change', () => { stand.geraet = $('ibn_geraet').value; sichern(); render(); });
     render();
     </script>

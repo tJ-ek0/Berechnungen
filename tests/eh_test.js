@@ -63,6 +63,39 @@ ibn.forEach(g => {
     pruefe(await p.inputValue('#ibn_geraet') === 'pmd75b' && await p.locator('.check-item[aria-checked="true"]').count() === 1, 'Haken und Gerät bleiben nach dem Neuladen');
     await p.locator('button', { hasText: 'Haken entfernen' }).first().click();
     pruefe(await p.locator('.check-item[aria-checked="true"]').count() === 0, 'Haken entfernen');
+    // Knöpfe zwischen den Seiten: jeder muss mit dem richtigen Gerät ankommen
+    const FELD = { EH_Fehlercodes: '#dev_filter', Inbetriebnahme: '#ibn_geraet', Einbaulaengen: '#meterType' };
+    const knoepfe = async (seite, geraet) => {
+        await p.goto(basis + seite + '.html');
+        await p.selectOption(FELD[seite], geraet);
+        return p.locator('#eh_knoepfe a').evaluateAll(l => l.map(a => [a.textContent, a.getAttribute('href')]));
+    };
+    // Von Hand festgelegt: Gerätename im Ziel muss zum Ausgangsgerät passen
+    const SOLL = [
+        ['EH_Fehlercodes', 'promagP', ['Promag P 300', 'Promag P 300', 'MID']], ['EH_Fehlercodes', 'promagW400', ['W 400', 'MID']], ['EH_Fehlercodes', 'promagW10', ['W 10', 'MID']],
+        ['EH_Fehlercodes', 'promass', ['Promass', 'Promass', 'Coriolis']], ['EH_Fehlercodes', 'prowirl', ['Prowirl', 'Prowirl', 'Vortex']], ['EH_Fehlercodes', 'tmass', ['t-mass', 't-mass', 'Thermisch']],
+        ['EH_Fehlercodes', 'prosonicP500', ['P 500', 'P 500', 'Ultraschall']], ['EH_Fehlercodes', 'prosonicW400', ['W 400', 'Flow W 400', 'Ultraschall']], ['EH_Fehlercodes', 'fmr20', []], ['EH_Fehlercodes', '', []],
+        ['Inbetriebnahme', 'promag', ['Promag P 300', 'Promag P 300', 'MID']], ['Inbetriebnahme', 'prosonicflow', ['P 500', 'W 400', 'P 500', 'W 400', 'Ultraschall']], ['Inbetriebnahme', 'pmp71b', []],
+        ['Einbaulaengen', 'promagW', ['Promag W 400', 'Promag W 10', 'MID']], ['Einbaulaengen', 'tmass', ['t-mass', 't-mass', 'Thermisch']], ['Einbaulaengen', 'orifice', []],
+    ];
+    for (const [seite, geraet, soll] of SOLL) {
+        const ist = await knoepfe(seite, geraet), wo = seite + ' ' + geraet;
+        await breite('Knöpfe ' + wo);
+        pruefe(ist.length === soll.length, wo + ': Knöpfe ' + JSON.stringify(ist));
+        for (let i = 0; i < Math.min(ist.length, soll.length); i++) {
+            await p.goto(basis + ist[i][1]);
+            const feld = FELD[ist[i][1].split('.')[0]];
+            const text = feld ? await p.locator(feld).evaluate(s => s.options[s.selectedIndex].text) : await p.title();
+            pruefe(text.toLowerCase().includes(soll[i].toLowerCase()), wo + ' → ' + ist[i][0] + ': ' + text);
+        }
+    }
+    // Gemerkte Ausführung eines anderen Geräts darf nicht mitkommen
+    await p.goto(basis + 'Einbaulaengen.html');
+    await p.selectOption('#meterType', 'prosonicP'); await p.selectOption('#variant', 'dc');
+    await p.goto(basis + 'EH_Fehlercodes.html?dev_filter=prosonicW400');
+    await p.locator('#eh_knoepfe a', { hasText: 'Einlauf' }).click();
+    await p.waitForLoadState();
+    pruefe(await p.inputValue('#variant') === 'std', 'Knopf öffnet die Standardausführung');
     await browser.close();
     console.log(gut + ' Prüfungen bestanden, ' + schlecht + ' Fehler');
     process.exit(schlecht ? 1 : 0);

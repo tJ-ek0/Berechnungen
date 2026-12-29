@@ -358,3 +358,9 @@ a:focus-visible, button:focus-visible, .cat-head:focus-visible { outline: 3px so
 .sicherung { margin-top: 40px; }
 .sicherung p { margin: 0 0 12px; color: var(--text-secondary); max-width: 62ch; }
 .sicherung-tasten { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Knöpfe zum selben Gerät auf den E+H-Seiten */
+.eh-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.eh-knoepfe[hidden] { display: none; }
+.eh-knoepfe .chain-btn { margin: 0; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
+@media print { .eh-knoepfe { display: none; } }
