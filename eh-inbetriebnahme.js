@@ -78,7 +78,7 @@ const EH_IBN = [
     { key: 'prosonicflow', name: 'Prosonic Flow P 500 und W 400', gruppe: 'Durchfluss', quelle: 'BA02025D und BA02086D, Prosonic Flow P 500 und W 400', teile: [
         ['Einbau', [IBN_EINBAU,
             ['Messstelle wählen', 'Nicht am höchsten Punkt und nicht vor einem freien Auslauf nach unten. Am besten eine Steigleitung.', ''],
-            ['Bei waagerechter Leitung seitlich messen', 'Oben sammelt sich Gas, unten Schmutz. Jeweils 60° um die Senkrechte freihalten.', ''],
+            ['Bei waagerechter Leitung seitlich messen', 'Oben sammelt sich Gas, unten Schmutz. Deshalb oben und unten je einen Bereich von 60° meiden, also 30° links und rechts der Senkrechten.', ''],
             ['Gerade Strecken einhalten', '10 bis 20 × DN davor und 3 × DN dahinter, mit FlowDC und zwei Sensorsätzen teils 2 und 2.', '']]],
         ['Anschluss', [...IBN_VERDRAHTUNG, ['Sensoren nicht vertauschen', 'Der Sensor „upstream“ sitzt dort, wo der Messstoff herkommt. „Downstream“ sitzt dahinter.', '']]],
         ['Einstellen, dann Sensoren montieren', [
@@ -87,7 +87,7 @@ const EH_IBN = [
             ['Rohr reinigen, Koppelmittel auftragen', 'Losen Lack und Rost entfernen. Zwischen Sensor und Rohr darf keine Luft bleiben.', ''],
             ['Ausgänge und Schleichmenge einstellen', 'Messgröße und Bereich eintragen, dann die Schleichmenge.', 'Setup']]],
         ['Prüfen', [
-            ['Installationsstatus ansehen', 'Er soll „Gut“ zeigen, „Akzeptabel“ geht auch. Dazu Signalstärke, Rauschabstand und Schallgeschwindigkeit prüfen.', 'Setup → Installationsstatus'],
+            ['Installationsstatus ansehen', 'Er soll „Gut“ zeigen, „Akzeptabel“ geht auch. Schlecht sind eine Signalstärke unter 10 dB, ein Rauschabstand unter 20 dB und eine Schallgeschwindigkeit, die mehr als 2 % vom erwarteten Wert abweicht.', 'Setup → Installationsstatus'],
             ['Bei „Schlecht“ verbessern', 'In dieser Reihenfolge prüfen: Sensorabstand, Ausrichtung, Koppelmittel, eingetragene Rohrdaten. Danach die Anzahl der Traversen ändern.', ''], ...IBN_ENDE]]] },
 
     { key: 'fmr60b', name: 'Micropilot FMR60B', gruppe: 'Füllstand', quelle: 'BA02247F, Micropilot FMR60B', teile: [
@@ -189,8 +189,8 @@ const EH_IBN = [
             IBN_EINBAU, ['Detektor zum Strahl ausrichten', 'Die Markierung für den Messbereich muss dem Strahlengang gegenüberliegen.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Abgleich mit dem Assistenten', [
-            ['Messaufgabe, Datum und Strahler eintragen', 'Betriebsart, Datum, Isotop und Strahlungsart. Datum und Isotop braucht das Gerät, um den Zerfall des Strahlers auszugleichen.', 'Assistent Inbetriebnahme'],
-            ['Hintergrundabgleich', 'Strahlung aus oder Behälter voll. Das Gerät lernt die natürliche Strahlung am Ort.', 'Assistent Inbetriebnahme'],
+            ['Messaufgabe, Datum und Strahler eintragen', 'Betriebsart, Datum, Isotop und Strahlungsart. Datum und Isotop braucht das Gerät, um den Zerfall des Strahlers auszugleichen. Achtung: Isotop und Strahlungsart lassen sich nur einmal einstellen, danach hilft nur ein Rücksetzen auf Werkseinstellung.', 'Assistent Inbetriebnahme'],
+            ['Hintergrundabgleich', 'Strahlung aus oder Behälter voll. Das Gerät lernt die natürliche Strahlung am Ort. Strahlt der Messstoff selbst, möglichst ohne Messstoff abgleichen.', 'Assistent Inbetriebnahme'],
             ['Leerabgleich', 'Strahlung an, Strahlengang frei. Das ergibt die höchste Impulsrate.', 'Assistent Inbetriebnahme'],
             ['Vollabgleich', 'Strahlung an, Strahlengang ganz bedeckt. Geht das nicht, ersatzweise bei ausgeschalteter Strahlung.', 'Assistent Inbetriebnahme'],
             ['Linearisierung', 'Höchstens 32 Wertepaare, die Impulsrate muss mit steigendem Füllstand durchgehend fallen.', 'Assistent Inbetriebnahme']]],
@@ -198,7 +198,8 @@ const EH_IBN = [
 
     { key: 'fmm50', name: 'Silopilot FMM50', gruppe: 'Füllstand', quelle: 'BA00286F, Silopilot FMM50', teile: [
         ['Einbau', [IBN_EINBAU,
-            ['Weg für das Fühlgewicht frei', 'Unter dem Gerät dürfen keine Streben sein. Neigung höchstens 2°. Nicht im Befüllstrom einbauen, sonst wird das Gewicht verschüttet.', '']]],
+            ['Weg für das Fühlgewicht frei', 'Unter dem Gerät dürfen keine Streben sein. Neigung höchstens 2°. Nicht im Befüllstrom einbauen, sonst wird das Gewicht verschüttet.', ''],
+            ['Transportsicherung entfernen', 'Erst nach der Montage abnehmen, nicht schon beim Transport zur Messstelle.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
             ['Sprache und Längeneinheit', 'Das Gerät fragt beides beim ersten Einschalten ab.', 'Funktionen 060 und 083'],
@@ -289,7 +290,7 @@ const EH_IBN = [
             ['Sensor richtig einbauen', 'Der Sensor muss im Medium sein. Ein Sensor an Luft liefert falsche Werte und Meldungen.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Vor dem Einschalten', [
-            ['Angeschlossene Pumpen und Ventile absichern', 'Beim ersten Start sind Relais und Ausgänge noch nicht eingestellt. Sie können ungewollt schalten.', '']]],
+            ['Angeschlossene Pumpen und Ventile absichern', 'Beim Einschalten haben Relais und Stromausgänge für wenige Sekunden keinen festgelegten Zustand. Sie können ungewollt schalten.', '']]],
         ['Einstellen', [
             ['Sprache, Datum und Uhrzeit', 'Das Datum braucht das Gerät für Logbuch und Kalibrierabstände.', 'Setup → Basic setup'],
             ['Messstelle benennen', 'Bezeichnung eintragen, dann Messgrößen je Kanal prüfen.', 'Setup → Basic setup'],

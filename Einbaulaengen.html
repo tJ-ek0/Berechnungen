@@ -127,7 +127,7 @@
             </table>
             <div class="info-box" style="margin-top:16px">
                 Die Tabelle zeigt die Standardausführung. „–“ heißt: Die Anleitung nennt dafür keinen Wert. Dann gehört die Frage an den Hersteller, nicht geraten.<br><br>
-                <strong>Mehrere Störungen hintereinander:</strong> Beim Prowirl zählt die längste angegebene Strecke. Beim t-mass empfiehlt die Anleitung dann einen Strömungsgleichrichter.<br><br>
+                <strong>Mehrere Störungen hintereinander:</strong> Beim Prowirl und beim Prosonic Flow P 500 zählt die längste angegebene Strecke. Beim t-mass empfiehlt die Anleitung dann einen Strömungsgleichrichter.<br><br>
                 <strong>Turbinenzähler</strong> stehen hier nicht mehr. Für sie gibt es keine Unterlage von Endress+Hauser, die alten Zahlen waren nicht belegt.
             </div>
 
@@ -162,14 +162,14 @@
         const TMASS = { bend90: 20, bend2e: 25, bend2r: 35, red: 20, exp: 30, valve: 50 };
         // Jede Ausführung: [Schlüssel, Name, Einlauf je Störung, Auslauf, eigene Hinweise]
         const GERAETE = {
-            promag: { name: 'Promag P 300, W 10', kurz: 'Promag', gruppe: 'Magnetisch-induktiv (MID)', quelle: 'BA01393D (Promag P 300), BA02070D (Promag W 10)',
+            promag: { name: 'Promag P 300', kurz: 'Promag', gruppe: 'Magnetisch-induktiv (MID)', quelle: 'BA01393D (Promag P 300)',
                 varianten: [['std', 'Standard', alle(5), 2]],
                 hinweise: ['Die Anleitung nennt einen Wert für alle Störungen: mindestens 5 × DN davor und 2 × DN dahinter. Eigene Zahlen für Pumpen oder Regelventile gibt es nicht.',
                     'Am besten sitzt das Gerät vor Ventilen, T-Stücken und Bögen, nicht dahinter.', 'Bei Pumpen auf der Druckseite einbauen, nie auf der Saugseite.',
                     'Einbau in einer Steigleitung ist am besten, dann bleibt das Rohr voll.'] },
-            promagW: { name: 'Promag W 400', kurz: 'Promag W', gruppe: 'Magnetisch-induktiv (MID)', quelle: 'BA01063D (Promag W 400)',
+            promagW: { name: 'Promag W 400 und W 10', kurz: 'Promag W', gruppe: 'Magnetisch-induktiv (MID)', quelle: 'BA01063D (Promag W 400), BA02070D (Promag W 10)',
                 varianten: [['std', 'Bauart D, E, F oder G', alle(5), 2],
-                    ['chi', 'Bauart C, H oder I (0 × DN)', { bend90: 0, bend2e: 0, bend2r: 0, shutoff: 0, pump: 0 }, 0, ['Diese Bauarten dürfen ohne gerade Strecke direkt an Bögen, hinter Pumpen und vor Ventile. Hinter einem Ventil gilt das nur, wenn es zu 100 % offen ist.']],
+                    ['chi', 'Bauart C, H oder I (0 × DN)', { bend90: 0, bend2e: 0, bend2r: 0, shutoff: 0, pump: 0 }, 0, ['Diese Bauarten dürfen ohne gerade Strecke direkt an Bögen, hinter Pumpen und vor Ventile. Hinter einem Ventil gilt das nur, wenn es zu 100 % offen ist.', 'Bauart C gibt es nur beim W 400. Dort ist das Messrohr innen verengt.']],
                     ['jk', 'Bauart J oder K (0 × DN)', { bend90: 0, bend2e: 0, bend2r: 0, shutoff: 2, pump: 2 }, 0, ['An Bögen geht es ohne gerade Strecke. Hinter Pumpen und voll offenen Ventilen sind 2 × DN nötig.', 'Sitzt hinter dem Gerät ein Ventil, braucht es dorthin mindestens 1 × DN.']]],
                 hinweise: ['Die Bauart steht im Bestellcode auf dem Typenschild unter dem Merkmal „Bauart“.', 'Mit den genannten Strecken bleibt die Abweichung bei höchstens ±0,5 % vom Messwert ±1 mm/s.', 'Am besten sitzt das Gerät vor Ventilen, T-Stücken und Bögen, nicht dahinter.'] },
             promass: { name: 'Promass F 300', kurz: 'Promass', gruppe: 'Coriolis', quelle: 'BA01485D (Promass F 300)',

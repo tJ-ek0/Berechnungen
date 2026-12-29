@@ -151,7 +151,10 @@ const EH_TEXTE = {
         '984': 'Gefahr von Kondenswasser|Umgebungstemperatur senken;Messstofftemperatur erhöhen',
     },
     vortex: {
-        '004,022,046,062,122,371': 'Sensor (DSC) auffällig|Steckverbindungen prüfen;Vorverstärker tauschen;DSC-Sensor tauschen|Der DSC-Sensor hinter dem Staukörper zählt die Wirbel. Je nach Nummer geht es um Sensor, Temperaturfühler oder deren Verbindung.',
+        '004': 'Sensor defekt|Steckverbindungen prüfen;Vorverstärker tauschen;DSC-Sensor tauschen|Der DSC-Sensor hinter dem Staukörper zählt die Wirbel.',
+        '022,122,371': 'Temperatursensor defekt|Steckverbindungen prüfen;Vorverstärker tauschen;DSC-Sensor tauschen|Als letztes Tauschteil nennt die Anleitung den DSC-Sensor hinter dem Staukörper.',
+        '046': 'Sensorgrenze überschritten|Steckverbindungen prüfen;Vorverstärker tauschen;DSC-Sensor tauschen|Der DSC-Sensor hinter dem Staukörper zählt die Wirbel.',
+        '062': 'Verbindung zum Sensor defekt|Steckverbindungen prüfen;Vorverstärker tauschen;DSC-Sensor tauschen|Der DSC-Sensor hinter dem Staukörper zählt die Wirbel.',
         '114': 'Sensor undicht|DSC-Sensor tauschen',
         '170': 'Verbindung zur Druckmesszelle defekt|Steckverbindungen prüfen;Druckmesszelle ersetzen',
         '171': 'Umgebung zu kalt|Umgebungstemperatur erhöhen',
