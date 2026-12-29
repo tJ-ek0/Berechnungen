@@ -79,6 +79,17 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **Geführtes Radar** | Wie Radar entlang einer Sonde den Füllstand misst, mit Animation und Echokurve. |
 | **Ultraschall-Füllstand** | Wie Schall den Füllstand misst und warum die Temperatur zählt, mit Animation. |
 | **Kapazitiver Füllstand** | Wie Sonde und Behälterwand als Kondensator den Füllstand messen, mit Animation. |
+| **Vibronik-Grenzschalter** | Wie eine Schwinggabel erkennt, ob sie bedeckt ist, mit Animation. |
+| **Hydrostatischer Füllstand** | Wie der Druck am Boden den Füllstand verrät und wofür Differenzdruck gut ist, mit Animation. |
+| **Druckmessung** | Wie Keramik- und Metallmesszellen Druck in ein Signal verwandeln, mit Animation. |
+| **Temperaturmessung** | Wie Pt100 und Thermoelement Temperatur messen, mit Animation. |
+| **pH-Messung** | Wie eine Glaselektrode den pH-Wert in Spannung verwandelt, mit Animation. |
+| **Leitfähigkeitsmessung** | Wie Elektroden oder Spulen messen, wie gut eine Flüssigkeit Strom leitet, mit Animation. |
+| **Optische Sauerstoffmessung** | Wie Licht gelösten Sauerstoff misst, mit Animation. |
+| **Trübungsmessung** | Wie Streulicht zeigt, wie trüb Wasser ist, mit Animation. |
+| **Radiometrischer Füllstand** | Wie Gammastrahlung durch die Behälterwand den Füllstand misst, mit Animation. |
+| **Konduktiver Grenzstand** | Wie Flüssigkeit einen Stromkreis schließt und so den Grenzstand meldet, mit Animation. |
+| **Elektromechanisches Lot** | Wie ein Gewicht am Band den Füllstand im Silo ertastet, mit Animation. |
 
 ### Nachschlagewerke
 | Tool | Beschreibung |

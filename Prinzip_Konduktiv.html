@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konduktiver Grenzstand – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Flüssigkeit einen Stromkreis schließt und so den Grenzstand meldet, mit Animation.">
+    <meta property="og:title" content="Konduktiver Grenzstand – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Flüssigkeit einen Stromkreis schließt und so den Grenzstand meldet, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_konduktiv" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="konduktiv" data-text="Animation: Drei Stabsonden im Behälter, das Medium schließt den Stromkreis"></div>
+            <p class="mp-hinweis">Gelbe Punkte: Strom durch das Medium, er wechselt ständig die Richtung. Die Stäbe sind bis auf die Spitze isoliert. Gerechnet ist mit einer Sonde, bei der 10 µS/cm gerade 100 kΩ ergeben, das entspricht der unteren Grenze aus dem Datenblatt Liquipoint T FTW31.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Zwei Metallstäbe hängen im Behälter. Erreicht leitfähige Flüssigkeit beide, kann ein kleiner Strom fließen. Das Gerät erkennt den gesunkenen Widerstand und schaltet. Einfacher lässt sich ein Grenzstand kaum messen.</p>
+                <h2>Vom Stromkreis zur Pumpensteuerung</h2>
+                <p>In vier Schritten siehst du, ab wann das Medium gut genug leitet, warum Wechselspannung nötig ist, wie man mit drei Stäben eine Pumpe steuert und was Ansatz anrichtet.</p>
+                <h3>Schritt 1: Das Medium ist der Schalter</h3>
+                <p>In Luft ist der Stromkreis offen. Sobald beide Stäbe eintauchen, tragen Ionen den Strom. Verändere Leitfähigkeit und Empfindlichkeit.</p>
+                <div class="mp-buehne" data-prinzip="kon_kreis" data-text="Animation: Flüssigkeit steigt und schließt den Stromkreis zwischen zwei Stäben"></div>
+                <p>Je besser das Medium leitet, desto kleiner der Widerstand. Das Gerät vergleicht ihn mit der eingestellten Schwelle, beim FTW31 von 100 Ω bis 100 kΩ. In der Werkseinstellung 100 kΩ erkennt es Medien ab etwa 10 µS/cm. Öl, Lösemittel und vollentsalztes Wasser leiten zu schlecht. Trinkwasser mit einigen Hundert µS/cm ist kein Problem.</p>
+                <h3>Schritt 2: Warum Wechselspannung</h3>
+                <p>Mit Gleichspannung würden die Ionen immer in dieselbe Richtung wandern. Schalte um und vergleiche.</p>
+                <div class="mp-buehne" data-prinzip="kon_wechsel" data-text="Animation: Ionen bei Gleich- und bei Wechselspannung"></div>
+                <p>Bei Gleichspannung zersetzt der Strom das Wasser. An den Stäben entstehen Gasblasen, das Metall wird abgetragen, und Beläge bilden sich. Bei Wechselspannung pendeln die Ionen nur hin und her, was in einer Halbwelle beginnt, macht die nächste rückgängig. So bleiben Stäbe und Medium unverändert.</p>
+                <h3>Schritt 3: Eine Pumpe steuern</h3>
+                <p>Mit nur einem Schaltpunkt würde die Pumpe an der Grenze ständig ein- und ausschalten. Ein zweiter Stab schafft Abstand.</p>
+                <div class="mp-buehne" data-prinzip="kon_zweipunkt" data-text="Animation: Füllstand pendelt zwischen MIN und MAX, die Pumpe schaltet"></div>
+                <p>Hier leert die Pumpe den Behälter: Sie startet, wenn MAX erreicht ist, und läuft, bis MIN frei wird. Dazwischen behält das Gerät seinen Zustand. Je weiter die Stäbe auseinanderliegen, desto seltener startet die Pumpe. Das schont Motor und Schütz. Gerechnet ist mit 2 m² Grundfläche und einer Pumpe mit 20 m³/h.</p>
+                <h3>Schritt 4: Ansatz überbrückt die Stäbe</h3>
+                <p>Klebt leitfähiger Schmutz zwischen den Stäben am Kopf, fließt dort auch ohne Flüssigkeit Strom. Verändere Dicke und Empfindlichkeit.</p>
+                <div class="mp-buehne" data-prinzip="kon_ansatz" data-text="Animation: Leitender Belag zwischen den Stäben täuscht Flüssigkeit vor"></div>
+                <p>Ein dünner Belag hat viel mehr Widerstand als das volle Medium. Mit einer unempfindlicheren Stufe unterscheidet das Gerät beides wieder. Die Stufe muss aber so hoch bleiben, dass das echte Medium noch sicher erkannt wird. Eine lange Isolierung der Stäbe hilft ebenfalls. Die Widerstände im Bild sind Beispiele.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Das Gerät legt eine kleine Wechselspannung zwischen Messstab und Bezug.</li>
+                    <li>Als Bezug dient ein eigener Massestab oder die leitende Behälterwand.</li>
+                    <li>Berührt das Medium beide, sinkt der Widerstand.</li>
+                    <li>Liegt er unter der eingestellten Schwelle, schaltet der Ausgang.</li>
+                    <li>Mit zwei Messstäben auf verschiedener Höhe hält das Gerät den Zustand dazwischen, das ist die Zweipunktregelung.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">R = k / κ</p>
+                <p>R ist der Widerstand zwischen den Stäben, κ die Leitfähigkeit des Mediums und k eine Konstante, die von Form, Abstand und blanker Länge der Stäbe abhängt.</p>
+                <p><strong>Rechenbeispiel:</strong> Mit k = 1 cm⁻¹ und 10 µS/cm ergibt sich 1 / 0,00001 = 100 000 Ω, also genau die Schwelle 100 kΩ. Bei Trinkwasser mit 500 µS/cm sind es 2 kΩ, das wird sicher erkannt.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Bezug: Massestab oder Wand</h3>
+                <p>In Metallbehältern kann die Wand der Bezug sein, wenn sie guten Kontakt zum Gerät hat. In Behältern aus Kunststoff oder mit Beschichtung braucht es einen eigenen Massestab. Er muss mindestens so lang sein wie der längste Messstab.</p>
+                <h3>Stab oder Seil</h3>
+                <p>Stäbe gibt es beim FTW31 bis 4 m, Seile beim FTW32 bis 15 m. Lange Stäbe können durch Bewegung zusammenschlagen, dagegen helfen Abstandshalter.</p>
+                <h3>Sicherheit bei Ausfall</h3>
+                <p>Bricht ein Draht, sieht das Gerät „frei“. Bei einer Überfüllsicherung wäre das gefährlich. Manche Geräte bieten deshalb eine Leitungsüberwachung. Ob das Gerät für WHG zugelassen ist, steht in seinen Unterlagen.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                            <li>Einfach, günstig und robust</li>
+                            <li>Mehrere Schaltpunkte mit einem Gerät</li>
+                            <li>Kein Einfluss von Dichte und Druck auf den Schaltpunkt</li>
+                            <li>Leicht zu prüfen</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                            <li>Nur für leitfähige Medien, ab etwa 10 µS/cm</li>
+                            <li>Leitender Ansatz führt zu Fehlschaltungen</li>
+                            <li>Stäbe berühren das Medium und müssen beständig sein</li>
+                            <li>Schaum kann je nach Dichte ein Signal auslösen</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Vor dem Einsatz die kleinste Leitfähigkeit im Betrieb klären, auch bei Kälte und nach dem Spülen.</li>
+                    <li>Stäbe beim Kürzen sauber entgraten und die Isolierung nicht verletzen.</li>
+                    <li>Empfindlichkeit so einstellen, dass das Medium sicher und Ansatz nicht erkannt wird.</li>
+                    <li>Nicht in den Füllstrahl einbauen.</li>
+                    <li>Zur Prüfung die Klemmen der Sonde im spannungslosen Zustand abklemmen und mit einem Widerstand das Medium nachbilden.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Elektrische_Leitfähigkeit" target="_blank" rel="noopener">Elektrische Leitfähigkeit (Wikipedia)</a>, Endress+Hauser TI00375F, Liquipoint T FTW31 und FTW32. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
+    <script src="messprinzip-weitere.js"></script>
+
+</body>
+</html>
