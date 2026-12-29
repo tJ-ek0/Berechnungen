@@ -35,7 +35,7 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="us_durchfluss" data-text="Animation: Ultraschall-Durchfluss"></div>
-            <p class="mp-hinweis">Gezeigt ist ein Gerät mit Sensoren im Rohr. Beide Pulse sind zum Vergleich gleichzeitig dargestellt, ihr Laufzeitunterschied ist stark übertrieben. Die Zahlen gelten für Wasser mit 1480 m/s, 100 mm Innendurchmesser und α = 45°.</p>
+            <p class="mp-hinweis">Eine Traverse ist ein Weg des Schalls einmal quer durch das Rohr. Stell die Anzahl um: Der Schall wird an der Rohrwand gespiegelt, der Weg wird länger und der Zeitunterschied größer. Beide Pulse sind zum Vergleich gleichzeitig dargestellt, ihr Laufzeitunterschied ist stark übertrieben. Die Brechung in der Rohrwand ist weggelassen. Die Zahlen gelten für Wasser mit 1480 m/s, 100 mm Innendurchmesser und α = 45°.</p>
             <article class="mp-text">
                 <p class="mp-kern">Das Laufzeitdifferenzverfahren schickt Ultraschall schräg durch die Strömung, einmal mit und einmal gegen sie. Die Strömung addiert sich zur Schallgeschwindigkeit oder zieht sich ab. Aus den beiden Laufzeiten folgt die mittlere Geschwindigkeit entlang des Schallwegs.</p>
                 <h2>Von der Schallwelle zur Geschwindigkeit</h2>
@@ -67,8 +67,10 @@
                 <h2>Die Formel dahinter</h2>
                 <p class="mp-formel">v = L / (2 · cos α) · (t<sub>2</sub> − t<sub>1</sub>) / (t<sub>1</sub> · t<sub>2</sub>)</p>
                 <p>L ist der Schallweg im Medium, α der Winkel zwischen Schallweg und Rohrachse, t<sub>1</sub> die Laufzeit mit und t<sub>2</sub> gegen die Strömung. Die Schallgeschwindigkeit kürzt sich in dieser Formel heraus.</p>
-                <p><strong>Rechenbeispiel:</strong> Wasser mit c = 1480 m/s, Rohr 100 mm innen, α = 45°, v = 2 m/s: L = 141,4 mm, t<sub>1</sub> = 95,46 µs, t<sub>2</sub> = 95,65 µs. Unterschied 183 ns, also nur 0,2 % der Laufzeit.</p>
+                <p><strong>Rechenbeispiel:</strong> Wasser mit c = 1480 m/s, Rohr 100 mm innen, α = 45°, v = 2 m/s: L = 141,4 mm bei einer Traverse, t<sub>1</sub> = 95,46 µs, t<sub>2</sub> = 95,65 µs. Unterschied 183 ns, also nur 0,2 % der Laufzeit.</p>
                 <h2>Genauer betrachtet</h2>
+                <h3>Wie viele Traversen?</h3>
+                <p>Mit jeder Traverse wächst der Schallweg und damit der Zeitunterschied, bei zwei Traversen also auf das Doppelte. Das hilft vor allem bei kleinen Rohren. Bei gerader Anzahl sitzen beide Sensoren auf derselben Seite, das macht die Montage einfacher. Dafür wird das Signal mit jedem Weg und jeder Spiegelung schwächer. Für den Prosonic Flow 91W empfiehlt das Datenblatt grundsätzlich zwei Traversen und ab etwa DN 650 eine. Auch bei schlecht durchlässigen Rohren oder Medien ist eine Traverse oft die bessere Wahl.</p>
                 <h3>Clamp-On</h3>
                 <p>Aufgeschnallte Sensoren schicken den Schall durch die Rohrwand. Er wird an Wand und Medium gebrochen, ähnlich wie Licht im Wasser. Der Winkel im Medium und der richtige Sensorabstand folgen deshalb aus Rohrwerkstoff, Wandstärke, Auskleidung und Schallgeschwindigkeit. Häufig wird der Schall an der Gegenwand gespiegelt, beide Sensoren sitzen dann auf derselben Seite.</p>
                 <h3>Genauigkeit in der Praxis</h3>

@@ -14,8 +14,8 @@ const mpKreuze = svg => { // Magnetfeld senkrecht zum Bild: Kreuz = vom Betracht
     return (felder, b) => { e.setAttribute('d', !b ? '' : felder.map(([x, y]) => b > 0 ? `M${x - 5} ${y - 5}l10 10m0 -10l-10 10` : `M${x - 1.5} ${y}a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0`).join('')); };
 };
 const mpGitter = (x0, y0, nx, ny, dx, dy) => mpReihe(nx * ny, i => [x0 + (i % nx) * dx, y0 + Math.floor(i / nx) * dy]);
-const mpIon = (svg, plus) => {
-    const g = mpNeu(svg, 'g'); mpPunkt(g, 12, plus ? MP.gelb : MP.blau);
+const mpIon = (svg, plus, farbe = MP.gelb) => {
+    const g = mpNeu(svg, 'g'); mpPunkt(g, 12, plus ? farbe : MP.blau);
     mpNeu(g, 'path', { d: plus ? 'M-5 0H5M0 -5V5' : 'M-5 0H5', stroke: '#10302f', 'stroke-width': 3, 'stroke-linecap': 'round' });
     return (x, y, opacity = 1) => mpSetz(g, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, opacity });
 };
@@ -28,9 +28,9 @@ Object.assign(PRINZIPIEN, {
         regler: [vRegler(5, 3), { id: 'B', name: 'Magnetfeld', min: -5, max: 5, step: .5, n: 1, wert: 5, einheit: 'mT' }],
         bau(svg) {
             const feld = mpKreuze(svg), gitter = mpGitter(60, 60, 9, 5, 65, 62);
-            const spur = [mpKurve(svg, MP.gelb, 2), mpKurve(svg, MP.blau, 2)]; spur.forEach(e => e.setAttribute('stroke-dasharray', '3 7'));
-            const ion = [mpIon(svg, true), mpIon(svg, false)], F = mpReihe(2, () => mpPfeil(svg, MP.rot, 5)), V = mpReihe(2, () => mpPfeil(svg, MP.hell, 4));
-            mpTitel(svg, 20, 30, 'Lorentzkraft', MP.rot); mpTitel(svg, 200, 30, 'Fließrichtung', MP.hell);
+            const spur = [mpKurve(svg, MP.rot, 2), mpKurve(svg, MP.blau, 2)]; spur.forEach(e => e.setAttribute('stroke-dasharray', '3 7'));
+            const ion = [mpIon(svg, true, MP.rot), mpIon(svg, false)], F = mpReihe(2, () => mpPfeil(svg, MP.gelb, 5)), V = mpReihe(2, () => mpPfeil(svg, MP.hell, 4));
+            mpTitel(svg, 20, 30, 'Lorentzkraft', MP.gelb); mpTitel(svg, 200, 30, 'Fließrichtung', MP.hell);
             let x = 0;
             return (dt, w) => {
                 x = (x + dt * w.v * 34) % 560;
@@ -50,17 +50,23 @@ Object.assign(PRINZIPIEN, {
         bau(svg) {
             const feld = mpKreuze(svg), gitter = mpGitter(70, 125, 6, 3, 62, 55);
             [58, 302].forEach(y => mpNeu(svg, 'line', { x1: 20, x2: 420, y1: y, y2: y, stroke: MP.wand, 'stroke-width': 7 }));
-            const oben = mpReihe(10, () => mpIon(svg, true)), unten = mpReihe(10, () => mpIon(svg, false));
-            const mag = mpPfeil(svg, MP.rot, 6), el = mpPfeil(svg, MP.blau, 6), ion = mpIon(svg, true);
-            mpTitel(svg, 240, 158, 'magnetisch', MP.rot); mpTitel(svg, 240, 226, 'elektrisch', MP.blau);
+            const paare = mpReihe(36, i => { const k = Math.floor(i / 2); return { x: (k * .7549 % 1) * 400, y: 96 + (k * .5698 % 1) * 168, ab: 0, q: i % 2 ? 1 : -1, e: mpPunkt(svg, 5, i % 2 ? MP.rot : MP.blau) }; });
+            paare.forEach(p => { p.e.style.opacity = .6; });
+            const oben = mpReihe(10, () => mpIon(svg, true, MP.rot)), unten = mpReihe(10, () => mpIon(svg, false));
+            const mag = mpPfeil(svg, MP.gelb, 6), el = mpPfeil(svg, MP.hell, 6), ion = mpIon(svg, true, MP.rot);
+            mpTitel(svg, 240, 158, 'magnetisch', MP.gelb); mpTitel(svg, 240, 226, 'elektrisch', MP.hell);
             mpAchse(svg, 480, 302, 130, 230); mpTitel(svg, 480, 56, 'Spannung', MP.gelb);
             const kurve = mpKurve(svg, MP.gelb), ziel = mpStrich(svg);
             let t = 0;
             return (dt, w) => {
-                t = (t + dt) % 7;
+                t += dt; if (t > 7) { t = 0; paare.forEach(p => { p.ab = 0; }); }
                 const k = t0 => 1 - Math.exp(-t0 / 1.1), n = 10 * w.v / 5 * k(t), h = 200 * w.v / 5;
                 feld(gitter, 1);
                 [oben, unten].forEach((r, j) => r.forEach((z, i) => z(38 + i * 40, j ? 284 : 76, Math.max(0, Math.min(1, n - i)))));
+                paare.forEach(p => { // je näher am Gleichgewicht, desto weniger werden die Ionen noch getrennt
+                    p.x += dt * w.v * 16; if (p.x > 400) { p.x -= 400; p.ab = 0; }
+                    p.ab -= p.q * dt * w.v * 26 * (1 - k(t)); mpSetz(p.e, { cx: 22 + p.x + p.q * 3, cy: Math.max(94, Math.min(266, p.y + p.ab)) });
+                });
                 ion(205, 180); mag(205, 164, 0, -w.v * 14); el(205, 196, 0, w.v * 14 * k(t));
                 kurve.setAttribute('d', mpLinie(mpReihe(40, i => [480 + 130 * t / 7 * i / 39, 302 - h * k(t * i / 39)])));
                 mpSetz(ziel, { x1: 480, x2: 610, y1: 302 - h, y2: 302 - h });
@@ -380,6 +386,41 @@ Object.assign(PRINZIPIEN, {
                 S.setAttribute('d', mpLinie(mpReihe(291, i => [40 + i * 2, 306 - 26 * Math.sin(i * 2 * w.D * .026 - s * .2 * Math.min(1, w.D / 5))])));
                 const lz = 2 * w.D / .299792; // ns
                 return [['Laufzeit', mpDe(lz, 1) + ' ns'], ['Differenz Δf', mpDe(2 * lz, 1) + ' kHz'], ['Abstand aus Δf', mpDe(lz * .299792 / 2, 2) + ' m'], ['Je Meter', '13,3 kHz']];
+            };
+        }
+    },
+    rad_vergleich: {
+        regler: [{ id: 'D', name: 'Abstand', min: 1, max: 10, step: .5, n: 1, wert: 6, einheit: 'm' }],
+        bau(svg) {
+            const T = 5, c = 130, seite = [0, 325].map((x, i) => { // Bildmaßstab: 17 Einheiten = 1 m
+                mpTitel(svg, x + 14, 26, i ? 'FMCW: Dauerwelle' : 'Puls: Time of Flight', MP.hell);
+                mpKasten(svg, x + 14, 44, 96, 186, MP.dunkel); mpNeu(svg, 'path', { d: `M${x + 42} 40H${x + 82}L${x + 92} 56H${x + 32}Z`, fill: MP.hell });
+                return { x, med: mpKasten(svg, x + 14, 0, 96, 0, MP.wasser), ab: mpKurve(svg, MP.gelb, i ? 2.5 : 5), auf: mpKurve(svg, MP.blau, i ? 2.5 : 5) };
+            });
+            mpNeu(svg, 'line', { x1: 320, x2: 320, y1: 14, y2: 350, stroke: MP.wand, opacity: .5 });
+            [0, 325].forEach((x, i) => { mpAchse(svg, x + 130, 210, 176, 140); mpTitel(svg, x + 130, 60, i ? 'Frequenz' : 'Signal'); mpText(svg, x + 306, 230, 'Zeit', { 'text-anchor': 'end', class: 'leise' }); });
+            const p = [MP.gelb, MP.blau].map(f => mpKurve(svg, f, 3)), q = [MP.gelb, MP.blau].map(f => mpKurve(svg, f, 3)), zeit = [mpPfeil(svg, MP.rot, 4), mpPfeil(svg, MP.rot, 4)], df = [mpPfeil(svg, MP.rot, 4), mpPfeil(svg, MP.rot, 4)];
+            const tz = mpText(svg, 0, 0, 'Δt', { style: 'fill:' + MP.rot }), tf = mpTitel(svg, 0, 0, 'Δf', MP.rot);
+            mpTitel(svg, 14, 290, 'misst die Zeit'); mpTitel(svg, 14, 322, 'zwischen zwei Pulsen'); mpTitel(svg, 339, 290, 'misst den Unterschied'); mpTitel(svg, 339, 322, 'zweier Frequenzen');
+            let t = 0;
+            return (dt, w) => {
+                t += dt; const y0 = 58, y = y0 + w.D * 14, h = y - y0, lz = 2 * h / c, X = s => 130 + 176 * Math.min(1, s / T), s = t % T;
+                seite.forEach(e => mpSetz(e.med, { y, height: 230 - y }));
+                // links: ein kurzer Puls hin und zurück
+                const bogen = (yy, z) => `M36 ${yy - z * 4}Q62 ${yy + z * 7} 88 ${yy - z * 4}`;
+                seite[0].ab.setAttribute('d', s * c < h ? bogen(y0 + s * c, 1) : ''); seite[0].auf.setAttribute('d', s * c >= h && s < lz ? bogen(y - (s * c - h), -1) : '');
+                const zacke = (von, bis, mitte, hoch) => mpLinie(mpReihe(89, i => { const z = von + (bis - von) * i / 88; return [X(z), 208 - hoch * mpGlocke(z, mitte, .13)]; }));
+                p[0].setAttribute('d', s > .02 ? zacke(0, Math.min(s, lz / 2 + .2), .2, 100) : ''); p[1].setAttribute('d', s > lz / 2 + .2 ? zacke(lz / 2 + .2, s, lz + .2, 62) : '');
+                const da = s > lz + .2, xa = X(.2), xb = X(lz + .2); zeit[0]((xa + xb) / 2, 96, da ? (xb - xa) / 2 : 0, 0); zeit[1]((xa + xb) / 2, 96, da ? (xa - xb) / 2 : 0, 0); mpSetz(tz, { x: (xa + xb) / 2, y: 86 }); tz.style.opacity = da ? 1 : 0;
+                // rechts: Dauerwelle, deren Frequenz steigt. Was in der Tiefe ankommt, wurde früher mit niedrigerer Frequenz gesendet
+                const fr = z => .8 + .75 * (((z % T) + T) % T), ph = z => { const n = Math.floor(z / T), r = z - n * T; return 2 * Math.PI * (n * (.8 * T + .375 * T * T) + .8 * r + .375 * r * r); };
+                const welle = (mx, lauf) => mpLinie(mpReihe(Math.max(2, Math.round(h / 1.5)), i => { const yy = y0 + i * 1.5; return [mx + 15 * Math.sin(ph(t + 50 - lauf(yy))), yy]; }));
+                seite[1].ab.setAttribute('d', welle(367, yy => (yy - y0) / c)); seite[1].auf.setAttribute('d', welle(407, yy => (2 * h - (yy - y0)) / c));
+                const Y = g => 208 - (g - .8) * 30, linie = v => { let d = '', an = false; for (let i = 0; i <= 88; i++) { const z = i / 88 * T; if (z > s) break; const g = fr(z - v), neu = i && g < fr(z - v - T / 88); d += (an && !neu ? 'L' : 'M') + (325 + X(z)).toFixed(1) + ' ' + Y(g).toFixed(1); an = true; } return d; };
+                q[0].setAttribute('d', linie(0)); q[1].setAttribute('d', linie(lz));
+                const gut = s > lz + .1, xf = 325 + X(s), a = Y(fr(s)), b = Y(fr(s - lz)), m = (a + b) / 2; df[0](xf, m, 0, gut ? a - m : 0); df[1](xf, m, 0, gut ? b - m : 0); mpSetz(tf, { x: xf - 34, y: a + 2 }); tf.style.opacity = gut ? 1 : 0;
+                const ns = 2 * w.D / .299792;
+                return [['Puls: Laufzeit Δt', mpDe(ns, 1) + ' ns'], ['Abstand aus Δt', mpDe(ns * .299792 / 2, 2) + ' m'], ['FMCW: Differenz Δf', mpDe(2 * ns, 1) + ' kHz'], ['Abstand aus Δf', mpDe(2 * ns / 2 * .299792 / 2, 2) + ' m']];
             };
         }
     },

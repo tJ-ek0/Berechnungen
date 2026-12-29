@@ -8,7 +8,7 @@ const SOLL = {
     MID: [{ v: 2, med: 'ja' }, ['1,00 mV', '57 m³/h']], // 5 mT · 0,1 m · 2 m/s; π/4 · 0,1² · 2 · 3600
     Vortex: [{ v: 5 }, ['40 Hz']], // 0,2 · 5 / 0,025
     Thermisch: [{ q: 100 }, ['100 %']],
-    Ultraschall_Durchfluss: [{ v: 5 }, ['457 ns']], // 2 · 0,1414 m · 3,536 m/s / 1480²
+    Ultraschall_Durchfluss: [{ v: 5, n: 3 }, ['1370 ns', '424 mm', 'gegenüber']], // 2 · 0,1414 m · 3,536 m/s / 1480²
     Radar: [{ h: 40, med: '80' }, ['20,0 ns', '3,00 m', '2,00 m', '64 %']],
     Gefuehrtes_Radar: [{ h: 40, med: '2.2' }, ['20,0 ns', '2,00 m', '4 %']],
     Ultraschall_Fuellstand: [{ h: 40, T: 0 }, ['331 m/s', '18,1 ms', '1,89 m']], // 6 / 331,3; 5 − 0,018111 · 343,2 / 2
@@ -21,7 +21,7 @@ const SCHRITTE = {
     vor_abstand: [{ v: 5, d: 25 }, ['40,0 Hz', '125 mm', '0,98 l', '1019']], vor_re: [{ v: 1, e: 10 }, ['5.000', 'eingeschränkt']],
     th_teilchen: [{ r: 6, v: 20 }, ['120,0 kg', '100 %']], th_schicht: [{ q: 25 }, ['200 %', '50 %']], th_gas: [{ g: 'ch4' }, ['1,7-fach', '2,8-fach']],
     usd_mitnahme: [{ v: 5 }, ['457 ns']], usd_winkel: [{ a: 45, v: 2 }, ['141,4 mm', '1,41 m/s', '183 ns']], usd_beide: [{ T: 20, v: 2 }, ['1482 m/s', '2,00 m/s']], usd_profil: [{ p: 'l' }, ['1,33 m/s', '0,75']],
-    rad_grenze: [{ dk: 80 }, ['64 %', '11 % von c']], rad_fmcw: [{ D: 2.75 }, ['18,3 ns', '36,7 kHz', '2,75 m']], rad_strahl: [{ f: '26', d: 80 }, ['11,5 mm', '10°']], gas_tempo: [{ g: '2.1' }, ['10,21 m', '21 cm']],
+    rad_grenze: [{ dk: 80 }, ['64 %', '11 % von c']], rad_fmcw: [{ D: 2.75 }, ['18,3 ns', '36,7 kHz', '2,75 m']], rad_vergleich: [{ D: 6 }, ['40,0 ns', '80,1 kHz', '6,00 m']], rad_strahl: [{ f: '26', d: 80 }, ['11,5 mm', '10°']], gas_tempo: [{ g: '2.1' }, ['10,21 m', '21 cm']],
     tdr_puls: [{ dk: 1 }, ['kein Echo']], tdr_ende: [{ h: 1, dk: 2.2 }, ['5,48 m', '1,00 m']], tdr_trenn: [{ o: 1, h: 1.5 }, ['2,00 m', '3,48 m', '1,00 m']],
     usf_schall: [{ f: 70 }, ['4,9 mm']], usf_grenze: [{ m: 'w' }, ['1,48 Mio.', '99,9 %']], usf_temperatur: [{ T: 20 }, ['343 m/s', '17,5 ms', '3,00 m', '0,0 cm']], usf_block: [{ D: .3 }, ['1,7 ms', 'nicht möglich']],
     kap_platten: [{ d: 2, A: 100 }, ['44,3 pF', '5,0 kV/m']], kap_dielektrikum: [{ dk: 80 }, ['3542 pF']], kap_rund: [{ D: 1, d: 16 }, ['13,5 pF/m']], kap_leitend: [{ k: 3 }, ['523 pF/m', '100 %']], // 2π · ε0 / ln(62,5)

@@ -35,7 +35,7 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="coriolis" data-text="Animation: Coriolis-Durchfluss"></div>
-            <p class="mp-hinweis">Gezeigt ist ein gerades Einzelrohr, Bewegung und Zeitversatz sind stark vergrößert. Rote Pfeile: Corioliskraft auf das Rohr, am Einlauf gegen die Bewegung, am Auslauf mit ihr. Frequenz und Zeitversatz sind Beispielwerte.</p>
+            <p class="mp-hinweis">Schrägbild von zwei gebogenen Rohren, die gegeneinander nach vorn und hinten schwingen. Die Sensoren sitzen dazwischen und messen den Abstand der Rohre. Bewegung und Zeitversatz sind stark vergrößert. Rote Pfeile: Corioliskraft, am Einlauf gegen die Bewegung, am Auslauf mit ihr. Unter „Bauform“ kannst du auf ein gerades Rohr umschalten. Frequenz und Zeitversatz sind Beispielwerte.</p>
             <article class="mp-text">
                 <p class="mp-kern">Ein Coriolis-Gerät misst den Massedurchfluss direkt. Es lässt sein Messrohr schwingen, und die strömende Masse verschiebt diese Schwingung zwischen Einlauf und Auslauf um einen kleinen Zeitversatz. Dieser Versatz ist proportional zur Masse pro Zeit.</p>
                 <h2>Was ist die Corioliskraft?</h2>
@@ -62,7 +62,7 @@
                 <p>Im Messgerät ist das Rohr links und rechts eingespannt, und die Mitte schwingt. Stell es dir vereinfacht als zwei Pendel vor. Die linke Hälfte dreht sich um die linke Einspannung, die rechte um die rechte, und zwar immer gegensinnig.</p>
                 <p>In der linken Hälfte strömt das Medium vom Drehpunkt weg, wie die Kugel nach außen. Es muss seitlich schneller werden und bremst das Rohr. In der rechten Hälfte strömt es zum Drehpunkt hin, wie die Kugel nach innen. Es gibt seitliche Bewegung ab und schiebt das Rohr an.</p>
                 <div class="mp-buehne" data-prinzip="cor_haelften" data-text="Animation: Zwei Rohrhälften drehen sich gegensinnig um ihre Einspannung, die Corioliskräfte links und rechts sind entgegengesetzt"></div>
-                <p>Eine Hälfte wird gebremst, die andere angeschoben. Am stärksten ist das genau beim Durchgang durch die Mittellage. Der Einlauf kommt deshalb etwas später durch die Mitte und der Auslauf etwas früher. Das ist der Zeitversatz Δt, den du ganz oben in der Animation siehst. Dort biegt sich das Rohr wie in Wirklichkeit, statt in der Mitte zu knicken.</p>
+                <p>Eine Hälfte wird gebremst, die andere angeschoben. Am stärksten ist das genau beim Durchgang durch die Mittellage. Der Einlauf kommt deshalb etwas später durch die Mitte und der Auslauf etwas früher. Das ist der Zeitversatz Δt, den du ganz oben in der Animation siehst. Dort biegt sich das Rohr wie in Wirklichkeit, statt in der Mitte zu knicken. Bei einem gebogenen Rohr ist es genauso: Einlauf- und Auslaufseite pendeln um ihre Einspannung, und der Bogen verdreht sich dabei leicht.</p>
                 <h3>Warum das Gerät direkt die Masse misst</h3>
                 <p>In einem Rohrstück der Länge L steckt die Masse m, und sie strömt mit v. Das Produkt m · v ist dasselbe wie q<sub>m</sub> · L, also Massedurchfluss mal Länge. Eingesetzt ergibt sich F<sub>C</sub> = 2 · ω · q<sub>m</sub> · L. Dichte und Geschwindigkeit stehen nicht mehr einzeln in der Formel, nur noch der Massedurchfluss.</p>
                 <p><strong>Größenordnung:</strong> Angenommen, es fließen 3600 kg/h (1 kg/s), jede Rohrhälfte ist 25 cm lang und die Mitte schwingt mit 300 Hz um 0,1 mm. Dann ist ω höchstens 0,75 rad/s und die Kraft je Hälfte höchstens 0,38 N. Das entspricht dem Gewicht von knapp 40 g. Deshalb ist auch der Zeitversatz so klein.</p>
@@ -84,8 +84,10 @@
                 <p>Rohr und Inhalt bilden zusammen ein Feder-Masse-System: f = 1/(2π) · √(c / (m<sub>Rohr</sub> + m<sub>Medium</sub>)). Schwereres Medium senkt die Frequenz. Der Zeitversatz für den Durchfluss bleibt davon unberührt, das kannst du oben mit dem Dichteregler prüfen.</p>
                 <h3>Warum der Nullpunkt so wichtig ist</h3>
                 <p>Bei kleinen Durchflüssen überwiegt der Nullpunktfehler. Beispiel aus dem Datenblatt Promass 83M, DN 25, Flüssigkeit: ±0,10 % plus 0,9 kg/h Nullpunktstabilität. Bei 8000 kg/h sind das zusammen 0,11 %, bei 100 kg/h schon 1,0 %.</p>
+                <h3>Gebogen oder gerade</h3>
+                <p>Die meisten Geräte haben gebogene Rohre. Ein Bogen ist weicher und lässt sich leichter verdrehen, außerdem kann er sich bei Wärme ausdehnen, ohne dass große Spannungen entstehen. Er schwingt quer zu seiner Bogenebene, wie eine Schaukel. Ein gerades Rohr lässt sich leichter entleeren und reinigen und schont empfindliche Medien. Dafür ist es steifer, und die Temperatur wirkt sich stärker aus. Das Messprinzip ist bei beiden gleich.</p>
                 <h3>Zwei Rohre oder eines</h3>
-                <p>Viele Geräte haben zwei Rohre, die gegeneinander schwingen. So heben sich Kräfte nach außen auf und Vibrationen der Anlage stören weniger. Das gezeigte Einrohrgerät braucht dafür einen anderen Ausgleich.</p>
+                <p>Bei zwei Rohren teilt sich das Medium auf, und die Rohre schwingen gegeneinander. So heben sich die Kräfte nach außen auf, und Vibrationen der Anlage stören weniger. Geräte mit nur einem Rohr brauchen dafür einen anderen Ausgleich.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>

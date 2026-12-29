@@ -225,41 +225,50 @@ const PRINZIPIEN = {
         }
     },
     coriolis: {
-        regler: [{ id: 'q', name: 'Massedurchfluss', max: 100, wert: 60, einheit: '%' }, { id: 'rho', name: 'Dichte', min: 600, max: 1800, step: 10, wert: 1000, einheit: 'kg/m³' }],
+        regler: [{ id: 'q', name: 'Massedurchfluss', max: 100, wert: 60, einheit: '%' }, { id: 'rho', name: 'Dichte', min: 600, max: 1800, step: 10, wert: 1000, einheit: 'kg/m³' }, { id: 'form', name: 'Bauform', wahl: [['bogen', 'zwei gebogene Rohre'], ['gerade', 'ein gerades Rohr']] }],
         bau(svg) {
-            const X = u => 60 + 520 * u, Y0 = 118, N = 60, form = u => Math.sin(Math.PI * u) ** 2; // beidseitig fest eingespannt
-            const aussen = mpNeu(svg, 'path', { fill: 'none', stroke: MP.wand, 'stroke-width': 36 }), innen = mpNeu(svg, 'path', { fill: 'none', stroke: MP.wasser, 'stroke-width': 27 });
-            [44, 580].forEach(x => mpNeu(svg, 'rect', { x, y: 78, width: 16, height: 80, fill: MP.hell }));
-            const teile = mpReihe(30, i => ({ u: i / 30, d: ((i * .618) % 1 - .5) * 20, e: mpNeu(svg, 'circle', { r: 3.5, fill: MP.hell }) }));
-            const spulen = [[.25, MP.gelb, 'Sensor Einlauf'], [.5, MP.hell, 'Erreger'], [.75, MP.blau, 'Sensor Auslauf']].map(([u, f, name]) => {
-                mpNeu(svg, 'rect', { x: X(u) - 13, y: 34, width: 26, height: 14, rx: 3, fill: 'none', stroke: f, 'stroke-width': 3 });
-                mpText(svg, X(u), 22, name, { style: 'fill:' + f });
-                return { u, e: mpNeu(svg, 'line', { x1: X(u), x2: X(u), y1: 42, stroke: f, 'stroke-width': 6 }) };
-            });
-            const kraft = [.25, .75].map(u => ({ u, e: mpNeu(svg, 'path', { fill: 'none', stroke: MP.rot, 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }) }));
-            mpText(svg, 320, 205, 'Corioliskraft auf das Rohr', { style: 'fill:' + MP.rot });
-            mpNeu(svg, 'line', { x1: 60, x2: 580, y1: 285, y2: 285, stroke: MP.wand, opacity: .5 });
-            mpText(svg, 60, 232, 'Signale', { 'text-anchor': 'start', class: 'leise' });
+            const X = u => 60 + 520 * u, N = 60, form = u => Math.sin(Math.PI * u) ** 2; // beidseitig fest eingespannt
+            const bauch = u => { const s = Math.min(1, Math.min(u, 1 - u) / .44); return 80 * s * s * (3 - 2 * s); };
+            // Schrägbild: Die gebogenen Rohre schwingen quer zur Bogenebene (z), also nach vorn und hinten. Das gerade Rohr schwingt auf und ab.
+            const ort = { bogen: (u, w, z) => [X(u) + .3 * (z + w), 88 + bauch(u) - .6 * (z + w)], gerade: (u, w) => [X(u), 118 + w] };
+            const rohr = (g, z, s, b) => ({ z, s, e: [mpNeu(g, 'path', { fill: 'none', stroke: MP.wand, 'stroke-width': b }), mpNeu(g, 'path', { fill: 'none', stroke: MP.wasser, 'stroke-width': b - 8 })], teile: mpReihe(30, i => ({ u: i / 30, d: ((i * .618) % 1 - .5) * (b - 15), e: mpNeu(g, 'circle', { r: 3, fill: MP.hell }) })) });
+            const stellen = [[.27, MP.gelb, 'Sensor Einlauf'], [.5, MP.hell, 'Erreger'], [.73, MP.blau, 'Sensor Auslauf']];
+            const G = mpNeu(svg, 'g'), E = mpNeu(svg, 'g');
+            // gebogen: hinteres Rohr, Sensoren dazwischen, vorderes Rohr
+            [54, 586].forEach(x => mpNeu(G, 'path', { d: `M${x - 18} 142L${x + 18} 70V34L${x - 18} 106Z`, fill: MP.hell }));
+            const hinten = rohr(G, 40, -1, 22), stab = stellen.map(([u, c]) => ({ u, e: mpNeu(G, 'line', { stroke: c, 'stroke-width': 8 }) })), vorn = rohr(G, -40, 1, 22);
+            // gerade: ein Rohr, Sensoren darüber
+            [44, 580].forEach(x => mpNeu(E, 'rect', { x, y: 78, width: 16, height: 80, fill: MP.hell }));
+            const einzel = rohr(E, 0, 1, 34), stange = stellen.map(([u, c]) => { mpNeu(E, 'rect', { x: X(u) - 13, y: 34, width: 26, height: 14, rx: 3, fill: 'none', stroke: c, 'stroke-width': 3 }); return { u, e: mpNeu(E, 'line', { x1: X(u), x2: X(u), y1: 42, stroke: c, 'stroke-width': 6 }) }; });
+            stellen.forEach(([u, c, n]) => mpText(svg, X(u), 22, n, { style: 'fill:' + c }));
+            const kraft = [.27, .73].map(u => ({ u, zeig: mpPfeil(svg, MP.rot, 5) }));
+            const kraftText = mpText(svg, 320, 240, '', { style: 'fill:' + MP.rot });
+            mpNeu(svg, 'line', { x1: 60, x2: 580, y1: 290, y2: 290, stroke: MP.wand, opacity: .5 });
+            mpText(svg, 60, 244, 'Signale', { 'text-anchor': 'start', class: 'leise' });
             const kurven = [MP.gelb, MP.blau].map(f => mpNeu(svg, 'path', { fill: 'none', stroke: f, 'stroke-width': 3.5 }));
-            const marken = [MP.gelb, MP.blau].map(f => mpNeu(svg, 'line', { y1: 242, y2: 330, stroke: f, 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
-            const dt_ = mpText(svg, 0, 352, 'Δt');
+            const marken = [MP.gelb, MP.blau].map(f => mpNeu(svg, 'line', { y1: 250, y2: 332, stroke: f, 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+            const dt_ = mpText(svg, 0, 354, 'Δt');
             let phase = 0;
             return (dt, w) => {
                 // Zeitversatz hängt nur vom Massedurchfluss ab, der Phasenwinkel zusätzlich von der Frequenz
-                const f = Math.sqrt(1600 / (600 + w.rho)), delta = .5 * w.q / 100 * f, eps = Math.tan(delta), k = .024 * f;
+                const f = Math.sqrt(1600 / (600 + w.rho)), delta = .5 * w.q / 100 * f, eps = Math.tan(delta), k = .024 * f, bogen = w.form === 'bogen', o = ort[w.form];
                 phase += dt * 2.6 * f;
-                const y = u => Y0 + 26 * form(u) * (Math.cos(phase) + eps * Math.sin(2 * Math.PI * u) * Math.sin(phase));
-                const d = mpLinie(mpReihe(N + 1, i => [X(i / N), y(i / N)]));
-                aussen.setAttribute('d', d); innen.setAttribute('d', d);
-                teile.forEach(p => { p.u = (p.u + dt * w.q / 100 * .28 * 1000 / w.rho) % 1; mpSetz(p.e, { cx: X(p.u), cy: y(p.u) + p.d }); });
-                spulen.forEach(s => mpSetz(s.e, { y2: y(s.u) - 18 }));
-                kraft.forEach((s, i) => { // am Einlauf gegen, am Auslauf mit der Rohrbewegung
-                    const xk = X(s.u) + (i ? 24 : -24), F = 44 * w.q / 100 * Math.sin(phase) * (i ? -1 : 1), r = Math.sign(F), a = y(s.u) + r * 22, b = a + F;
-                    s.e.style.display = Math.abs(F) > 4 ? '' : 'none';
-                    mpSetz(s.e, { d: `M${xk} ${a}V${b}M${xk - 6} ${b - r * 7}L${xk} ${b}L${xk + 6} ${b - r * 7}` });
+                G.style.display = bogen ? '' : 'none'; E.style.display = bogen ? 'none' : '';
+                const aus = u => (bogen ? 20 : 26) * form(u) * (Math.cos(phase) + eps * Math.sin(2 * Math.PI * u) * Math.sin(phase));
+                (bogen ? [hinten, vorn] : [einzel]).forEach(r => {
+                    const p = u => o(u, r.s * aus(u), r.z), d = mpLinie(mpReihe(N + 1, i => p(i / N)));
+                    r.e.forEach(e => e.setAttribute('d', d));
+                    r.teile.forEach(t => { t.u = (t.u + dt * w.q / 100 * .28 * 1000 / w.rho) % 1; const [x, y] = p(t.u); mpSetz(t.e, { cx: x, cy: y + t.d }); });
                 });
+                if (bogen) stab.forEach(s => { const a = o(s.u, aus(s.u), -40), b = o(s.u, -aus(s.u), 40); mpSetz(s.e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }); });
+                else stange.forEach(s => mpSetz(s.e, { y2: 118 + aus(s.u) - 17 }));
+                kraft.forEach((s, i) => { // am Einlauf gegen, am Auslauf mit der Rohrbewegung
+                    const F = 44 * w.q / 100 * Math.sin(phase) * (i ? -1 : 1), r = Math.sign(F), [x, y] = o(s.u, aus(s.u), -40);
+                    if (bogen) s.zeig(x + r * 6, y - r * 12, F * .45, -F * .9); else s.zeig(x + (i ? 24 : -24), y + r * 22, 0, F);
+                });
+                const tx = 'Corioliskraft auf das ' + (bogen ? 'vordere ' : '') + 'Rohr'; if (kraftText.textContent !== tx) kraftText.textContent = tx;
                 [delta, -delta].forEach((v, i) => {
-                    kurven[i].setAttribute('d', mpLinie(mpReihe(131, j => [60 + j * 4, 285 - 34 * Math.cos(phase - k * (520 - j * 4) - v)])));
+                    kurven[i].setAttribute('d', mpLinie(mpReihe(131, j => [60 + j * 4, 290 - 32 * Math.cos(phase - k * (520 - j * 4) - v)])));
                     const nah = v + Math.PI / 2 + 2 * Math.PI * Math.round((phase - k * 260 - Math.PI / 2) / (2 * Math.PI)); // Nulldurchgang nahe der Mitte
                     const x = 580 - (phase - nah) / k;
                     mpSetz(marken[i], { x1: x, x2: x }); marken[i].x = x;
@@ -278,9 +287,10 @@ const PRINZIPIEN = {
             mpNeu(rohr, 'rect', { x: 130, y: 60, width: 180, height: 180, rx: 24, fill: MP.gelb, opacity: .16 });
             const feld = mpReihe(9, i => mpText(rohr, 165 + (i % 3) * 55, 112 + Math.floor(i / 3) * 44, '', { style: 'fill:' + MP.gelb, opacity: .75 }));
             [[220, 74], [220, 226]].forEach(([cx, cy]) => mpNeu(rohr, 'circle', { cx, cy, r: 10, fill: MP.hell }));
-            const ionen = mpTeilchen(rohr, 16, 94, 206, 11, MP.blau, 440);
-            ionen.forEach((p, i) => { p.q = i % 2 ? 1 : -1; p.ab = 0; p.t = mpText(rohr, 0, 0, p.q > 0 ? '+' : '−', { style: 'fill:#10302f;font-weight:700' }); });
-            mpText(svg, 16, 50, 'Von oben', { class: 'leise', 'text-anchor': 'start' });
+            const ionen = mpReihe(52, i => { const k = Math.floor(i / 2), y = 98 + (k * .5698 % 1) * 104; return { x: (k * .7549 % 1) * 460, y, q: i % 2 ? 1 : -1, ab: 0, f: 1.22 * (1 - Math.abs((y - 150) / 73) * .95) ** (1 / 7), e: mpNeu(rohr, 'circle', { r: 5 }) }; });
+            const legende = [[MP.rot, 'positiv', 150], [MP.blau, 'negativ', 290]].map(([f, n, x]) => { const g = mpNeu(svg, 'g'); mpNeu(g, 'circle', { cx: x, cy: 281, r: 6, fill: f }); mpText(g, x + 14, 288, n, { 'text-anchor': 'start' }); return g; });
+            const legText = mpText(svg, 16, 288, 'Ionen:', { 'text-anchor': 'start', class: 'leise' });
+            mpText(svg, 16, 24, 'Von oben', { class: 'leise', 'text-anchor': 'start' });
             mpText(svg, 200, 50, 'Elektrode', { 'text-anchor': 'end' });
             // Querschnitt, Blick in Strömungsrichtung: linke Elektrode = obere in der Draufsicht
             const cx = 545, cy = 150;
@@ -292,7 +302,7 @@ const PRINZIPIEN = {
             const linien = [-26, 0, 26].map(x => mpNeu(svg, 'path', { fill: 'none', stroke: MP.gelb, 'stroke-width': 2.5 }));
             [-54, 54].forEach(x => mpNeu(svg, 'circle', { cx: cx + x, cy, r: 8, fill: MP.hell }));
             const zeichen = [[246, 52], [246, 262], [cx - 78, 156], [cx + 78, 156]].map(([x, y]) => mpText(svg, x, y, '', { 'font-weight': 700 }));
-            mpText(svg, 16, 290, 'Elektrodenspannung', { 'text-anchor': 'start', class: 'leise' });
+            mpText(svg, 624, 288, 'Elektrodenspannung', { 'text-anchor': 'end', style: 'fill:' + MP.gelb });
             mpNeu(svg, 'line', { x1: 16, x2: 624, y1: 328, y2: 328, stroke: MP.wand, opacity: .5 });
             const kurve = mpNeu(svg, 'path', { fill: 'none', stroke: MP.gelb, 'stroke-width': 3.5, 'stroke-linejoin': 'round' });
             let t = 0;
@@ -302,14 +312,14 @@ const PRINZIPIEN = {
                 const an = w.med === 'ja', b = pol(t + 600), U = an ? w.v * .5 : 0;
                 feld.forEach(e => { e.textContent = b > 0 ? '⊗' : '⊙'; });
                 linien.forEach((e, i) => { const x = cx + (i - 1) * 26, h = i === 1 ? 46 : 38, s = b * h; mpSetz(e, { d: `M${x} ${cy - s}V${cy + s}M${x - 5} ${cy + s - b * 8}L${x} ${cy + s}L${x + 5} ${cy + s - b * 8}` }); });
-                mpLauf(ionen, dt * w.v * 28);
                 ionen.forEach(p => {
-                    if (p.neu) { p.ab = 0; p.neu = false; }
-                    if (an && p.x > 130 && p.x < 310) p.ab -= p.q * b * dt * w.v * 8; // Lorentzkraft: v nach rechts, Feld ins Bild → plus nach oben
-                    const y = Math.max(92, Math.min(208, p.y + p.ab));
-                    mpSetz(p.e, { cx: p.x, cy: y, fill: !an ? MP.wand : p.q > 0 ? MP.rot : MP.blau });
-                    mpSetz(p.t, { x: p.x, y: y + 6 }); p.t.style.display = an ? '' : 'none';
+                    p.x += dt * w.v * 28 * p.f;
+                    if (p.x > 450) { p.x -= 460; p.ab = 0; }
+                    if (an && p.x > 130 && p.x < 310) p.ab -= p.q * b * dt * w.v * 7; // Lorentzkraft: v nach rechts, Feld ins Bild → plus nach oben
+                    else if (p.x >= 310) p.ab *= Math.exp(-dt * w.v * .25); // hinter dem Feld mischen sich die Ionen wieder
+                    mpSetz(p.e, { cx: p.x + p.q * 3, cy: Math.max(92, Math.min(208, p.y + p.ab)), fill: !an ? MP.wand : p.q > 0 ? MP.rot : MP.blau });
                 });
+                legende.forEach(g => { g.style.display = an ? '' : 'none'; }); legText.textContent = an ? 'Ionen:' : 'Öl: kaum Ionen';
                 zeichen.forEach((e, i) => { e.textContent = U ? ((i % 2 ? -b : b) > 0 ? '+' : '−') : ''; });
                 kurve.setAttribute('d', mpLinie(mpReihe(507, i => [16 + i * 1.2, 328 - pol(t + 600 - (506 - i) * .02) * U * 5])));
                 return [['Messspannung', an ? '± ' + mpDe(U, 2) + ' mV' : 'kein Signal'], ['Volumendurchfluss', an ? mpDe(w.v * Math.PI / 4 * .01 * 3600, 0) + ' m³/h' : 'nicht messbar']];
@@ -358,7 +368,7 @@ const PRINZIPIEN = {
                     e.style.display = da && o.x < 655 ? '' : 'none';
                     mpSetz(e, { d: mpLinie(spirale.map(([a, b]) => [a, o.s > 0 ? b : -b])), opacity: Math.max(.25, 1 - (o.x - 188) / 620), transform: `translate(${o.x.toFixed(1)} ${o.y}) rotate(${(weg * 2.6 * o.s).toFixed(1)}) scale(${Math.min(1, (o.x - 184) / 45).toFixed(2)})` });
                 });
-                mpSetz(paddel, { y2: M + (da ? kraft(weg) * (4 + w.v * .5) : 0) });
+                const pa = M + (da ? kraft(weg) * (4 + w.v * .5) : 0); mpSetz(paddel, { y1: pa, y2: pa }); // oben am Rohr eingespannt: weicht als Ganzes zur Seite aus
                 kurve.setAttribute('d', mpLinie(mpReihe(609, i => [16 + i, 320 + (da ? (8 + w.v * 1.8) * kraft(weg - (608 - i) / 50 * Uw) : 0)]))); // feste Zeitachse, 50 Punkte = 1 s
                 return [['Wirbelfrequenz', da ? mpDe(.2 * w.v / .025, 0) + ' Hz' : 'keine Wirbel'], ['Messwert', da ? mpDe(w.v, 1) + ' m/s' : w.v ? 'unter Messgrenze' : '0 m/s']];
             };
@@ -396,32 +406,38 @@ const PRINZIPIEN = {
         },
     },
     us_durchfluss: {
-        regler: [{ id: 'v', name: 'Mittlere Geschwindigkeit', max: 5, step: .1, wert: 2, einheit: 'm/s', n: 1 }],
+        regler: [{ id: 'v', name: 'Mittlere Geschwindigkeit', max: 5, step: .1, wert: 2, einheit: 'm/s', n: 1 }, { id: 'n', name: 'Anzahl der Traversen', min: 1, max: 4, wert: 2, einheit: '' }],
         bau(svg) {
-            mpRohr(svg, 60, 230);
-            const teile = mpTeilchen(svg, 44, 74, 216, 3, MP.hell), A = [235, 60], B = [405, 230];
-            mpNeu(svg, 'line', { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: MP.hell, 'stroke-width': 1.5, 'stroke-dasharray': '4 6', opacity: .6 });
-            mpNeu(svg, 'path', { d: 'M373 226H335M382 207A32 32 0 0 0 373 226', fill: 'none', stroke: MP.hell, 'stroke-width': 1.5, opacity: .7 }); mpText(svg, 356, 216, 'α');
-            [[A, 'A', -34], [B, 'B', 36]].forEach(([[x, y], n, dy]) => { mpNeu(svg, 'rect', { x: x - 24, y: y - 13, width: 48, height: 26, rx: 5, fill: MP.hell, transform: `rotate(-45 ${x} ${y})` }); mpText(svg, x, y + dy, 'Sensor ' + n); });
+            const O = 84, H = 116; // Rohr, 1 Traverse = 45° schräg einmal durch das Rohr
+            mpRohr(svg, O, O + H);
+            const teile = mpTeilchen(svg, 44, O + 10, O + H - 10, 3, MP.hell);
+            const weg = mpNeu(svg, 'path', { fill: 'none', stroke: MP.hell, 'stroke-width': 2, 'stroke-dasharray': '4 6', opacity: .7 }), winkel = mpNeu(svg, 'path', { fill: 'none', stroke: MP.hell, 'stroke-width': 1.5, opacity: .8 }), alpha = mpText(svg, 0, 0, 'α');
+            const sensor = ['A', 'B'].map(n => ({ k: mpNeu(svg, 'path', { fill: MP.hell }), t: mpText(svg, 0, 0, 'Sensor ' + n) }));
             const puls = [MP.gelb, MP.blau].map(f => mpReihe(3, i => mpNeu(svg, 'line', { stroke: f, 'stroke-width': 5 - i, 'stroke-linecap': 'round', opacity: 1 - i * .28 })));
-            const balken = [[MP.gelb, 'A nach B (mit)', 284], [MP.blau, 'B nach A (gegen)', 330]].map(([f, n, y]) => {
+            const balken = [[MP.gelb, 'A nach B (mit)', 290], [MP.blau, 'B nach A (gegen)', 332]].map(([f, n, y]) => {
                 mpText(svg, 230, y + 6, n, { 'text-anchor': 'end' });
                 return mpNeu(svg, 'rect', { x: 245, y: y - 11, height: 22, rx: 3, fill: f });
             });
-            let t = 0;
+            let t = 0, alt = 0;
             return (dt, w) => {
+                const n = w.n, x0 = 320 - n * H / 2, ecke = i => [x0 + i * H, i % 2 ? O + H : O];
+                if (n !== alt) { alt = n; t = 0; }
                 mpLauf(teile, dt * w.v * 32);
                 teile.forEach(p => mpSetz(p.e, { cx: p.x, cy: p.y }));
-                const dauer = [1, -1].map(s => 2.4 / (1 + s * w.v * .055));
-                t += dt; if (t > dauer[1] + 1.6) t = 0;
+                weg.setAttribute('d', mpLinie(mpReihe(n + 1, ecke)));
+                mpSetz(winkel, { d: `M${x0 + 42} ${O + 5}A38 38 0 0 1 ${x0 + 29} ${O + 29}` }); mpSetz(alpha, { x: x0 + 54, y: O + 27 });
+                sensor.forEach((s, i) => { const [x, y] = ecke(i * n), o = y === O ? -1 : 1, r = i ? -1 : 1; mpSetz(s.k, { d: `M${x - 24} ${y + o * 5}H${x + 24}V${y + o * (r > 0 ? 14 : 30)}L${x - 24} ${y + o * (r > 0 ? 30 : 14)}Z` }); mpSetz(s.t, { x, y: o < 0 ? y - 40 : y + 50 }); });
+                // Balkenlänge ~ Schallweg, der Unterschied ist stark übertrieben
+                const dauer = [1, -1].map(s => 1.5 * n / (1 + s * w.v * .055));
+                t += dt; if (t > dauer[1] + 1.4) t = 0;
                 puls.forEach((g, r) => g.forEach((e, i) => {
-                    const a = t / dauer[r] - i * .045, s = r ? 1 - a : a, x = A[0] + (B[0] - A[0]) * s, y = A[1] + (B[1] - A[1]) * s;
+                    const a = t / dauer[r] - i * .045 / n, s = (r ? 1 - a : a) * n, k = Math.min(n - 1, Math.max(0, Math.floor(s))), z = k % 2 ? -1 : 1, x = x0 + s * H, y = ecke(k)[1] + z * (s - k) * H;
                     e.style.display = a > 0 && a < 1 ? '' : 'none';
-                    mpSetz(e, { x1: x - 13, y1: y + 13, x2: x + 13, y2: y - 13 });
+                    mpSetz(e, { x1: x - 10, y1: y + z * 10, x2: x + 10, y2: y - z * 10 });
                 }));
-                balken.forEach((e, r) => mpSetz(e, { width: Math.min(t, dauer[r]) * 110 }));
-                const L = .1 * Math.SQRT2, zeit = s => L / (1480 + s * w.v * Math.SQRT1_2) * 1e6;
-                return [['Mit der Strömung', mpDe(zeit(1), 2) + ' µs'], ['Gegen die Strömung', mpDe(zeit(-1), 2) + ' µs'], ['Unterschied', mpDe((zeit(-1) - zeit(1)) * 1000, 0) + ' ns'], ['Durchfluss', mpDe(w.v * Math.PI / 4 * .01 * 3600, 0) + ' m³/h']];
+                balken.forEach((e, r) => mpSetz(e, { width: Math.min(t, dauer[r]) * 45 }));
+                const L = n * .1 * Math.SQRT2, zeit = s => L / (1480 + s * w.v * Math.SQRT1_2) * 1e6;
+                return [['Mit der Strömung', mpDe(zeit(1), 2) + ' µs'], ['Gegen die Strömung', mpDe(zeit(-1), 2) + ' µs'], ['Unterschied', mpDe((zeit(-1) - zeit(1)) * 1000, 0) + ' ns'], ['Schallweg', mpDe(L * 1000, 0) + ' mm'], ['Sensoren', n % 2 ? 'gegenüber' : 'gleiche Seite'], ['Durchfluss', mpDe(w.v * Math.PI / 4 * .01 * 3600, 0) + ' m³/h']];
             };
         },
     },
