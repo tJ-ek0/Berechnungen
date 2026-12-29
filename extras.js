@@ -83,8 +83,8 @@ const PRUEFSTAND = {
     eh_fehlersuche: ['r', 'Mit den Betriebsanleitungen abgeglichen, nicht am Gerät geprüft.'],
     inbetriebnahme: ['r', 'Mit den Betriebsanleitungen abgeglichen, nicht am Gerät geprüft.'],
     kalibrierprotokoll: ['g', 'Abweichung und Urteil nachgerechnet. Kein DAkkS-Kalibrierschein.'],
-    csv: ['t', 'Mit Beispieldateien getestet.'],
-    csvvisu: ['t', 'Statistik mit Beispieldateien nachgerechnet.'],
+    csv: ['t', 'Mit selbst erstellten Dateien getestet, auch mit Umlauten, Vorspann und 200.000 Zeilen.'],
+    csvvisu: ['t', 'Statistik mit Beispieldateien nachgerechnet. Die feste Spaltenzuordnung für den MultiRecorder ist nicht belegt.'],
 };
 const PRUEF_NAMEN = { g: 'Nachgerechnet', t: 'Teilweise geprüft', r: 'Richtwerte' };
 

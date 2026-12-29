@@ -13,6 +13,7 @@ const CORE = [
     'design.js',
     'isotope.js',
     'extras.js',
+    'csv-lesen.js',
     'eh-codes.js',
     'eh-inbetriebnahme.js',
     'eh-fehlersuche.js',

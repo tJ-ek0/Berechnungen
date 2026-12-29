@@ -73,6 +73,12 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Nicht belegt: Bewertung 95 bis 105 % und 85 % sowie ±15 und ±30 mV (Richtwerte), Warnung bei weniger als 1 pH Abstand (eigene Grenze).
 - Ob der Messumformer die Steilheit immer auf 25 °C bezieht, steht dort nicht eindeutig. Deshalb bleibt die Temperatur einstellbar.
 
+## CSV-Tools
+
+- Einlesen für beide Seiten in `csv-lesen.js`, Prüfungen in `tests/csv_test.js`.
+- Nicht belegt: feste Spalten beim MultiRecorder (5 Massendurchfluss kg/s, 6 Dichte g/l, 11 Temperatur °C). Auf der Seite als angenommen gekennzeichnet, eine echte Datei fehlt.
+- Eigene Festlegung: Lücke ab dem 5-Fachen des üblichen Abstands.
+
 ## Ex-i-Nachweis
 
 - Rechenweg, 1-%-Schwelle, Halbierung und Obergrenze 600 nF oder 1 µF: Schulungsunterlage der thuba AG zu EN IEC 60079-14 (dort Abschnitt 6.14.3.3) und Broschüre „Intrinsic Safety“ von Pepperl+Fuchs. Die Norm selbst lag nicht vor.

@@ -205,6 +205,7 @@ MIT License — siehe [LICENSE](LICENSE)
 ```bash
 node tests/shared_test.js
 node tests/syntax_check.js
+node tests/csv_test.js             # CSV-Einlesen und beide CSV-Seiten
 node tests/tools_test.js            # alle Seiten im Browser, braucht Playwright
 node tests/tools_test.js Tankinhalt # nur eine Seite
 node tests/funktionen_test.js       # Messstellen, Teilen, Prüfstand, Fehler melden
