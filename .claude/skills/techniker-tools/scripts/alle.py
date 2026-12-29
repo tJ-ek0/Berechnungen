@@ -16,5 +16,5 @@ def lauf(jobs):
         for x in [x for x in z if 'FEHLER' in x or 'FAIL ' in x][:8]: print('  !', x[:220])
         print(j[0], '->', z[-1][:160], '| Exit', p.returncode)
 lauf([('tools_test', t) for t in teil(seiten, 4)] + [('funktionen_test', t) for t in teil(tools, 2)])
-lauf([(x, []) for x in ['syntax_check', 'shared_test', 'ablauf_test', 'tank_test', 'prinzip_test', 'update_test']])
+lauf([(x, []) for x in ['syntax_check', 'shared_test', 'ablauf_test', 'tank_test', 'prinzip_test', 'eh_test', 'update_test']])
 raise SystemExit(int(fehler))

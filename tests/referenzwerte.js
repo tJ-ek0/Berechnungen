@@ -105,7 +105,22 @@ module.exports = {
     SIL_PFD: [[{ inp_ldu: 50, inp_ti: 1 }, { r_sil: ['SIL 3'], r_pfd: [2.19e-4, 1e-6] }], [{ inp_ldu: 500, inp_ti: 2 }, { r_sil: ['SIL 2'], r_pfd: [4.38e-3, 1e-5] }]],
     Waermetechnik: [[{ wm_m: 100, wm_dt: 20, wm_t: 1 }, { wm_phi_kw: [2.326, 0.001], u_val: [1 / (0.17 + 0.3 + 3 + 0.015), 0.001] }]],
     Dichteberechnung: [[{}, { dichte_kgm3: [999.3, 0.1], stat_stabw: [0.153, 0.001] }, 'loadExample()']],
-    Einbaulaengen: [[{ meterType: 'magmeter', disturbance: 'bend90', dn: 100 }, { res_up: [0.5, 0], res_down: [0.2, 0] }]],
+    Einbaulaengen: [ // Strecken in × DN aus den Betriebsanleitungen (siehe Quelle je Gerät auf der Seite)
+        [{ meterType: 'promag', disturbance: 'bend90', dn: 100 }, { res_up: [0.5, 0], res_down: [0.2, 0] }],
+        [{ meterType: 'promagW', variant: 'jk', disturbance: 'pump', dn: 100 }, { res_up: [0.2, 0], res_down: ['keine'] }],
+        [{ meterType: 'promass', disturbance: 'pump', dn: 100 }, { res_up: ['keine'] }],
+        [{ meterType: 'prowirl', disturbance: 'bend2r', dn: 80, have: 2000 }, { res_up: [3.2, 0], res_down: [0.4, 0], status: ['es fehlen 1,20 m'] }],
+        [{ meterType: 'prowirl', disturbance: 'exp', dn: 100, step_h: 20 }, { res_up: [1.86, 0], res_down: [0.5, 0] }], // 17 · 100 + 8 · 20 mm
+        [{ meterType: 'prowirl', variant: 'korr', disturbance: 'bend2r', dn: 80, have: 800 }, { res_up: [0.8, 0], status: ['Reicht'] }],
+        [{ meterType: 'prowirl', variant: 'korr', disturbance: 'red', dn: 200 }, { status: ['nur bis DN150'] }],
+        [{ meterType: 'prowirl', disturbance: 'twin', dn: 25 }, { res_up: ['keine'] }],
+        [{ meterType: 'tmass', variant: 'he', disturbance: 'bend90', dn: 80 }, { res_up: [3.2, 0] }],
+        [{ meterType: 'tmass', disturbance: 'bend2r', dn: 100, have: 1700 }, { res_up: [3.5, 0], status: ['2,5 %'] }], // 17 × DN, Wert bei 15 × DN
+        [{ meterType: 'prosonicP', disturbance: 'pump', dn: 100 }, { res_up: [2, 0], res_down: [0.3, 0] }],
+        [{ meterType: 'prosonicW', variant: 'dc', disturbance: 'bend2e', dn: 100 }, { res_up: [0.2, 0], res_down: [0.2, 0] }],
+        [{ meterType: 'orifice', variant: 'b', beta: 1, disturbance: 'bend90', dn: 100 }, { res_up: [0.9, 0], res_down: [0.3, 0] }],
+        [{ meterType: 'orifice', variant: 'b', beta: 0, disturbance: 'red', dn: 100 }, { status: ['keinen Wert'] }],
+    ],
     Kalibrierpunkte: [
         [{ verteilung: 'custom', custom_pcts: '0; 12,5; 100' }, { kalibrierpunkte_tabelle: ['12,5 %'], kp_ok: ['0 von 0'] }],
         [{ grenzwert: 0 }, { toleranzAbs: ['±0'] }],

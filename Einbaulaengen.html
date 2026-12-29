@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Einlaufstrecken-Rechner – Techniker Berechnungstools</title>
-    <meta name="description" content="Gerade Ein-/Auslaufstrecken für Durchflussmesser nach Störquelle berechnen.">
+    <meta name="description" content="Gerade Ein- und Auslaufstrecken für Durchflussmesser von Endress+Hauser, je Gerät und Störung.">
     <meta property="og:title" content="Einlaufstrecken-Rechner – Techniker Berechnungstools">
-    <meta property="og:description" content="Gerade Ein-/Auslaufstrecken für Durchflussmesser nach Störquelle berechnen.">
+    <meta property="og:description" content="Gerade Ein- und Auslaufstrecken für Durchflussmesser von Endress+Hauser, je Gerät und Störung.">
     <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e4ebea">
@@ -37,7 +37,8 @@
         .ref-table .meter-col { text-align: left; font-weight: 500; color: var(--text-primary); }
 
         .visual-pipe { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px; margin: 16px 0; text-align: center; overflow-x: auto; }
-        .pipe-svg { max-width: 100%; height: auto; }
+        .container table tr[hidden] { display: none !important; }
+        @media (max-width: 600px) { .visual-pipe { padding: 14px 8px; } #row_variant { grid-column: 1 / -1; } }
     </style>
     <link rel="stylesheet" href="design.css">
 </head>
@@ -66,21 +67,37 @@
             </div>
 
             <div class="description">
-                Berechnet die benötigten geraden Ein- und Auslaufstrecken vor und nach Durchflussmessgeräten. Richtwerte basierend auf E+H Betriebsanleitungen und ISO 5167. Abhängig von Messgerät-Typ und Störquelle.
+                Vor und hinter einem Durchflussmesser braucht es ein Stück gerades Rohr. Sonst kommt die Strömung verwirbelt an und das Gerät misst falsch. Wähle dein Gerät und was davor sitzt. Die Werte stammen aus den Betriebsanleitungen von Endress+Hauser.
             </div>
 
         <table>
             <tr>
                 <td colspan="2">Messgerät</td>
-                <td colspan="4"><select class="input-field" id="meterType"> <option value="magmeter">MID (Promag)</option> <option value="coriolis">Coriolis (Promass)</option> <option value="vortex">Vortex (Prowirl)</option> <option value="ultrasonic">Ultraschall (Prosonic)</option> <option value="orifice">Blende</option> <option value="turbine">Turbine / Flügelrad</option> </select></td>
+                <td colspan="4"><select class="input-field" id="meterType"></select></td>
+            </tr>
+            <tr id="row_variant">
+                <td colspan="2">Ausführung</td>
+                <td colspan="4"><select class="input-field" id="variant"></select></td>
+            </tr>
+            <tr id="row_beta">
+                <td colspan="2">Durchmesserverhältnis β</td>
+                <td colspan="4"><select class="input-field" id="beta"><option value="0">bis 0,2</option><option value="1" selected>bis 0,5</option><option value="2">bis 0,75</option></select></td>
             </tr>
             <tr>
                 <td colspan="2">Davor sitzt</td>
-                <td colspan="4"><select class="input-field" id="disturbance"> <option value="none" selected>gerades Rohr</option> <option value="bend90">ein Bogen 90°</option> <option value="bend90x2_same">zwei Bögen, eine Ebene</option> <option value="bend90x2_diff">zwei Bögen, räumlich</option> <option value="tee">T-Stück</option> <option value="reducer">Erweiterung / Verengung</option> <option value="valve_full">Absperrventil, offen</option> <option value="valve_control">Regelventil</option> <option value="pump">Pumpe</option> </select></td>
+                <td colspan="4"><select class="input-field" id="disturbance"></select></td>
+            </tr>
+            <tr id="row_h">
+                <td colspan="2">Stufe h an der Rohrwand (mm)</td>
+                <td colspan="4"><input type="number" class="input-field" id="step_h" min="0" step="any" value="10"></td>
             </tr>
             <tr>
                 <td colspan="2">Nennweite</td>
-                <td colspan="4"><select class="input-field" id="dn"> <option value="15">DN15</option> <option value="25">DN25</option> <option value="32">DN32</option> <option value="40">DN40</option> <option value="50" selected>DN50</option> <option value="65">DN65</option> <option value="80">DN80</option> <option value="100">DN100</option> <option value="125">DN125</option> <option value="150">DN150</option> <option value="200">DN200</option> <option value="250">DN250</option> <option value="300">DN300</option> <option value="400">DN400</option> <option value="500">DN500</option> <option value="600">DN600</option> </select></td>
+                <td colspan="4"><select class="input-field" id="dn"><option value="15">DN15</option><option value="25">DN25</option><option value="32">DN32</option><option value="40">DN40</option><option value="50" selected>DN50</option><option value="65">DN65</option><option value="80">DN80</option><option value="100">DN100</option><option value="125">DN125</option><option value="150">DN150</option><option value="200">DN200</option><option value="250">DN250</option><option value="300">DN300</option><option value="400">DN400</option><option value="500">DN500</option><option value="600">DN600</option></select></td>
+            </tr>
+            <tr>
+                <td colspan="2">Vorhandene Strecke davor (mm)</td>
+                <td colspan="4"><input type="number" class="input-field" id="have" min="0" step="any" placeholder="optional"></td>
             </tr>
         </table>
         <div class="result-grid" id="grid">
@@ -95,36 +112,24 @@
             <div class="visual-pipe" id="pipeVisual"></div>
 
             <div class="info-box">
-                <strong>Wichtig:</strong> Die angegebenen Werte sind Richtwerte für die volle Genauigkeitsspezifikation. Bei Messgeräten mit integriertem Strömungsgleichrichter (z.B. Prowirl mit Conditioning Orifice) können die Einlaufstrecken deutlich kürzer sein. Herstellerangaben (Operating Instructions) haben immer Vorrang.<br><br>
-                <strong>Regelventile</strong> sollten grundsätzlich <strong>stromabwärts</strong> (nach dem Messgerät) installiert werden! Die Tabellenwerte gelten für den Fall, dass ein Regelventil unvermeidbar vor dem Messgerät sitzt.<br><br>
-                <strong>Coriolis-Messgeräte</strong> sind vom Strömungsprofil nahezu unabhängig. Die 5× DN bei Pumpen dienen nur zur Dämpfung von Pulsationen.<br>
-                <strong>Magnetisch-induktive Messgeräte</strong> haben moderate Anforderungen (volumetrisches Messprinzip).<br>
-                <strong>Vortex und Ultraschall</strong> sind empfindlich gegenüber Drall und gestörtem Profil — längste Einlaufstrecken.<br>
-                <strong>Blende/DP:</strong> Die Werte gelten für typische β-Verhältnisse (0,5–0,6). Bei höherem β steigen die Anforderungen nach ISO 5167 erheblich.
+                <strong id="hinweisTitel"></strong>
+                <ul id="hinweise" style="margin:8px 0 0;padding-left:20px"></ul>
+                <p id="quelle" style="margin:10px 0 0"></p>
             </div>
 
             <hr class="section-divider">
 
             <!-- Übersichtstabelle -->
             <h2 class="section-title">Einlaufstrecken in × DN</h2>
-                <table class="ref-table" id="overviewTable" data-toolbar="off">
-                    <thead>
-                        <tr>
-                            <th style="text-align:left">Messgerät</th>
-                            <th>Keine Störung</th>
-                            <th>90°-Krümmer</th>
-                            <th>2×90° gleich</th>
-                            <th>2×90° versch.</th>
-                            <th>T-Stück</th>
-                            <th>Erw./Vereng.</th>
-                            <th>Ventil offen</th>
-                            <th>Regelventil</th>
-                            <th>Pumpe</th>
-                            <th>Auslauf</th>
-                        </tr>
-                    </thead>
-                    <tbody id="overviewBody"></tbody>
-                </table>
+            <table class="ref-table" id="overviewTable" data-toolbar="off">
+                <thead><tr id="overviewHead"></tr></thead>
+                <tbody id="overviewBody"></tbody>
+            </table>
+            <div class="info-box" style="margin-top:16px">
+                Die Tabelle zeigt die Standardausführung. „–“ heißt: Die Anleitung nennt dafür keinen Wert. Dann gehört die Frage an den Hersteller, nicht geraten.<br><br>
+                <strong>Mehrere Störungen hintereinander:</strong> Beim Prowirl zählt die längste angegebene Strecke. Beim t-mass empfiehlt die Anleitung dann einen Strömungsgleichrichter.<br><br>
+                <strong>Turbinenzähler</strong> stehen hier nicht mehr. Für sie gibt es keine Unterlage von Endress+Hauser, die alten Zahlen waren nicht belegt.
+            </div>
 
             <div class="shortcuts-hint" style="margin-top:16px;">
                 <span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span>
@@ -147,74 +152,145 @@
         // Sources: E+H Operating Instructions (Promag, Promass, Prowirl, Prosonic), ISO 5167
         // Values are conservative recommendations for full accuracy spec.
         // Control valves should ideally ALWAYS be installed DOWNSTREAM of the meter.
-        const INLET_DATA = {
-            magmeter: {
-                name: 'Mag.-induktiv',
-                downstream: 2,
-                inlet: { none: 5, bend90: 5, bend90x2_same: 5, bend90x2_diff: 10, tee: 5, reducer: 5, valve_full: 5, valve_control: 10, pump: 10 }
-            },
-            coriolis: {
-                name: 'Coriolis',
-                downstream: 0,
-                inlet: { none: 0, bend90: 0, bend90x2_same: 0, bend90x2_diff: 0, tee: 0, reducer: 0, valve_full: 0, valve_control: 0, pump: 5 }
-            },
-            vortex: {
-                name: 'Vortex',
-                downstream: 5,
-                inlet: { none: 15, bend90: 20, bend90x2_same: 25, bend90x2_diff: 40, tee: 20, reducer: 18, valve_full: 20, valve_control: 50, pump: 30 }
-            },
-            ultrasonic: {
-                name: 'Ultraschall',
-                downstream: 5,
-                inlet: { none: 10, bend90: 15, bend90x2_same: 25, bend90x2_diff: 40, tee: 20, reducer: 15, valve_full: 15, valve_control: 35, pump: 25 }
-            },
-            orifice: {
-                name: 'Blende/DP',
-                downstream: 7,
-                inlet: { none: 10, bend90: 22, bend90x2_same: 30, bend90x2_diff: 60, tee: 22, reducer: 8, valve_full: 18, valve_control: 50, pump: 40 }
-            },
-            turbine: {
-                name: 'Turbine',
-                downstream: 5,
-                inlet: { none: 5, bend90: 10, bend90x2_same: 20, bend90x2_diff: 25, tee: 15, reducer: 10, valve_full: 15, valve_control: 30, pump: 20 }
-            }
+        // Einlaufstrecken in × DN, jeweils aus der Betriebsanleitung. null = dort steht kein Wert.
+        const STOERUNG = {
+            bend90: 'ein Bogen 90°', bend2e: 'zwei Bögen, eine Ebene', bend2r: 'zwei Bögen, zwei Ebenen', tee: 'T-Stück',
+            red: 'Reduktion', exp: 'Erweiterung', shutoff: 'Absperrarmatur, voll offen', valve: 'Regelventil', pump: 'Pumpe', twin: 'zweites Messgerät'
+        };
+        const alle = n => Object.fromEntries(Object.keys(STOERUNG).filter(k => k !== 'twin').map(k => [k, n]));
+        const HE = ' (Helium, Wasserstoff)';
+        const TMASS = { bend90: 20, bend2e: 25, bend2r: 35, red: 20, exp: 30, valve: 50 };
+        // Jede Ausführung: [Schlüssel, Name, Einlauf je Störung, Auslauf, eigene Hinweise]
+        const GERAETE = {
+            promag: { name: 'Promag P 300, W 10', kurz: 'Promag', gruppe: 'Magnetisch-induktiv (MID)', quelle: 'BA01393D (Promag P 300), BA02070D (Promag W 10)',
+                varianten: [['std', 'Standard', alle(5), 2]],
+                hinweise: ['Die Anleitung nennt einen Wert für alle Störungen: mindestens 5 × DN davor und 2 × DN dahinter. Eigene Zahlen für Pumpen oder Regelventile gibt es nicht.',
+                    'Am besten sitzt das Gerät vor Ventilen, T-Stücken und Bögen, nicht dahinter.', 'Bei Pumpen auf der Druckseite einbauen, nie auf der Saugseite.',
+                    'Einbau in einer Steigleitung ist am besten, dann bleibt das Rohr voll.'] },
+            promagW: { name: 'Promag W 400', kurz: 'Promag W', gruppe: 'Magnetisch-induktiv (MID)', quelle: 'BA01063D (Promag W 400)',
+                varianten: [['std', 'Bauart D, E, F oder G', alle(5), 2],
+                    ['chi', 'Bauart C, H oder I (0 × DN)', { bend90: 0, bend2e: 0, bend2r: 0, shutoff: 0, pump: 0 }, 0, ['Diese Bauarten dürfen ohne gerade Strecke direkt an Bögen, hinter Pumpen und vor Ventile. Hinter einem Ventil gilt das nur, wenn es zu 100 % offen ist.']],
+                    ['jk', 'Bauart J oder K (0 × DN)', { bend90: 0, bend2e: 0, bend2r: 0, shutoff: 2, pump: 2 }, 0, ['An Bögen geht es ohne gerade Strecke. Hinter Pumpen und voll offenen Ventilen sind 2 × DN nötig.', 'Sitzt hinter dem Gerät ein Ventil, braucht es dorthin mindestens 1 × DN.']]],
+                hinweise: ['Die Bauart steht im Bestellcode auf dem Typenschild unter dem Merkmal „Bauart“.', 'Mit den genannten Strecken bleibt die Abweichung bei höchstens ±0,5 % vom Messwert ±1 mm/s.', 'Am besten sitzt das Gerät vor Ventilen, T-Stücken und Bögen, nicht dahinter.'] },
+            promass: { name: 'Promass F 300', kurz: 'Promass', gruppe: 'Coriolis', quelle: 'BA01485D (Promass F 300)',
+                varianten: [['std', 'Standard', alle(0), 0]],
+                hinweise: ['Ein Coriolis-Gerät misst die Masse über die Schwingung des Rohrs. Verwirbelungen durch Ventile, Bögen oder T-Stücke stören dabei nicht.', 'Es darf aber keine Kavitation entstehen. So heißt es, wenn der Druck so weit fällt, dass sich in der Flüssigkeit Dampfblasen bilden.', 'Eine Strecke hinter Pumpen verlangt die Anleitung nicht. Die früher hier genannten 5 × DN waren nicht belegt.'] },
+            prowirl: { name: 'Prowirl F 200', kurz: 'Prowirl', gruppe: 'Wirbel (Vortex)', quelle: 'BA01686D (Prowirl F 200)',
+                varianten: [['std', 'ohne Hilfsmittel', { bend90: 20, bend2e: 25, bend2r: 40, tee: 20, red: 15, exp: 17, valve: 50, twin: 15 }, 5],
+                    ['korr', 'mit Einlaufstreckenkorrektur', { bend90: 10, bend2e: 10, bend2r: 10, red: 10 }, 5, ['Das Gerät rechnet den Fehler der bekannten Störung heraus. Dafür kommen ±0,5 % vom Messwert Unsicherheit dazu.', 'Einstellen unter Setup → Erweitertes Setup → Sensorabgleich → Einlaufkonfiguration.', 'Geht nur für DN 15 bis DN 150 und nicht zusammen mit der Nassdampferkennung.']],
+                    ['gleich', 'mit Strömungsgleichrichter', { bend90: 10, bend2e: 10, bend2r: 10, tee: 10, red: 10, exp: 10, valve: 10 }, 5, ['Ein Strömungsgleichrichter ist eine Lochscheibe, die die Strömung beruhigt. Er sitzt 2 × DN hinter der Störung und 8 × DN vor dem Gerät. „In der Regel“ genügen damit 10 × DN.', 'Druckverlust: Δp in mbar = 0,0085 × Dichte (kg/m³) × Geschwindigkeit² (m/s). Beispiel Kondensat mit 965 kg/m³ und 2,5 m/s: 51,3 mbar.', 'Bei Nassdampf nicht möglich.']]],
+                hinweise: ['„Reduktion“ gilt für eine Verengung um eine Nennweite.', 'Bei mehreren Störungen gilt die längste angegebene Strecke.', 'Externe Fühler gehören hinter das Gerät: Druck 3 bis 5 × DN, Temperatur 4 bis 8 × DN.', 'Für Pumpen nennt die Anleitung keinen Wert.'] },
+            tmass: { name: 't-mass I 300', kurz: 't-mass', gruppe: 'Thermisch', quelle: 'BA01993D (t-mass I 300)',
+                varianten: [['std', 'Luft und übliche Gase', TMASS, 5],
+                    ['he', 'sehr leichte Gase' + HE, Object.fromEntries(Object.entries(TMASS).map(([k, v]) => [k, 2 * v])), 5, ['Bei sehr leichten Gasen verlangt die Anleitung den doppelten Einlauf.']],
+                    ['gleich', 'mit Strömungsgleichrichter', { bend90: 15, bend2e: 15, bend2r: 15, red: 15, exp: 15, valve: 15 }, 5, ['Der Strömungsgleichrichter sitzt 10 × DN hinter der Störung und 5 × DN vor dem Gerät, zusammen 15 × DN. Es gibt ihn für DN 80 bis DN 300.', 'Druckverlust: Δp in mbar = 0,0085 × Dichte (kg/m³) × Geschwindigkeit² (m/s).']]],
+                hinweise: ['Wie stark ein Regelventil stört, hängt von Bauart und Öffnung ab. 50 × DN ist die Empfehlung.', 'Kommt das Gas auch aus der Gegenrichtung, gilt die Einlaufstrecke auf beiden Seiten.', 'Für T-Stücke und Verdichter nennt die Anleitung keinen Wert.'] },
+            prosonicP: { name: 'Prosonic Flow P 500', kurz: 'Prosonic P', gruppe: 'Ultraschall, aufgeschnallt', quelle: 'BA02025D (Prosonic Flow P 500)',
+                varianten: [['std', 'ohne FlowDC', { bend90: 10, bend2e: 15, bend2r: 15, red: 15, exp: 15, valve: 20, pump: 20 }, 3],
+                    ['dc', 'mit FlowDC und 2 Sensorsätzen', { bend90: 2, bend2e: 2, bend2r: 2, red: 2, exp: 2 }, 2, ['FlowDC misst mit zwei Sensorsätzen und rechnet die bekannte Störung heraus. Gilt für Bögen und für Durchmesseränderungen mit gleicher Mittelachse.']]],
+                hinweise: ['Der Wert für das Regelventil gilt bei zwei Dritteln Öffnung.', 'Nicht am höchsten Punkt der Leitung und nicht vor einem freien Auslauf nach unten einbauen, dort sammelt sich Luft.'] },
+            prosonicW: { name: 'Prosonic Flow W 400', kurz: 'Prosonic W', gruppe: 'Ultraschall, aufgeschnallt', quelle: 'BA02086D (Prosonic Flow W 400)',
+                varianten: [['std', 'ohne FlowDC', { bend90: 15, bend2e: 15, bend2r: 15, red: 15, exp: 15, valve: 20, pump: 20 }, 3],
+                    ['dc', 'mit FlowDC und 2 Sensorsätzen', { bend90: 2, bend2e: 2, bend2r: 2, red: 2, exp: 2 }, 2, ['FlowDC misst mit zwei Sensorsätzen und rechnet die bekannte Störung heraus. Gilt für Bögen und Durchmesseränderungen.']]],
+                hinweise: ['Der Wert für das Regelventil gilt bei zwei Dritteln Öffnung.', 'Nicht am höchsten Punkt der Leitung und nicht vor einem freien Auslauf nach unten einbauen, dort sammelt sich Luft.'] },
+            orifice: { name: 'Deltatop Blende', kurz: 'Blende', gruppe: 'Differenzdruck', quelle: 'TI422P (Deltatop, Werte nach ISO 5167-2)', beta: true,
+                varianten: [['a', 'ohne zusätzliche Unsicherheit', { bend90: [6, 22, 44], bend2e: [10, 22, 44], bend2r: [19, 44, 44], red: [5, 8, 13], exp: [6, 20, 36], shutoff: [12, 12, 24] }, [4, 6, 8]],
+                    ['b', 'mit 0,5 % zusätzlicher Unsicherheit', { bend90: [3, 9, 20], bend2e: [null, 10, 22], bend2r: [18, 18, 20], red: [null, 5, 8], exp: [null, 9, 18], shutoff: [6, 6, 12] }, [2, 3, 4], ['Diese kürzeren Strecken kosten 0,5 % zusätzliche Unsicherheit beim Durchfluss.']]],
+                hinweise: ['β ist der Durchmesser der Blendenöffnung geteilt durch den Innendurchmesser des Rohrs. Bei Zwischenwerten hier das nächstgrößere β wählen.', 'Die Absperrarmatur ist ein Kugelhahn oder Schieber, der ganz offen steht.', 'Für Regelventile, Pumpen und T-Stücke nennt die Unterlage keinen Wert.'] }
+        };
+        // t-mass ohne Gleichrichter: zusätzlicher Messfehler in % bei kürzerem Einlauf, aus dem Diagramm der Anleitung abgelesen
+        const TMASS_FEHLER = { bend2r: [6, 4, 2.5, 1.5, 1, 0.5, 0], exp: [5.5, 3.5, 2, 1, 0.5, 0, 0], bend2e: [5, 3, 1.5, 0.5, 0, 0, 0], red: [4.5, 2.5, 1, 0, 0, 0, 0], bend90: [4.5, 2.5, 1, 0, 0, 0, 0] };
+
+        const feld = id => document.getElementById(id);
+        const gewaehlt = () => {
+            const g = GERAETE[feld('meterType').value] || GERAETE.promag;
+            return { g, v: g.varianten.find(x => x[0] === feld('variant').value) || g.varianten[0] };
+        };
+        const jeBeta = w => Array.isArray(w) ? w[feld('beta').value] : w;
+        const fuellen = (sel, eintraege) => { // Auswahl neu aufbauen, bisherige Wahl nach Möglichkeit behalten
+            const alt = sel.value;
+            sel.replaceChildren(...eintraege.map(([k, n]) => new Option(n, k)));
+            if (eintraege.some(([k]) => k === alt)) sel.value = alt;
+        };
+        const auswahlAnpassen = () => {
+            const { g } = gewaehlt();
+            fuellen(feld('variant'), g.varianten);
+            const { v } = gewaehlt();
+            fuellen(feld('disturbance'), Object.keys(v[2]).map(k => [k, STOERUNG[k]]));
+            feld('row_variant').hidden = g.varianten.length < 2;
+            feld('row_beta').hidden = !g.beta;
         };
 
-        const DISTURBANCE_NAMES = {
-            bend90: '90°-Krümmer',
-            bend90x2_same: '2 Bögen, eben',
-            bend90x2_diff: '2 Bögen, räumlich',
-            tee: 'T-Stück',
-            reducer: 'Erw./Verengung',
-            valve_full: 'Ventil (offen)',
-            valve_control: 'Regelventil',
-            pump: 'Pumpe',
-            none: 'gerades Rohr'
-        };
-
-        // ============ CALCULATION ============
         function calc() {
-            const typ = document.getElementById('meterType').value, davor = document.getElementById('disturbance').value, dn = feldZahl('dn');
-            const auf = INLET_DATA[typ].inlet[davor], ab = INLET_DATA[typ].downstream;
-            const m = n => n ? formatDE(n * dn / 1000, 2) + ' m' : 'keine nötig';
-            zeigeErgebnis('grid', { res_up: m(auf), res_down: m(ab), res_up_dn: auf + ' × DN', res_down_dn: ab + ' × DN', res_total: formatDE((auf + ab) * dn / 1000, 2) + ' m' });
-            statusZeigen('status', davor === 'valve_control' ? 'warn' : 'idle', davor === 'valve_control' ? 'Ein Regelventil gehört besser hinter das Messgerät' : '');
-            drawPipe(auf, ab, m, INLET_DATA[typ].name, DISTURBANCE_NAMES[davor]);
+            const { g, v } = gewaehlt(), typ = feld('meterType').value, art = v[0], davor = feld('disturbance').value, dn = feldZahl('dn');
+            const stufe = typ === 'prowirl' && art === 'std' && davor === 'exp', h = feldZahl('step_h'), da = feld('have').value.trim();
+            feld('row_h').hidden = !stufe;
+            feld('hinweisTitel').textContent = 'Das sagt die Anleitung zum ' + g.name;
+            feld('hinweise').replaceChildren(...[...(v[4] || []), ...g.hinweise].map(t => Object.assign(document.createElement('li'), { textContent: t })));
+            feld('quelle').textContent = 'Quelle: ' + g.quelle;
             document.querySelectorAll('#overviewBody tr').forEach(tr => tr.classList.toggle('highlight', tr.dataset.meter === typ));
+
+            const leer = (artMeldung, text) => { zeigeErgebnis('grid', null); feld('pipeVisual').style.display = 'none'; statusZeigen('status', artMeldung, text); };
+            let auf = jeBeta(v[2][davor]);
+            const ab = jeBeta(v[3]);
+            if (auf == null) return leer('warn', 'Für diesen Fall nennt die Unterlage keinen Wert');
+            if (davor === 'twin' && dn <= 25) auf = 0;
+            else if (davor === 'twin' && dn < 40) return leer('warn', 'Für DN32 nennt die Anleitung keinen Abstand zwischen zwei Geräten');
+            if (typ === 'prowirl' && art === 'korr' && dn > 150) return leer('warn', 'Die Einlaufstreckenkorrektur gibt es nur bis DN150');
+            if (typ === 'tmass' && art === 'gleich' && (dn < 80 || dn > 300)) return leer('warn', 'Diesen Strömungsgleichrichter gibt es nur für DN80 bis DN300');
+            if (stufe && !(h >= 0 && h <= dn)) return leer('error', 'Stufe h zwischen 0 und ' + dn + ' mm eingeben');
+            if (da !== '' && !(+da >= 0 && +da <= 1e6)) return leer('error', 'Vorhandene Strecke in mm eingeben, zum Beispiel 1500');
+
+            const mmAuf = auf * dn + (stufe ? 8 * h : 0), mmAb = ab * dn;
+            const m = mm => mm ? formatDE(mm / 1000, 2) + ' m' : 'keine nötig';
+            const formel = auf + ' × DN' + (stufe ? ' + 8 × h' : '');
+            zeigeErgebnis('grid', { res_up: m(mmAuf), res_down: m(mmAb), res_up_dn: formel, res_down_dn: ab + ' × DN', res_total: m(mmAuf + mmAb) });
+            feld('pipeVisual').style.display = '';
+            drawPipe(mmAuf / dn, ab, [m(mmAuf), m(mmAb)], g.kurz, STOERUNG[davor]);
+
+            if (da !== '') {
+                const fehlt = mmAuf - da;
+                if (fehlt <= 0) return statusZeigen('status', 'ok', 'Reicht: ' + formatDE(da / 1000, 2) + ' m vorhanden, ' + (mmAuf ? m(mmAuf) + ' nötig' : 'keine nötig'));
+                let text = 'Zu kurz, es fehlen ' + formatDE(fehlt / 1000, 2) + ' m.';
+                const kurve = typ === 'tmass' && art === 'std' && TMASS_FEHLER[davor], n = Math.floor(da / dn / 5);
+                if (kurve) text += n < 1 ? ' Unter 5 × DN nennt die Anleitung keinen Fehler.' : ' Rechne mit bis zu etwa ' + formatDE(kurve[Math.min(n, 7) - 1], 1) + ' % zusätzlichem Fehler.';
+                if (typ === 'prowirl' && art === 'std' && davor !== 'twin') text += ' Prüfe Korrektur oder Gleichrichter unter „Ausführung“.';
+                if (/prosonic/.test(typ) && art === 'std' && v[2][davor] < 20) text += ' Prüfe FlowDC unter „Ausführung“.';
+                if (typ === 'promagW' && art === 'std') text += ' Es gibt Bauarten mit 0 × DN.';
+                if (typ === 'orifice' && art === 'a') text += ' Prüfe die Ausführung mit 0,5 % Zusatz.';
+                return statusZeigen('status', 'warn', text);
+            }
+            if (davor === 'valve' && auf) return statusZeigen('status', 'warn', 'Ein Regelventil gehört besser hinter das Messgerät');
+            statusZeigen('status', 'idle', '');
         }
 
-        function drawPipe(auf, ab, m, geraet, davor) {
-            const teil = Math.max(0.2, Math.min(0.8, auf / (auf + ab || 1))) * 280; // 280 px gerade Strecke
-            const kasten = (x, b, text, fuell) => '<rect x="' + x + '" y="30" width="' + b + '" height="44" rx="8" fill="' + fuell + '" stroke="var(--border-default)"/><text x="' + (x + b / 2) + '" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">' + text + '</text>';
-            const rohr = (x, b, n, name) => '<rect x="' + x + '" y="44" width="' + b + '" height="16" fill="var(--border-default)"/><text x="' + (x + b / 2) + '" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-primary)">' + m(n) + '</text><text x="' + (x + b / 2) + '" y="86" text-anchor="middle" font-size="11" fill="var(--text-secondary)">' + name + '</text>';
-            document.getElementById('pipeVisual').innerHTML = '<svg viewBox="0 0 560 100" role="img" aria-label="Einbauskizze, Fließrichtung von links nach rechts" style="width:100%;height:auto">' +
-                rohr(130, teil, auf, 'Einlauf →') + rohr(230 + teil, 330 - 50 - teil + 50, ab, 'Auslauf →') +
-                kasten(4, 126, davor, 'var(--bg-default)') + kasten(130 + teil, 100, geraet, 'var(--bg-accent)') + '</svg>';
+        function drawPipe(auf, ab, [textAuf, textAb], geraet, davor) {
+            const teil = Math.max(0.35, Math.min(0.65, auf / (auf + ab || 1))) * 184; // Platz für beide Rohrstücke
+            const text = (x, y, t, farbe = 'primary', dick = 600) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="12" font-weight="' + dick + '" fill="var(--text-' + farbe + ')">' + t + '</text>';
+            const kasten = (x, b, t, fuell) => {
+                const w = t.split(' '), mitte = Math.ceil(w.length / 2), zeilen = t.length > 13 ? [w.slice(0, mitte).join(' '), w.slice(mitte).join(' ')] : [t];
+                return '<rect x="' + x + '" y="32" width="' + b + '" height="48" rx="8" fill="' + fuell + '" stroke="var(--border-default)"/>' + zeilen.map((z, i) => text(x + b / 2, 60 + (zeilen.length > 1 ? i * 15 - 7 : 0), z)).join('');
+            };
+            const rohr = (x, b, t, name) => '<rect x="' + x + '" y="48" width="' + b + '" height="16" fill="var(--border-default)"/>' + text(x + b / 2, 24, t) + text(x + b / 2, 96, name, 'secondary', 400);
+            feld('pipeVisual').innerHTML = '<svg viewBox="0 0 370 104" role="img" aria-label="Einbauskizze, Fließrichtung von links nach rechts" style="width:100%;max-width:520px;height:auto">' +
+                rohr(104, teil, textAuf, 'Einlauf →') + rohr(180 + teil, 186 - teil, textAb, 'Auslauf →') +
+                kasten(2, 102, davor, 'var(--bg-default)') + kasten(104 + teil, 78, geraet, 'var(--bg-accent)') + '</svg>';
         }
 
-        document.getElementById('overviewBody').innerHTML = Object.entries(INLET_DATA).map(([key, g]) => '<tr data-meter="' + key + '"><td>' + g.name + '</td>' +
-            ['none', 'bend90', 'bend90x2_same', 'bend90x2_diff', 'tee', 'reducer', 'valve_full', 'valve_control', 'pump'].map(d => '<td>' + g.inlet[d] + '</td>').join('') + '<td>' + g.downstream + '</td></tr>').join('');
-        document.querySelectorAll('.container select').forEach(el => el.addEventListener('change', calc));
+        const SPALTEN = { bend90: 'Bogen 90°', bend2e: '2 Bögen, 1 Ebene', bend2r: '2 Bögen, 2 Ebenen', tee: 'T-Stück', red: 'Reduktion', exp: 'Erweiterung', shutoff: 'Armatur offen', valve: 'Regelventil', pump: 'Pumpe' };
+        feld('overviewHead').innerHTML = '<th style="text-align:left">Messgerät</th>' + Object.values(SPALTEN).map(t => '<th>' + t + '</th>').join('') + '<th>Auslauf</th>';
+        feld('overviewBody').innerHTML = Object.entries(GERAETE).map(([key, g]) => {
+            const [, , auf, ab] = g.varianten[0], w = x => x == null ? '–' : Array.isArray(x) ? x[1] : x;
+            return '<tr data-meter="' + key + '"><td>' + g.name + (g.beta ? ' (β 0,5)' : '') + '</td>' + Object.keys(SPALTEN).map(k => '<td>' + w(auf[k]) + (key === 'prowirl' && k === 'exp' ? '&nbsp;+&nbsp;8&nbsp;h' : '') + '</td>').join('') + '<td>' + w(ab) + '</td></tr>';
+        }).join('');
+
+        const gruppen = {};
+        Object.entries(GERAETE).forEach(([k, g]) => (gruppen[g.gruppe] = gruppen[g.gruppe] || Object.assign(document.createElement('optgroup'), { label: g.gruppe })).append(new Option(g.name, k)));
+        feld('meterType').append(...Object.values(gruppen));
+        auswahlAnpassen();
+        ['meterType', 'variant'].forEach(id => feld(id).addEventListener('change', auswahlAnpassen));
+        document.querySelectorAll('.container table select').forEach(el => el.addEventListener('change', calc));
+        ['step_h', 'have'].forEach(id => feld(id).addEventListener('input', calc));
         calc();
     </script>
 

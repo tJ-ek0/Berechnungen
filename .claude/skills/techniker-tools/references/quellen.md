@@ -25,6 +25,18 @@ Zuletzt abgeglichen im Dezember 2026. Die Unterlagen liegen auf dem Dokumentense
 | Vibronik | TI01403F, Liquiphant FTL51B, BA335F, Dichterechner FML621 mit Liquiphant M Dichte, und Texas Instruments SLAAE63 |
 | Vortex | TI01333D, Prowirl F 200 |
 
+## Fehlercodes, Inbetriebnahme und Einlaufstrecken
+
+Die Unterlage je Gerät steht in den Daten selbst: `eh-codes.js` (Feld `quelle`), `eh-inbetriebnahme.js` (Feld `quelle`) und `Einbaulaengen.html` (Objekt `GERAETE`).
+
+- Dieselbe Diagnosenummer bedeutet je Gerät etwas anderes. Texte deshalb nur innerhalb einer Gerätefamilie teilen.
+- Einlaufstrecken: „kein Wert“ bleibt `null`. Nie von einem anderen Gerät übernehmen.
+- Prowirl: Bei der Erweiterung kommt 8 × h dazu, h ist die Stufe an der Rohrwand.
+- t-mass: Der zusätzliche Messfehler ist aus einem Diagramm abgelesen und nur ein Anhaltswert.
+- Deltabar PMD75B: Beim Befüllen bleibt das Ausgleichsventil laut Anleitung geschlossen.
+- Liquicap M: Vorlage war die alte Ausgabe BA298F von 04.07.
+- Turbinenzähler: keine Unterlage von Endress+Hauser, deshalb nicht enthalten.
+
 ## Nicht belegt, auf den Seiten so gekennzeichnet
 
 - Vibronik: Verlauf der Frequenz zwischen frei und bedeckt, Höhe der Schaltgrenze, Zahlen zu Ansatz und Korrosion
