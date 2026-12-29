@@ -117,7 +117,7 @@
 
     <footer class="bottom-header">
         <p>Keine Gewähr für Vollständigkeit. Maßgeblich ist die jeweils gültige AwSV und die UBA-Stoffdatenbank.</p>
-        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Datenschutz.html">Datenschutz</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
     </footer>
 
     <script src="shared.js"></script>
@@ -261,7 +261,7 @@
             tbody.innerHTML = rows.map(r =>
                 '<tr>' +
                 '<td><strong>' + r[0] + '</strong></td>' +
-                '<td>' + badgeHTML(r[2]) + ' <a class="chain-btn" href="WHG_Gefaehrdungsstufe.html?wgk=' + r[2] + '" title="WGK ' + r[2] + ' übernehmen und Gefährdungsstufe berechnen">→ Stufe</a></td>' +
+                '<td>' + badgeHTML(r[2]) + ' <a class="chain-btn" href="WHG_Gefaehrdungsstufe.html#wgk=' + r[2] + '" title="WGK ' + r[2] + ' übernehmen und Gefährdungsstufe berechnen">→ Stufe</a></td>' +
                 '<td class="cas">' + (r[1] || '–') + '</td>' +
                 '<td style="font-size:12px;color:var(--text-secondary)">' + r[3] + '</td>' +
                 '<td style="font-size:12px;color:var(--text-tertiary)">' + (r[4] || '') + '</td>' +

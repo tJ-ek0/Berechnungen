@@ -85,6 +85,7 @@ const PRUEFSTAND = {
     kalibrierprotokoll: ['g', 'Abweichung und Urteil nachgerechnet. Kein DAkkS-Kalibrierschein.'],
     csv: ['t', 'Mit selbst erstellten Dateien getestet, auch mit Umlauten, Vorspann und 200.000 Zeilen.'],
     csvvisu: ['t', 'Statistik mit Beispieldateien nachgerechnet. Die feste Spaltenzuordnung für den MultiRecorder ist nicht belegt.'],
+    hk_trainer: ['r', 'Ursachen und Abhilfen nach den Betriebsanleitungen. Die Kurven sind vereinfachte Skizzen, keine Messungen.'],
     huellkurve: ['t', 'Mit echten Dateien vom Levelflex FMP55 und Micropilot FMR67 geprüft. Der Prosonic ist noch nicht getestet. Die typischen Kurvenbilder sind Skizzen nach den Anleitungen.'],
 };
 const PRUEF_NAMEN = { g: 'Nachgerechnet', t: 'Teilweise geprüft', r: 'Richtwerte' };
@@ -169,7 +170,7 @@ function initMessstellen(id) {
     const qrFeld = _neu('div', { className: 'stelle-qr', hidden: true });
     const zeile = _neu('div', { className: 'stelle-zeile' }, wahl, speichern, qrKnopf, loeschen);
     const feld = _neu('div', { className: 'messstellen' }, zeile, form, meldung, qrFeld);
-    const ausLink = (new URLSearchParams(location.search).get('_n') || '').slice(0, 40);
+    const ausLink = (linkWerte().get('_n') || '').slice(0, 40);
     if (ausLink) meldung.textContent = 'Werte für „' + ausLink + '“ aus dem Link geladen.';
 
     const zeigen = (aktiv = '') => {
@@ -228,7 +229,7 @@ function initMessstellen(id) {
         k.addEventListener('click', () => {
             const w = INS_PROTOKOLL[id]();
             if (!w || w.f_lrv === '' || w.f_urv === '' || +w.f_lrv === +w.f_urv) { meldung.textContent = 'Erst einen gültigen Messbereich eingeben.'; return; }
-            location.href = 'Kalibrierprotokoll.html?' + new URLSearchParams({ neu: 1, f_tag: wahl.value, ...w });
+            location.href = 'Kalibrierprotokoll.html#' + new URLSearchParams({ neu: 1, f_tag: wahl.value, ...w });
         });
         meldung.before(k);
     }

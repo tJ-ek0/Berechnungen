@@ -106,7 +106,7 @@
         <div class="shortcuts-hint"><span><kbd>Ctrl</kbd>+<kbd>C</kbd> Kopieren</span><span><kbd>Esc</kbd> Zurücksetzen</span><span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF</span></div>
     </div></div>
 
-    <footer class="bottom-header"><p>Keine Gewähr für die Genauigkeit oder Vollständigkeit. Nutzung auf eigenes Risiko.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
+    <footer class="bottom-header"><p>Keine Gewähr für die Genauigkeit oder Vollständigkeit. Nutzung auf eigenes Risiko.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Datenschutz.html">Datenschutz</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
 
     <script src="shared.js"></script>
     <script src="design.js"></script>
@@ -579,7 +579,7 @@
             return dir==='asc'?va.localeCompare(vb,'de'):vb.localeCompare(va,'de');
         });
         const zahlText=v=>/^-?\d+\.\d+$/.test(v)?dezimalKomma(v):v; // nur reine Zahlen, keine Formeln
-        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}</td><td>${typeof r[2]==='number'?(r[2]<10?formatDE(r[2], 3):r[2]<100?formatDE(r[2], 1):Math.round(r[2])):r[2]}</td><td>${zahlText(r[3])}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${zahlText(r[4])}</td><td>${zahlText(r[5])}</td><td>${r[6]}</td><td>${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html?dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">Volumen ↔ Masse</a>`:''}</td></tr>`).join('');
+        tb.innerHTML=filtered.map(r=>`<tr><td>${r[0]}</td><td>${typeof r[2]==='number'?(r[2]<10?formatDE(r[2], 3):r[2]<100?formatDE(r[2], 1):Math.round(r[2])):r[2]}</td><td>${zahlText(r[3])}</td><td><span class="cat-badge cat-${catClass[r[1]]||'fl'}">${r[1]}</span></td><td>${zahlText(r[4])}</td><td>${zahlText(r[5])}</td><td>${r[6]}</td><td>${typeof r[2]==='number'?` <a class="chain-btn" href="VolumenMasse.html#dichte=${r[2]}&dichte_einheit=kgm3" title="Dichte ${r[2]} kg/m³ übernehmen und in Volumen↔Masse weiterrechnen">Volumen ↔ Masse</a>`:''}</td></tr>`).join('');
         document.getElementById('countBadge').textContent=filtered.length+' von '+DATA.length+' Medien';
     }
 

@@ -168,7 +168,7 @@
 
     <footer class="bottom-header">
         <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
-        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Datenschutz.html">Datenschutz</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
     </footer>
 
     <script src="shared.js"></script>
@@ -215,7 +215,7 @@
                 stat_stabw: n > 1 ? formatSig(s, 3) + ' ' + einheit : '—', stat_rel: n > 1 ? formatDE(rel, 2) + ' %' : '—',
             });
             document.getElementById('chainRow').classList.toggle('is-hidden', !ok);
-            if (ok) document.getElementById('chainVM').href = 'VolumenMasse.html?dichte=' + (rho * 1000).toFixed(1) + '&dichte_einheit=kgm3';
+            if (ok) document.getElementById('chainVM').href = 'VolumenMasse.html#dichte=' + (rho * 1000).toFixed(1) + '&dichte_einheit=kgm3';
             if (zuLeicht) statusZeigen('statusBar', 'error', 'Eine Wägung ist nicht schwerer als der leere Behälter');
             else if (!ok) statusZeigen('statusBar', 'idle', '');
             else if (rho > 23) statusZeigen('statusBar', 'error', 'So dicht ist kein Stoff. Einheiten prüfen.');
@@ -255,7 +255,7 @@
         ['volumen', 'tara', 'gewicht_einheit', 'volumen_einheit'].forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, berechne)));
         ['rev_dichte', 'rev_dichte_einheit', 'rev_volumen', 'rev_vol_einheit'].forEach(id => ['input', 'change'].forEach(e => document.getElementById(id).addEventListener(e, berechneRueck)));
 
-        const geteilt = [...new URLSearchParams(location.search).keys()].map(k => +(k.match(/^messung_(\d{1,3})$/) || [])[1]).filter(Boolean).sort((a, b) => a - b);
+        const geteilt = [...linkWerte().keys()].map(k => +(k.match(/^messung_(\d{1,3})$/) || [])[1]).filter(Boolean).sort((a, b) => a - b);
         if (geteilt.length) geteilt.forEach(n => addMessung('', n));
         else leeren(['', '', '']);
         berechneRueck();

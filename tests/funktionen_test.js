@@ -65,6 +65,7 @@ const pruefe = (ok, text) => { if (ok) gut++; else { schlecht++; console.log('FE
             await vergleiche('Messstelle');
             if (name !== 'Kalibrierprotokoll') {
                 await p.evaluate(() => localStorage.clear());
+                await p.goto('about:blank'); // wie auf einem anderen Gerät
                 await p.goto(link);
                 await vergleiche('Link');
             }

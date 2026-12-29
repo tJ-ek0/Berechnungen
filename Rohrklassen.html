@@ -73,7 +73,7 @@
         </div>
     </div></div>
 
-    <footer class="bottom-header"><p>Keine Gewähr. Maßgeblich sind die jeweiligen Normen.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
+    <footer class="bottom-header"><p>Keine Gewähr. Maßgeblich sind die jeweiligen Normen.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Datenschutz.html">Datenschutz</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script src="extras.js"></script>
@@ -143,7 +143,7 @@
                     const w = walls[s];
                     if (w) {
                         const di = da - 2 * w;
-                        html += '<td>' + formatDE(w, 2) + '</td><td><a class="chain-link" href="Fliessgeschwindigkeit.html?nennweite=' + di.toFixed(2) + '" title="di = ' + formatDE(di, 2) + ' mm übernehmen und Fließgeschwindigkeit berechnen">' + formatDE(di, 2) + '</a></td>';
+                        html += '<td>' + formatDE(w, 2) + '</td><td><a class="chain-link" href="Fliessgeschwindigkeit.html#nennweite=' + di.toFixed(2) + '" title="di = ' + formatDE(di, 2) + ' mm übernehmen und Fließgeschwindigkeit berechnen">' + formatDE(di, 2) + '</a></td>';
                     } else {
                         html += '<td style="color:var(--text-tertiary)">–</td><td style="color:var(--text-tertiary)">–</td>';
                     }

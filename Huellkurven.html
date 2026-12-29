@@ -74,26 +74,6 @@
         .hk-mehr summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
         .hk-haken { display: flex; gap: 10px; align-items: center; font-size: 14px; margin: 0 0 16px; }
         .hk-haken input { width: 20px; height: 20px; flex: none; }
-        #bilder { --kb-huelle: #d1343c; --kb-diff: #2f6fd6; --kb-map: #1d2b2a; --kb-gruen: #178a4c; }
-        [data-theme="dark"] #bilder { --kb-huelle: #ff8a86; --kb-diff: #7fb2ff; --kb-map: #dcebe8; --kb-gruen: #74d99b; }
-        .kb-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 24px; }
-        .kb-karte { min-width: 0; font-size: 15px; line-height: 1.5; color: var(--text-primary); }
-        .kb-karte h3 { margin: 0 0 8px; font-size: 17px; color: var(--text-primary); }
-        .kb-karte p { margin: 8px 0 0; }
-        .kb-karte svg { display: block; width: 100%; max-width: 420px; background: var(--bg-default); border: 1px solid var(--border-default); border-radius: var(--radius-md); }
-        .kb-karte text { font: 500 12px var(--font-sans); fill: var(--text-secondary); }
-        .kb-karte .kb-stark { font-weight: 700; fill: var(--text-primary); }
-        .kb-linie { fill: none; stroke-width: 2; stroke-linejoin: round; }
-        .kb-huelle { stroke: var(--kb-huelle); } .kb-diff { stroke: var(--kb-diff); } .kb-map { stroke: var(--kb-map); }
-        /* Beim Levelflex liegen Kurven oft genau aufeinander: breite Map unten, schmale Differenzkurve oben */
-        [data-art="tdr"] .kb-map { stroke-width: 8; opacity: .3; } [data-art="tdr"] .kb-huelle { stroke-width: 4; } [data-art="tdr"] .kb-diff { stroke-width: 1.6; }
-        .kb-bew, .kb-schwelle { stroke: var(--kb-gruen); stroke-dasharray: 7 4; }
-        .kb-achse { fill: none; stroke: var(--text-tertiary); } .kb-null { stroke: var(--border-default); }
-        .kb-echt { stroke: var(--text-secondary); stroke-dasharray: 3 3; }
-        .kb-punkt { fill: var(--text-primary); stroke: var(--bg-default); stroke-width: 2; }
-        .kb-legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; font-size: 14px; color: var(--text-primary); }
-        .kb-legende span { display: inline-flex; align-items: center; gap: 8px; } .kb-legende svg { width: 26px; height: 8px; }
-        .kb-fuss { margin: 20px 0 0; font-size: 14px; color: var(--text-secondary); max-width: 75ch; }
     </style>
     <link rel="stylesheet" href="design.css">
 </head>
@@ -177,14 +157,15 @@
             <section aria-labelledby="bilderTitel">
                 <h2 class="hk-titel" id="bilderTitel">Typische Kurvenbilder</h2>
                 <p class="hk-lesen">Hier siehst du, woran du häufige Fehler in der Hüllkurve erkennst. Die Kurven sind vereinfachte Skizzen, keine Messungen. Beim Micropilot und Prosonic steht oben ein starkes Signal, beim Levelflex liegt die Nulllinie in der Mitte.</p>
-                <div id="bilder"></div>
+                <p class="hk-lesen"><a href="Huellkurven_Trainer.html">Im Hüllkurven-Trainer üben</a></p>
+                <div id="bilder" class="kb-farben"></div>
             </section>
         </div>
     </div>
 
     <footer class="bottom-header">
         <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
-        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Datenschutz.html">Datenschutz</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
     </footer>
 
     <script src="shared.js"></script>

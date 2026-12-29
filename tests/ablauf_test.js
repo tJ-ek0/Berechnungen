@@ -54,6 +54,25 @@ let fehler = 0;
         await p.goto(basis + 'Kalibrierprotokoll.html?neu=1&f_tag=NEU&f_lrv=1&f_urv=abc&f_out=toString');
         assert.deepStrictEqual([await wert(p, 'f_tag'), await wert(p, 'al_1'), await wert(p, 'f_kaltyp'), await wert(p, 'f_lrv'), await wert(p, 'f_urv'), await wert(p, 'f_out')], ['NEU', '', 'MC6', '1', '100', '420']);
     });
+    await test('Teilen: Werte gehen nicht an den Server, alte Links gelten weiter', async p => {
+        const anfragen = [];
+        p.on('request', r => anfragen.push(r.url()));
+        await p.goto(basis + 'Kv_Wert.html'); await p.fill('#q_fl', '33');
+        const link = await p.evaluate(() => teilenLink('FV-1'));
+        assert.ok(!link.includes('?') && link.includes('#') && link.includes('q_fl=33'), link);
+        await p.goto('about:blank'); anfragen.length = 0;
+        await p.goto(link); await p.waitForTimeout(200);
+        assert.strictEqual(await wert(p, 'q_fl'), '33');
+        assert.ok((await p.textContent('.stelle-meldung')).includes('FV-1'));
+        // Zweiter Link zur offenen Seite: muss neu laden
+        await Promise.all([p.waitForEvent('load'), p.evaluate(l => { location.href = l; }, link.replace('q_fl=33', 'q_fl=44'))]);
+        await p.waitForTimeout(200);
+        assert.strictEqual(await wert(p, 'q_fl'), '44');
+        assert.deepStrictEqual(anfragen.filter(u => /q_fl|FV-1/.test(u.split('#')[0])), []);
+        await p.goto('about:blank');
+        await p.goto(link.replace('#', '?')); await p.waitForTimeout(200);
+        assert.strictEqual(await wert(p, 'q_fl'), '33');
+    });
     await test('Sicherung: Datei schreiben und auf neuem Gerät einlesen', async (p, dialoge, antwort) => {
         await p.goto(basis + 'Kv_Wert.html'); await p.fill('#q_fl', '33'); await speichern(p, 'FV-1');
         await p.goto(basis + 'Tankinhalt.html'); await speichern(p, 'Tank Süd');

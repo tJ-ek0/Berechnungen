@@ -8,7 +8,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 61 Rechner und Nachschlagewerke sowie 20 Erklärseiten in 12 Kategorien
+## 62 Rechner und Nachschlagewerke sowie 20 Erklärseiten in 12 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
@@ -140,6 +140,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **CSV-Umwandler** | Drag & Drop, Auto-Trennzeichen, Spaltenfilter, 4 Exportformate |
 | **CSV-Visualisierung** | MultiRecorder-Daten als interaktive Graphen mit Zoom und Statistik |
 | **Hüllkurven-Viewer** | Hüllkurven aus FieldCare und DeviceCare (.curves) ansehen, vergleichen, als PDF und CSV speichern |
+| **Hüllkurven-Trainer** | Hüllkurven lesen üben: 10 Fragen je Runde mit Lösung und Abhilfe, für Levelflex, Micropilot und Prosonic |
 
 ---
 

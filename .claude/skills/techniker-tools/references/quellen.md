@@ -100,6 +100,7 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Die Stufen 10 dB und 5 dB stehen nicht in den Unterlagen zum FMR6x, nur in denen zu FMR51 und FMR20.
 - Nicht belegt: ob Dateien vom Prosonic und von anderen Micropilot-Reihen gleich aufgebaut sind.
 - Typische Kurvenbilder (`kurvenbilder.js`): Ursachen, Anzeige und Abhilfe nach den Tabellen zur Störungsbehebung in BA01001F (Levelflex), BA01049F und BA01620F (Micropilot), BA00237F und BA00288F (Prosonic). Signalstärke beim Levelflex 10 und 5 mV nach BA01001F. Die Kurven sind eigene Skizzen.
+- Hüllkurven-Trainer (`kurven-trainer.js`): nutzt Texte und Skizzen aus `kurvenbilder.js`, keine eigenen Fachangaben. Echolagen sind zufällig und frei gewählt.
 - Eigene Schlüsse aus dem Messprinzip: Form der Kurven bei Nahbereich, Ansatz und Sondenlänge, Mehrfachecho in doppelter Entfernung.
 - EOP-Formel: Füllstand = Verschiebung / (√εr − 1). Die 1 steht nicht unter der Wurzel.
 - Annahme: Steht nur `Points2` da, ist das die Kurve. Unterscheiden sich `Points1` und `Points2`, werden beide gezeigt.

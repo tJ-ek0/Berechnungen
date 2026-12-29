@@ -136,16 +136,68 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
         pruefe('Bilder folgen der Datei', await p.evaluate(() => document.getElementById('bilder').dataset.art), 'ultraschall');
         await p.click('#bilder [data-art="tdr"]');
         pruefe('Bilder umschalten', await p.evaluate(() => [document.querySelectorAll('.kb-karte').length, document.activeElement.textContent, document.documentElement.scrollWidth, /NaN|undefined/.test(document.getElementById('bilder').innerHTML)]), [6, 'Levelflex', 390, false]);
-        const fehlt = await p.evaluate(() => Object.entries(KURVENBILDER).flatMap(([art, g]) => g.bilder.flatMap(({ titel, b }) => {
+        const fehlt = await p.evaluate(() => Object.entries(KURVENBILDER).flatMap(([art, g]) => g.bilder.flatMap(({ titel, b: bau }) => Array.from({ length: 200 }, (_, n) => { // n = 0: Standard wie in der Übersicht, sonst Zufallswerte wie im Trainer
+            const b = bau((standard, von, bis) => n ? von + Math.round(Math.random() * (bis - von)) : standard);
             const f = Object.fromEntries(b.kurven), signal = f.diff || f.huelle, grenze = x => Math.max(...[f.schwelle, f.bew, f.map].filter((k, i) => k && !(i === 2 && f.diff)).map(k => k(x)).filter(y => y !== null));
             const frei = []; // Stellen, an denen das Signal über Schwelle und Map liegt
             for (let x = 9; x <= 88; x++) if (signal(x) > grenze(x)) frei.push(x);
             const ok = b.misst === undefined ? !frei.length : frei.includes(b.misst) && signal(b.misst) > grenze(b.misst) + 5;
             const richtig = (b.misst === b.echt) === (titel === 'So soll es aussehen') || b.echt === undefined;
-            return ok && richtig ? [] : [art + ': ' + titel];
-        })));
+            return ok && richtig ? [] : [art + ': ' + titel + ' ' + JSON.stringify([b.echt, b.misst])];
+        }).flat())).slice(0, 8));
         pruefe('Skizzen passen zur Aussage', fehlt, []);
         await p.context().close();
+    };
+    // Trainer: Runden durchspielen, einmal alles richtig, einmal alles falsch
+    const trainer = async () => {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'de-DE', serviceWorkers: 'block' });
+        const p = await ctx.newPage(), js = [];
+        p.setDefaultTimeout(5000);
+        p.on('pageerror', e => js.push(e.message));
+        await p.goto(basis + 'Huellkurven_Trainer.html');
+        const runde = (art, treffen) => p.evaluate(([art, treffen]) => {
+            const $ = id => document.getElementById(id), probleme = [];
+            document.querySelector('#wahl [data-art="' + art + '"]').click();
+            let vorher = '';
+            for (let i = 0; i < 10; i++) {
+                const g = KURVENBILDER[$('bild').dataset.art], knoepfe = [...$('antworten').children], frage = $('bild').innerHTML;
+                if (knoepfe.length !== g.bilder.length || new Set(knoepfe.map(k => k.textContent)).size !== knoepfe.length) probleme.push('Antworten');
+                if (/>Füllstand<|echtes Ende|NaN|undefined/.test(frage)) probleme.push('Frage verrät die Lösung: ' + i);
+                if (!$('nummer').textContent.includes('Frage ' + (i + 1) + ' von 10')) probleme.push($('nummer').textContent);
+                const soll = window.__loesung();
+                const wahl = treffen ? soll : (soll + 1) % knoepfe.length;
+                knoepfe[wahl].click();
+                const gruen = [...$('antworten').children].findIndex(k => k.className === 'richtig');
+                if (gruen !== soll) probleme.push('Lösung ' + gruen + ' statt ' + soll);
+                if (!$('loesungText').textContent.includes(g.bilder[soll].tun)) probleme.push('Abhilfe fehlt');
+                if (document.activeElement !== $('weiter')) probleme.push('Fokus');
+                if (document.documentElement.scrollWidth > 390) probleme.push('zu breit');
+                const jetzt = $('bild').dataset.art + soll;
+                if (jetzt === vorher) probleme.push('zweimal hintereinander');
+                vorher = jetzt;
+                $('weiter').click();
+            }
+            return [probleme, $('endeTitel').textContent, $('nochmal').hidden, $('frage').hidden];
+        }, [art, treffen]);
+        // Die Reihenfolge der Bilder über die gezeichnete Skizze merken
+        await p.evaluate(() => {
+            let letzte;
+            Object.values(KURVENBILDER).forEach(g => g.bilder.forEach((bild, i) => { const alt = bild.b; bild.b = z => Object.assign(alt(z), { __nr: i }); }));
+            const alt = window.kurvenbildSvg;
+            window.kurvenbildSvg = (b, offen) => { letzte = b.__nr; return alt(b, offen); };
+            window.__loesung = () => letzte;
+        });
+        for (const art of ['tdr', 'radar', 'ultraschall', 'alle']) {
+            pruefe('Trainer ' + art + ' alles richtig', await runde(art, true), [[], '10 von 10 richtig', true, true]);
+            pruefe('Trainer ' + art + ' alles falsch', await runde(art, false), [[], '0 von 10 richtig', false, true]);
+        }
+        await p.click('#nochmal');
+        pruefe('Fehler wiederholen', /Frage 1 von 10/.test(await text(p, 'nummer')), true);
+        await p.click('#tipp');
+        pruefe('Tipp', (await text(p, 'hinweis')).length > 10, true);
+        pruefe('Skizze gestaltet', await p.evaluate(() => getComputedStyle(document.querySelector('#bild .kb-linie')).fill), 'none');
+        pruefe('Keine Fehler im Trainer', js, []);
+        await ctx.close();
     };
     const kaputt = async () => {
         for (const [name, inhalt, soll] of [
@@ -159,7 +211,7 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
             await p.context().close();
         }
     };
-    await Promise.all([pc, handy, geraete, radar, bilder, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
+    await Promise.all([pc, handy, geraete, radar, bilder, trainer, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
     await browser.close(); server.close();
     console.log(gut + ' Prüfungen bestanden, ' + fehler + ' Fehler');
     process.exit(fehler ? 1 : 0);

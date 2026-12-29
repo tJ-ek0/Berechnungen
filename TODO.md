@@ -14,6 +14,7 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 
 ### Danach
 
+- [x] Hüllkurven-Trainer (`kurven-trainer.js`): fragt die Skizzen aus `kurvenbilder.js` mit wechselnden Echolagen ab.
 - [x] Behälterzeichnung: Levelflex mit Sondenart, Sperrbereiche und Gerätenamen nach Datenblatt.
 - [x] Checklisten Levelflex, Micropilot FMR51/FMR52 und Prosonic S: Montagemaße, Stutzen, Sensorkabel.
 - [ ] Vibronik: Soliphant für Schüttgut ergänzen (TI00392F), er wertet die Dämpfung aus.
@@ -40,7 +41,8 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 - [x] Kurzbeschreibungen für Suchmaschinen; `node tests/funktionen_test.js`
 - Ähnliche Tools bleiben getrennt (entschieden): Sie erfüllen verschiedene Aufgaben.
 - [ ] DK-Tabelle auf die wichtigsten, belegten Medien kürzen: Entscheidung offen
-- [ ] Datenschutzseite und Anschrift im Impressum klären
+- [x] Datenschutzseite `Datenschutz.html`. Impressum bleibt ohne Anschrift (entschieden). Ändert sich, was gespeichert oder übertragen wird, die Seite anpassen.
+- [x] Geteilte Werte stehen hinter dem # statt hinter dem ?, `linkWerte()` in shared.js liest beide Formen
 
 ## ✅ Alle Tools: neues Design, Funktionstest, Plausibilität (28.12.2026)
 

@@ -220,7 +220,7 @@
         </table>
     </div></div>
 
-    <footer class="bottom-header"><p>Keine Gewähr. Kalibrierprotokoll ist kein DAkkS-Kalibrierschein.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
+    <footer class="bottom-header"><p>Keine Gewähr. Kalibrierprotokoll ist kein DAkkS-Kalibrierschein.</p><div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Datenschutz.html">Datenschutz</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div></footer>
     <script src="shared.js"></script>
     <script src="design.js"></script>
     <script src="extras.js"></script>
@@ -303,9 +303,9 @@
         const sigKey = id => 'kalibprot_' + id;
         const merken = (key, wert) => { try { if (wert) localStorage.setItem(key, wert); else localStorage.removeItem(key); } catch (e) {} };
         const holen = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
-        // Aus einem anderen Tool übernommen (?neu=1&f_lrv=…): neues Protokoll, Kalibrator und Techniker bleiben
+        // Aus einem anderen Tool übernommen (#neu=1&f_lrv=…): neues Protokoll, Kalibrator und Techniker bleiben
         (function uebernehmen() {
-            const neu = new URLSearchParams(location.search);
+            const neu = linkWerte();
             if (!neu.has('neu')) return;
             history.replaceState(null, '', location.pathname); // sonst überschreibt Neuladen die Messwerte
             let alt = {};
