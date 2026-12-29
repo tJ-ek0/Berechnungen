@@ -31,7 +31,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **Impulswertigkeitsberechnung** | Impulswertigkeit, Totalizer, Rückrechnung, Max. Durchfluss |
 | **Fließgeschwindigkeit** | DN-Standardgrößen, Ampel-Bewertung, Vergleichstabelle aller DN |
 | **Blenden/DP-Durchflussrechner** | Durchfluss aus Differenzdruck nach ISO 5167 |
-| **Einlaufstrecken-Rechner** | Gerade Ein-/Auslaufstrecken für 6 Gerätetypen × 9 Störquellen |
+| **Einlaufstrecken-Rechner** | Gerade Ein- und Auslaufstrecken für 8 Gerätefamilien, je Störung und Ausführung |
 | **Normdurchfluss** | Betriebs- ↔ Normdurchfluss für Gase und Dämpfe |
 | **DP-Durchfluss Skalierung** | Differenzdruck-Durchfluss skalieren bei Messbereichsänderung |
 
@@ -99,7 +99,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **DK-Werte** | Dielektrizitätskonstanten für Radar-Füllstandmessung |
 | **Rohrklassen (ASME)** | ASME B36.10 Wanddicken und Innendurchmesser (Schedule 5–XXS) |
 | **Prozessanschlüsse** | Übersicht messtechnischer Prozessanschlüsse und Dichtflächen |
-| **E+H Fehlercodes** | NAMUR NE 107 Diagnosemeldungen und Fehlerursachen |
+| **E+H Fehlercodes** | Diagnosemeldungen für 26 Gerätefamilien mit Bedeutung, Abhilfe und Verhalten ab Werk |
 
 ### Strahlenschutz
 | Tool | Beschreibung |
@@ -129,7 +129,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 ### Inbetriebnahme & Dokumentation
 | Tool | Beschreibung |
 |------|-------------|
-| **Inbetriebnahme-Checkliste** | Schrittweise Inbetriebnahme-Wizards für Promag, Promass, Prowirl, Cerabar, Micropilot, Levelflex |
+| **Inbetriebnahme-Checkliste** | Checklisten für 21 Gerätefamilien, vom Einbau bis zur Prüfung |
 | **Kalibrierprotokoll** | Ausfüllbares Protokoll für Druckkalibrierungen mit PDF-Export |
 | **SIL / PFD Rechner** | PFD, SIL-Einstufung und Proof-Test-Intervall nach IEC 61508 |
 
