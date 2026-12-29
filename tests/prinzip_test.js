@@ -33,6 +33,16 @@ const SOLL = {
         // Alle Endstellungen
         const enden = await p.evaluate(() => [...document.querySelectorAll('[data-regler]')].map(e => [e.dataset.regler, e.options ? [...e.options].map(o => o.value) : [e.min, e.max]]));
         for (const x of enden[0][1]) for (const y of (enden[1] || [0, ['']])[1]) { const t = await setze({ [enden[0][0]]: x, ...(enden[1] ? { [enden[1][0]]: y } : {}) }); ok(!/NaN|Infinity|undefined/.test(t + await bild()), n + ': kaputt bei ' + x + '/' + y); }
+        // Kleine Bühnen im Text (Herleitung der Corioliskraft): bewegen sich, vertragen Endstellungen, rechnen 2 · m · ω · v
+        for (const e of await p.$$('.mp-text .mp-buehne')) {
+            const name = n + '/' + await e.getAttribute('data-prinzip'), lage = () => e.evaluate(x => x.querySelector('svg').innerHTML);
+            await e.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
+            const vorher = await lage(); await p.waitForTimeout(400); ok(vorher !== await lage(), name + ': bewegt sich nicht');
+            const t = await e.evaluate(x => { let t = ''; const r = [...x.querySelectorAll('[data-regler]')]; for (const a of [0, 1]) for (const b of [0, 1]) { r.forEach((s, i) => { s.value = (i ? b : a) ? s.max : s.min; s.dispatchEvent(new Event('input')); }); t += x.innerText + x.querySelector('svg').innerHTML; } return t; });
+            ok(!/NaN|Infinity|undefined/.test(t), name + ': kaputte Endstellung');
+            if (name.endsWith('cor_kreis')) ok(t.includes('6,0 N'), name + ': 2 · 1 kg · 3 rad/s · 1 m/s = 6 N fehlt');
+            if (name.endsWith('cor_pendel')) ok(t.includes('6,6 N'), name + ': größte Kraft 2 · (π/3) · π · 1 = 6,6 N fehlt');
+        }
         await p.emulateMedia({ reducedMotion: 'reduce' }); await p.reload(); ok(!await bewegt(), n + ': ignoriert „Bewegung reduzieren“');
         await ctx.close();
     }));

@@ -93,7 +93,137 @@ function mpKopf(svg, x, y) {
 const mpReflexion = dk => { const n = Math.sqrt(dk); return { n, r: (n - 1) / (n + 1) }; };
 const MEDIEN = [['80', 'Wasser (DK 80)'], ['2.2', 'Öl (DK 2,2)']];
 
+// Pfeil ab (x, y) um (dx, dy); kurze Pfeile verschwinden
+function mpPfeil(svg, farbe, breite = 4) {
+    const e = mpNeu(svg, 'path', { fill: 'none', stroke: farbe, 'stroke-width': breite, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    return (x, y, dx, dy, opacity = 1) => {
+        const l = Math.hypot(dx, dy), k = Math.min(9, l * .5), ux = dx / (l || 1), uy = dy / (l || 1), X = x + dx, Y = y + dy;
+        e.style.display = l < 4 ? 'none' : '';
+        mpSetz(e, { opacity, d: mpLinie([[x, y], [X, Y]]) + mpLinie([[X - k * ux + k * .7 * uy, Y - k * uy - k * .7 * ux], [X, Y], [X - k * ux - k * .7 * uy, Y - k * uy + k * .7 * ux]]) });
+    };
+}
+
 const PRINZIPIEN = {
+    // Herleitung der Corioliskraft in vier Schritten, Kugel 1 kg
+    cor_kreis: {
+        regler: [{ id: 'w', name: 'Drehgeschwindigkeit ω', min: 0, max: 3, step: .1, n: 1, wert: 2, einheit: 'rad/s' }, { id: 'v', name: 'Geschwindigkeit im Rohr v', min: -1, max: 1, step: .1, n: 1, wert: .5, einheit: 'm/s' }],
+        bau(svg) {
+            const cx = 185, cy = 182, R = 150; // 150 Einheiten = 1 m
+            mpNeu(svg, 'circle', { cx, cy, r: R + 14, fill: MP.dunkel, stroke: MP.wand, 'stroke-width': 3 });
+            const rohr = mpNeu(svg, 'path', { stroke: MP.wand, 'stroke-width': 26 }), innen = mpNeu(svg, 'path', { stroke: MP.wasser, 'stroke-width': 19 });
+            const bahn = mpNeu(svg, 'path', { fill: 'none', stroke: MP.hell, 'stroke-width': 2, 'stroke-dasharray': '3 6' });
+            mpNeu(svg, 'circle', { cx, cy, r: 8, fill: MP.hell });
+            const u = mpPfeil(svg, MP.blau, 5), F = mpPfeil(svg, MP.rot, 5), kugel = mpNeu(svg, 'circle', { r: 9, fill: MP.gelb });
+            mpText(svg, 385, 40, 'Umfangstempo ω · r', { 'text-anchor': 'start', style: 'fill:' + MP.blau });
+            mpNeu(svg, 'path', { d: 'M400 62V210H615', fill: 'none', stroke: MP.wand, 'stroke-width': 2 });
+            mpText(svg, 615, 234, 'Radius r', { 'text-anchor': 'end', class: 'leise' });
+            const gerade = mpNeu(svg, 'line', { x1: 400, y1: 210, x2: 600, stroke: MP.blau, 'stroke-width': 3 }), punkt = mpNeu(svg, 'circle', { r: 7, fill: MP.gelb });
+            mpText(svg, 385, 290, 'Kraft auf das Rohr', { 'text-anchor': 'start', style: 'fill:' + MP.rot });
+            mpText(svg, 385, 322, 'Bahn (gepunktet)', { 'text-anchor': 'start', class: 'leise' });
+            let phi = -.6, r = .15, spur = [];
+            return (dt, w) => { // halbe Geschwindigkeit
+                phi += w.w * dt / 2; r += w.v * dt / 2;
+                if (r > 1 || r < .15) { r = w.v >= 0 ? .15 : 1; spur = []; }
+                const c = Math.cos(phi), s = Math.sin(phi), x = cx + R * r * c, y = cy + R * r * s, F0 = 2 * w.w * w.v;
+                if (dt) { spur.push([x, y]); if (spur.length > 400) spur.shift(); }
+                const d = `M${cx} ${cy}L${cx + (R + 10) * c} ${cy + (R + 10) * s}`;
+                rohr.setAttribute('d', d); innen.setAttribute('d', d); bahn.setAttribute('d', spur.length > 1 ? mpLinie(spur) : '');
+                mpSetz(kugel, { cx: x, cy: y });
+                u(x, y, -s * w.w * r * 30, c * w.w * r * 30); F(x, y, s * F0 * 16, -c * F0 * 16);
+                mpSetz(gerade, { y2: 210 - w.w * 46 }); mpSetz(punkt, { cx: 400 + 200 * r, cy: 210 - w.w * r * 46 });
+                return [['Radius', mpDe(r, 2) + ' m'], ['Umfangstempo', mpDe(w.w * r, 2) + ' m/s'], ['Corioliskraft bei 1 kg', mpDe(Math.abs(F0), 1) + ' N'], ['Kugel läuft', w.v > 0 ? 'nach außen' : w.v < 0 ? 'nach innen' : 'gar nicht']];
+            };
+        }
+    },
+    cor_zwei: {
+        regler: [],
+        bau(svg) {
+            // Maßstab: ω · r1 = 90, v = 110, Drehwinkel .44 → beide Änderungen sind v · ω · Δt = 48 Einheiten lang
+            const px = 30, py = 300, r1 = 150, V = 110, D = .44;
+            const rohr = [.3, 1].map(o => mpNeu(svg, 'path', { stroke: MP.wasser, 'stroke-width': 18, opacity: o }));
+            mpNeu(svg, 'circle', { cx: px, cy: py, r: 8, fill: MP.hell });
+            const a = [mpPfeil(svg, MP.gelb), mpPfeil(svg, MP.blau), mpPfeil(svg, MP.gelb), mpPfeil(svg, MP.blau)];
+            const kugeln = [.4, 1].map(o => mpNeu(svg, 'circle', { r: 9, fill: MP.hell, opacity: o }));
+            mpText(svg, 385, 34, '1. v ändert die Richtung', { 'text-anchor': 'start' });
+            mpText(svg, 385, 186, '2. ω · r wird größer', { 'text-anchor': 'start' });
+            const p = [MP.gelb, MP.gelb, MP.rot, MP.blau, MP.blau, MP.rot].map(c => mpPfeil(svg, c, 5));
+            const strich = mpNeu(svg, 'line', { x1: 430, x2: 500, y1: 262, y2: 262, stroke: MP.wand, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
+            const t1 = mpText(svg, 0, 0, 'v · ω · Δt', { 'text-anchor': 'start', style: 'fill:' + MP.rot }), t2 = mpText(svg, 516, 246, 'ω · v · Δt', { 'text-anchor': 'start', style: 'fill:' + MP.rot });
+            let t = 0;
+            return dt => {
+                t = (t + dt) % 5;
+                const k = Math.min(1, t / 2.8), d = D * k, c = Math.cos(d), s = Math.sin(d), U = 90 + V * d, r2 = r1 * U / 90;
+                const x1 = px + r1, x2 = px + r2 * c, y2 = py - r2 * s;
+                rohr[0].setAttribute('d', `M${px} ${py}H350`); rohr[1].setAttribute('d', `M${px} ${py}L${px + 320 * c} ${py - 320 * s}`);
+                mpSetz(kugeln[0], { cx: x1, cy: py }); mpSetz(kugeln[1], { cx: x2, cy: y2 });
+                a[0](x1, py, V * .8, 0, .4); a[1](x1, py, 0, -90 * .8, .4);
+                a[2](x2, y2, V * .8 * c, -V * .8 * s); a[3](x2, y2, -U * .8 * s, -U * .8 * c);
+                const y0 = 128;
+                p[0](400, y0, V, 0, .45); p[1](400, y0, V * c, -V * s); p[2](400 + V, y0, V * (c - 1), -V * s);
+                mpSetz(t1, { x: 522, y: y0 - 20 });
+                p[3](430, 352, 0, -90, .45); p[4](480, 352, 0, -U); p[5](500, 262, 0, 90 - U);
+                strich.style.opacity = t1.style.opacity = t2.style.opacity = k;
+                return [['Anteil 1: ω · v', '1,0 m/s²'], ['Anteil 2: ω · v', '1,0 m/s²'], ['Zusammen: 2 · ω · v', '2,0 m/s²'], ['Kraft bei 1 kg', '2,0 N']];
+            };
+        }
+    },
+    cor_pendel: {
+        regler: [{ id: 'a', name: 'Ausschlag nach jeder Seite', min: 10, max: 60, wert: 35, einheit: '°' }, { id: 'v', name: 'Geschwindigkeit im Rohr v', min: 0, max: 1, step: .1, n: 1, wert: .5, einheit: 'm/s' }],
+        bau(svg) {
+            const cx = 172, cy = 182, R = 150;
+            mpNeu(svg, 'circle', { cx, cy, r: R + 10, fill: 'none', stroke: MP.wand, 'stroke-width': 2, 'stroke-dasharray': '4 7', opacity: .7 });
+            const feld = mpNeu(svg, 'path', { fill: MP.dunkel }), rohr = mpNeu(svg, 'path', { stroke: MP.wand, 'stroke-width': 26 }), innen = mpNeu(svg, 'path', { stroke: MP.wasser, 'stroke-width': 19 });
+            mpNeu(svg, 'circle', { cx, cy, r: 8, fill: MP.hell });
+            const teile = mpReihe(6, i => ({ r: i / 6, e: mpNeu(svg, 'circle', { r: 5, fill: MP.gelb }) })), F = mpReihe(3, () => mpPfeil(svg, MP.rot, 5));
+            mpText(svg, 380, 34, 'Ausschlag', { 'text-anchor': 'start' }); mpText(svg, 380, 204, 'Kraft auf das Rohr', { 'text-anchor': 'start', style: 'fill:' + MP.rot });
+            const K = [[92, MP.hell], [262, MP.rot]].map(([y, c]) => { mpNeu(svg, 'line', { x1: 380, x2: 620, y1: y, y2: y, stroke: MP.wand, opacity: .5 }); return [y, mpNeu(svg, 'path', { fill: 'none', stroke: c, 'stroke-width': 3.5 }), mpNeu(svg, 'circle', { cx: 620, r: 6, fill: c })]; });
+            mpText(svg, 620, 334, 'jetzt', { 'text-anchor': 'end', class: 'leise' });
+            let ph = 0;
+            return (dt, w) => { // Pendel mit 0,5 Hz, halbe Geschwindigkeit
+                ph += dt * Math.PI / 2;
+                const A = w.a * Math.PI / 180, th = A * Math.cos(ph), om = q => -A * Math.PI * Math.sin(q), c = Math.cos(th), s = Math.sin(th), F0 = 2 * om(ph) * w.v;
+                const ecke = z => `${cx + (R + 10) * Math.cos(z)} ${cy + (R + 10) * Math.sin(z)}`, d = `M${cx} ${cy}L${ecke(th)}`;
+                feld.setAttribute('d', `M${cx} ${cy}L${ecke(-A)}A${R + 10} ${R + 10} 0 0 1 ${ecke(A)}Z`);
+                rohr.setAttribute('d', d); innen.setAttribute('d', d);
+                teile.forEach(p => { p.r = (p.r + w.v * dt / 2) % 1; mpSetz(p.e, { cx: cx + (12 + R * p.r) * c, cy: cy + (12 + R * p.r) * s }); });
+                F.forEach((z, i) => { const r = R * (.4 + i * .28), g = Math.sign(-F0) * 15; z(cx + r * c - s * g, cy + r * s + c * g, s * F0 * 12, -c * F0 * 12); }); // überall gleich, unabhängig vom Radius
+                [q => A * Math.cos(q) * 40, q => -2 * om(q) * w.v * 7.5].forEach((g, i) => { K[i][1].setAttribute('d', mpLinie(mpReihe(81, j => [380 + j * 3, K[i][0] + g(ph - (80 - j) * .12)]))); mpSetz(K[i][2], { cy: K[i][0] + g(ph) }); });
+                return [['Winkel', mpDe(Math.abs(th) * 180 / Math.PI, 0) + '°'], ['Drehgeschwindigkeit', mpDe(Math.abs(om(ph)), 1) + ' rad/s'], ['Corioliskraft bei 1 kg', mpDe(Math.abs(F0), 1) + ' N'], ['Größte Kraft', mpDe(2 * A * Math.PI * w.v, 1) + ' N']];
+            };
+        }
+    },
+    cor_haelften: {
+        regler: [{ id: 'q', name: 'Massedurchfluss', max: 100, wert: 70, einheit: '%' }],
+        bau(svg) {
+            const Y = 175, H = 46, seiten = [[60, 1], [580, -1]];
+            const rohr = [[MP.wand, 34], [MP.wasser, 25]].map(([c, b]) => mpNeu(svg, 'path', { fill: 'none', stroke: c, 'stroke-width': b, 'stroke-linejoin': 'round' }));
+            const teile = mpReihe(20, i => ({ u: i / 20, e: mpNeu(svg, 'circle', { r: 4, fill: MP.hell }) }));
+            seiten.forEach(([x]) => mpNeu(svg, 'circle', { cx: x, cy: Y, r: 11, fill: MP.hell }));
+            mpText(svg, 190, 28, 'weg vom Drehpunkt', { style: 'fill:' + MP.gelb }); mpText(svg, 450, 28, 'hin zum Drehpunkt', { style: 'fill:' + MP.gelb });
+            const fluss = [mpPfeil(svg, MP.gelb), mpPfeil(svg, MP.gelb)], F = [mpPfeil(svg, MP.rot, 6), mpPfeil(svg, MP.rot, 6)], dreh = seiten.map(() => [mpNeu(svg, 'path', { fill: 'none', stroke: MP.blau, 'stroke-width': 4 }), mpPfeil(svg, MP.blau)]), mitte = mpPfeil(svg, MP.hell, 6);
+            const wirkung = [mpText(svg, 190, 345, 'bremst das Rohr', { style: 'fill:' + MP.rot }), mpText(svg, 450, 345, 'schiebt das Rohr an', { style: 'fill:' + MP.rot })];
+            let ph = .5;
+            return (dt, w) => {
+                ph += dt * 1.5;
+                const h = H * Math.cos(ph), v = -Math.sin(ph), q = w.q / 100, y = u => Y + h * (1 - Math.abs(2 * u - 1)); // v > 0: Mitte bewegt sich nach unten
+                rohr.forEach(e => e.setAttribute('d', `M60 ${Y}L320 ${Y + h}L580 ${Y}`));
+                teile.forEach(p => { p.u = (p.u + dt * q * .22) % 1; mpSetz(p.e, { cx: 60 + 520 * p.u, cy: y(p.u) }); });
+                fluss.forEach((z, i) => z(150 + 260 * i, 46, 80 * q, 0));
+                F.forEach((z, i) => { const f = v * q * 62 * (i ? 1 : -1); z(190 + 260 * i, y(.25) + Math.sign(f) * 24, 0, f); });
+                dreh.forEach(([bogen, spitze], i) => { // Drehsinn um die Einspannung: links und rechts entgegengesetzt
+                    const [x, z] = seiten[i], r = 44, g = Math.sign(v), an = Math.abs(v) > .15, e = .95;
+                    bogen.style.display = an ? '' : 'none';
+                    mpSetz(bogen, { d: mpLinie(mpReihe(13, j => { const b = -e + 2 * e * j / 12; return [x + z * r * Math.cos(b), Y + r * Math.sin(b)]; })) });
+                    const X = x + z * r * Math.cos(e), Yb = Y + g * r * Math.sin(e);
+                    spitze(X + z * 7, Yb - g * 5, -z * 9, g * 7, an ? 1 : 0);
+                });
+                mitte(320, Y + h + Math.sign(v) * 24, 0, v * 44);
+                wirkung.forEach(e => { e.style.opacity = Math.min(1, Math.abs(v) * q * 3); });
+                const um = Math.abs(v) < .15;
+                return [['Rohrmitte', um ? 'kehrt um' : v > 0 ? 'nach unten' : 'nach oben'], ['Corioliskraft', um || !q ? 'fast null' : Math.abs(v) > .9 ? 'am größten' : 'mittel'], ['Linke Hälfte dreht', um ? 'nicht' : v > 0 ? 'rechtsherum' : 'linksherum'], ['Rechte Hälfte dreht', um ? 'nicht' : v > 0 ? 'linksherum' : 'rechtsherum']];
+            };
+        }
+    },
     coriolis: {
         regler: [{ id: 'q', name: 'Massedurchfluss', max: 100, wert: 60, einheit: '%' }, { id: 'rho', name: 'Dichte', min: 600, max: 1800, step: 10, wert: 1000, einheit: 'kg/m³' }],
         bau(svg) {
