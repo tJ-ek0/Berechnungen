@@ -14,6 +14,13 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 
 ### Danach
 
+- [x] Behälterzeichnung: Levelflex mit Sondenart, Sperrbereiche und Gerätenamen nach Datenblatt.
+- [x] Checklisten Levelflex, Micropilot FMR51/FMR52 und Prosonic S: Montagemaße, Stutzen, Sensorkabel.
+- [ ] Vibronik: Soliphant für Schüttgut ergänzen (TI00392F), er wertet die Dämpfung aus.
+- [ ] Neue Seite Mikrowellenschranke Soliwave (TI01330F).
+- [ ] Übersicht der Elektronikeinsätze bei Grenzschaltern.
+- [ ] Ausblendung und Echoverfolgung erklären (statisch, dynamisch, Tankhistorie).
+- [ ] Kapazitiv: aktive Ansatzkompensation. Behälterzeichnung: Sensoren FDU9x.
 - [x] Typische Kurvenbilder für Levelflex, Micropilot und Prosonic (`kurvenbilder.js`), Texte nach den Betriebsanleitungen.
 - [ ] Hinweis „nur mit Dateien von … geprüft“ für weitere geprüfte Geräte entfernen (`GEPRUEFT` in `Huellkurven.html`). FMP und FMR6x sind erledigt.
 - [ ] Abstand der Echospitze zur Bewertungskurve in dB anzeigen: beim Micropilot erledigt, beim Prosonic offen.

@@ -222,6 +222,12 @@ module.exports = {
         [{ cone_level: 1.5 }, { res_vol_m3: [pi * 1.5 / 12 * (1 + 1.5 + 2.25), 0.002] }, "document.querySelector('[onclick*=cone]').click()"],
         [{ rect_level: 2000 }, { res_vol_m3: [1.99 * 1.49 * 2, 0.002] }, "document.querySelector('[onclick*=rect]').click()"],
         [{ device_sel: 'fmr60b', cfg_urv: 4000 }, { f_calib: [4500, 4500] }],
+        // Levelflex nach Datenblatt, E = Länge − unten, F = E − oben
+        [{ device_sel: 'fmp51', probe_length: 4000 }, { e_calib: [4000, 0], f_calib: [3800, 0] }],
+        [{ device_sel: 'fmp51', probe_type: 'koax', probe_length: 4000 }, { e_calib: [4000, 0], f_calib: [4000, 0] }],
+        [{ device_sel: 'fmp54', probe_type: 'seil', probe_length: 8000 }, { e_calib: [7750, 0], f_calib: [7550, 0] }],
+        [{ device_sel: 'fmp54', probe_type: 'seil', probe_length: 20000 }, { e_calib: [19750, 0], f_calib: [19250, 0] }], // oben 0,025 · 20 m = 500 mm
+        [{ device_sel: 'fmp56', probe_length: 5000 }, { e_calib: [4750, 0], f_calib: [4550, 0] }], // nur Seil
         // Füllstand in den Böden, geometrisch von Hand
         [{ vCyl_level: 100 }, { res_vol_m3: [pi * 0.01 * (6 - 0.1) / 3, 0.0006] }], // Klöpper: Kugelkappe mit R = Da = 2 m
         [{ vCyl_botHead: 'flat', vCyl_topHead: 'hemisphere', vCyl_h1_top: 0, vCyl_level: 4495 }, { res_vol_m3: [pi * 0.9801 * 4 + pi * (0.9801 * 0.495 - 0.495 ** 3 / 3), 0.002] }],

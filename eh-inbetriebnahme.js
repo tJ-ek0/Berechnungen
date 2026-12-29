@@ -148,7 +148,14 @@ const EH_IBN = [
         ['Prüfen', [['Echokurve als Referenz sichern', 'Die Option „Kundenreferenzkurve“ wählen. So lässt sich später vergleichen, was sich verändert hat, zum Beispiel durch Ansatz.', 'Diagnose → Echokurve → Sicherung Referenzkurve'], ...IBN_ENDE]]] },
 
     { key: 'fmr5x', name: 'Micropilot FMR51 und FMR52', gruppe: 'Füllstand', quelle: 'BA01049F, Micropilot FMR51 und FMR52', teile: [
-        ['Einbau', [IBN_EINBAU, ['Strahl freihalten', 'Keine Einbauten und kein Befüllstrom im Strahlkegel. Antenne senkrecht zur Oberfläche.', '']]],
+        ['Einbau', [IBN_EINBAU, ['Strahl freihalten', 'Keine Einbauten und kein Befüllstrom im Strahlkegel. Antenne senkrecht zur Oberfläche.', ''],
+            ['Abstand zur Wand', 'Etwa ein Sechstel des Behälterdurchmessers, gemessen von der Wand bis zur Außenkante des Stutzens. Nie näher als 15 cm. Nicht in die Mitte einbauen, dort können sich Echos gegenseitig auslöschen.', ''],
+            ['Markierung ausrichten', 'Am Flansch, am Gewinde oder an der Durchführung sitzt ein Kreis oder zwei parallele Striche. Frei im Behälter zeigt die Markierung so genau wie möglich zur Tankwand.', ''],
+            ['Stutzenhöhe prüfen', 'Am besten ragt die Antenne aus dem Stutzen. Das gelingt bis zu dieser Höhe. Reflektiert der Stoff gut, dürfen Stutzen beim FMR51 auch höher sein. Dann muss das Stutzenende glatt und ohne Grat sein, und die Störechoausblendung ist Pflicht.', '',
+                { kopf: ['Antenne', 'Höchstens'], unter: 'Größte Stutzenhöhe. Beim FMR52 ist die Antenne frontbündig.',
+                    zeilen: [['FMR51, Horn 40 mm', '86 mm'], ['FMR51, Horn 50 mm', '115 mm'], ['FMR51, Horn 80 mm', '211 mm'], ['FMR51, Horn 100 mm', '282 mm'], ['FMR52, Horn 50 oder 80 mm', '500 mm']] }],
+            ['Nur bei Schwallrohr', 'Das Rohr ist aus Metall und überall gleich weit. Die Hornantenne füllt es möglichst ganz aus. Schlitze liegen sich genau gegenüber und sind höchstens ein Zehntel des Rohrdurchmessers breit, das gilt auch für Bohrungen. Markierung der Hornantenne auf die Schlitze ausrichten.', ''],
+            ['Nur bei Bypass', 'Rohr aus Metall ohne Auskleidung und überall gleich weit. Die Markierung steht im 90°-Winkel zu den Verbindungsrohren zum Tank. Etwa 20 cm über und unter diesen Rohren misst das Gerät ungenauer.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
             ['Messstelle und Längeneinheit', 'Zuerst die Bezeichnung, dann die Einheit für alle Längen.', 'Setup'],
@@ -170,6 +177,12 @@ const EH_IBN = [
 
     { key: 'fmp5x', name: 'Levelflex FMP51, FMP52 und FMP54', gruppe: 'Füllstand', quelle: 'BA01001F, Levelflex FMP51, FMP52 und FMP54', teile: [
         ['Einbau', [IBN_EINBAU,
+            ['Einbauort wählen', 'Nicht im Befüllstrom. In Metallbehältern möglichst nicht in der Mitte, sonst gibt es mehr Störechos. Geht es nicht anders, danach unbedingt die Störechoausblendung aufnehmen.', ''],
+            ['Abstände einhalten', 'Bei Koaxsonden ist der Abstand zu Wand und Einbauten beliebig, der Bodenabstand gilt auch für sie.', '',
+                { kopf: ['Von der Sonde bis', 'Mehr als'], zeilen: [['Wand, glattes Metall', '50 mm'], ['Metallteile außerhalb, bei Kunststoffwand', '300 mm'], ['Wand aus Beton', '500 mm'], ['Einbauten (Stabsonde)', '300 mm'], ['Boden, Stab oder Koax', '10 mm'], ['Boden, Seil', '150 mm']] }],
+            ['Stutzen prüfen', 'Höchstens 150 mm Durchmesser und 150 mm Höhe. Ist er größer, misst das Gerät im Nahbereich schlechter. Er soll bündig mit der Tankdecke abschließen. Bei wärmeisolierten Behältern auch den Stutzen isolieren, damit sich kein Kondensat bildet.', ''],
+            ['Nur bei Behältern ohne Metall', 'Das Gerät braucht eine Metallfläche am Prozessanschluss: einen Metallflansch ab DN 50 oder eine Metallplatte mit mindestens 200 mm Durchmesser. Bei Koaxsonden ist das nicht nötig.', ''],
+            ['Nur bei Bypass oder Schwallrohr', 'Für Stabsonden muss das Rohr mehr als 40 mm und höchstens 150 mm Durchmesser haben, ohne Stufen. Die Sonde muss 100 mm länger sein als der untere Abgang und darf die Rohrwand im Messbereich nicht berühren.', ''],
             ['Sonde hängt frei', 'Die Sonde soll weder Wand noch Einbauten berühren. Kann ein Seil zeitweise anstoßen, das Ende befestigen, entweder sicher geerdet oder sicher isoliert. Bei geerdetem Ende den EOP-Suchmodus auf „Positives EOP“ stellen, sonst kann das Gerät die Sondenlänge nicht selbst korrigieren. Das Seil dabei nicht spannen: Es muss mindestens 10 mm je Meter durchhängen, sonst kann es reißen.', 'Experte → Sensor → EOP-Auswertung → EOP-Suchmodus'],
             ['Stabsonde bei Strömung abstützen', 'Bei seitlicher Strömung, etwa durch ein Rührwerk, oder starken Schwingungen befestigen, nur direkt am Sondenende.', ''],
             ['Sondenlänge notieren', 'Wurde die Sonde gekürzt, muss die neue Länge ins Gerät.', '']]],
@@ -202,7 +215,13 @@ const EH_IBN = [
         ['Einbau', [IBN_EINBAU,
             ['Blockdistanz beachten', 'Der höchste Füllstand muss unter der Blockdistanz des Sensors bleiben.', ''],
             ['Sensor FDU90 mit Überflutungsschutzhülse', 'Einen Sicherheitsabstand von 40 mm einstellen.', 'Sicherheitseinst. → Sicherheitsabst.']]],
-        ['Anschluss', IBN_VERDRAHTUNG],
+        ['Anschluss', [...IBN_VERDRAHTUNG,
+            ['Schirm des Sensorkabels anschließen', 'Die schwarze Ader ist der Schirm und kommt an die Klemme „BK“. Beim Verlängerungskabel den Schirm verdrillen und auch an „BK“ anschließen. Ist der Schirm unterbrochen, gibt es Funktionsstörungen.', ''],
+            ['Sensorkabel richtig verlegen', 'Nicht parallel zu Hochspannungs- oder Starkstromkabeln und nicht nahe an Frequenzumrichtern.', ''],
+            ['Verlängerungskabel prüfen', 'Mit Sensorkabel zusammen höchstens 300 m und höchstens 8 Ω je Ader. Die gelbe und die rote Ader brauchen je ein eigenes Schirmgeflecht, ein Folienschirm reicht nicht.', ''],
+            ['Metallische Sensoren erden', 'Bei FDU91F, FDU93, FDU95 und FDU96 den grün-gelben Leiter nach höchstens 30 m an den örtlichen Potenzialausgleich anschließen.', ''],
+            ['Im Ex-Bereich: Sensor prüfen', 'Sensoren FDU83, FDU84, FDU85 und FDU86 mit ATEX-, FM- oder CSA-Zertifikat dürfen nicht an den FMU90.', ''],
+            ['Mehrere Messumformer synchronisieren', 'Nötig, wenn ihre Sensorkabel parallel liegen. Sonst empfängt ein Gerät, während ein anderes sendet. Bis zu 20 Geräte lassen sich über die Klemmen 39 und 40 verbinden.', '']]],
         ['Einstellen', [
             ['Gebrauchtes Gerät zurücksetzen', 'Code 333 eingeben. Vorher alte Einstellungen notieren, sie gehen verloren. Achtung: Ein werksseitiger Feinabgleich des Sensors (zero distance) geht dabei auch verloren und muss vom Service neu eingestellt werden.', 'Gerätekonfig → Passwort/Rücksetzen → Rücksetzen'],
             ['Sprache, Einheiten und Betriebsart', 'Bei der Betriebsart Füllstand, Durchfluss oder beides wählen.', ''],

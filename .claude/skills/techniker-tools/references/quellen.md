@@ -53,6 +53,14 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - FTW31: „Rote LED blinkt bei bedeckter Sonde, Empfindlichkeit zu hoch“ steht in TI00375F.
 - FMR60B, Stutzenhöhen und Schlüsselweiten: BA02247F 06.25, Kapitel 5.3. Dort steht einmal „1000 mm (24 in)“, die Zollangabe ist ein Druckfehler.
 
+## Behälterzeichnung (`Tankinhalt.html`)
+
+- Levelflex, Sperrbereich oben ab Werk: Koax 0 mm, Stab und Seil bis 8 m 200 mm, darüber 0,025 × Sondenlänge. TI01001F (FMP51/52/54), TI01003F 28.24 (FMP55), TI01004F 23.20 (FMP56/57).
+- Sperrbereich unten: nur beim Seil belegt, 250 mm bei DK unter 7. Die Seite nimmt beim Seil immer 250 mm, das ist die sichere Seite. Bei Stab und Koax nennt das Datenblatt nur einen größeren Messfehler am Sondenende.
+- Widerspruch: BA01001F nennt für den FMP55 und für das Anwendungspaket Trennschicht 100 mm, TI01003F nennt für den FMP55 200 mm. Die Seite folgt dem Datenblatt des Geräts.
+- Bodenabstand: Seil über 150 mm, Stab und Koax über 10 mm (BA01001F, TI01004F). Beim FMP55 gelten 10 mm für alle Sonden (TI01003F).
+- Einsatz: FMP55 Trennschicht, FMP56 Schüttgut (nur Seil). „Beheizbar“ beim FMP54 war nicht belegt und ist entfernt.
+
 ## Fehlersuche nach Symptom
 
 - Daten in `eh-fehlersuche.js`, Unterlage je Gerät wie bei den Fehlercodes. Ohne Kennzeichen: Tabelle zur Störungsbehebung. `k`: anderes Kapitel derselben Anleitung, Zuordnung zum Symptom ist von uns. `p`: Praxistipp.
