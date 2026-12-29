@@ -412,7 +412,7 @@ function _pdfZeilen(pdf, zeilen, y) {
 }
 
 function _pdfSeitentext() {
-    const weg = '.action-bar, .description, .desc-wrap, .messstellen, .related-section, .shortcuts-hint, .history-panel, .eh-knoepfe';
+    const weg = '.action-bar, .pruefstand, .description, .desc-wrap, .messstellen, .related-section, .shortcuts-hint, .history-panel, .eh-knoepfe';
     return Array.from(document.querySelector('.container')?.children || []).filter(e => e.offsetParent && !e.matches(weg))
         .flatMap(e => e.innerText.split('\n')).map(z => z.trim()).filter(Boolean).map(z => ['text', z]);
 }
