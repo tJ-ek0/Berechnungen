@@ -497,7 +497,7 @@ const PRINZIPIEN = {
     us_fuellstand: {
         regler: [{ id: 'h', name: 'Füllstand', max: 98, wert: 45, einheit: '%' }, { id: 'T', name: 'Lufttemperatur', min: -10, max: 60, wert: 20, einheit: '°C' }],
         bau(svg) {
-            const tank = mpTank(svg), x = tank.mitte, sperr = (tank.boden - tank.oben) * .08, T = Math.tan(5.5 * Math.PI / 180); // 11° Abstrahlwinkel
+            const tank = mpTank(svg), x = tank.mitte, sperr = (tank.boden - tank.oben) * .08, T = Math.tan(4.5 * Math.PI / 180); // 9° Abstrahlwinkel wie FMU42 (Blockdistanz 0,4 m)
             mpNeu(svg, 'rect', { x: tank.links + 3, y: tank.oben, width: tank.rechts - tank.links - 6, height: sperr, fill: MP.rot, opacity: .3 });
             mpText(svg, tank.links + 10, tank.oben + 17, 'Blockdistanz', { 'text-anchor': 'start', 'font-size': 13 });
             mpKopf(svg, x, tank.oben); mpNeu(svg, 'rect', { x: x - 20, y: 54, width: 40, height: 10, rx: 3, fill: MP.hell });

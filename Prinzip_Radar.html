@@ -35,7 +35,7 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="radar" data-text="Animation: Radar-Füllstand"></div>
-            <p class="mp-hinweis">Zur Anschauung als Puls dargestellt, rund milliardenfach verlangsamt. Gelb: Sendewelle und Oberflächenecho. Blau: Anteil im Medium. Der Kegel hat 8° Öffnungswinkel, der Behälter ist 5 m hoch. Die Höhe des Bodenechos ist angenommen.</p>
+            <p class="mp-hinweis">Zur Anschauung als Puls dargestellt, rund milliardenfach verlangsamt. Gelb: Sendewelle und Oberflächenecho. Blau: Anteil im Medium. Der Kegel hat 8° Öffnungswinkel, der Behälter ist 5 m hoch. Die Höhe des Bodenechos ist angenommen. Das Gerät sitzt nur zur Vereinfachung in der Mitte.</p>
             <article class="mp-text">
                 <p class="mp-kern">Ein freistrahlendes Radar misst den Abstand zur Oberfläche über die Laufzeit von Mikrowellen. An der Grenze zwischen Gas und Medium ändert sich die Dielektrizitätszahl (DK-Wert) sprunghaft. Dort wird ein Teil der Welle zurückgeworfen.</p>
                 <h2>Von der Radarwelle zum Füllstand</h2>
@@ -61,7 +61,7 @@
                 <h3>Schritt 5: Was das Gas über dem Medium ausmacht</h3>
                 <p>Das Gerät rechnet mit der Lichtgeschwindigkeit. In normaler Luft stimmt das praktisch genau. In dichtem Gas und vor allem in Dampf ist die Welle langsamer.</p>
                 <div class="mp-buehne" data-prinzip="gas_tempo" data-text="Animation: Vergleich der Laufzeit im Vakuum und im Gas, das Gerät zeigt einen zu großen Abstand"></div>
-                <p>Das Echo kommt später, das Gerät hält den Abstand für größer und zeigt zu wenig Füllstand an. Die Prozentwerte stammen aus dem Datenblatt des Levelflex. Sie hängen nur vom Gas ab und gelten für freistrahlendes Radar genauso. Die Verzögerung ist im Bild vierfach vergrößert.</p>
+                <p>Das Echo kommt später, das Gerät hält den Abstand für größer und zeigt zu wenig Füllstand an. Die Prozentwerte stammen aus dem Datenblatt des Levelflex. Sie hängen nur vom Gas ab und gelten für freistrahlendes Radar genauso, bei 10 bar nennt das Datenblatt des Micropilot dieselben Zahlen. Die Verzögerung ist im Bild vierfach vergrößert.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Die Antenne bündelt die Mikrowellen zu einem schmalen Kegel. Höhere Frequenz und größere Antenne ergeben einen kleineren Winkel.</li>
@@ -78,7 +78,7 @@
                 <h3>Bodenecho bei kleinem DK-Wert</h3>
                 <p>Im Medium läuft die Welle um den Faktor √ε<sub>r</sub> langsamer. Der Boden erscheint deshalb tiefer, als er ist. Ein Meter Öl mit DK 2,2 verschiebt das Bodenecho um 0,48 m. Bei wenig Öl im Tank kann es stärker sein als das Echo der Oberfläche.</p>
                 <h3>Einfluss des Gases über dem Medium</h3>
-                <p>In Luft bei 1 bar ist der Fehler vernachlässigbar. Hoher Druck und vor allem Dampf bremsen die Welle, und das Gerät misst einen zu großen Abstand. Laut Datenblatt sind es bei Sattdampf mit 10 bar (180 °C) +2,1 % vom Abstand, bei Luft mit 10 bar und 20 °C nur +0,22 %. Manche Dämpfe wie Ammoniak oder Aceton schlucken das Signal zusätzlich.</p>
+                <p>In Luft bei 1 bar ist der Fehler vernachlässigbar. Hoher Druck und vor allem Dampf bremsen die Welle, und das Gerät misst einen zu großen Abstand. Laut Datenblatt sind es bei Sattdampf mit 10 bar (180 °C) +2,1 % vom Abstand, bei Luft mit 10 bar und 20 °C nur +0,22 %. Manche Dämpfe wie Ammoniak oder Aceton schlucken das Signal zusätzlich. Dafür empfiehlt das Datenblatt geführtes Radar, eine andere Messfrequenz oder ein anderes Messprinzip.</p>
                 <div class="mp-paar">
                     <section>
                         <h2>Stärken</h2>
@@ -101,12 +101,12 @@
                 </div>
                 <h2>Tipps für die Anlage</h2>
                 <ul>
-                    <li>Nicht in die Mitte des Deckels setzen, dort können Mehrfachechos entstehen. Zur Wand etwa 1/6 des Durchmessers Abstand halten, das prüft der Radar-Einbau.</li>
+                    <li>Nicht in die Mitte des Deckels setzen, dort können sich Echos überlagern und das Signal auslöschen. Zur Wand etwa 1/6 des Durchmessers Abstand halten, beim FMR60B nie unter 15 cm. Das prüft der Radar-Einbau.</li>
                     <li>Störechoausblendung bei möglichst leerem Behälter aufnehmen und nach Umbauten erneuern.</li>
                     <li>Bleibt der Wert auf fester Höhe stehen, die Echokurve ansehen. Liegt dort ein Einbau, misst das Gerät auf ihn.</li>
                     <li>Kondensat oder Ansatz an der Antenne verstärkt das Signal im Nahbereich und kann ein hohes Füllstandsignal vortäuschen.</li>
                 </ul>
-                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung (Wikipedia)</a>, Endress+Hauser TI01683F, Micropilot FMR60B. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung (Wikipedia)</a>, Endress+Hauser TI01683F, Micropilot FMR60B, und TI01001F, Levelflex. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
             </article>
         </div>
     </div>
