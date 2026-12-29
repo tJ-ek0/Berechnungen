@@ -33,9 +33,28 @@ function csvDateiwahl(laden) {
     flaeche.addEventListener('drop', e => {
         e.preventDefault();
         flaeche.classList.remove('drag-over');
-        if (e.dataTransfer.files.length) laden(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files.length) laden(e.dataTransfer.files[0], e.dataTransfer.files);
     });
-    feld.addEventListener('change', () => { if (feld.files.length) laden(feld.files[0]); });
+    feld.addEventListener('change', () => { if (feld.files.length) laden(feld.files[0], feld.files); });
+}
+
+// ---------- Diagramm ----------
+// Zwei Finger: Die berührten Stellen bleiben unter den Fingern
+function zweiFingerZoom(chart, kleinstes, groesstes) {
+    const c = chart.canvas;
+    let halt = null;
+    const orte = e => { const l = c.getBoundingClientRect().left; return [e.touches[0].clientX - l, e.touches[1].clientX - l].sort((a, b) => a - b); };
+    c.addEventListener('touchstart', e => { halt = e.touches.length === 2 ? orte(e).map(p => chart.scales.x.getValueForPixel(p)) : null; }, { passive: true });
+    c.addEventListener('touchmove', e => {
+        if (!halt || e.touches.length !== 2) return;
+        e.preventDefault();
+        const [a, b] = orte(e), x = chart.scales.x;
+        if (b - a < 15) return;
+        const jePixel = (halt[1] - halt[0]) / (b - a), von = halt[0] - (a - x.left) * jePixel;
+        const min = Math.max(kleinstes, von), max = Math.min(groesstes, von + x.width * jePixel);
+        if (max > min) chart.zoomScale('x', { min, max }, 'none');
+    }, { passive: false });
+    c.addEventListener('touchend', () => { halt = null; });
 }
 
 // ---------- Zeilen und Spalten ----------

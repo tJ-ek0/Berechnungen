@@ -79,6 +79,14 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Nicht belegt: feste Spalten beim MultiRecorder (5 Massendurchfluss kg/s, 6 Dichte g/l, 11 Temperatur °C). Auf der Seite als angenommen gekennzeichnet, eine echte Datei fehlt.
 - Eigene Festlegung: Lücke ab dem 5-Fachen des üblichen Abstands.
 
+## Hüllkurven-Viewer
+
+- Format .curves aus einer echten Datei vom Levelflex FMP55 abgeleitet (Dateiversion 1.00.02, Beschreibung 1.3). Die Datei gehört dem Nutzer und bleibt aus dem Repository, Tests bauen eine eigene.
+- Aufbau: ZIP mit `Content/SequentialRecords/RecordN/Record.xml` (Marken, Werte) und `Curves.xml` (Punkte als Hex, je 4 Byte Float Little Endian, Distanz und Amplitude), dazu `ECDescription.xml` mit deutschen Namen.
+- Belegt an der Datei: Differenzkurve = Hüllkurve − Map (Abweichung höchstens 2 mV), Anfang und Ende stimmen mit XMin und XMax überein.
+- Annahme: Steht nur `Points2` da, ist das die Kurve. Unterscheiden sich `Points1` und `Points2`, werden beide gezeigt.
+- Nicht getestet: andere Geräte, .crv aus dem ToF Tool (BA224F nennt nur den CSV-Export).
+
 ## Ex-i-Nachweis
 
 - Rechenweg, 1-%-Schwelle, Halbierung und Obergrenze 600 nF oder 1 µF: Schulungsunterlage der thuba AG zu EN IEC 60079-14 (dort Abschnitt 6.14.3.3) und Broschüre „Intrinsic Safety“ von Pepperl+Fuchs. Die Norm selbst lag nicht vor.

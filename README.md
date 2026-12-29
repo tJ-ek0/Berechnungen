@@ -139,6 +139,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 |------|-------------|
 | **CSV-Umwandler** | Drag & Drop, Auto-Trennzeichen, Spaltenfilter, 4 Exportformate |
 | **CSV-Visualisierung** | MultiRecorder-Daten als interaktive Graphen mit Zoom und Statistik |
+| **Hüllkurven-Viewer** | Hüllkurven aus FieldCare und DeviceCare (.curves) ansehen, vergleichen, als PDF und CSV speichern |
 
 ---
 
@@ -206,6 +207,7 @@ MIT License — siehe [LICENSE](LICENSE)
 node tests/shared_test.js
 node tests/syntax_check.js
 node tests/csv_test.js             # CSV-Einlesen und beide CSV-Seiten
+node tests/kurven_test.js          # Hüllkurven-Viewer mit selbst gebauter Datei
 node tests/tools_test.js            # alle Seiten im Browser, braucht Playwright
 node tests/tools_test.js Tankinhalt # nur eine Seite
 node tests/funktionen_test.js       # Messstellen, Teilen, Prüfstand, Fehler melden

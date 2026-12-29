@@ -708,6 +708,7 @@ const _TOOL_META = {
     mp_lot:          { title: 'Elektromechanisches Lot', href: 'Prinzip_Lot.html', ic: 'weight' },
     csv:             { title: 'CSV-Umwandler',           href: 'csv.html',               ic: 'list' },
     csvvisu:         { title: 'CSV-Visualisierung',      href: 'csvauswertung.html',     ic: 'chart' },
+    huellkurve:      { title: 'Hüllkurven-Viewer',       href: 'Huellkurven.html',       ic: 'activity' },
 };
 
 const _TOOL_RELATIONS = {
@@ -776,7 +777,7 @@ const _TOOL_RELATIONS = {
     mp_thermisch:    ['normdurchfluss', 'mp_coriolis', 'einbau'],
     mp_us_durchfluss:['schallgeschwindigkeit', 'fliess', 'einbau'],
     mp_radar:        ['radar', 'dkwerte', 'mp_gef_radar'],
-    mp_gef_radar:    ['mp_radar', 'dkwerte', 'tank'],
+    mp_gef_radar:    ['mp_radar', 'dkwerte', 'huellkurve'],
     mp_us_fuellstand:['schallgeschwindigkeit', 'gerinne', 'mp_radar'],
     mp_kapazitiv:    ['dkwerte', 'leitfaehigkeit', 'mp_gef_radar'],
     mp_vibronik:     ['mp_konduktiv', 'mp_kapazitiv', 'dichtetab'],
@@ -792,6 +793,7 @@ const _TOOL_RELATIONS = {
     mp_lot:          ['mp_radar', 'tank', 'mp_gef_radar'],
     csv:             ['csvvisu', 'abweichung', 'kalibrierprotokoll'],
     csvvisu:         ['csv', 'abweichung', 'impuls'],
+    huellkurve:      ['mp_gef_radar', 'mp_radar', 'eh_fehlersuche'],
 };
 
 function injectRelatedTools(toolId) {
@@ -913,6 +915,7 @@ const TOOL_STICHWORTE = {
     kalibrierprotokoll: 'Zertifikat Nachweis Dokumentation As-Found As-Left PDF',
     csv: 'Excel Tabelle Export Trennzeichen konvertieren',
     csvvisu: 'Diagramm Graph Trend Datenlogger Memograph MultiRecorder',
+    huellkurve: 'Echokurve Echo curves crv FieldCare DeviceCare ToF Tool Levelflex Micropilot Prosonic Map Ausblendung Radar',
 };
 
 // Schreibweisen angleichen: ä=ae, ß=ss, m³=m3, – = -, Groß/Klein egal

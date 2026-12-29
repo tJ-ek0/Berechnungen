@@ -1,0 +1,124 @@
+// Hüllkurven-Viewer mit einer selbst gebauten .curves-Datei. Start: node tests/kurven_test.js
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib'), assert = require('assert');
+const ROOT = path.join(__dirname, '..');
+let gut = 0, fehler = 0;
+const pruefe = (name, ist, soll) => {
+    try { assert.deepStrictEqual(ist, soll); gut++; } catch (e) { fehler++; console.log('FEHLER ' + name + ': ' + JSON.stringify(ist) + ' statt ' + JSON.stringify(soll)); }
+};
+
+// ---------- Datei bauen ----------
+function zip(teile) {
+    const vorn = [], hinten = [];
+    let ort = 0;
+    Object.entries(teile).forEach(([name, text], i) => {
+        const roh = Buffer.from(text), art = i % 2 ? 0 : 8, d = art ? zlib.deflateRawSync(roh) : roh, n = Buffer.from(name), k = Buffer.alloc(30), z = Buffer.alloc(46);
+        k.writeUInt32LE(0x04034b50, 0); k.writeUInt16LE(art, 8); k.writeUInt32LE(d.length, 18); k.writeUInt32LE(roh.length, 22); k.writeUInt16LE(n.length, 26);
+        z.writeUInt32LE(0x02014b50, 0); z.writeUInt16LE(art, 10); z.writeUInt32LE(d.length, 20); z.writeUInt32LE(roh.length, 24); z.writeUInt16LE(n.length, 28); z.writeUInt32LE(ort, 42);
+        vorn.push(k, n, d); hinten.push(z, n); ort += 30 + n.length + d.length;
+    });
+    const verz = Buffer.concat(hinten), e = Buffer.alloc(22);
+    e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(Object.keys(teile).length, 10); e.writeUInt32LE(verz.length, 12); e.writeUInt32LE(ort, 16);
+    return Buffer.concat([...vorn, verz, e]);
+}
+const hex = p => { const b = Buffer.alloc(p.length * 8); p.forEach(([x, y], i) => { b.writeFloatLE(x, 8 * i); b.writeFloatLE(y, 8 * i + 4); }); return b.toString('hex').toUpperCase(); };
+const linie = f => Array.from({ length: 41 }, (_, i) => [i / 10 - 1, f(i / 10 - 1)]); // -1 bis 3 m
+const spitze = (m, h) => x => Math.max(0, h * (1 - Math.abs(x - m) / 0.3));
+const BESCHREIBUNG = '<EnvelopeCurve xmlns="urn:test"><Measurement xUnit="m" yUnit="mV"/><Curve uniqueId="crvRawEcho" kind="smCurve" displayMode="byDefault" label="EnvelopeCurve" description="H"><Markers><Marker uniqueId="mrkLn"/></Markers></Curve><Curve uniqueId="crvMap" kind="smCurve" displayMode="byDefault" label="Map" description="M"/><Curve uniqueId="crvThresholdEndOfProbe" kind="smCurve" displayMode="onDemand" label="ThresholdEOP" description="S"/><Marker uniqueId="mrkLn" kind="x" label="LN" description="LN_TT"/><Marker uniqueId="mrkLevel" kind="xy"/>'
+    + '<Localizations>' + [['EnvelopeCurve', 'Hüllkurve'], ['Map', 'Map'], ['ThresholdEOP', 'Schwelle Sondenende'], ['LN', 'LN'], ['LN_TT', 'Sondenlänge']].map(([k, t]) => '<Localization key="' + k + '"><Text locale="en">x</Text><Text locale="de">' + t + '</Text></Localization>').join('') + '</Localizations></EnvelopeCurve>';
+const satz = (nr, echo, zusatz = {}) => ({
+    ['Content/SequentialRecords/Record' + nr + '/Record.xml']: '\ufeff<?xml version="1.0" encoding="utf-8"?><Record><Info DeviceName="TESTGERÄT" TagName="&lt;img src=x onerror=alert(1)&gt;" SerialNumber="0000" Comment="" RecTime="2024-02-01T08:00:' + String(nr).padStart(2, '0') + '.123+01:00" XUnit="' + (zusatz.einheit || 'm') + '"/>'
+        + '<Parameters><Parameter Id="Parameters.SB_FilteredDistance_1" Unit="m" Type="Float4" Quality="Readable" Value="' + echo + '" Label="a|99_DistanceX"/><Parameter Id="Parameters.SB_TankType_1" Unit="" Type="UInt16" Quality="Readable" Value="32816" Enum="b|BypassPipe" Label="c|TankType"/><Parameter Id="Parameters.X" Unit="" Type="Float4" Quality="Invalid" Value="7" Label="d|Hidden"/></Parameters>'
+        + '<Markers><Marker Id="mrkLn" XValue="2.5" YValue="0"/><Marker Id="mrkLevel" XValue="' + echo + '" YValue="200"/><Marker Id="mrkWeit" XValue="9" YValue="0"/></Markers></Record>',
+    ['Content/SequentialRecords/Record' + nr + '/Curves.xml']: '<CurveData><Curves><Curve Id="crvRawEcho" Points1="' + (zusatz.hex || hex(linie(spitze(echo, 200)))) + '" Points2=""/><Curve Id="crvThresholdEndOfProbe" Points1="" Points2="' + hex([[1.5, -90], [3, -80]]) + '"/></Curves></CurveData>',
+});
+const datei = (saetze, version = '1.00.02') => zip({
+    'Content/GeneralInfo.txt': '\ufeffContentVersion=' + version, 'Content/GlobalInfo.xml': '<GlobalInfo DtmType="Testgerät / HART"/>', 'Content/ECDescription.xml': BESCHREIBUNG,
+    ...Object.assign({}, ...saetze), 'Content/SpecialRecords/crvMap/Record.xml': '<Record><Info/></Record>', 'Content/SpecialRecords/crvMap/Curves.xml': '<CurveData><Curve Id="crvMap" Points1="' + hex([[0, -50], [2, -5]]) + '" Points2=""/></CurveData>',
+});
+// Record10 muss nach Record2 kommen
+const normal = datei([satz(1, 1), satz(10, 2), satz(2, 1.5)]);
+
+// ---------- Seite ----------
+const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+(async () => {
+    const server = http.createServer((q, a) => fs.readFile(path.join(ROOT, path.normalize(q.url.split('?')[0])), (e, d) => { a.writeHead(e ? 404 : 200, { 'Content-Type': TYPEN[path.extname(q.url.split('?')[0])] || 'application/octet-stream' }); a.end(d); })).listen(0);
+    await new Promise(f => server.once('listening', f));
+    const browser = await chromium.launch(), basis = 'http://localhost:' + server.address().port + '/';
+    const auf = async (dateien, optionen = {}) => {
+        const ctx = await browser.newContext({ locale: 'de-DE', serviceWorkers: 'block', acceptDownloads: true, viewport: { width: 1280, height: 900 }, ...optionen }), p = await ctx.newPage();
+        p.setDefaultTimeout(8000);
+        p.on('pageerror', e => { fehler++; console.log('FEHLER Seite: ' + e.message); });
+        p.on('dialog', d => { fehler++; console.log('FEHLER: Text aus der Datei wurde ausgeführt'); d.dismiss(); });
+        await p.goto(basis + 'Huellkurven.html');
+        await p.setInputFiles('#fileInput', dateien.map(([name, buffer]) => ({ name, mimeType: 'application/octet-stream', buffer })));
+        await p.waitForFunction(() => !document.getElementById('ergebnis').hidden || !document.getElementById('fehler').classList.contains('is-hidden'));
+        return p;
+    };
+    const text = (p, id) => p.$eval('#' + id, x => x.textContent);
+    const bereich = p => p.evaluate(() => [chart.scales.x.min, chart.scales.x.max].map(x => +x.toFixed(3)));
+    const laden = async (p, knopf) => { const [d] = await Promise.all([p.waitForEvent('download'), p.click(knopf)]); return { name: d.suggestedFilename(), inhalt: fs.readFileSync(await d.path()) }; };
+
+    const pc = async () => {
+        const p = await auf([['probe.curves', normal]]);
+        pruefe('Kopf ohne HTML', await text(p, 'hkGeraet'), 'TESTGERÄT, <img src=x onerror=alert(1)>');
+        pruefe('Reihenfolge', await p.$$eval('#satz option', l => l.map(o => o.textContent)), ['1: 01.02.2024 08:00:01', '2: 01.02.2024 08:00:02', '3: 01.02.2024 08:00:10']);
+        pruefe('Kurven', await p.$$eval('#kurven button', l => l.map(b => b.textContent + ' ' + b.getAttribute('aria-pressed'))), ['Hüllkurve true', 'Schwelle Sondenende false', 'Map true']);
+        pruefe('Punkte', await p.evaluate(() => { const q = saetze[0].kurven[0].punkte; return [q.length, q[0].x, q[20], +q[21].y.toFixed(2)]; }), [41, -1, { x: 1, y: 200 }, 133.33]); // 0,1 m daneben: 200 · (1 − 0,1/0,3)
+        pruefe('Marken', await p.$$eval('#marken tbody tr', l => l.map(r => [...r.cells].map(c => c.textContent))), [['Füllstand', '1,000 m', '200,0 mV'], ['LNSondenlänge', '2,500 m', ''], ['Weitaußerhalb der aufgezeichneten Kurve', '9,000 m', '']]);
+        pruefe('Werte', await p.$$eval('#alleWerte tbody tr', l => l.map(r => [...r.cells].map(c => c.textContent))), [['Distance X', '1 m'], ['Tank Type', 'BypassPipe']]);
+        pruefe('ganze Kurve', await bereich(p), [-1, 3]);
+        await p.click('#messbereich');
+        pruefe('Messbereich', await bereich(p), [-0.125, 2.75]); // LN 2,5 m, minus 5 und plus 10 %
+        await p.click('#weiter');
+        pruefe('Ausschnitt bleibt beim Blättern', [await bereich(p), await p.$eval('#satz', s => s.value)], [[-0.125, 2.75], '1']);
+        await p.click('text=Ganze Kurve');
+        await p.selectOption('#vergleich', '0');
+        pruefe('Vergleich', await p.evaluate(() => chart.data.datasets.map(d => d.label)), ['Hüllkurve', 'Map', 'Vergleich Hüllkurve 01.02.2024 08:00:01']);
+        await p.click('#kurven button:has-text("Map")');
+        const ort = await p.evaluate(() => ({ x: chart.scales.x.getPixelForValue(1.02), y: chart.chartArea.top + 90 }));
+        await p.locator('#bild').hover({ position: ort });
+        pruefe('Ablesen', await p.evaluate(() => [chart.tooltip.title[0], ...chart.tooltip.body.map(b => b.lines[0])]), ['1,000 m', ' 0,0 mV  Hüllkurve', ' 200,0 mV  Vergleich Hüllkurve 01.02.2024 08:00:01']);
+        await p.click('#abspielen');
+        await p.waitForFunction(() => nr === 2 && !uhr);
+        pruefe('Abspielen endet', await text(p, 'abspielen'), 'Abspielen');
+        const csv = await laden(p, 'text=Messpunkte als CSV');
+        pruefe('CSV', [csv.name, ...csv.inhalt.toString().replace('\ufeff', '').split('\r\n').slice(0, 2)], ['probe_3.csv', '"Hüllkurve Distanz (m)";"Hüllkurve (mV)";"Schwelle Sondenende Distanz (m)";"Schwelle Sondenende (mV)";"Map Distanz (m)";"Map (mV)"', '-1;0;1,5;-90;0;-50']);
+        await p.uncheck('#mitNamen');
+        const pdf = await laden(p, 'text=Als PDF speichern');
+        pruefe('PDF ohne Namen', [pdf.name, pdf.inhalt.subarray(0, 4).toString(), /onerror|0000\)|probe/.test(pdf.inhalt.toString('latin1'))], ['Huellkurve_3.pdf', '%PDF', false]);
+        await p.click('.file-remove');
+        pruefe('geschlossen', await p.evaluate(() => [ergebnis.hidden, saetze.length]), [true, 0]);
+        await p.context().close();
+    };
+    const handy = async () => {
+        const p = await auf([['a.curves', normal], ['b.curves', datei([satz(1, 1, { einheit: 'ft' })], '2.0')]], { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+        pruefe('zwei Dateien', [await p.locator('#satz option').count(), await text(p, 'hinweise')], [4, 'b.curves hat die Dateiversion 2.0. Geprüft ist nur 1.00.02. Vergleiche die Kurve mit FieldCare oder DeviceCare.']);
+        await p.selectOption('#vergleich', '3');
+        pruefe('verschiedene Einheiten', /verschiedene Einheiten/.test(await text(p, 'hinweise')), true);
+        await p.click('.hk-mehr summary');
+        pruefe('Handybreite', await p.evaluate(() => document.documentElement.scrollWidth), 390);
+        const c = p.locator('#bild'); await c.scrollIntoViewIfNeeded();
+        const b = await c.boundingBox(), cdp = await p.context().newCDPSession(p), y = b.y + 200, m = b.x + b.width / 2, an = (typ, d) => cdp.send('Input.dispatchTouchEvent', { type: typ, touchPoints: d ? [{ x: m - d, y, id: 0 }, { x: m + d, y, id: 1 }] : [] });
+        await an('touchStart', 40); await an('touchMove', 60); await an('touchMove', 80); await an('touchEnd');
+        const [von, bis] = await bereich(p);
+        pruefe('Zwei Finger', bis - von > 1.7 && bis - von < 2.3, true); // halber Bereich von 4 m
+        await p.context().close();
+    };
+    const kaputt = async () => {
+        for (const [name, inhalt, soll] of [
+            ['x.crv', Buffer.from('abc'), /\.crv aus dem ToF Tool/], ['x.curves', Buffer.from('nur Text'), /keine \.curves-Datei/], ['x.curves', normal.subarray(0, 900), /unvollständig/],
+            ['x.curves', zip({ 'a.txt': 'x' }), /keine Hüllkurven/], ['x.curves', datei([satz(1, 1, { hex: 'ABC' })]), /anders gespeichert/],
+            ['x.curves', datei([satz(1, 1, { hex: hex([[2, 1], [1, 1]]) })]), /anders gespeichert/], ['x.curves', Buffer.alloc(0), /keine \.curves-Datei/],
+        ]) {
+            const p = await auf([[name, inhalt]]);
+            const t = await text(p, 'fehler');
+            pruefe('Meldung ' + soll, soll.test(t) || t, true);
+            await p.context().close();
+        }
+    };
+    await Promise.all([pc, handy, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
+    await browser.close(); server.close();
+    console.log(gut + ' Prüfungen bestanden, ' + fehler + ' Fehler');
+    process.exit(fehler ? 1 : 0);
+})();
