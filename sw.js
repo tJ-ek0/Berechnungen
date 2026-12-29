@@ -15,6 +15,7 @@ const CORE = [
     'extras.js',
     'csv-lesen.js',
     'kurven-lesen.js',
+    'kurvenbilder.js',
     'eh-codes.js',
     'eh-inbetriebnahme.js',
     'eh-fehlersuche.js',

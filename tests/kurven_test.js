@@ -130,6 +130,23 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
         pruefe('Radar ohne Echo', [zeilen.slice(1, 4), /kein Echo gefunden/.test(satz1), marke, /unterhalb der Map ignoriert/.test(await text(p, 'lesen'))], [['Gefundene Echos: keine', 'Absolute Echoamplitude: kein Echo', 'Relative Echoamplitude: kein Echo'], true, 'kein Echo', true]);
         await p.context().close();
     };
+    // Typische Kurvenbilder: Was die Skizze zeigt, muss zur Aussage passen
+    const bilder = async () => {
+        const p = await auf([['g.curves', datei([satz(1, 1, { geraet: 'FMU90' })])]], { viewport: { width: 390, height: 844 } });
+        pruefe('Bilder folgen der Datei', await p.evaluate(() => document.getElementById('bilder').dataset.art), 'ultraschall');
+        await p.click('#bilder [data-art="tdr"]');
+        pruefe('Bilder umschalten', await p.evaluate(() => [document.querySelectorAll('.kb-karte').length, document.activeElement.textContent, document.documentElement.scrollWidth, /NaN|undefined/.test(document.getElementById('bilder').innerHTML)]), [6, 'Levelflex', 390, false]);
+        const fehlt = await p.evaluate(() => Object.entries(KURVENBILDER).flatMap(([art, g]) => g.bilder.flatMap(({ titel, b }) => {
+            const f = Object.fromEntries(b.kurven), signal = f.diff || f.huelle, grenze = x => Math.max(...[f.schwelle, f.bew, f.map].filter((k, i) => k && !(i === 2 && f.diff)).map(k => k(x)).filter(y => y !== null));
+            const frei = []; // Stellen, an denen das Signal über Schwelle und Map liegt
+            for (let x = 9; x <= 88; x++) if (signal(x) > grenze(x)) frei.push(x);
+            const ok = b.misst === undefined ? !frei.length : frei.includes(b.misst) && signal(b.misst) > grenze(b.misst) + 5;
+            const richtig = (b.misst === b.echt) === (titel === 'So soll es aussehen') || b.echt === undefined;
+            return ok && richtig ? [] : [art + ': ' + titel];
+        })));
+        pruefe('Skizzen passen zur Aussage', fehlt, []);
+        await p.context().close();
+    };
     const kaputt = async () => {
         for (const [name, inhalt, soll] of [
             ['x.crv', Buffer.from('abc'), /\.crv aus dem ToF Tool/], ['x.curves', Buffer.from('nur Text'), /keine \.curves-Datei/], ['x.curves', normal.subarray(0, 900), /unvollständig/],
@@ -142,7 +159,7 @@ const TYPEN = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
             await p.context().close();
         }
     };
-    await Promise.all([pc, handy, geraete, radar, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
+    await Promise.all([pc, handy, geraete, radar, bilder, kaputt].map(f => f().catch(e => { fehler++; console.log('FEHLER ' + f.name + ': ' + e.message.split('\n').slice(0, 4).join(' ')); })));
     await browser.close(); server.close();
     console.log(gut + ' Prüfungen bestanden, ' + fehler + ' Fehler');
     process.exit(fehler ? 1 : 0);

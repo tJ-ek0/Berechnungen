@@ -14,6 +14,7 @@ Dateien mit echten Messdaten gehören nicht in dieses Repository.
 
 ### Danach
 
+- [x] Typische Kurvenbilder für Levelflex, Micropilot und Prosonic (`kurvenbilder.js`), Texte nach den Betriebsanleitungen.
 - [ ] Hinweis „nur mit Dateien von … geprüft“ für weitere geprüfte Geräte entfernen (`GEPRUEFT` in `Huellkurven.html`). FMP und FMR6x sind erledigt.
 - [ ] Abstand der Echospitze zur Bewertungskurve in dB anzeigen: beim Micropilot erledigt, beim Prosonic offen.
 

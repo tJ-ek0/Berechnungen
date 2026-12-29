@@ -915,7 +915,7 @@ const TOOL_STICHWORTE = {
     kalibrierprotokoll: 'Zertifikat Nachweis Dokumentation As-Found As-Left PDF',
     csv: 'Excel Tabelle Export Trennzeichen konvertieren',
     csvvisu: 'Diagramm Graph Trend Datenlogger Memograph MultiRecorder',
-    huellkurve: 'Echokurve Echo curves crv FieldCare DeviceCare ToF Tool Levelflex Micropilot Prosonic Map Ausblendung Radar',
+    huellkurve: 'Echokurve Echo curves crv FieldCare DeviceCare ToF Tool Levelflex Micropilot Prosonic Map Ausblendung Radar Fehlerbild Kurvenbild Mehrfachecho Störecho',
 };
 
 // Schreibweisen angleichen: ä=ae, ß=ss, m³=m3, – = -, Groß/Klein egal
