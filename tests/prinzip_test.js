@@ -66,7 +66,7 @@ const SCHRITTE = {
         SOLL[n][1].forEach(s => ok(text.includes(s), n + ': ' + s + ' fehlt in ' + text.replace(/\n+/g, ' ')));
         // Alle Endstellungen
         const enden = await p.evaluate(() => [...document.querySelectorAll('[data-regler]')].map(e => [e.dataset.regler, e.options ? [...e.options].map(o => o.value) : [e.min, e.max]]));
-        for (const x of enden[0][1]) for (const y of (enden[1] || [0, ['']])[1]) { const t = await setze({ [enden[0][0]]: x, ...(enden[1] ? { [enden[1][0]]: y } : {}) }); ok(!/NaN|Infinity|undefined/.test(t + await bild()), n + ': kaputt bei ' + x + '/' + y); }
+        for (const x of enden[0][1]) for (const y of (enden[1] || [0, ['']])[1]) { const t = await setze({ [enden[0][0]]: x, ...(enden[1] ? { [enden[1][0]]: y } : {}), ...Object.fromEntries(enden.slice(2).map(([k, v]) => [k, v[enden[1][1].indexOf(y) % v.length]])) }); ok(!/NaN|Infinity|undefined/.test(t + await bild()), n + ': kaputt bei ' + x + '/' + y); }
         // Kleine Bühnen im Text (Herleitung der Corioliskraft): bewegen sich, vertragen Endstellungen, rechnen 2 · m · ω · v
         for (const e of await p.$$('.mp-text .mp-buehne')) {
             const name = n + '/' + await e.getAttribute('data-prinzip'), lage = () => e.evaluate(x => x.querySelector('svg').innerHTML);

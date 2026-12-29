@@ -306,7 +306,7 @@ Object.assign(PRINZIPIEN, {
     usd_beide: {
         regler: [{ id: 'T', name: 'Wassertemperatur', min: 0, max: 80, wert: 30, einheit: '°C' }, vRegler(5, 2)],
         bau(svg) {
-            const bahn = [[100, 'mit der Strömung', MP.gelb], [200, 'gegen die Strömung', MP.blau]].map(([y, n, f]) => { mpTitel(svg, 40, y - 30, n, f); mpNeu(svg, 'line', { x1: 40, x2: 520, y1: y, y2: y, stroke: MP.wand, 'stroke-width': 3 }); [32, 520].forEach(x => mpKasten(svg, x, y - 14, 10, 28, MP.hell, { rx: 3 })); return { y, p: mpPunkt(svg, 9, f), t: mpTitel(svg, 540, y + 6, '', f) }; });
+            const bahn = [[100, 'mit der Strömung', MP.gelb], [200, 'gegen die Strömung', MP.blau]].map(([y, n, f]) => { mpTitel(svg, 40, y - 30, n, f); mpNeu(svg, 'line', { x1: 40, x2: 520, y1: y, y2: y, stroke: MP.wand, 'stroke-width': 3 }); [32, 520].forEach(x => mpKasten(svg, x, y - 14, 10, 28, MP.hell, { rx: 3 })); return { y, p: mpPunkt(svg, 9, f), t: mpTitel(svg, 430, y - 30, '', f) }; });
             mpTitel(svg, 40, 262, 'Aus zwei Zeiten', MP.hell); mpTitel(svg, 40, 318, 'Aus nur einer Zeit', MP.rot);
             mpNeu(svg, 'line', { x1: 400, x2: 400, y1: 240, y2: 336, stroke: MP.wand, 'stroke-width': 2 }); const gut = mpKasten(svg, 400, 248, 0, 18, MP.hell), falsch = mpKasten(svg, 400, 304, 0, 18, MP.rot);
             const L = .1 * Math.SQRT2, cos = Math.SQRT1_2; let t = 0;

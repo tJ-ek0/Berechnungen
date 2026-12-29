@@ -468,7 +468,7 @@ const PRINZIPIEN = {
                     p => p ? drin(x, p[0], p[1], halb(p[0] - 78 + (p[1] < 0 ? tank.boden - p[0] : 0)), p[2] * (1 - r * .7), p[0] >= y ? [y - 1, tank.boden] : [76, y]) : drin(x, null, 1, 0));
                 const schein = y + (tank.boden - y) * n, sb = dicht ? 0 : 120 * Math.exp(-(tank.boden - y) / 260);
                 echo([[tank.oben + 4, 60, 7], [y, 190 * r, 5], ...(sb ? [[schein, sb, 5]] : [])], y);
-                boden.style.display = sb && schein < 350 ? '' : 'none'; mpSetz(boden, { x: 414 + sb, y: schein + 6 });
+                boden.style.display = sb && schein < 350 ? '' : 'none'; mpSetz(boden, { x: Math.min(414 + sb, 496), y: schein + (sb > 104 ? -16 : 6) });
                 const d = 5 * (1 - w.h / 100);
                 return [['Laufzeit', mpDe(2 * d / .299792, 1) + ' ns'], ['Abstand', mpDe(d, 2) + ' m'], ['Füllstand', mpDe(5 - d, 2) + ' m'], ['Reflektierte Leistung', mpDe(r * r * 100, 0) + ' %']];
             };
@@ -488,7 +488,7 @@ const PRINZIPIEN = {
                 welle(dt, y, n, dicht, p => zeige(ringe[0], p, p && p[2] || .3 + r * .7, 60, y + 1), p => zeige(ringe[1], p, p ? p[2] * (1 - r * .7) : 0, p && p[0] >= y ? y - 1 : 60, p && p[0] >= y ? ende + 1 : y));
                 const schein = y + Math.max(0, ende - y) * n, sb = dicht ? 0 : 120 * Math.exp(-(ende - y) / 260);
                 echo([[tank.oben + 4, 60, 7], [y, 190 * r, 5], ...(sb ? [[schein, sb, 5]] : [])], y);
-                boden.style.display = sb && schein < 350 ? '' : 'none'; mpSetz(boden, { x: 414 + sb, y: schein + 6 });
+                boden.style.display = sb && schein < 350 ? '' : 'none'; mpSetz(boden, { x: Math.min(414 + sb, 496), y: schein + (sb > 104 ? -16 : 6) });
                 const d = 5 * (1 - w.h / 100);
                 return [['Laufzeit', mpDe(2 * d / .299792, 1) + ' ns'], ['Abstand', mpDe(d, 2) + ' m'], ['Füllstand', mpDe(5 - d, 2) + ' m'], ['Reflektierte Leistung', mpDe(r * r * 100, 0) + ' %']];
             };

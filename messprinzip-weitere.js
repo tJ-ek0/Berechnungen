@@ -30,6 +30,7 @@ const GN = 9.80665;
 /* Schwinggabel, vereinfachtes Modell: Zinken 40 mm, voll bedeckt mit Wasser kommt die Hälfte der schwingenden Masse dazu (angenommen).
    Der Schaltpunkt in mm über der Spitze folgt dem Diagramm „Schaltpunktabweichung über Dichte“ für den Liquiphant FTL51B aus 316L,
    Einstellung über 0,7 g/cm³: abgelesen 0,7 → +4 mm, 1,0 → 13 mm, 1,5 → −2,4 mm, 2,0 → −3,3 mm. Näherung 7,9 + 5,1 / ρ^1,5.
+   Unter 9,7 mm (2 g/cm³) gibt das Diagramm nichts her, der Verlauf dort ist geschätzt.
    Daraus ergibt sich, wie stark das Medium bei welcher Eintauchtiefe mitschwingt (Wasser am Schaltpunkt = 1). */
 const GABEL = { punkt: rho => 7.9 + 5.1 / (rho / 1000) ** 1.5, last: t => t <= 9.7 ? .5 * (Math.max(0, t) / 9.7) ** 3.6 : ((t - 7.9) / 5.1) ** (2 / 3), anteil: c => GABEL.last(40 * mpKlemm(c)) / GABEL.last(40), f: (rho, c) => 1 / Math.sqrt(1 + .5 * rho / 1000 * GABEL.anteil(c)) };
 GABEL.grenze = GABEL.f(1000, 13 / 40);
@@ -288,10 +289,11 @@ Object.assign(PRINZIPIEN, {
         regler: [{ id: 'm', name: 'Temperatur an der Messstelle', max: 400, step: 5, wert: 200, einheit: '°C' }, { id: 'v', name: 'Temperatur der Klemmen', max: 60, wert: 25, einheit: '°C' }],
         bau(svg) {
             const id = 'mpg' + Math.random().toString(36).slice(2, 8), g = mpNeu(mpNeu(svg, 'defs'), 'linearGradient', { id }), s = [0, 1].map(i => mpNeu(g, 'stop', { offset: i })); [90, 200].forEach((y, i) => { const e = mpNeu(svg, 'path', { d: `M80 145L120 ${y}H470`, fill: 'none', stroke: `url(#${id})`, 'stroke-width': 18, 'stroke-linejoin': 'round' }); }); mpText(svg, 300, 70, 'Nickel-Chrom'); mpText(svg, 300, 236, 'Nickel'); const p = mpPunkt(svg, 18, MP.rot); mpSetz(p, { cx: 80, cy: 145 });
-            const Q = mpReihe(34, i => ({ s: mpZufall(i), z: i % 2, o: (mpZufall(i + 70) - .5) * 10, e: mpPunkt(svg, 3.6, MP.hell) })); mpNeu(svg, 'circle', { cx: 520, cy: 145, r: 46, fill: MP.dunkel, stroke: MP.wand, 'stroke-width': 3 }); mpKurve(svg, MP.wand, 4).setAttribute('d', 'M470 90H520V99M470 200H520V191'); const vt = mpText(svg, 520, 152, ''); mpTitel(svg, 40, 316, 'Messstelle', MP.rot); mpText(svg, 480, 316, 'Klemmen', { style: 'fill:' + MP.blau }); let t = 0;
+            const Q = mpReihe(34, i => ({ s: mpZufall(i), z: i % 2, o: (mpZufall(i + 70) - .5) * 10, e: mpPunkt(svg, 3.6, MP.hell) })); mpNeu(svg, 'circle', { cx: 520, cy: 145, r: 46, fill: MP.dunkel, stroke: MP.wand, 'stroke-width': 3 }); mpKurve(svg, MP.wand, 4).setAttribute('d', 'M470 90H520V99M470 200H520V191'); const vt = mpText(svg, 520, 152, ''); mpText(svg, 494, 82, '+'); mpText(svg, 494, 226, '−'); mpTitel(svg, 40, 316, 'Messstelle', MP.rot); mpText(svg, 480, 316, 'Klemmen', { style: 'fill:' + MP.blau }); let t = 0;
             return (dt, w) => {
                 t += dt; s[0].setAttribute('stop-color', mpFarbe(w.m / 400)); s[1].setAttribute('stop-color', mpFarbe(w.v / 400)); p.style.fill = mpFarbe(w.m / 400); const U = TK.u(w.m) - TK.u(w.v), k = mpKlemm((w.m - w.v) / 400, -.2, 1);
-                Q.forEach((q, i) => { const e = q.s ** (1 / (1 + 1.6 * Math.max(0, k) * (q.z ? .4 : 1))), hz = 2 + 6 * (1 - e) * w.m / 400; mpSetz(q.e, { cx: 124 + 336 * e + hz * Math.sin(t * 9 + i * 3), cy: (q.z ? 200 : 90) + q.o + hz * .3 * Math.cos(t * 8 + i) }); });
+                Q.forEach((q, i) => { const h = 1.6 * Math.max(0, k), e = q.s ** (q.z ? 1 / (1 + h) : 1 + h), // Nickel: Elektronen zum kalten Ende, Nickel-Chrom: umgekehrt
+                     hz = 2 + 6 * (1 - e) * w.m / 400; mpSetz(q.e, { cx: 124 + 336 * e + hz * Math.sin(t * 9 + i * 3), cy: (q.z ? 200 : 90) + q.o + hz * .3 * Math.cos(t * 8 + i) }); });
                 vt.textContent = (U < 0 ? '−' : '') + mpDe(Math.abs(U), 2); const f = TK.t(U);
                 return [['Spannung', (U < 0 ? '−' : '') + mpDe(Math.abs(U), 2) + ' mV'], ['Entspricht für sich', mpDe(f, 0) + ' °C'], ['Dazu Klemmen', mpDe(TK.u(w.v), 2) + ' mV'], ['Mit Ausgleich', mpDe(TK.t(U + TK.u(w.v)), 0) + ' °C']];
             };

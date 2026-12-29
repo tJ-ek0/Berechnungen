@@ -35,7 +35,7 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="radiometrie" data-text="Animation: Strahler, Behälter und Detektor, die Flüssigkeit schwächt die Strahlung"></div>
-            <p class="mp-hinweis">Gelbe Punkte: Gammaquanten. Blaue Punkte: Lichtblitze im Detektor. Gerechnet mit Wasser und 1 m Behälterdurchmesser, für den leeren Behälter mit den üblichen Auslegungswerten des Gammapilot FMG50. Streustrahlung ist vernachlässigt.</p>
+            <p class="mp-hinweis">Gelbe Punkte: Gammaquanten. Blaue Punkte: Lichtblitze im Detektor. Gerechnet mit Wasser und 1 m Behälterdurchmesser, für den leeren Behälter mit den üblichen Auslegungswerten des Gammapilot FMG50. Die Streustrahlung steckt pauschal in der Halbwertschicht.</p>
             <article class="mp-text">
                 <p class="mp-kern">Ein Strahler sendet Gammastrahlung quer durch den Behälter. Das Medium schwächt sie. Gegenüber zählt ein Detektor, wie viel ankommt. Voller Behälter bedeutet wenig Strahlung, leerer viel. Berührt wird das Medium dabei nie.</p>
                 <h2>Vom Gammaquant zum Füllstand</h2>
@@ -51,11 +51,11 @@
                 <h3>Schritt 3: Zählen heißt schwanken</h3>
                 <p>Im Detektor erzeugt jedes gestoppte Quant einen Lichtblitz. Das Gerät zählt die Blitze. Wann ein Atom zerfällt, ist Zufall, deshalb ist jede Zählung etwas anders.</p>
                 <div class="mp-buehne" data-prinzip="rdm_zaehl" data-text="Animation: Schwankender Messwert je nach Impulsrate und Messzeit"></div>
-                <p>Die Schwankung beträgt im Mittel √N bei N gezählten Impulsen. Bei 100 Impulsen sind das 10 %, bei 10 000 nur noch 1 %. Ruhiger wird der Wert also durch mehr Strahlung oder längeres Mitteln. Mehr Strahlung will man aus Strahlenschutzgründen nicht, darum stellt man eine Dämpfung ein. Dafür folgt die Anzeige langsamer.</p>
+                <p>Die Schwankung beträgt im Mittel √N bei N gezählten Impulsen. Bei 100 Impulsen sind das 10 %, bei 10 000 nur noch 1 %. Ruhiger wird der Wert also durch mehr Strahlung oder längeres Mitteln. Laut Datenblatt rechnet man bei der Planung mit dem Doppelten, darin liegen etwa 95 % aller Messwerte. Mehr Strahlung will man aus Strahlenschutzgründen nicht, darum stellt man eine Dämpfung ein. Dafür folgt die Anzeige langsamer.</p>
                 <h3>Schritt 4: Der Strahler wird schwächer</h3>
                 <p>Mit jedem Zerfall gibt es weniger Atome, die noch strahlen. Vergleiche beide Strahler über die Jahre.</p>
                 <div class="mp-buehne" data-prinzip="rdm_alter" data-text="Animation: Aktivität sinkt mit den Jahren, ohne Ausgleich zeigt das Gerät zu viel Füllstand"></div>
-                <p>Weniger Strahlung am Detektor sieht aus wie mehr Füllstand. Ohne Korrektur würde ein leerer Behälter langsam voll erscheinen. Das Gerät kennt deshalb Isotop und Abgleichdatum und rechnet den Zerfall heraus. Cäsium-137 halbiert sich in 30,2 Jahren, Cobalt-60 schon in 5,3 Jahren. Irgendwann reicht die Impulsrate nicht mehr, und der Strahler muss getauscht werden.</p>
+                <p>Weniger Strahlung am Detektor sieht aus wie mehr Füllstand. Ohne Korrektur würde ein leerer Behälter langsam voll erscheinen. Im Bild ist vereinfacht angenommen, dass bei vollem Behälter gar keine Strahlung ankommt. Das Gerät kennt deshalb Isotop und Abgleichdatum und rechnet den Zerfall heraus. Cäsium-137 halbiert sich in 30,2 Jahren, Cobalt-60 schon in 5,3 Jahren. Irgendwann reicht die Impulsrate nicht mehr, und der Strahler muss getauscht werden.</p>
                 <h2>So läuft die Messung ab</h2>
                 <ol>
                     <li>Der Strahler im Schutzbehälter sendet einen gebündelten Fächer durch den Behälter.</li>
@@ -81,8 +81,8 @@
                         <ul>
                             <li>Misst von außen, ganz ohne Öffnung im Behälter</li>
                             <li>Für extreme Drücke, Temperaturen und aggressive Medien</li>
-                            <li>Unabhängig von Rührwerken, Schaumfarbe und Chemie</li>
-                            <li>Nachrüstbar im laufenden Betrieb</li>
+                            <li>Unabhängig von DK-Wert, Leitfähigkeit und Chemie des Mediums</li>
+                            <li>Nachrüstbar, ohne den Behälter zu öffnen</li>
                         </ul>
                     </section>
                     <section>
