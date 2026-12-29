@@ -1,7 +1,8 @@
 // Service Worker — macht die Tools offline nutzbar (PWA)
-// Strategie: Stale-While-Revalidate für alle Same-Origin-GETs,
-// Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v15';
+// Strategie: Seiten, Skripte und Stile zuerst aus dem Netz, damit Seite und Skript immer zusammenpassen.
+// Antwortet das Netz nicht binnen 3 s, kommt die gespeicherte Fassung. Schriften, Bilder und Bibliotheken
+// kommen sofort aus dem Speicher. Kern-Dateien werden bei der Installation vorgeladen.
+const CACHE = 'techtools-v16';
 
 const CORE = [
     './',
@@ -13,6 +14,7 @@ const CORE = [
     'isotope.js',
     'extras.js',
     'messprinzip.js',
+    'messprinzip-schritte.js',
     'messprinzip.css',
     'sicherung.js',
     'lib/qrcode.js',
@@ -53,7 +55,7 @@ const CORE = [
 self.addEventListener('install', (e) => {
     e.waitUntil(
         caches.open(CACHE)
-            .then(c => c.addAll(CORE))
+            .then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))) // am Browser-Zwischenspeicher vorbei
             .catch(() => {}) // einzelne Fehlschläge dürfen die Installation nicht blockieren
             .then(() => self.skipWaiting())
     );
@@ -76,15 +78,19 @@ self.addEventListener('fetch', (e) => {
     // und müssen auch offline aufgehen. Die Werte liest die Seite selbst aus der URL.
     const key = url.origin + url.pathname;
 
+    const frisch = e.request.mode === 'navigate' || (/\.(html|js|css)$/.test(url.pathname) && !url.pathname.includes('/lib/'));
+
     e.respondWith(
         caches.open(CACHE).then(async (cache) => {
             const cached = await cache.match(key);
-            const network = fetch(e.request).then((resp) => {
+            // no-cache: beim Server nachfragen, statt eine bis zu 10 Minuten alte Browserkopie zu nehmen
+            const network = fetch(url.href, { cache: 'no-cache' }).then((resp) => {
                 if (resp && resp.ok) cache.put(key, resp.clone());
                 return resp;
-            }).catch(() => cached);
-            // Cache sofort liefern, im Hintergrund aktualisieren
-            return cached || network;
+            }).catch((f) => { if (cached) return cached.clone(); throw f; });
+            if (!cached) return network;
+            if (!frisch) { network.catch(() => {}); return cached; }
+            return Promise.race([network, new Promise(r => setTimeout(() => r(cached), 3000))]);
         })
     );
 });
