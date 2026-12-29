@@ -9,14 +9,14 @@ const IBN_VERDRAHTUNG = [
     ['Potenzialausgleich und Deckel', 'Erdung anschließen, Gehäusedeckel fest schließen.', ''],
 ];
 const IBN_ENDE = [
-    ['Ausgang prüfen', 'Strom an der Steuerung mit dem Messwert am Gerät vergleichen. Dazu am besten 4, 12 und 20 mA simulieren und die Simulation danach wieder ausschalten.', ''],
+    ['Ausgang prüfen', 'Strom an der Steuerung mit dem Messwert am Gerät vergleichen. Praxistipp: 4, 12 und 20 mA simulieren und die Simulation danach wieder ausschalten.', ''],
     ['Diagnose prüfen und dokumentieren', 'Es darf keine Meldung anstehen. Einstellungen sichern und bei Bedarf das Gerät gegen Verstellen sperren.', ''],
 ];
 const IBN_EINBAU = ['Gerät und Messstelle vergleichen', 'Gerät unbeschädigt? Passen Prozesstemperatur, Prozessdruck, Umgebungstemperatur und Messbereich laut Typenschild? Vor Regen und direkter Sonne geschützt?', ''];
 const IBN_ROHR = [IBN_EINBAU, ['Pfeil in Fließrichtung', 'Der Pfeil auf dem Gerät muss in die Richtung zeigen, in die der Messstoff fließt.', '']];
 
-const IBN_MID_LAGE = ['Lage des Geräts wählen', 'Die Achse der Messelektroden soll waagerecht liegen, sonst stören Luftblasen. Die Leerrohrüberwachung arbeitet nur, wenn der Messumformer nach oben zeigt. Bei großer Hitze gehört er nach unten, dann ohne Leerrohrüberwachung.', ''];
-const IBN_MID_ERDUNG = ['Messstoff erden', 'Messstoff, Sensor und Messumformer müssen auf gleichem elektrischem Potenzial liegen, sonst wird die Messung unruhig oder falsch. Bei Kunststoffrohr oder isolierender Auskleidung braucht es Erdungsscheiben. Erdungskabel mit mindestens 6 mm² verwenden.', ''];
+const IBN_MID_LAGE = ['Lage des Geräts wählen', 'In senkrechter Leitung arbeitet auch die Leerrohrüberwachung gut. In waagerechter Leitung soll die Achse der Messelektroden waagerecht liegen, sonst stören Luftblasen. Der Messumformer kommt dann nach oben, nicht zur Seite. Bei großer Hitze gehört er nach unten, dann ist die Leerrohrüberwachung nicht verlässlich.', ''];
+const IBN_MID_ERDUNG = ['Messstoff erden', 'Messstoff, Sensor und Messumformer müssen auf gleichem elektrischem Potenzial liegen, sonst ist die Messung unzuverlässig und das Gerät kann ausfallen. Bei Kunststoffrohr oder isolierender Auskleidung braucht es Erdungsscheiben. Erdungskabel mit mindestens 6 mm² verwenden.', ''];
 const IBN_MID_DICHTUNG = ['Dichtungen und Schrauben', 'Die Dichtung darf nicht in das Rohr ragen. Keine leitende Dichtmasse wie Graphit verwenden, sie kann das Messsignal kurzschließen. Anziehdrehmomente aus der Anleitung einhalten.', ''];
 const IBN_MID_ORT = ['Rohr bleibt voll', 'Am besten in eine Steigleitung einbauen, nicht am höchsten Punkt und nicht vor einem freien Auslauf nach unten. Bei Fallleitungen ab 5 m Länge braucht es dahinter einen Siphon mit Belüftungsventil, bei teilgefüllten Rohren mit Gefälle einen Düker.', ''];
 const IBN_MID_PUMPE = ['Hinter die Pumpe, nicht davor', 'Unterdruck auf der Saugseite kann die Auskleidung beschädigen. Bei Kolben-, Membran- und Schlauchpumpen zusätzlich einen Pulsationsdämpfer einsetzen.', ''];
@@ -27,7 +27,7 @@ const EH_IBN = [
     { key: 'promag', name: 'Promag P 300', gruppe: 'Durchfluss', quelle: 'BA01393D, Promag P 300', teile: [
         ['Einbau', [...IBN_ROHR,
             ['Rohr bleibt voll', 'Am besten in eine Steigleitung einbauen. Bei Fallleitungen ab 5 m Länge braucht es dahinter einen Siphon mit Belüftungsventil, bei teilgefüllten Rohren mit Gefälle einen Düker.', ''],
-            IBN_MID_LAGE,
+            IBN_MID_LAGE, IBN_MID_PUMPE, IBN_MID_DICHTUNG,
             ['Gerade Strecken einhalten', 'Mindestens 5 × DN davor und 2 × DN dahinter. Das Tool „Einlaufstrecken“ rechnet das in Meter um.', ''],
             ['Leitfähigkeit prüfen', 'Der Messstoff braucht mindestens 5 µS/cm. Öl und vollentsalztes Wasser liegen meist darunter, dann misst das Gerät nicht.', '']]],
         ['Anschluss', [...IBN_VERDRAHTUNG, IBN_MID_ERDUNG]],
@@ -37,14 +37,14 @@ const EH_IBN = [
             ['Schleichmenge einstellen', 'Unter diesem Wert zeigt das Gerät null an. Das verhindert falsche Mengen bei Stillstand.', 'Setup'],
             ['Leerrohrüberwachung einschalten und abgleichen', 'Ab Werk ist sie aus. Nacheinander Leerrohrabgleich bei leerem und Vollrohrabgleich bei vollem Rohr ausführen und auf „Ok“ warten.', 'Setup → Leerrohrüberwachung'],
             ['Einbaurichtung anpassen', 'Nur nötig, wenn das Gerät gegen die Pfeilrichtung eingebaut werden musste.', 'Setup → Erweitertes Setup → Sensorabgleich']]],
-        ['Prüfen', [['Kein Nullpunktabgleich nötig', 'Die Anleitung nennt keinen. Prüfe nur, ob bei stehendem, vollem Rohr null angezeigt wird.', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Kein Nullpunktabgleich nötig', 'Die Anleitung nennt keinen. Praxistipp: Prüfe nur, ob bei stehendem, vollem Rohr null angezeigt wird.', ''], ...IBN_ENDE]]] },
 
     { key: 'promagW400', name: 'Promag W 400', gruppe: 'Durchfluss', quelle: 'BA01063D, Promag W 400', teile: [
         ['Einbau', [...IBN_ROHR, IBN_MID_ORT, IBN_MID_LAGE, IBN_MID_PUMPE, IBN_MID_HALT,
             ['Gerade Strecken einhalten', 'Üblich sind mindestens 5 × DN davor und 2 × DN dahinter. Das Tool „Einlaufstrecken“ kennt auch die Bauarten, die weniger brauchen.', ''],
             IBN_MID_DICHTUNG,
             ['Leitfähigkeit prüfen', 'Der Messstoff braucht mindestens 5 µS/cm. Bei getrennter Ausführung hängt die erlaubte Kabellänge von der Leitfähigkeit ab.', ''],
-            ['Einbau unter Wasser oder im Erdreich', 'Nur mit einer dafür bestellten Ausführung in IP68. Im Erdreich ist nur die getrennte Ausführung erlaubt. Auch Wassertiefe und Einsatzdauer sind begrenzt.', '']]],
+            ['Einbau unter Wasser oder im Erdreich', 'Nur die getrennte Ausführung in IP68, die dafür bestellt wurde. Auch Wassertiefe und Einsatzdauer sind begrenzt.', '']]],
         ['Anschluss', [...IBN_VERDRAHTUNG, IBN_MID_ERDUNG, IBN_MID_GETRENNT]],
         ['Einstellen', [
             ['Sprache, Messstelle und Einheiten', 'Zuerst die Sprache, dann Messstellenbezeichnung und Einheiten für Durchfluss und Volumen einstellen.', 'Setup'],
@@ -53,7 +53,7 @@ const EH_IBN = [
             ['Leerrohrüberwachung einschalten', 'Ab Werk ist sie aus, aber schon mit Wasser von etwa 500 µS/cm abgeglichen.', 'Setup → Leerrohrüberwachung'],
             ['Leerrohrüberwachung bei Bedarf neu abgleichen', 'Vollrohrabgleich bei vollem Rohr, wenn die Leitfähigkeit niedriger ist. Leerrohrabgleich bei leerem Rohr, wenn das Kabel länger als 50 m ist. Der Fortschritt muss danach „Ok“ zeigen.', 'Setup → Leerrohrüberwachung → Neuer Abgleich'],
             ['Einbaurichtung anpassen', 'Nur nötig, wenn das Gerät gegen die Pfeilrichtung eingebaut werden musste.', 'Setup → Erweitertes Setup → Sensorabgleich']]],
-        ['Prüfen', [['Anzeige bei Stillstand prüfen', 'Rohr voll, Ventile zu: Das Gerät soll null anzeigen.', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Anzeige bei Stillstand prüfen', 'Praxistipp: Rohr voll, Ventile zu: Das Gerät soll null anzeigen.', ''], ...IBN_ENDE]]] },
 
     { key: 'promagW10', name: 'Promag W 10', gruppe: 'Durchfluss', quelle: 'BA02070D, Promag W 10', teile: [
         ['Einbau', [...IBN_ROHR, IBN_MID_ORT, IBN_MID_LAGE, IBN_MID_PUMPE, IBN_MID_HALT,
@@ -66,7 +66,7 @@ const EH_IBN = [
             ['Falls mit SmartBlue: anmelden', 'Bluetooth am Handy einschalten und das Gerät auswählen. Benutzername „admin“, das erste Passwort ist die Seriennummer auf dem Typenschild des Messumformers.', ''],
             ['Assistent durchgehen', 'Er führt durch alle Werte, die für die Inbetriebnahme nötig sind.', 'Benutzerführung → Inbetriebnahme'],
             ['Eigene Passwörter setzen', 'Freigabecode (ab Werk 0000) und Bluetooth-Passwort bei der Inbetriebnahme neu festlegen und sicher aufbewahren.', 'Bluetooth: System → Konnektivität → Bluetooth Konfiguration']]],
-        ['Prüfen', [['Anzeige bei Stillstand prüfen', 'Rohr voll, Ventile zu: Das Gerät soll null anzeigen.', ''], ...IBN_ENDE,
+        ['Prüfen', [['Anzeige bei Stillstand prüfen', 'Praxistipp: Rohr voll, Ventile zu: Das Gerät soll null anzeigen.', ''], ...IBN_ENDE,
             ['Schreibschutz bei Bedarf einschalten', 'Der Schalter sitzt auf der Rückseite des Anzeigemoduls. Danach lassen sich Werte nur noch lesen.', '']]]] },
 
     { key: 'promass', name: 'Promass F 300', gruppe: 'Durchfluss', quelle: 'BA01485D, Promass F 300', teile: [
@@ -83,7 +83,7 @@ const EH_IBN = [
             ['Prüfen, ob ein Nullpunktabgleich überhaupt nötig ist', 'Grundsätzlich nicht. Sinnvoll ist er nur bei höchsten Ansprüchen und kleinen Mengen, bei extremer Temperatur oder Zähigkeit und bei Gas mit niedrigem Druck.', ''],
             ['Falls ja: Bedingungen herstellen', 'Rohr voll, kein Durchfluss, Ventile dicht, keine Gasblasen, Temperatur und Druck wie im Betrieb und ruhig.', ''],
             ['Falls ja: Nullpunkt prüfen, dann justieren', 'Zuerst die Verifizierung ausführen. Nur wenn sie eine Abweichung zeigt, justieren.', 'Setup → Erweitertes Setup → Sensorabgleich']]],
-        ['Prüfen', [['Dichte auf Plausibilität prüfen', 'Weicht die angezeigte Dichte stark vom Stoffwert ab, sind oft Gasblasen oder Ansatz im Rohr.', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Dichte auf Plausibilität prüfen', 'Praxistipp: Weicht die angezeigte Dichte stark vom Stoffwert ab, sind oft Gasblasen oder Ansatz im Rohr.', ''], ...IBN_ENDE]]] },
 
     { key: 'prowirl', name: 'Prowirl F 200', gruppe: 'Durchfluss', quelle: 'BA01686D, Prowirl F 200', teile: [
         ['Einbau', [...IBN_ROHR,
@@ -92,7 +92,7 @@ const EH_IBN = [
             ['Bei Nassdampfmessung', 'Mit diesem Anwendungspaket gehört das Gerät kopfüber in eine waagerechte Leitung.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
-            ['Sprache, Messstelle und Einheiten', 'Für Dampf meist Massefluss wählen.', 'Setup'],
+            ['Sprache, Messstelle und Einheiten', 'Praxistipp: Für Dampf meist Massefluss wählen.', 'Setup'],
             ['Messstoff wählen', 'Gas, Flüssigkeit oder Dampf. Bei Dampf auch die Dampfqualität. Fehlt ein Drucksensor, den festen Prozessdruck als Absolutdruck eintragen.', 'Setup → Messstoffwahl'],
             ['Ausgänge und Schleichmenge einstellen', 'Messgröße und Bereich eintragen. Die Schleichmenge unterdrückt Anzeigen bei Stillstand.', 'Setup'],
             ['Einlauf eintragen', 'Einlaufkonfiguration, Einlaufstrecke und Innendurchmesser des Anschlussrohrs. Beim Durchmesser heißt 0: Korrektur aus.', 'Setup → Erweitertes Setup → Sensorabgleich']]],
@@ -167,7 +167,7 @@ const EH_IBN = [
 
     { key: 'fmp5x', name: 'Levelflex FMP51, FMP52 und FMP54', gruppe: 'Füllstand', quelle: 'BA01001F, Levelflex FMP51, FMP52 und FMP54', teile: [
         ['Einbau', [IBN_EINBAU,
-            ['Sonde hängt frei', 'Die Sonde soll weder Wand noch Einbauten berühren. Kann ein Seil zeitweise anstoßen, das Ende befestigen, entweder sicher geerdet oder sicher isoliert. Das Seil dabei nicht spannen: Es muss mindestens 10 mm je Meter durchhängen, sonst kann es reißen.', ''],
+            ['Sonde hängt frei', 'Die Sonde soll weder Wand noch Einbauten berühren. Kann ein Seil zeitweise anstoßen, das Ende befestigen, entweder sicher geerdet oder sicher isoliert. Bei geerdetem Ende den EOP-Suchmodus auf „Positives EOP“ stellen, sonst kann das Gerät die Sondenlänge nicht selbst korrigieren. Das Seil dabei nicht spannen: Es muss mindestens 10 mm je Meter durchhängen, sonst kann es reißen.', 'Experte → Sensor → EOP-Auswertung → EOP-Suchmodus'],
             ['Stabsonde bei Strömung abstützen', 'Bei seitlicher Strömung, etwa durch ein Rührwerk, oder starken Schwingungen befestigen, nur direkt am Sondenende.', ''],
             ['Sondenlänge notieren', 'Wurde die Sonde gekürzt, muss die neue Länge ins Gerät.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
@@ -208,7 +208,7 @@ const EH_IBN = [
             ['Leer- und Vollabgleich', 'Der Vollwert darf nicht in die Blockdistanz reichen.', 'Füllstand → Grundabgleich'],
             ['Linearisierung bei Bedarf', 'Höchstens 32 Punkte, durchgehend steigend oder durchgehend fallend. Danach den Status auf aktiv stellen.', 'Füllstand → Grundabgleich'],
             ['Distanz prüfen und ausblenden', 'Am besten bei möglichst leerem Behälter, dann erfasst die Ausblendung alle Einbauten.', 'Füllstand → Grundabgleich']]],
-        ['Prüfen', [['Relais und Steuerung prüfen', 'Jeden Schaltpunkt einmal simulieren und beobachten, ob Pumpe oder Alarm richtig reagiert.', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Relais und Steuerung prüfen', 'Praxistipp: Jeden Schaltpunkt einmal simulieren und beobachten, ob Pumpe oder Alarm richtig reagiert.', ''], ...IBN_ENDE]]] },
 
     { key: 'fmi5x', name: 'Liquicap M FMI51 und FMI52', gruppe: 'Füllstand', quelle: 'BA298F, Liquicap M FMI51 und FMI52', teile: [
         ['Einbau', [IBN_EINBAU,
@@ -221,11 +221,11 @@ const EH_IBN = [
             ['Vollabgleich', 'Behälter voll. Tasten − und + zusammen etwa 2 Sekunden drücken.', 'Schalterstellung 3'],
             ['Falls der Behälter nicht ganz leer oder voll wird', 'Mit den Tasten den Strom zum bekannten Füllstand einstellen, 0,16 mA je Prozent. Leer sollte unter 30 % liegen, voll über 70 %.', ''],
             ['Schalter zurück auf Betrieb', 'Sonst misst das Gerät nicht normal.', 'Schalterstellung 1']]],
-        ['Prüfen', [['Selbsttest', 'Er läuft etwa 35 Sekunden und fährt den Strom von 4 auf 22 mA. Zum Starten Tasten − und + zusammen drücken. Vorher die Steuerung absichern und danach den Schalter zurück auf 1 stellen.', 'Schalterstellung 6'], ...IBN_ENDE]]] },
+        ['Prüfen', [['Selbsttest', 'Er läuft etwa 35 Sekunden und fährt den Strom von 4 auf 22 mA. Zum Starten Tasten − und + zusammen drücken. Vorher die Steuerung absichern. Danach geht das Gerät von selbst zurück in den Messbetrieb.', 'Schalterstellung 6'], ...IBN_ENDE]]] },
 
     { key: 'fmg50', name: 'Gammapilot FMG50', gruppe: 'Füllstand', quelle: 'BA01966F, Gammapilot FMG50', teile: [
         ['Strahlenschutz und Einbau', [
-            ['Strahlenschutz einbeziehen', 'Nur nach Anweisung des Strahlenschutzbeauftragten deines Betriebs arbeiten und den Strahler erst einschalten, wenn die Freigabe da ist. Laut Anleitung zählen drei Dinge: gut abschirmen, kurz bleiben, Abstand halten. Der Zugang zum Strahl muss abgesperrt sein.', ''],
+            ['Strahlenschutz einbeziehen', 'Praxistipp: Nur nach Anweisung des Strahlenschutzbeauftragten deines Betriebs arbeiten und den Strahler erst einschalten, wenn die Freigabe da ist. Laut Anleitung zählen drei Dinge: gut abschirmen, kurz bleiben, Abstand halten. Der Zugang zum Strahl muss abgesperrt sein.', ''],
             IBN_EINBAU, ['Detektor zum Strahl ausrichten', 'Die Markierung für den Messbereich muss dem Strahlengang gegenüberliegen.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Abgleich mit dem Assistenten', [
@@ -247,7 +247,7 @@ const EH_IBN = [
             ['Blockdistanz', 'Ab Werk 0,8 m. Das ist der Abstand vom Flansch bis zum Ende des Gewichts, wenn es ganz oben ist.', 'Funktion 002'],
             ['Abgleich voll', 'Höhe von leer bis voll.', 'Funktion 003'],
             ['Messart wählen', 'Einzelmessung, regelmäßig nach Zeit oder Handbetrieb.', 'Funktion 020']]],
-        ['Prüfen', [['Eine Messung auslösen und zusehen', 'Erst danach gilt der angezeigte Wert. Fährt das Gewicht ruhig ab und ganz wieder hoch?', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Eine Messung auslösen und zusehen', 'Erst danach gilt der angezeigte Wert. Praxistipp: Fährt das Gewicht ruhig ab und ganz wieder hoch?', ''], ...IBN_ENDE]]] },
 
     { key: 'ftl51b', name: 'Liquiphant FTL51B', gruppe: 'Grenzstand', quelle: 'BA01894F, Liquiphant FTL51B', teile: [
         ['Einbau', [IBN_EINBAU,
@@ -260,7 +260,7 @@ const EH_IBN = [
         ['Prüfen', [
             ['Funktionstest auslösen', 'Taste T im Gutzustand mindestens 1 Sekunde drücken. Der Ausgang wechselt dann für mindestens 10 Sekunden. Vorher die Steuerung absichern.', ''],
             ['Schaltpunkt prüfen', 'In Wasser schaltet das Gerät etwa 13 mm von der Gabelspitze entfernt, wenn es senkrecht von oben eingebaut ist.', ''],
-            ['Leitsystem prüfen', 'Kommt das Signal richtig an und schaltet Pumpe oder Ventil in die sichere Richtung?', '']]]] },
+            ['Leitsystem prüfen', 'Praxistipp: Kommt das Signal richtig an und schaltet Pumpe oder Ventil in die sichere Richtung?', '']]]] },
 
     { key: 'ftw31', name: 'Liquipoint T FTW31', gruppe: 'Grenzstand', quelle: 'TI00375F, Liquipoint T FTW31', teile: [
         ['Einbau', [IBN_EINBAU,
@@ -270,7 +270,7 @@ const EH_IBN = [
         ['Anschluss und Einstellen', [...IBN_VERDRAHTUNG,
             ['Sicherheitsschaltung wählen', 'MAX für Überfüllschutz: Der Ausgang fällt ab, wenn die Sonde bedeckt ist. MIN für Trockenlaufschutz: Er fällt ab, wenn sie frei wird.', ''],
             ['Empfindlichkeit einstellen', 'Ein Abgleich mit dem Medium ist nicht nötig. Blinkt bei bedeckter Sonde dauernd die rote LED, ist die Empfindlichkeit zu hoch eingestellt. Ab Werk steht das Gerät auf der höchsten Stufe, 100 kΩ.', 'Schalter SENS']]],
-        ['Prüfen', [['Schaltpunkt mit dem echten Medium prüfen', 'Einmal bedecken und wieder freigeben. Der Ausgang muss beide Male richtig schalten.', ''], ['Sicherheitsrichtung prüfen', 'Bei Kabelbruch oder Stromausfall muss die Anlage in den sicheren Zustand gehen.', '']]]] },
+        ['Prüfen', [['Schaltpunkt mit dem echten Medium prüfen', 'Praxistipp: Einmal bedecken und wieder freigeben. Der Ausgang muss beide Male richtig schalten.', ''], ['Sicherheitsrichtung prüfen', 'Praxistipp: Bei Kabelbruch oder Stromausfall muss die Anlage in den sicheren Zustand gehen.', '']]]] },
 
     { key: 'pmp71b', name: 'Cerabar PMP71B', gruppe: 'Druck', quelle: 'BA02012P, Cerabar PMP71B', teile: [
         ['Einbau', [IBN_EINBAU,
@@ -279,7 +279,7 @@ const EH_IBN = [
             ['Membran schützen', 'Nicht mit spitzen oder harten Gegenständen eindrücken oder reinigen. Den Schutz erst kurz vor dem Einbau abnehmen. Eine Flanschdichtung darf die Membran nicht berühren.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
-            ['Lageabgleich drucklos', 'Das eingebaute Gerät zeigt durch seine Lage oft einen kleinen Druck an. Drucklos machen, dann die Tasten Zero und Span zusammen mindestens 3 Sekunden drücken. Achtung bei Absolutdruck: Offen zeigt das Gerät den Luftdruck an, etwa 1 bar. Das ist kein Lagefehler.', 'Tasten Zero und Span'],
+            ['Lageabgleich drucklos', 'Das eingebaute Gerät zeigt durch seine Lage oft einen kleinen Druck an. Drucklos machen, dann die Tasten Zero und Span zusammen mindestens 3 Sekunden drücken. Praxistipp: Ein Gerät für Absolutdruck zeigt offen den Luftdruck an, etwa 1 bar. Das ist kein Lagefehler, also dort nicht einfach auf null setzen.', 'Tasten Zero und Span'],
             ['Assistent durchgehen', 'Einheit, Messanfang und Messende eintragen.', 'Benutzerführung → Inbetriebnahme'],
             ['Oder mit anliegendem Druck', 'Messanfang anlegen und Zero mindestens 3 Sekunden drücken. Messende anlegen und Span mindestens 3 Sekunden drücken.', 'Tasten Zero und Span'],
             ['Ausgegebene Größe prüfen', 'Zum Beispiel Druck oder skalierter Wert.', '']]],
@@ -296,7 +296,7 @@ const EH_IBN = [
             ['Bei Sauerstoff', 'Alle Teile müssen dafür gereinigt sein, Öl und Fett können explosiv reagieren. Es gelten eigene Grenzen für Druck und Temperatur.', '']]],
         ['Anschluss', IBN_VERDRAHTUNG],
         ['Einstellen', [
-            ['Lageabgleich drucklos', 'Das eingebaute Gerät zeigt durch seine Lage oft einen kleinen Druck an. Drucklos machen, dann die Tasten Zero und Span zusammen mindestens 3 Sekunden drücken. Achtung bei Absolutdruck: Offen zeigt das Gerät den Luftdruck an, etwa 1 bar. Das ist kein Lagefehler. Die LED leuchtet kurz auf.', 'Tasten Zero und Span'],
+            ['Lageabgleich drucklos', 'Das eingebaute Gerät zeigt durch seine Lage oft einen kleinen Druck an. Drucklos machen, dann die Tasten Zero und Span zusammen mindestens 3 Sekunden drücken. Praxistipp: Ein Gerät für Absolutdruck zeigt offen den Luftdruck an, etwa 1 bar. Das ist kein Lagefehler, also dort nicht einfach auf null setzen. Die LED leuchtet kurz auf.', 'Tasten Zero und Span'],
             ['Assistent durchgehen', 'Einheit, Messanfang und Messende eintragen. Ganz bis zum Ende gehen, nach einem Abbruch sind die Einstellungen unklar.', 'Benutzerführung → Inbetriebnahme'],
             ['Oder mit anliegendem Druck', 'Messanfang anlegen und Zero mindestens 3 Sekunden drücken. Messende anlegen und Span mindestens 3 Sekunden drücken. Leuchtet die LED nicht auf, wurde der Wert nicht übernommen.', 'Tasten Zero und Span'],
             ['Ausgegebene Größe prüfen', 'Zum Beispiel Druck oder skalierter Wert. Wer sie ändert, muss Messanfang und Messende neu prüfen.', 'Applikation → HART-Ausgang → Zuordnung PV']]],
@@ -342,7 +342,7 @@ const EH_IBN = [
             ['Sensortyp und Anschlussart', 'Zum Beispiel Pt100 mit vier Leitern. Beide müssen zum Fühler passen, sonst ist der Wert falsch oder es kommt Meldung 041.', 'Setup'],
             ['Messanfang und Messende', 'Temperatur bei 4 und bei 20 mA eintragen.', 'Setup'],
             ['Bei zwei Fühlern', 'Backup- oder Driftüberwachung einstellen.', 'Setup → Erweitertes Setup → Sensorik']]],
-        ['Prüfen', [['Mit einer Vergleichsmessung prüfen', 'Angezeigte Temperatur mit einem geprüften Thermometer oder einem Simulator vergleichen.', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Mit einer Vergleichsmessung prüfen', 'Praxistipp: Angezeigte Temperatur mit einem geprüften Thermometer oder einem Simulator vergleichen.', ''], ...IBN_ENDE]]] },
 
     { key: 'cm44x', name: 'Liquiline CM44x mit Memosens', gruppe: 'Analyse', quelle: 'BA00444C und BA01245C, Liquiline CM442, CM444 und CM448', teile: [
         ['Einbau', [IBN_EINBAU,
@@ -359,5 +359,5 @@ const EH_IBN = [
         ['Sensor', [
             ['Kalibrierung prüfen', 'Memosens-Sensoren kommen fertig kalibriert. Beim ersten Einsatz ist deshalb meist keine weitere Kalibrierung nötig.', ''],
             ['Kalibrierabstand festlegen', 'Er hängt vom Prozess ab. Am Anfang öfter prüfen und den Abstand aus der Abweichung ableiten.', '']]],
-        ['Prüfen', [['Messwert mit einer Probe vergleichen', 'Probe entnehmen und gleich vor Ort oder im Labor messen.', ''], ...IBN_ENDE]]] },
+        ['Prüfen', [['Messwert mit einer Probe vergleichen', 'Praxistipp: Probe entnehmen und gleich vor Ort oder im Labor messen.', ''], ...IBN_ENDE]]] },
 ];

@@ -40,7 +40,7 @@ Welche Einträge der drei Seiten zum selben Gerät gehören, steht in `eh-geraet
 - Deltabar PMD75B: Beim Befüllen bleibt das Ausgleichsventil laut Anleitung geschlossen.
 - Liquicap M: Vorlage war die alte Ausgabe BA298F von 04.07.
 - Levelflex: Ein befestigtes Seil muss mindestens 10 mm je Meter durchhängen, nie „straff“ schreiben.
-- Checklisten, nicht aus den Anleitungen: Strom mit 4, 12 und 20 mA simulieren, Anzeige bei Stillstand prüfen, Strahlenschutzbeauftragter beim FMG50 (allgemeine Vorschrift) und der Hinweis zum Luftdruck bei Absolutdruckgeräten.
+- Checklisten, nicht aus den Anleitungen und deshalb mit „Praxistipp“ gekennzeichnet, unter anderem: Strom mit 4, 12 und 20 mA simulieren, Anzeige bei Stillstand prüfen, Strahlenschutzbeauftragter beim FMG50 (allgemeine Vorschrift) und der Hinweis zum Luftdruck bei Absolutdruckgeräten.
 - Turbinenzähler: keine Unterlage von Endress+Hauser, deshalb nicht enthalten.
 
 ## Nicht belegt, auf den Seiten so gekennzeichnet
