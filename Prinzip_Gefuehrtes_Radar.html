@@ -35,7 +35,7 @@
     <div class="page-container">
         <div class="container">
             <div class="mp-buehne" data-prinzip="gef_radar" data-text="Animation: Geführtes Radar"></div>
-            <p class="mp-hinweis">Gelb: Sendeimpuls und Oberflächenecho. Blau: Anteil, der im Medium weiterläuft, bei Öl bis zum Sondenende und zurück. Wasser schluckt ihn schnell. Behälter 5 m hoch, die Stärke des Endechos ist angenommen.</p>
+            <p class="mp-hinweis">Gelb: Sendeimpuls und Oberflächenecho. Blau: Anteil, der im Medium weiterläuft, bei Öl bis zum Sondenende und zurück. Wasser schluckt ihn schnell. Behälter 5 m hoch, die Stärke des Endechos ist angenommen. Die Sonde sitzt nur zur Vereinfachung in der Mitte.</p>
             <article class="mp-text">
                 <p class="mp-kern">Geführtes Radar (TDR, Zeitbereichsreflektometrie) schickt kurze Hochfrequenzimpulse an einem Stab oder Seil entlang. Wo die Sonde ins Medium eintaucht, ändert sich ihr Wellenwiderstand. Dort läuft ein Teil des Impulses zurück, und seine Laufzeit ergibt den Abstand.</p>
                 <h2>Vom Impuls auf der Sonde zum Füllstand</h2>
@@ -51,7 +51,7 @@
                 <h3>Schritt 3: Zwei Schichten auf einmal messen</h3>
                 <p>Liegt Öl auf Wasser, gibt es zwei Sprünge und damit zwei Echos: ein schwaches vom Öl und ein starkes vom Wasser.</p>
                 <div class="mp-buehne" data-prinzip="tdr_trenn" data-text="Animation: Öl auf Wasser mit zwei Echos in der Echokurve"></div>
-                <p>Das Wasserecho kommt zu spät, weil der Impuls durch das Öl musste. Die Ölschicht wirkt also dicker, als sie ist. Mit dem bekannten DK-Wert des Öls (hier 2,2) rechnet das Gerät das heraus. Wird die Schicht zu dünn, verschmelzen beide Echos. Der Levelflex braucht laut Datenblatt mindestens 60 mm. Umgekehrt, mit Wasser oben, geht es nicht, denn dort endet das Signal.</p>
+                <p>Das Wasserecho kommt zu spät, weil der Impuls durch das Öl musste. Die Ölschicht wirkt also dicker, als sie ist. Mit dem bekannten DK-Wert des Öls (hier 2,2) rechnet das Gerät das heraus. Wird die Schicht zu dünn, verschmelzen beide Echos. Der Levelflex braucht laut Datenblatt mindestens 60 mm. Außerdem darf der DK-Wert oben höchstens 10 sein und muss unten um mehr als 10 höher liegen. Umgekehrt, mit Wasser oben, geht es nicht, denn dort endet das Signal.</p>
                 <h3>Schritt 4: Was das Gas über dem Medium ausmacht</h3>
                 <p>Auch auf der Sonde läuft der Impuls nur im Vakuum mit voller Lichtgeschwindigkeit. Dichtes Gas und vor allem Dampf bremsen ihn.</p>
                 <div class="mp-buehne" data-prinzip="gas_tempo" data-text="Animation: Vergleich der Laufzeit im Vakuum und im Gas, das Gerät zeigt einen zu großen Abstand"></div>
@@ -86,7 +86,7 @@
                         <ul>
                     <li>Die Sonde berührt das Medium. Ansatz und Brücken zur Wand verfälschen das Echo</li>
                     <li>Seile werden durch Rührwerke und Schüttgut mechanisch belastet</li>
-                    <li>Ganz oben gibt es eine Blockdistanz. Bei Seilsonden und DK unter 7 ist laut Datenblatt auch im Bereich des Straffgewichts (0 bis 250 mm vom Ende) keine Messung möglich</li>
+                    <li>Ganz oben gibt es eine Blockdistanz, beim Levelflex mit Stab oder Seil bis 8 m ab Werk 200 mm. Bei Seilsonden und DK unter 7 ist laut Datenblatt auch im Bereich des Straffgewichts (0 bis 250 mm vom Ende) keine Messung möglich</li>
                     <li>Stab- und Seilsonden brauchen beim Levelflex mindestens DK 1,6, Koaxsonden 1,4</li>
                         </ul>
                     </section>
@@ -95,6 +95,7 @@
                 <ul>
                     <li>Nach dem Kürzen die neue Sondenlänge eingeben. Eine falsche Länge verschiebt die Auswertung des Sondenendes.</li>
                     <li>Stutzen kurz halten. Beim Levelflex FMP51 sind bis 150 mm Durchmesser und bis 150 mm Höhe vorgesehen.</li>
+                    <li>In Metallbehältern möglichst nicht in die Mitte und nie in den Füllstrom setzen.</li>
                     <li>Sonde darf Wand und Einbauten auch bei Bewegung nicht berühren. Lange Seile abspannen.</li>
                     <li>Springt die Anzeige bei Öl auf fast leer, wird vermutlich das Sondenende als Oberfläche gedeutet. DK-Wert und Echokurve prüfen.</li>
                 </ul>

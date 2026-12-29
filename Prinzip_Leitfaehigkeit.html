@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitfähigkeitsmessung – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Elektroden oder Spulen messen, wie gut eine Flüssigkeit Strom leitet, mit Animation.">
+    <meta property="og:title" content="Leitfähigkeitsmessung – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Elektroden oder Spulen messen, wie gut eine Flüssigkeit Strom leitet, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_leitfaehigkeit" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="leitf" data-text="Animation: Leitfähigkeitssensor mit zwei Elektroden oder zwei Spulen"></div>
+            <p class="mp-hinweis">Konduktiv: Ionen pendeln zwischen zwei Elektroden. Induktiv: Der gelb gestrichelte Strom läuft im Medium durch das Loch des Sensors und außen zurück. Beide Achsen im Diagramm sind logarithmisch. Messbereiche von Condumax CLS21D und Indumax CLS50D.</p>
+            <article class="mp-text">
+                <p class="mp-kern">In Wasser tragen gelöste Ionen den Strom. Je mehr Ionen und je beweglicher sie sind, desto besser leitet es. Konduktive Sensoren messen mit Elektroden im Medium, induktive mit zwei Spulen ganz ohne Kontakt.</p>
+                <h2>Vom Ion zur Leitfähigkeit</h2>
+                <p>In vier Schritten siehst du, warum die Temperatur so viel ausmacht, was die Zellkonstante bedeutet, warum Elektroden bei hohen Werten zu wenig anzeigen und wie es ohne Elektroden geht.</p>
+                <h3>Schritt 1: Ionen tragen den Strom</h3>
+                <p>Salze, Säuren und Laugen zerfallen in Wasser in positive und negative Ionen. Legt man Spannung an, wandern sie zu den Elektroden. Wechselt die Spannung, pendeln sie hin und her.</p>
+                <div class="mp-buehne" data-prinzip="lf_ionen" data-text="Animation: Positive und negative Ionen pendeln im Wechselfeld"></div>
+                <p>Mehr Ionen bedeuten mehr Strom. Bei Wärme wird Wasser dünnflüssiger, die Ionen kommen leichter voran. Die Leitfähigkeit steigt bei vielen Salzlösungen um gut 2 % je Grad. Gerechnet ist mit 2,1 %, dem Vorgabewert der E+H-Messumformer. Genau genommen ändert sich der Wert mit der Temperatur: Für Kochsalzlösung liegt er bei 0 °C um 2,1 % und bei 70 °C um 2,6 % je Grad. Damit man Werte vergleichen kann, rechnen Geräte auf 25 °C um. Diese Umrechnung passt nur, wenn der eingestellte Temperaturkoeffizient zum Medium passt.</p>
+                <h3>Schritt 2: Die Zellkonstante</h3>
+                <p>Der gemessene Widerstand hängt nicht nur vom Medium ab, sondern auch von Abstand und Größe der Elektroden. Verändere beides, während die Lösung gleich bleibt.</p>
+                <div class="mp-buehne" data-prinzip="lf_zelle" data-text="Animation: Zwei Elektroden mit einstellbarem Abstand und einstellbarer Fläche"></div>
+                <p>Langer Weg bedeutet mehr Widerstand, große Fläche weniger. Beides steckt in der Zellkonstante k = l / A. Damit gilt κ = k / R. Kleine Zellkonstanten wie 0,01 oder 0,1 cm⁻¹ nimmt man für reines Wasser, weil der Widerstand sonst zu groß würde. Für besser leitende Medien passt 1 cm⁻¹. Bei echten Sensoren sind die Feldlinien gekrümmt, deshalb wird k ausgemessen und nicht berechnet.</p>
+                <h3>Schritt 3: Polarisation begrenzt nach oben</h3>
+                <p>An den Elektroden stauen sich Ionen und bilden eine Grenzschicht. Sie wirkt wie ein zusätzlicher Widerstand. Erhöhe die Leitfähigkeit und schalte dann auf vier Elektroden um.</p>
+                <div class="mp-buehne" data-prinzip="lf_polar" data-text="Animation: Ionen stauen sich an Elektroden, Vergleich mit vier Elektroden"></div>
+                <p>Solange die Lösung selbst einen großen Widerstand hat, fällt die Grenzschicht nicht auf. Bei hoher Leitfähigkeit wird sie wichtig, das Gerät zeigt zu wenig an. Bei vier Elektroden fließt der Strom über die äußeren, während die inneren nahezu stromlos die Spannung im Medium messen. Die Grenzschicht liegt dann außerhalb der Messstrecke. Gerechnet ist mit veröffentlichten Messwerten für blankes Nickel bei 4 kHz, einem ungünstigen Werkstoff. Blankes Platin läge bei 20 mS/cm nur rund 4 % zu niedrig, raues Platin noch weniger. Zum Vergleich: Der Condumax CLS21D mit zwei Elektroden und k = 1 cm⁻¹ endet bei 20 mS/cm, das sind nur noch 50 Ω Lösung. Manche Messumformer können den Effekt für ihre Sensoren zum Teil herausrechnen.</p>
+                <h3>Schritt 4: Induktiv, ganz ohne Elektroden</h3>
+                <p>Zwei Ringspulen sitzen hintereinander in Kunststoff. Die erste erzeugt ein wechselndes Magnetfeld. Dieses treibt im Medium einen Strom an, der durch das Loch und außen herum im Kreis fließt.</p>
+                <div class="mp-buehne" data-prinzip="lf_induktiv" data-text="Animation: Ringstrom im Medium verbindet Sende- und Empfangsspule"></div>
+                <p>Der Ringstrom ist proportional zur Leitfähigkeit. Er läuft auch durch die zweite Spule und erzeugt dort eine Spannung, die das Gerät misst. Weil nichts Metallisches das Medium berührt, gibt es keine Polarisation, und Ansatz stört wenig. Bei sehr reinem Wasser ist der Strom zu klein. Ist die Rohrwand zu nah, stört sie den Weg außen herum. Beim Indumax CLS50D gilt über 15 mm Wandabstand, also ab DN 80, der Einbaufaktor 1,00.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Konduktiv: Der Sensor legt Wechselspannung an und misst den Strom.</li>
+                    <li>Induktiv: Die Sendespule erzeugt den Ringstrom, die Empfangsspule misst ihn.</li>
+                    <li>Mit der Zellkonstante wird daraus die Leitfähigkeit.</li>
+                    <li>Ein Temperaturfühler im Sensor liefert die Mediumstemperatur.</li>
+                    <li>Das Gerät rechnet auf 25 °C um und auf Wunsch weiter in eine Konzentration.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">κ = k / R &nbsp;&nbsp;&nbsp; κ<sub>25</sub> = κ / ( 1 + α · ( T − 25 °C ) )</p>
+                <p>κ ist die Leitfähigkeit, k die Zellkonstante, R der Widerstand, α der Temperaturkoeffizient, oft rund 0,021 je °C.</p>
+                <p><strong>Rechenbeispiel:</strong> Mit k = 1 cm⁻¹ und 1000 Ω ergibt sich 1/1000 S/cm = 1 mS/cm. Misst man 1,315 mS/cm bei 40 °C und rechnet mit 2,1 % je Grad, sind das 1,315 / 1,315 = 1,0 mS/cm bei 25 °C.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Konduktiv oder induktiv</h3>
+                <p>Condumax CLS21D misst mit k = 1 cm⁻¹ von 10 µS/cm bis 20 mS/cm. Für reines Wasser gibt es Sensoren mit kleinerer Zellkonstante. Indumax CLS50D deckt 2 µS/cm bis 2000 mS/cm ab und passt zu Säuren, Laugen und schmutzigen Medien.</p>
+                <h3>Konzentration messen</h3>
+                <p>Bei bekanntem Stoff lässt sich aus der Leitfähigkeit die Konzentration bestimmen. Vorsicht bei starken Säuren und Laugen: Ab einer gewissen Konzentration sinkt die Leitfähigkeit wieder. Dann passen zwei Konzentrationen zum selben Messwert.</p>
+                <h3>Reinstwasser</h3>
+                <p>Ganz reines Wasser hat bei 25 °C noch 0,055 µS/cm, weil es selbst ein wenig zerfällt. Schon Kohlendioxid aus der Luft erhöht den Wert deutlich. Deshalb misst man in der Leitung und nicht im offenen Becher.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                            <li>Schnell, robust und wartungsarm</li>
+                            <li>Riesiger Messbereich mit den passenden Sensoren</li>
+                            <li>Induktiv: unempfindlich gegen Ansatz und Polarisation</li>
+                            <li>Gut zur Trennung von Medien, etwa bei der CIP-Reinigung</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                            <li>Misst alle Ionen zusammen, nicht einen bestimmten Stoff</li>
+                            <li>Falsche Temperaturkompensation verfälscht stark</li>
+                            <li>Konduktiv: Ansatz und Polarisation</li>
+                            <li>Induktiv: braucht Platz und eine Mindestleitfähigkeit</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Zuerst den Bereich abschätzen, dann die Zellkonstante wählen.</li>
+                    <li>Kalibrierlösung nach dem Öffnen nicht lange stehen lassen, niedrige Werte verändern sich an Luft schnell.</li>
+                    <li>Luftblasen im Sensor führen zu niedriger Anzeige. Einbaulage so wählen, dass Luft entweicht.</li>
+                    <li>Vergleicht man mit einem Handgerät, müssen beide dieselbe Temperaturkompensation verwenden.</li>
+                    <li>Induktive Sensoren in engen Rohren mit Einbaufaktor abgleichen.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Leitfähigkeitsmessgerät" target="_blank" rel="noopener">Leitfähigkeitsmessgerät (Wikipedia)</a>, Endress+Hauser TI00085C, Condumax CLS21D, TI00182C, Indumax CLS50D, BA00401C, Smartec CLD134, BA01245C, Memosens-Eingänge, CP01313C sowie IMEKO World Congress 2015, Beitrag TC13-267. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
+    <script src="messprinzip-weitere.js"></script>
+    <script src="messprinzip-analyse.js"></script>
+
+</body>
+</html>

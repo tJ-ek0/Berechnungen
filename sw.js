@@ -2,7 +2,7 @@
 // Strategie: Seiten, Skripte und Stile zuerst aus dem Netz, damit Seite und Skript immer zusammenpassen.
 // Antwortet das Netz nicht binnen 3 s, kommt die gespeicherte Fassung. Schriften, Bilder und Bibliotheken
 // kommen sofort aus dem Speicher. Kern-Dateien werden bei der Installation vorgeladen.
-const CACHE = 'techtools-v17';
+const CACHE = 'techtools-v19';
 
 const CORE = [
     './',
@@ -15,6 +15,8 @@ const CORE = [
     'extras.js',
     'messprinzip.js',
     'messprinzip-schritte.js',
+    'messprinzip-weitere.js',
+    'messprinzip-analyse.js',
     'messprinzip.css',
     'sicherung.js',
     'lib/qrcode.js',
@@ -36,6 +38,7 @@ const CORE = [
     'Abschirmung.html', 'Abstandsquadrat.html', 'Aufenthaltszeit.html', 'BlendeDP.html',
     'Messunsicherheit.html', 'Radar_Einbau.html', 'Mischen.html',
     'Prinzip_Coriolis.html', 'Prinzip_MID.html', 'Prinzip_Vortex.html', 'Prinzip_Thermisch.html', 'Prinzip_Ultraschall_Durchfluss.html', 'Prinzip_Radar.html', 'Prinzip_Gefuehrtes_Radar.html', 'Prinzip_Ultraschall_Fuellstand.html', 'Prinzip_Kapazitiv.html',
+    'Prinzip_Vibronik.html', 'Prinzip_Hydrostatik.html', 'Prinzip_Druck.html', 'Prinzip_Temperatur.html', 'Prinzip_pH.html', 'Prinzip_Leitfaehigkeit.html', 'Prinzip_Sauerstoff.html', 'Prinzip_Truebung.html', 'Prinzip_Radiometrie.html', 'Prinzip_Konduktiv.html', 'Prinzip_Lot.html',
     'Fuellstand_Druck.html', 'SPS_Skalierung.html', 'Modbus.html', 'Ex_i_Nachweis.html', 'Kv_Wert.html', 'Offene_Gerinne.html',
     'Buerdenrechner.html', 'csv.html', 'csvauswertung.html', 'Dampftabelle.html',
     'Dichteberechnung.html', 'Dichtetabelle.html', 'DKWerte.html', 'Dosisleistung.html',

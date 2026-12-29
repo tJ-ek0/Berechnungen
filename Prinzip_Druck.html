@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Druckmessung – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Keramik- und Metallmesszellen Druck in ein Signal verwandeln, mit Animation.">
+    <meta property="og:title" content="Druckmessung – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Keramik- und Metallmesszellen Druck in ein Signal verwandeln, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_druck" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="druck" data-text="Animation: Messzelle im Schnitt, die Membrane biegt sich unter Druck"></div>
+            <p class="mp-hinweis">Schnitt durch die Messzelle. Die Durchbiegung ist stark übertrieben, in Wirklichkeit sind es nur wenige Mikrometer. Messbereich im Bild 0 bis 10 bar, Kapazität und Brückenspannung sind Beispielwerte, E+H veröffentlicht dazu keine Zahlen. Die Kapazität ist deshalb in Prozent des Werts ohne Druck angegeben.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Druck biegt eine Membrane durch. In der Keramikzelle ändert sich dadurch der Abstand zweier Elektroden, in der Metallzelle dehnen sich Widerstände auf einem Siliziumchip. Beides ergibt ein elektrisches Signal, das dem Druck folgt.</p>
+                <h2>Vom Druck zum Milliampere</h2>
+                <p>Alle Druckmessgeräte messen eigentlich eine winzige Verformung. In vier Schritten siehst du, woher die Kraft kommt, wie die beiden wichtigsten Messzellen arbeiten und worauf sich ein Druckwert bezieht.</p>
+                <h3>Schritt 1: Druck ist Kraft auf Fläche</h3>
+                <p>Unzählige Teilchen prallen gegen die Membrane. Jeder Stoß ist winzig, zusammen ergeben sie eine gleichmäßige Kraft. Verändere Druck und Durchmesser.</p>
+                <div class="mp-buehne" data-prinzip="dru_kraft" data-text="Animation: Teilchen prallen auf eine Membrane und erzeugen eine Kraft"></div>
+                <p>Es gilt F = p · A. Ein Bar drückt mit 10 N auf jeden Quadratzentimeter. Doppelter Durchmesser bedeutet vierfache Fläche und damit vierfache Kraft. Darum können auch kleine Drücke große Deckel gefährlich anheben, und darum macht eine große Membrane empfindlicher.</p>
+                <h3>Schritt 2: Die Keramikzelle misst den Abstand</h3>
+                <p>Zwischen Keramikträger und Membrane liegt ein schmaler Spalt. Auf beiden Seiten sitzen Elektroden, sie bilden Kondensatoren. Biegt sich die Membrane, wird der Spalt in der Mitte enger und die Kapazität steigt.</p>
+                <div class="mp-buehne" data-prinzip="dru_kapazitiv" data-text="Animation: Mess- und Referenzkondensator einer Keramikzelle"></div>
+                <p>Am Rand bewegt sich die Membrane kaum. Dort sitzt ein Referenzkondensator. Ändert sich etwas im ganzen Spalt, betrifft das beide gleich. Rechnet man (C<sub>Mess</sub> − C<sub>Ref</sub>) / C<sub>Mess</sub>, kürzt es sich heraus. Probier es mit dem zweiten Regler: Beide Balken steigen, der angezeigte Druck bleibt. Zugleich ist dieses Verhältnis proportional zum Druck, obwohl die Kapazität selbst krumm ansteigt.</p>
+                <h3>Schritt 3: Die Metallzelle misst die Dehnung</h3>
+                <p>Die Metallmembrane gibt den Druck über ein Öl an einen Siliziumchip weiter. Darauf sitzen vier Widerstände, die sich bei Dehnung ändern: zwei werden größer, zwei kleiner. Sie sind zu einer Wheatstone-Brücke verschaltet.</p>
+                <div class="mp-buehne" data-prinzip="dru_bruecke" data-text="Animation: Wheatstone-Brücke, Widerstände ändern sich gegenläufig"></div>
+                <p>Ohne Druck sind beide Zweige gleich, in der Mitte liegt keine Spannung an. Mit Druck verschieben sich die Mittelpunkte gegeneinander. Schieb jetzt die Temperatur: Alle vier Widerstände ändern sich gemeinsam, und die Brückenspannung bleibt gleich. In Wirklichkeit bleibt ein kleiner Rest, den die Elektronik mit einem Temperatursensor herausrechnet.</p>
+                <h3>Schritt 4: Relativ, absolut oder Differenz</h3>
+                <p>Eine Membrane spürt immer den Unterschied zwischen ihren beiden Seiten. Was auf der zweiten Seite liegt, bestimmt die Bauart.</p>
+                <div class="mp-buehne" data-prinzip="dru_bezug" data-text="Animation: Membrane zwischen Prozess und Bezugsseite"></div>
+                <p>Relativdruck bezieht sich auf die Luft der Umgebung. Er ist null, wenn ein Behälter offen ist. Absolutdruck bezieht sich auf Vakuum und wird dort gebraucht, wo der Luftdruck nicht stören darf, etwa bei Vakuum oder Dampf. Differenzdruck vergleicht zwei Prozessstellen. Verwechselt man absolut und relativ, liegt man rund 1 bar daneben.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Der Prozessdruck wirkt auf die Membrane und biegt sie minimal durch.</li>
+                    <li>Keramikzelle: Der Elektrodenabstand ändert sich, das Gerät misst zwei Kapazitäten.</li>
+                    <li>Metallzelle: Öl überträgt den Druck auf den Chip, das Gerät misst die Brückenspannung.</li>
+                    <li>Die Elektronik gleicht Temperatur und Krümmung der Kennlinie aus.</li>
+                    <li>Das Ergebnis wird auf den eingestellten Messbereich umgerechnet und als 4–20 mA oder digital ausgegeben.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">p = F / A &nbsp;&nbsp;&nbsp; I = 4 mA + 16 mA · ( p − p<sub>Anfang</sub> ) / ( p<sub>Ende</sub> − p<sub>Anfang</sub> )</p>
+                <p>F ist die Kraft, A die Membranfläche. Die zweite Formel rechnet den Druck in das Stromsignal um.</p>
+                <p><strong>Rechenbeispiel:</strong> 4 bar auf eine Membrane mit 50 mm Durchmesser: Die Fläche beträgt 19,6 cm², die Kraft 400 000 Pa · 0,001963 m² = 785 N, so viel wie 80 kg. Bei 6 bar im Messbereich 0 bis 10 bar liefert der Ausgang 13,6 mA.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Keramik oder Metall</h3>
+                <p>Die Keramikzelle kommt ohne Öl aus, ist hart und verträgt viel Überlast. Beim Cerabar M ist das bis zum 40-Fachen, aber nur beim kleinsten Messbereich: Der 100-mbar-Sensor hält 4 bar aus, der 10-bar-Sensor 40 bar und der 40-bar-Sensor nur 60 bar. Die Metallzelle lässt sich vollständig verschweißen und reicht bis 400 bar. Auch hier hängt die Überlast vom Sensor ab, der 10-bar-Sensor hält 40 bar aus und der 400-bar-Sensor 600 bar. Auf Dauer ist immer weniger erlaubt als kurzzeitig, und der Prozessanschluss kann die Grenze zusätzlich senken. Keramik braucht eine Dichtung zum Prozessanschluss, die zum Medium passen muss.</p>
+                <h3>Unterdruck und Füllöl</h3>
+                <p>Bei Vakuum und Hitze kann Füllöl ausgasen, die Membrane bläht sich und der Nullpunkt wandert. Für solche Anwendungen passt die ölfreie Keramikzelle oder ein geeignetes Öl.</p>
+                <h3>Druckstöße</h3>
+                <p>Schnell schließende Ventile und Kolbenpumpen erzeugen Spitzen, die ein träges Manometer nicht zeigt. Sie können die Membrane dauerhaft verformen. Ein bleibender Nullpunktfehler ist ein typisches Zeichen dafür.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                            <li>Schnell, genau und klein</li>
+                            <li>Für Flüssigkeit, Gas und Dampf geeignet</li>
+                            <li>Keine beweglichen Teile im üblichen Sinn</li>
+                            <li>Auch für Füllstand und Durchfluss nutzbar</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                            <li>Schläge und spitze Gegenstände zerstören die Membrane</li>
+                            <li>Einbaulage und Temperatur verschieben den Nullpunkt</li>
+                            <li>Ansatz auf der Membrane dämpft oder verfälscht</li>
+                            <li>Metallzellen enthalten Öl, das bei Bruch ins Medium gelangen kann</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Membrane nie mit Finger, Schraubendreher oder Hochdruckreiniger berühren.</li>
+                    <li>Nullpunkt nach dem Einbau drucklos in der Einbaulage prüfen.</li>
+                    <li>Bei Dampf eine Wasservorlage oder ein Siphonrohr verwenden, damit kein heißer Dampf an die Zelle kommt. Das Rohr vor der Inbetriebnahme mit Wasser füllen.</li>
+                    <li>Bei Gas das Gerät über dem Entnahmestutzen einbauen, damit Kondensat zurückläuft. Bei Flüssigkeit darunter oder auf gleicher Höhe.</li>
+                    <li>Vor dem Ausbau immer absperren und entlasten.</li>
+                    <li>Prüfen, ob Gerät und Leitsystem beide relativ oder beide absolut rechnen.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Drucksensor" target="_blank" rel="noopener">Drucksensor (Wikipedia)</a>, Endress+Hauser TI00436P, Cerabar M PMC51 und PMP51. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
+    <script src="messprinzip-weitere.js"></script>
+
+</body>
+</html>

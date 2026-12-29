@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperaturmessung – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Pt100 und Thermoelement Temperatur messen, mit Animation.">
+    <meta property="og:title" content="Temperaturmessung – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Pt100 und Thermoelement Temperatur messen, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_temperatur" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="temperatur" data-text="Animation: Thermometer im Rohr mit Kennlinie von Pt100 oder Thermoelement"></div>
+            <p class="mp-hinweis">Links das Schutzrohr im Prozess, rechts die Kennlinie des gewählten Sensors. Farbe des Mediums: blau ist kalt, rot ist heiß.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Ein Pt100 ist ein Widerstand aus Platin, der mit der Temperatur größer wird. Ein Thermoelement besteht aus zwei verschiedenen Metallen und erzeugt selbst eine kleine Spannung. Beide messen nur ihre eigene Temperatur, der Einbau entscheidet deshalb mit.</p>
+                <h2>Vom schwingenden Atom zum Messwert</h2>
+                <p>In vier Schritten siehst du, warum der Widerstand steigt, wie die Zuleitung den Wert verfälscht, was ein Thermoelement wirklich misst und warum ein Fühler immer etwas nachhinkt.</p>
+                <h3>Schritt 1: Warum Platin bei Wärme schlechter leitet</h3>
+                <p>Strom in Metall besteht aus Elektronen, die zwischen den Atomen hindurchwandern. Die Atome schwingen um ihren Platz, und zwar umso stärker, je wärmer es ist.</p>
+                <div class="mp-buehne" data-prinzip="tmp_gitter" data-text="Animation: Elektronen bewegen sich durch schwingende Platinatome"></div>
+                <p>Stark schwingende Atome lenken die Elektronen öfter ab, sie kommen langsamer voran, der Widerstand steigt. Bei Platin geschieht das sehr gleichmäßig und über Jahre wiederholbar. Ein Pt100 hat bei 0 °C genau 100 Ω und steigt um rund 0,39 Ω je Grad. Ein Pt1000 verhält sich gleich, nur mit zehnfachem Widerstand.</p>
+                <h3>Schritt 2: Die Zuleitung misst mit</h3>
+                <p>Das Messgerät schickt einen kleinen Strom durch den Sensor und misst die Spannung. Auch die Adern haben Widerstand. Wechsle die Anschlussart und erhöhe den Aderwiderstand.</p>
+                <div class="mp-buehne" data-prinzip="tmp_leiter" data-text="Animation: Pt100 mit zwei, drei oder vier Adern am Messgerät"></div>
+                <p>Bei zwei Leitern zählt jede Ader voll mit: 1 Ω je Ader bedeutet gut 5 °C zu viel. Mit der dritten Ader misst das Gerät den Leitungswiderstand und zieht ihn ab. Das klappt nur, wenn alle Adern gleich sind. Ein oxidierter Kontakt in einer Ader verfälscht den Wert, wie der dritte Regler zeigt. Bei vier Leitern führen zwei Adern den Strom und zwei messen stromlos die Spannung, dann spielt der Aderwiderstand keine Rolle.</p>
+                <h3>Schritt 3: Das Thermoelement misst eine Differenz</h3>
+                <p>Wird ein Metalldraht an einem Ende warm, verschieben sich die Elektronen. Wie stark und in welche Richtung, hängt vom Metall ab. Nimmt man zwei verschiedene Metalle, bleibt am offenen Ende eine Spannung übrig.</p>
+                <div class="mp-buehne" data-prinzip="tmp_seebeck" data-text="Animation: Zwei Drähte aus verschiedenen Metallen mit Temperaturgefälle"></div>
+                <p>Beim Typ K sammeln sich die Elektronen im Nickeldraht am kalten Ende, im Nickel-Chrom-Draht fehlen sie dort. Deshalb ist Nickel-Chrom der Pluspol. Im Bild ist das stark übertrieben. Die Spannung entsteht entlang der Drähte, überall dort, wo ein Temperaturgefälle herrscht, nicht in der Schweißperle selbst. Sie zeigt darum nur den Unterschied zwischen Messstelle und Klemmen. Das Messgerät misst die Klemmentemperatur zusätzlich und rechnet sie dazu, die sogenannte Vergleichsstellenkompensation. Wichtig: Man addiert Spannungen, nicht Temperaturen, denn die Kennlinie ist leicht gekrümmt.</p>
+                <h3>Schritt 4: Warum die Anzeige nachhinkt</h3>
+                <p>Die Wärme muss erst durch Schutzrohr, Luftspalt und Messeinsatz. Hier springt die Temperatur des Mediums plötzlich, und der Fühler folgt.</p>
+                <div class="mp-buehne" data-prinzip="tmp_traege" data-text="Animation: Fühler nähert sich nach einem Temperatursprung dem Endwert"></div>
+                <p>Je kleiner der Unterschied wird, desto langsamer fließt Wärme nach. So entsteht die typische Kurve. Nach der Zeit t<sub>63</sub> sind 63 % des Sprungs erreicht, nach dem 2,3-Fachen 90 %. Ein dickes Schutzrohr oder ein Luftspalt am Boden macht den Fühler träge, bewegtes Medium macht ihn schneller. In Gas dauert es viel länger als in Wasser.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Der Sensor nimmt über Schutzrohr und Messeinsatz die Temperatur des Mediums an.</li>
+                    <li>Pt100: Ein kleiner Messstrom fließt, aus Spannung und Strom folgt der Widerstand.</li>
+                    <li>Thermoelement: Die Spannung wird gemessen und die Klemmentemperatur dazugerechnet.</li>
+                    <li>Der Messumformer rechnet über die genormte Kennlinie in Grad um.</li>
+                    <li>Er gibt den Wert als 4–20 mA oder digital weiter und überwacht Bruch und Kurzschluss.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">R = 100 Ω · ( 1 + 3,9083 · 10<sup>−3</sup> · T − 5,775 · 10<sup>−7</sup> · T² )</p>
+                <p>Kennlinie eines Pt100 nach IEC 60751 ab 0 °C, T in °C. Für Thermoelemente gilt U = E(T<sub>Mess</sub>) − E(T<sub>Klemme</sub>) mit den Tabellen aus IEC 60584.</p>
+                <p><strong>Rechenbeispiel:</strong> Bei 150 °C hat ein Pt100 157,33 Ω. In Klasse A darf er dabei um 0,15 + 0,002 · 150 = 0,45 °C abweichen. Ein Typ K mit 200 °C an der Messstelle und 25 °C an den Klemmen liefert 8,14 − 1,00 = 7,14 mV.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Pt100 oder Thermoelement</h3>
+                <p>Pt100 sind genauer und stabiler, vor allem bei niedrigen und mittleren Temperaturen. Dünnfilmsensoren reichen laut Datenblatt iTHERM TS211 je nach Ausführung bis 400 oder 500 °C, drahtgewickelte bis 600 °C. Darüber, bei starker Vibration oder für schnelle Messungen nimmt man Thermoelemente.</p>
+                <h3>Wärmeableitung</h3>
+                <p>Das Schutzrohr leitet Wärme zum Kopf ab. Taucht es zu wenig ein, zeigt der Fühler bei heißem Medium zu wenig. Laut Datenblatt iTHERM TM101 soll das Thermometer in Rohrleitungen mindestens bis zur Rohrmitte reichen. Ist das Rohr dafür zu eng, hilft ein schräger Einbau. Eine verbreitete Faustregel außerhalb des Datenblatts nennt mindestens das Zehnfache des Schutzrohrdurchmessers.</p>
+                <h3>Eigenerwärmung</h3>
+                <p>Der Messstrom erwärmt den Pt100 selbst ein wenig. In ruhender Luft fällt das eher auf als in strömendem Wasser. Moderne Messumformer verwenden deshalb sehr kleine Ströme.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                            <li>Pt100: sehr genau, langzeitstabil und austauschbar durch genormte Kennlinie</li>
+                            <li>Thermoelement: hohe Temperaturen, robust und schnell</li>
+                            <li>Messeinsatz lässt sich oft im Betrieb wechseln</li>
+                            <li>Einfach mit Trockenblock oder Widerstandsgeber zu prüfen</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                            <li>Misst nur die eigene Temperatur, nicht direkt die des Mediums</li>
+                            <li>Pt100: Leitungen und Kontakte beeinflussen den Wert</li>
+                            <li>Thermoelement: ungenauer und altert bei Hitze</li>
+                            <li>Mit Schutzrohr langsam</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Bei Pt100 vier Leiter oder einen Kopftransmitter verwenden, bei langen Leitungen nie zwei.</li>
+                    <li>Thermoelemente nur mit passender Ausgleichsleitung verlängern und die Polung beachten.</li>
+                    <li>Der Messeinsatz muss unten im Schutzrohr federnd aufsitzen.</li>
+                    <li>Schnelltest: Ein Pt100 hat bei 20 °C knapp 108 Ω, ein Pt1000 rund 1078 Ω.</li>
+                    <li>Zeigt ein Thermoelement Raumtemperatur statt Prozesstemperatur, auf Kurzschluss in der Leitung prüfen.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Widerstandsthermometer" target="_blank" rel="noopener">Widerstandsthermometer (Wikipedia)</a>, Endress+Hauser TI01411T, iTHERM TS211, und TI01446T, iTHERM TM101. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
+    <script src="messprinzip-weitere.js"></script>
+
+</body>
+</html>

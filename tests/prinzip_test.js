@@ -13,6 +13,17 @@ const SOLL = {
     Gefuehrtes_Radar: [{ h: 40, med: '2.2' }, ['20,0 ns', '2,00 m', '4 %']],
     Ultraschall_Fuellstand: [{ h: 40, T: 0 }, ['331 m/s', '18,1 ms', '1,89 m']], // 6 / 331,3; 5 − 0,018111 · 343,2 / 2
     Kapazitiv: [{ h: 50, med: 'oel' }, ['43,4 pF', '27,7 pF', '1,00 m']], // Reihenschaltung Isolierung + Medium: 13,85 pF/m Luft, 29,52 pF/m Öl
+    Vibronik: [{ h: 100, rho: 1000 }, ['73,5 %', '13 mm', '40 mm', 'bedeckt']], // 1/√1,85, S-Faktor aus BA335F; Schaltpunkt laut Datenblatt FTL51B
+    Hydrostatik: [{ h: 3, rho: 1000, p: 200 }, ['494 mbar', '294 mbar']], // 1000 · 9,80665 · 3 = 29 420 Pa
+    Druck: [{ p: 6, z: 'ker' }, ['13,60 mA', '+22,0 %']], // 1/(1 − 0,18) − 1
+    Temperatur: [{ T: 150, s: 'pt' }, ['157,33 Ω', '0,45 °C']], // Tabelle IEC 60751
+    pH: [{ p: 4, T: 25 }, ['+177,5 mV', '59,16 mV']],
+    Leitfaehigkeit: [{ k: 3, a: 'ind' }, ['1,0 mS/cm', '1,0 kΩ', '2000 mS/cm', 'ja']],
+    Sauerstoff: [{ s: 50 }, ['30,0 µs', '4,55 mg/l']], // 60/(1 + 1); 9,09/2
+    Truebung: [{ f: 2 }, ['100 FNU', '90°']],
+    Radiometrie: [{ h: 0, iso: 'cs' }, ['2500 pro s', '0,1 %']], // 0,5^(1000/102)
+    Konduktiv: [{ h: 60, k: 1 }, ['100 kΩ', 'bedeckt']],
+    Lot: [{ h: 9 }, ['11,00 m', '220']],
 };
 // Dasselbe für die kleinen Bühnen im Text
 const SCHRITTE = {
@@ -25,6 +36,17 @@ const SCHRITTE = {
     tdr_puls: [{ dk: 1 }, ['kein Echo']], tdr_ende: [{ h: 1, dk: 2.2 }, ['5,48 m', '1,00 m']], tdr_trenn: [{ o: 1, h: 1.5 }, ['2,00 m', '3,48 m', '1,00 m']],
     usf_schall: [{ f: 70 }, ['4,9 mm']], usf_grenze: [{ m: 'w' }, ['1,48 Mio.', '99,9 %']], usf_temperatur: [{ T: 20 }, ['343 m/s', '17,5 ms', '3,00 m', '0,0 cm']], usf_block: [{ D: .3 }, ['1,7 ms', 'nicht möglich']],
     kap_platten: [{ d: 2, A: 100 }, ['44,3 pF', '5,0 kV/m']], kap_dielektrikum: [{ dk: 80 }, ['3542 pF']], kap_rund: [{ D: 1, d: 16 }, ['13,5 pF/m']], kap_leitend: [{ k: 3 }, ['523 pF/m', '100 %']], // 2π · ε0 / ln(62,5)
+    vib_feder: [{ m: 1, k: 100 }, ['1,59 Hz']], vib_mitschwing: [{ rho: 1000 }, ['73,5 %', '85 %']], vib_schalt: [{ t: 12, rho: 1000 }, ['13,0 mm', 'frei']], vib_stoer: [{ z: 'block' }, ['keine Schwingung']],
+    hyd_saeule: [{ h: 5, A: 600 }, ['490 mbar', '2942 N']], hyd_dichte: [{ h: 3, rho: 850 }, ['250 mbar', '2,55 m', '−45 cm']], hyd_kopf: [{ p: 120, m: 'rel' }, ['316 mbar', '3,22 m']], hyd_mittler: [{ h: 2, H: 5 }, ['196 mbar', '471 mbar', '−275 mbar']],
+    dru_kraft: [{ p: 4, d: 50 }, ['785 N', '19,6 cm²', '80 kg']], dru_kapazitiv: [{ p: 60, e: 1.1 }, ['18,0 %', '60 %']], dru_bruecke: [{ p: 60, T: 100 }, ['60,0 mV', '1080 Ω']], dru_bezug: [{ p: 1500, a: 'diff' }, ['300 mbar']],
+    tmp_gitter: [{ T: 100 }, ['138,51 Ω', '+38,5 %']], tmp_leiter: [{ n: 2, r: 1, d: 0 }, ['105,3 °C', '140,51 Ω']], tmp_seebeck: [{ m: 200, v: 25 }, ['7,14 mV', '175 °C', '200 °C']], tmp_traege: [{ z: 20, e: 80 }, ['20 s', '46 s']], // 8,138 − 1,000 mV; 20 · ln 10
+    rdm_abstand: [{ r: 2, iso: 'cs' }, ['23 µSv/h', '0,25-fach']], rdm_schwaech: [{ d: 20.4, iso: 'cs' }, ['25 %', '2,0']], rdm_zaehl: [{ n: 500, t: 20 }, ['± 1,00 %']], rdm_alter: [{ j: 10, iso: 'cs' }, ['79,5 %', '30,2 Jahre']],
+    kon_kreis: [{ k: 1, s: 10000 }, ['10,0 kΩ', 'nicht erkannt']], kon_wechsel: [{ a: 'dc' }, ['Gasblasen']], kon_zweipunkt: [{ d: 50, z: 10 }, ['5,0-mal', '6,0 min', '1,0 m³']], kon_ansatz: [{ a: 2, s: 10000 }, ['25,0 kΩ', 'frei, richtig']],
+    lot_zug: [{ m: 1.5 }, ['14,7 N']], lot_zaehl: [{ L: 7.32 }, ['146', '7,30 m', '2 cm']], lot_kegel: [{ a: 30, r: 0 }, ['77 cm darüber', '115 cm']], lot_zyklus: [{ i: 30, v: 2 }, ['1,00 m', '48']],
+    ph_zahl: [{ p: 5 }, ['10⁻⁵ mol', '100-mal mehr']], ph_membran: [{ p: 3 }, ['+236,6 mV']], ph_bezug: [{ z: 'gift', p: 7 }, ['pH 7,5']], ph_steil: [{ T: 80, p: 10 }, ['−210 mV', '70,1 mV', 'pH 10,6']],
+    lf_ionen: [{ k: 3, T: 40 }, ['1,3 mS/cm', '2,1 % je Grad']], lf_zelle: [{ l: 1, A: 4 }, ['0,25 cm⁻¹', '250 Ω']], lf_polar: [{ k: 4.3, a: 2 }, ['20,0 mS/cm', '−13,3 %']], lf_induktiv: [{ k: 4 }, ['10-fach']],
+    o2_partial: [{ p: 1015, T: 20 }, ['208 mbar', '9,11 mg/l']], o2_loesch: [{ s: 100 }, ['33 %', '67 %']], o2_abkling: [{ s: 50, a: 30 }, ['30,0 µs']], o2_mgl: [{ T: 0, S: 0 }, ['14,62 mg/l']],
+    trb_partikel: [{ d: .85 }, ['0,99-fach']], trb_winkel: [{ f: 100 }, ['85,7 %']], trb_mehrfach: [{ c: 60 }, ['fällt wieder', '135°']], trb_stoer: [{ d: 1, b: 0 }, ['30,0 FNU']],
 };
 (async () => {
     const b = await chromium.launch(); let gut = 0, schlecht = 0;
@@ -44,7 +66,7 @@ const SCHRITTE = {
         SOLL[n][1].forEach(s => ok(text.includes(s), n + ': ' + s + ' fehlt in ' + text.replace(/\n+/g, ' ')));
         // Alle Endstellungen
         const enden = await p.evaluate(() => [...document.querySelectorAll('[data-regler]')].map(e => [e.dataset.regler, e.options ? [...e.options].map(o => o.value) : [e.min, e.max]]));
-        for (const x of enden[0][1]) for (const y of (enden[1] || [0, ['']])[1]) { const t = await setze({ [enden[0][0]]: x, ...(enden[1] ? { [enden[1][0]]: y } : {}) }); ok(!/NaN|Infinity|undefined/.test(t + await bild()), n + ': kaputt bei ' + x + '/' + y); }
+        for (const x of enden[0][1]) for (const y of (enden[1] || [0, ['']])[1]) { const t = await setze({ [enden[0][0]]: x, ...(enden[1] ? { [enden[1][0]]: y } : {}), ...Object.fromEntries(enden.slice(2).map(([k, v]) => [k, v[enden[1][1].indexOf(y) % v.length]])) }); ok(!/NaN|Infinity|undefined/.test(t + await bild()), n + ': kaputt bei ' + x + '/' + y); }
         // Kleine Bühnen im Text (Herleitung der Corioliskraft): bewegen sich, vertragen Endstellungen, rechnen 2 · m · ω · v
         for (const e of await p.$$('.mp-text .mp-buehne')) {
             const name = n + '/' + await e.getAttribute('data-prinzip'), lage = () => e.evaluate(x => x.querySelector('svg').innerHTML);

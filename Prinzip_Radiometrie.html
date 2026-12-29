@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiometrischer Füllstand – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Gammastrahlung durch die Behälterwand den Füllstand misst, mit Animation.">
+    <meta property="og:title" content="Radiometrischer Füllstand – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Gammastrahlung durch die Behälterwand den Füllstand misst, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_radiometrie" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="radiometrie" data-text="Animation: Strahler, Behälter und Detektor, die Flüssigkeit schwächt die Strahlung"></div>
+            <p class="mp-hinweis">Gelbe Punkte: Gammaquanten. Blaue Punkte: Lichtblitze im Detektor. Gerechnet mit Wasser und 1 m Behälterdurchmesser, für den leeren Behälter mit den üblichen Auslegungswerten des Gammapilot FMG50. Die Streustrahlung steckt pauschal in der Halbwertschicht.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Ein Strahler sendet Gammastrahlung quer durch den Behälter. Das Medium schwächt sie. Gegenüber zählt ein Detektor, wie viel ankommt. Voller Behälter bedeutet wenig Strahlung, leerer viel. Berührt wird das Medium dabei nie.</p>
+                <h2>Vom Gammaquant zum Füllstand</h2>
+                <p>In vier Schritten siehst du, was Abstand und Medium mit der Strahlung machen, warum der Messwert immer ein wenig schwankt und warum das Gerät das Datum kennen muss.</p>
+                <h3>Schritt 1: Strahlung verdünnt sich mit dem Abstand</h3>
+                <p>Ein Strahler sendet nach allen Seiten. Mit der Entfernung verteilen sich die Quanten auf eine immer größere Fläche. Schieb den Detektor weg und zähle die roten Treffer.</p>
+                <div class="mp-buehne" data-prinzip="rdm_abstand" data-text="Animation: Gammaquanten breiten sich aus, der Detektor trifft mit dem Abstand weniger"></div>
+                <p>Doppelter Abstand bedeutet ein Viertel, dreifacher ein Neuntel. Das ist das Abstandsquadratgesetz. Es gilt auch für dich: Abstand halten ist der einfachste Strahlenschutz. Gerechnet ist mit 1 GBq ohne Abschirmung. In der Anlage steckt der Strahler in einem Schutzbehälter, der nur in Richtung Detektor durchlässig ist.</p>
+                <h3>Schritt 2: Jede Schicht nimmt die Hälfte</h3>
+                <p>Im Medium werden die Quanten zufällig aufgehalten. Nach einer bestimmten Dicke ist die Hälfte weg, nach der gleichen Dicke wieder die Hälfte vom Rest.</p>
+                <div class="mp-buehne" data-prinzip="rdm_schwaech" data-text="Animation: Strahlung durchquert Wasser, gestrichelte Linien zeigen Halbwertschichten"></div>
+                <p>Diese Dicke heißt Halbwertschicht. In Wasser sind es rund 10 cm bei Cäsium-137 und 13 cm bei Cobalt-60, einschließlich der Streustrahlung. Entscheidend ist fast nur die Masse, die im Weg liegt, also Dichte mal Dicke. Farbe, Druck, Temperatur und Chemie sind egal. Cobalt hat energiereichere Strahlung und kommt durch dickere Wände.</p>
+                <h3>Schritt 3: Zählen heißt schwanken</h3>
+                <p>Im Detektor erzeugt jedes gestoppte Quant einen Lichtblitz. Das Gerät zählt die Blitze. Wann ein Atom zerfällt, ist Zufall, deshalb ist jede Zählung etwas anders.</p>
+                <div class="mp-buehne" data-prinzip="rdm_zaehl" data-text="Animation: Schwankender Messwert je nach Impulsrate und Messzeit"></div>
+                <p>Die Schwankung beträgt im Mittel √N bei N gezählten Impulsen. Bei 100 Impulsen sind das 10 %, bei 10 000 nur noch 1 %. Ruhiger wird der Wert also durch mehr Strahlung oder längeres Mitteln. Laut Datenblatt rechnet man bei der Planung mit dem Doppelten, darin liegen etwa 95 % aller Messwerte. Mehr Strahlung will man aus Strahlenschutzgründen nicht, darum stellt man eine Dämpfung ein. Dafür folgt die Anzeige langsamer.</p>
+                <h3>Schritt 4: Der Strahler wird schwächer</h3>
+                <p>Mit jedem Zerfall gibt es weniger Atome, die noch strahlen. Vergleiche beide Strahler über die Jahre.</p>
+                <div class="mp-buehne" data-prinzip="rdm_alter" data-text="Animation: Aktivität sinkt mit den Jahren, ohne Ausgleich zeigt das Gerät zu viel Füllstand"></div>
+                <p>Weniger Strahlung am Detektor sieht aus wie mehr Füllstand. Ohne Korrektur würde ein leerer Behälter langsam voll erscheinen. Im Bild ist vereinfacht angenommen, dass bei vollem Behälter gar keine Strahlung ankommt. Das Gerät kennt deshalb Isotop und Abgleichdatum und rechnet den Zerfall heraus. Cäsium-137 halbiert sich in 30,2 Jahren, Cobalt-60 schon in 5,3 Jahren. Irgendwann reicht die Impulsrate nicht mehr, und der Strahler muss getauscht werden.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Der Strahler im Schutzbehälter sendet einen gebündelten Fächer durch den Behälter.</li>
+                    <li>Wand und Medium schwächen die Strahlung.</li>
+                    <li>Im Szintillator des Detektors wird jedes gestoppte Quant zum Lichtblitz, ein Photomultiplier macht daraus einen elektrischen Impuls.</li>
+                    <li>Die Elektronik zählt die Impulse pro Sekunde und gleicht den Zerfall aus.</li>
+                    <li>Über den Abgleich mit leerem und vollem Behälter wird daraus der Füllstand.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">I = I<sub>0</sub> · 0,5<sup> d / d½</sup> &nbsp;&nbsp;&nbsp; A = A<sub>0</sub> · 0,5<sup> t / T½</sup></p>
+                <p>I ist die Strahlung hinter der Schicht d, d½ die Halbwertschicht. A ist die Aktivität nach der Zeit t, T½ die Halbwertszeit.</p>
+                <p><strong>Rechenbeispiel:</strong> Hinter 20,4 cm Wasser, also zwei Halbwertschichten, sind bei Cäsium-137 noch 25 % übrig. Hinter 1 m Wasser sind es 0,5<sup>9,8</sup> = 0,1 %. Nach 10 Jahren hat der Strahler noch 0,5<sup>10/30,17</sup> = 79,5 % seiner Aktivität.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Füllstand, Grenzstand und Dichte</h3>
+                <p>Für kontinuierlichen Füllstand nimmt man einen langen Detektor, beim FMG50 bis 3 m, oder mehrere hintereinander. Für Grenzstand reicht ein kurzer Detektor auf einer Höhe. Ist das Rohr immer voll, zeigt die Schwächung die Dichte des Mediums.</p>
+                <h3>Gasdichte und Schweißprüfung</h3>
+                <p>Steht Gas unter hohem Druck, schwächt auch das Gas. Schwankt der Druck stark, braucht es einen Ausgleich. Wird in der Nähe eine Schweißnaht mit Gammastrahlen geprüft, zählt der Detektor diese Strahlung mit. Das FMG50 kann das erkennen. Je nach Einstellung hält es den letzten Messwert oder gibt Alarmstrom aus. Das Halten ist zeitlich begrenzt, danach kommt Alarm.</p>
+                <h3>Wird das Medium radioaktiv?</h3>
+                <p>Nein. Gammastrahlung von Cäsium-137 und Cobalt-60 macht andere Stoffe nicht radioaktiv. Sie geht hindurch oder wird aufgehalten, zurück bleibt nichts. Gefährlich ist nur der Aufenthalt im Strahl und eine beschädigte Quelle.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                            <li>Misst von außen, ganz ohne Öffnung im Behälter</li>
+                            <li>Für extreme Drücke, Temperaturen und aggressive Medien</li>
+                            <li>Unabhängig von DK-Wert, Leitfähigkeit und Chemie des Mediums</li>
+                            <li>Nachrüstbar, ohne den Behälter zu öffnen</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                            <li>Genehmigung und Strahlenschutzbeauftragte nötig</li>
+                            <li>Anschaffung, Prüfung und Rückgabe des Strahlers sind aufwendig</li>
+                            <li>Messwert schwankt statistisch, daher träge</li>
+                            <li>Ansatz an der Wand und Dichteänderung verfälschen</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Vor jeder Arbeit am Behälter den Strahler schließen, sichern und das Dosisleistungsmessgerät benutzen.</li>
+                    <li>Es gelten die 3 A: Abstand halten, Aufenthalt kurz halten, Abschirmung nutzen.</li>
+                    <li>Nie in den geöffneten Strahlengang greifen und den leeren Behälter erst nach Freigabe betreten.</li>
+                    <li>Isotop und Datum beim Abgleich richtig eingeben.</li>
+                    <li>Bei unklarem Zustand der Quelle Abstand halten, absperren und die strahlenschutzbeauftragte Person rufen.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Füllstandmessung" target="_blank" rel="noopener">Füllstandmessung, Abschnitt Radiometrie (Wikipedia)</a>, Endress+Hauser TI01462F und BA01966F, Gammapilot FMG50. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
+    <script src="messprinzip-weitere.js"></script>
+
+</body>
+</html>

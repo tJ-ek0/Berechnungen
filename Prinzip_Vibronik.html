@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibronik-Grenzschalter – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie eine Schwinggabel erkennt, ob sie bedeckt ist, mit Animation.">
+    <meta property="og:title" content="Vibronik-Grenzschalter – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie eine Schwinggabel erkennt, ob sie bedeckt ist, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_vibronik" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="vibronik" data-text="Animation: Schwinggabel im Behälter, Frequenz sinkt beim Eintauchen"></div>
+            <p class="mp-hinweis">Die Bewegung der Gabel ist stark vergrößert und verlangsamt. In Wirklichkeit schwingt sie nur um Bruchteile eines Millimeters. Die Frequenz ist als Anteil der Frequenz in Luft angegeben. Wie stark sie bei voll bedeckter Gabel sinkt, folgt aus Abgleichprotokollen des Liquiphant M Dichte. Die Lage des Schaltpunkts folgt dem Datenblatt des Liquiphant FTL51B, der Verlauf dazwischen ist geschätzt.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Eine Stimmgabel aus Metall schwingt auf ihrer Eigenfrequenz. Taucht sie in Flüssigkeit ein, muss sie einen Teil davon mitbewegen und wird langsamer. Unterschreitet die Frequenz eine Grenze, meldet das Gerät „bedeckt“.</p>
+                <h2>Vom Federschwinger zum Schaltpunkt</h2>
+                <p>Die Schwinggabel misst keinen Füllstand, sondern beantwortet eine Frage: Ist an dieser Stelle Flüssigkeit oder nicht? In vier Schritten siehst du, warum sich dabei die Frequenz ändert und was den Schaltpunkt verschiebt.</p>
+                <h3>Schritt 1: Warum eine Gabel eine feste Frequenz hat</h3>
+                <p>Jeder Körper, der federnd befestigt ist, schwingt nach einem Anstoß mit seiner eigenen Frequenz. Zwei Dinge bestimmen sie: Wie hart ist die Feder, und wie viel Masse muss sie bewegen?</p>
+                <div class="mp-buehne" data-prinzip="vib_feder" data-text="Animation: Gewicht an einer Feder schwingt"></div>
+                <p>Es gilt f = 1/(2π) · √(k / m). Eine härtere Feder zieht die Masse schneller zurück, eine größere Masse ist träger. Bei der Schwinggabel sind die Zinken Feder und Masse zugleich. Ein Piezoantrieb stößt sie im richtigen Takt immer wieder an, damit die Schwingung nicht abklingt. Beide Zinken schwingen gegenläufig, so heben sich die Kräfte an der Einspannung auf.</p>
+                <h3>Schritt 2: Die Flüssigkeit schwingt mit</h3>
+                <p>Bewegt sich ein Zinken in Flüssigkeit, muss diese ausweichen. Vor ihm wird sie weggeschoben, hinter ihm strömt sie nach. Schieb die Dichte von null nach oben und achte auf die Punkte.</p>
+                <div class="mp-buehne" data-prinzip="vib_mitschwing" data-text="Animation: Zinken bewegt sich quer im Medium und nimmt es mit"></div>
+                <p>Für die Gabel fühlt sich das an, als wäre sie schwerer geworden. Die Härte der Zinken bleibt gleich, die bewegte Masse steigt, also sinkt die Frequenz. Je dichter das Medium, desto stärker. Luft wiegt fast nichts und bremst deshalb kaum. Bei voll bedeckter Gabel in Wasser kommen rund 85 % der schwingenden Masse hinzu. Das ist der Mittelwert aus zwei Abgleichprotokollen des Liquiphant M Dichte. Eine dieser Gabeln schwingt im Vakuum mit 1018,5 Hz, daraus ergeben sich in Wasser rund 742 Hz. Andere Bauformen weichen ab: Eine Gabel in einem Versuch von Texas Instruments fiel in Flüssigkeit von 1368 auf rund 1070 Hz, also auf 78 %.</p>
+                <h3>Schritt 3: Der Schaltpunkt</h3>
+                <p>Die Gabel taucht nicht schlagartig ein. Mit jedem Millimeter schwingt mehr Flüssigkeit mit, bis die Frequenz unter die Schaltgrenze fällt. Verschieb die Eintauchtiefe und dann die Dichte.</p>
+                <div class="mp-buehne" data-prinzip="vib_schalt" data-text="Animation: Frequenz über der Eintauchtiefe mit Schaltgrenze"></div>
+                <p>Beim Liquiphant FTL51B liegt der Schaltpunkt in Wasser etwa 13 mm über der Spitze, wenn er senkrecht von oben eingebaut ist. In leichteren Flüssigkeiten muss die Gabel tiefer eintauchen, in schwereren weniger tief: bei 0,7 g/cm³ rund 4 mm mehr, bei 1,5 g/cm³ gut 2 mm weniger. Der Schaltpunkt im Bild folgt dem Diagramm aus dem Datenblatt, ebenso die Frequenz bei voll bedeckter Gabel den Abgleichprotokollen. Die Form der Kurve dazwischen und die genaue Höhe der Schaltgrenze sind geschätzt. Für Flüssigkeiten unter 0,7 g/cm³ gibt es am Gerät eine eigene Einstellung ab 0,5 g/cm³, auf Bestellung auch eine feste Ausführung ab 0,4 g/cm³.</p>
+                <h3>Schritt 4: Was die freie Gabel verrät</h3>
+                <p>Die Frequenz ändert sich nicht nur durch Flüssigkeit. Schalte die Zustände durch und vergleiche.</p>
+                <div class="mp-buehne" data-prinzip="vib_stoer" data-text="Animation: Frequenz bei Ansatz, Korrosion und Fremdkörper"></div>
+                <p>Ansatz macht die Gabel schwerer, die Frequenz der freien Gabel sinkt und rückt näher an die Schaltgrenze. Frisst Korrosion an den Spitzen Material weg, muss die Gabel weniger Masse bewegen und die Frequenz steigt. Sie schaltet dann später. Klemmt etwas zwischen den Zinken, schwingt die Gabel gar nicht mehr. Das Gerät überwacht die Schwingfrequenz und kann solche Zustände melden. Die Zahlen im Bild sind Beispiele.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Ein Piezoantrieb versetzt die Gabel in Schwingung, immer genau auf ihrer Eigenfrequenz.</li>
+                    <li>Ein zweites Element nimmt die Schwingung auf, die Elektronik bestimmt daraus die Frequenz.</li>
+                    <li>Taucht die Gabel ein, sinkt die Frequenz.</li>
+                    <li>Unterschreitet sie die Schaltgrenze, wechselt der Ausgang. Beim FTL51B dauert das typisch 0,5 s, beim Freiwerden 1,0 s.</li>
+                    <li>Je nach Betriebsart MIN oder MAX bedeutet „bedeckt“ dann „gut“ oder „Alarm“.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">f = 1/(2π) · √( k / (m + m<sub>Medium</sub>) )</p>
+                <p>k ist die Steifigkeit der Zinken, m ihre schwingende Masse und m<sub>Medium</sub> die mitbewegte Masse der Flüssigkeit. Sie wächst mit Dichte und Eintauchtiefe.</p>
+                <p><strong>Rechenbeispiel:</strong> Bewegt die voll bedeckte Gabel in Wasser zusätzlich 85 % ihrer Masse mit, sinkt die Frequenz auf 1/√1,85 = 73,5 % des Werts in Luft. In einer Flüssigkeit mit 1,5 g/cm³ sind es 127,5 % zusätzliche Masse und 1/√2,275 = 66,3 %.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>Warum Leitfähigkeit und DK-Wert egal sind</h3>
+                <p>Die Gabel reagiert nur auf mitbewegte Masse. Ob das Medium Strom leitet, wie es das Radar reflektiert oder welche Farbe es hat, spielt keine Rolle. Darum ist kein Abgleich auf das Medium nötig.</p>
+                <h3>Einbaulage</h3>
+                <p>Der Schaltpunkt liegt je nach Lage anders. Laut Datenblatt sind es in Wasser etwa 13 mm von der Spitze bei Einbau von oben, etwa 4 mm bei seitlichem Einbau und etwa 12,5 mm von unten. Die Hysterese beträgt typisch 2,5 mm.</p>
+                <h3>MIN- und MAX-Sicherheit</h3>
+                <p>Bei Überfüllsicherung (MAX) muss der Ausgang bei bedeckter Gabel abschalten, beim Trockenlaufschutz (MIN) bei freier Gabel. So führen auch Kabelbruch und Spannungsausfall zur sicheren Seite. Die Betriebsart muss deshalb zur Aufgabe passen.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                            <li>Kein Abgleich, unabhängig von Leitfähigkeit, DK-Wert und Farbe</li>
+                            <li>Keine beweglichen Teile, die verschleißen</li>
+                            <li>Blasen, Turbulenz und Fremdvibration stören meist wenig</li>
+                            <li>Überwacht sich über die Schwingfrequenz selbst</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                            <li>Nur ein Schaltpunkt, kein kontinuierlicher Füllstand</li>
+                            <li>Zähes Medium über 10 000 mPa·s und starker Ansatz stören</li>
+                            <li>Sehr leichte Flüssigkeiten brauchen die passende Dichteeinstellung</li>
+                            <li>Grobe Feststoffe können zwischen den Zinken klemmen</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>Bei seitlichem Einbau die Gabel nach der Markierung am Prozessanschluss ausrichten. Die Zinken liegen dann nebeneinander, und Flüssigkeit kann nach unten abfließen.</li>
+                    <li>In Rohrleitungen zeigt die Markierung in Fließrichtung, damit das Medium zwischen den Zinken hindurchströmt.</li>
+                    <li>Abstand zur Wand mindestens 10 mm halten.</li>
+                    <li>Zinken nie kürzen, verbiegen oder zum Festdrehen benutzen.</li>
+                    <li>Bei zähem Medium genug Platz im Stutzen lassen, damit zwischen Gabel und Wand nichts stehen bleibt.</li>
+                    <li>Bleibt die Meldung „bedeckt“ bei leerem Behälter, zuerst auf Ansatz und Fremdkörper prüfen.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Vibrationsgrenzschalter" target="_blank" rel="noopener">Vibrationsgrenzschalter (Wikipedia)</a>, Endress+Hauser TI01403F, Liquiphant FTL51B, BA335F, Dichterechner FML621 mit Liquiphant M Dichte, und Texas Instruments SLAAE63. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
+    <script src="messprinzip-weitere.js"></script>
+
+</body>
+</html>

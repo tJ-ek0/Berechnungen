@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trübungsmessung – Techniker Berechnungstools</title>
+    <meta name="description" content="Wie Streulicht zeigt, wie trüb Wasser ist, mit Animation.">
+    <meta property="og:title" content="Trübungsmessung – Techniker Berechnungstools">
+    <meta property="og:description" content="Wie Streulicht zeigt, wie trüb Wasser ist, mit Animation.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="messprinzip.css">
+</head>
+<body data-tool-id="mp_truebung" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln"><span id="themeIcon"></span></button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link"><svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg> Zurück zur Übersicht</a>
+    </div>
+
+    <div class="page-container">
+        <div class="container">
+            <div class="mp-buehne" data-prinzip="truebung" data-text="Animation: Lichtstrahl trifft auf Partikel, der Empfänger misst das Streulicht"></div>
+            <p class="mp-hinweis">Gelbe Punkte: Licht, braune Punkte: Partikel. Das echte Licht ist infrarot und unsichtbar. Der Balken zeigt die Trübung logarithmisch.</p>
+            <article class="mp-text">
+                <p class="mp-kern">Der Sensor schickt Licht ins Wasser und misst, wie viel davon seitlich abgelenkt wird. In klarem Wasser geht der Strahl geradeaus und der Empfänger sieht fast nichts. Je mehr Partikel, desto mehr Streulicht.</p>
+                <h2>Vom Partikel zum FNU-Wert</h2>
+                <p>Trübung ist keine Menge wie Gramm, sondern ein Eindruck: Wie stark streut das Wasser Licht? In vier Schritten siehst du, wovon das abhängt und wo die Messung an Grenzen stößt.</p>
+                <h3>Schritt 1: Ein Partikel streut Licht</h3>
+                <p>Trifft Licht auf ein Teilchen, wird es in alle möglichen Richtungen abgelenkt. In welche, hängt von der Größe des Teilchens im Vergleich zur Wellenlänge ab.</p>
+                <div class="mp-buehne" data-prinzip="trb_partikel" data-text="Animation: Streuung an einem Partikel verschiedener Größe"></div>
+                <p>Sehr kleine Teilchen streuen ziemlich gleichmäßig. Große streuen insgesamt mehr, werfen das meiste Licht aber nach vorn, sodass bei 90° nur ein kleiner Anteil ankommt. Darum können zwei Proben mit gleich viel Feststoff verschieden trüb sein. Auch Farbe und Form spielen mit. Die gezeigte Form der Streukeule ist schematisch.</p>
+                <h3>Schritt 2: Warum unter 90° gemessen wird</h3>
+                <p>Man könnte auch messen, wie viel Licht noch geradeaus durchkommt. Vergleiche beide Balken bei kleiner Trübung.</p>
+                <div class="mp-buehne" data-prinzip="trb_winkel" data-text="Animation: Durchlicht und Streulicht unter 90 Grad im Vergleich"></div>
+                <p>Bei klarem Wasser ändert sich das Durchlicht kaum: 1 FNU nimmt auf 1 cm Weg nur etwa 0,15 % weg, das ist kaum messbar. Das Streulicht beginnt dagegen bei fast null, jede kleine Trübung fällt sofort auf. Deshalb schreibt die Norm ISO 7027 für klares Wasser 90° und infrarotes Licht um 860 nm vor. Infrarot hat den Vorteil, dass die Eigenfarbe des Wassers kaum stört. Gerechnet ist mit einer veröffentlichten Formazin-Kalibrierung bei 860 nm und 1 cm Weg. Sie reicht bis 40 FNU, darüber ist die Gerade fortgesetzt.</p>
+                <h3>Schritt 3: Wenn es zu trüb wird</h3>
+                <p>Bei viel Feststoff trifft das Licht nicht nur ein Teilchen, sondern viele nacheinander. Es kommt nicht mehr weit und erreicht den 90°-Empfänger immer seltener.</p>
+                <div class="mp-buehne" data-prinzip="trb_mehrfach" data-text="Animation: Mehrfachstreuung bei hohem Feststoffgehalt, Vergleich 90 und 135 Grad"></div>
+                <p>Das 90°-Signal steigt erst, erreicht einen Höchstwert und fällt dann wieder. Zu einem Messwert gehören dann zwei mögliche Trübungen. Ein Empfänger unter 135° fängt das zurückgeworfene Licht auf, er steigt viel länger weiter. Darum verwendet der Turbimax CUS51D für die meisten Schlämme diesen Winkel. Auch hier gibt es eine Grenze: Laut Anleitung kann der Messwert über dem Arbeitsbereich trotz mehr Feststoff wieder sinken, bei dunklen Medien schon früher. Die Reihenfolge stimmt, die genaue Lage der Höchstwerte ist schematisch.</p>
+                <h3>Schritt 4: Wand und Luftblasen</h3>
+                <p>Der Empfänger kann nicht unterscheiden, woher das Licht kommt. Verändere den Wandabstand und schalte die Luftblasen ein.</p>
+                <div class="mp-buehne" data-prinzip="trb_stoer" data-text="Animation: Reflexion an der Wand und Luftblasen verfälschen die Anzeige"></div>
+                <p>Eine nahe, helle Wand wirft Licht zurück, das wie Trübung aussieht. Laut Datenblatt Turbimax CUS52D ist das vor allem unter 200 FNU wichtig. Luftblasen streuen sehr stark und lassen die Anzeige springen. Beide Fehler machen den Wert zu hoch. Bei Edelstahlrohren ist laut Anleitung erst über DN 300 fast kein Wandeinfluss mehr da, bei schwarzen Kunststoffrohren schon über DN 60. Die Zahlen im Bild sind Beispiele.</p>
+                <h2>So läuft die Messung ab</h2>
+                <ol>
+                    <li>Eine Infrarot-LED strahlt gebündelt ins Medium.</li>
+                    <li>Partikel streuen einen Teil des Lichts zur Seite.</li>
+                    <li>Ein Empfänger unter 90° misst dieses Streulicht.</li>
+                    <li>Über die Kalibrierung mit Formazin wird das Signal in FNU angezeigt, bei Schlamm oft in g/l.</li>
+                </ol>
+                <h2>Die Formel dahinter</h2>
+                <p class="mp-formel">Trübung in FNU = Streulicht der Probe / Streulicht je 1 FNU</p>
+                <p>Bei kleiner Trübung ist das Streulicht proportional zur Zahl der Partikel. Der Faktor stammt aus der Kalibrierung mit Formazin, einer Flüssigkeit mit genau festgelegter Trübung.</p>
+                <p><strong>Rechenbeispiel:</strong> Liefert ein Sensor bei 10 FNU Formazin ein Signal von 50 Einheiten, sind das 5 Einheiten je FNU. Zeigt er in der Probe 12 Einheiten, beträgt die Trübung 12 / 5 = 2,4 FNU.</p>
+                <h2>Genauer betrachtet</h2>
+                <h3>FNU, NTU und mg/l</h3>
+                <p>FNU gilt für die Messung mit Infrarot nach ISO 7027, NTU für die amerikanische Methode mit Weißlicht. Bei Formazin sind die Zahlen gleich, bei echten Proben können sie abweichen. In mg/l oder g/l kann man nur umrechnen, wenn man mit Proben aus der eigenen Anlage vergleicht.</p>
+                <h3>Trinkwasser und Schlamm</h3>
+                <p>Der Turbimax CUS52D misst unter 90° und reicht laut Datenblatt bis 4000 FNU. Für Belebtschlamm und Rücklaufschlamm sind Sensoren mit mehreren Kanälen besser, weil sie auch Mehrfachstreuung auswerten.</p>
+                <h3>Kalibrieren</h3>
+                <p>Formazin ist die Grundlage, aber unhandlich, und verdünnte Lösungen halten nicht lange. Für die regelmäßige Prüfung gibt es feste Referenzkörper, die auf den Sensor gesteckt werden.</p>
+                <div class="mp-paar">
+                    <section>
+                        <h2>Stärken</h2>
+                        <ul>
+                            <li>Sehr empfindlich, auch in fast klarem Wasser</li>
+                            <li>Schnell und ohne Chemikalien</li>
+                            <li>Infrarotlicht macht die Farbe des Wassers unwichtig</li>
+                            <li>Mit passendem Sensor auch für Schlamm</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Grenzen</h2>
+                        <ul>
+                            <li>Sagt nichts darüber, welcher Stoff trübt</li>
+                            <li>Luftblasen und Wandreflexe täuschen Trübung vor</li>
+                            <li>Verschmutzte Fenster verfälschen den Wert</li>
+                            <li>Bei zu hoher Trübung kann die Anzeige wieder sinken</li>
+                        </ul>
+                    </section>
+                </div>
+                <h2>Tipps für die Anlage</h2>
+                <ul>
+                    <li>In Edelstahlrohren mindestens 100 mm Durchmesser vorsehen und das Fenster nicht auf helle oder glänzende Flächen richten.</li>
+                    <li>Bei Trinkwasser eine Blasenfalle verwenden oder unter Druck messen.</li>
+                    <li>Am besten in ein Steigrohr einbauen. In waagerechten Rohren seitlich, nicht oben (Luft) und nicht unten (Ablagerungen). Fallrohre vermeiden.</li>
+                    <li>Fenster regelmäßig reinigen, in Abwasser mit automatischer Reinigung.</li>
+                    <li>Vergleiche mit dem Labor nur mit gleicher Methode und frischer Probe.</li>
+                </ul>
+                <p class="mp-hinweis" style="margin-top:24px">Quellen: <a href="https://de.wikipedia.org/wiki/Trübungsmessung" target="_blank" rel="noopener">Trübungsmessung (Wikipedia)</a>, Endress+Hauser BA01275C, Turbimax CUS52D, BA00461C, Turbimax CUS51D, und Analytik Jena, Applikationsschrift zu DIN EN ISO 7027-1. Für dein Gerät gilt immer dessen Betriebsanleitung.</p>
+            </article>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script src="messprinzip.js"></script>
+    <script src="messprinzip-schritte.js"></script>
+    <script src="messprinzip-weitere.js"></script>
+    <script src="messprinzip-analyse.js"></script>
+
+</body>
+</html>
