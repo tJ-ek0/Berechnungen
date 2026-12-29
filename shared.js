@@ -78,32 +78,25 @@ function trackToolUsage(toolId) {
     saveGlobalState({ lastUsed: state.lastUsed });
 }
 
-// ============ VISIT & CALCULATION TRACKING ============
-function trackPageVisit() {
-    const state = getGlobalState();
-    if (!state.stats) state.stats = {};
-    if (!state.stats.visits) state.stats.visits = {};
-    const page = window.location.pathname.split('/').pop() || 'index.html';
-    const today = new Date().toISOString().slice(0, 10);
-    if (!state.stats.visits[page]) state.stats.visits[page] = {};
-    state.stats.visits[page][today] = (state.stats.visits[page][today] || 0) + 1;
-    state.stats.totalVisits = (state.stats.totalVisits || 0) + 1;
-    // Aufräumen: Tageseinträge älter als 90 Tage entfernen (localStorage wächst sonst unbegrenzt)
-    const cutoff = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
-    Object.keys(state.stats.visits).forEach(p => {
-        Object.keys(state.stats.visits[p]).forEach(d => { if (d < cutoff) delete state.stats.visits[p][d]; });
-        if (Object.keys(state.stats.visits[p]).length === 0) delete state.stats.visits[p];
-    });
-    saveGlobalState({ stats: state.stats });
+// ============ AUFRUFE ZÄHLEN ============
+// Kalendertag nach Ortszeit, nicht UTC: Sonst zählt die Zeit nach Mitternacht zum Vortag
+function tagLokal(d = new Date()) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
-function trackCalculation(toolId) {
-    const state = getGlobalState();
-    if (!state.stats) state.stats = {};
-    if (!state.stats.calculations) state.stats.calculations = {};
-    state.stats.calculations[toolId] = (state.stats.calculations[toolId] || 0) + 1;
-    state.stats.totalCalculations = (state.stats.totalCalculations || 0) + 1;
-    saveGlobalState({ stats: state.stats });
+function trackPageVisit() {
+    const stats = getGlobalState().stats || {}, heute = tagLokal();
+    const visits = stats.visits || {};
+    const page = window.location.pathname.split('/').pop() || 'index.html';
+    if (!stats.seit) stats.seit = Object.values(visits).flatMap(Object.keys).sort()[0] || heute;
+    visits[page] = { ...visits[page], [heute]: (visits[page]?.[heute] || 0) + 1 };
+    // Aufräumen: Tageseinträge älter als 90 Tage entfernen (localStorage wächst sonst unbegrenzt)
+    const grenze = tagLokal(new Date(Date.now() - 90 * 86400000));
+    Object.keys(visits).forEach(p => {
+        Object.keys(visits[p]).forEach(d => { if (d < grenze) delete visits[p][d]; });
+        if (!Object.keys(visits[p]).length) delete visits[p];
+    });
+    saveGlobalState({ stats: { visits, seit: stats.seit } }); // frühere Zähler fallen dabei weg
 }
 
 // ============ ERGEBNISSE LESEN & KOPIEREN ============
@@ -592,6 +585,7 @@ function parseZahlDE(text) {
 // ============ ICONS (SVG, Feather/Lucide-Stil — einheitlich statt Emojis) ============
 const _ICONS = {
     zap:      '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    qr: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M13 3v7H3M14 14h3v3M21 14v3M14 21h3M21 21v-1"/>',
     activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
     sliders:  '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
     percent:  '<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
@@ -716,6 +710,7 @@ const _TOOL_META = {
     mp_konduktiv:    { title: 'Konduktiver Grenzstand', href: 'Prinzip_Konduktiv.html', ic: 'plug' },
     mp_lot:          { title: 'Elektromechanisches Lot', href: 'Prinzip_Lot.html', ic: 'weight' },
     csv:             { title: 'CSV-Umwandler',           href: 'csv.html',               ic: 'list' },
+    qr:              { title: 'QR-Code-Generator',       href: 'QR_Code.html',           ic: 'qr' },
     csvvisu:         { title: 'CSV-Visualisierung',      href: 'csvauswertung.html',     ic: 'chart' },
     hk_trainer:      { title: 'Hüllkurven-Trainer',      href: 'Huellkurven_Trainer.html', ic: 'activity' },
     huellkurve:      { title: 'Hüllkurven-Viewer',       href: 'Huellkurven.html',       ic: 'activity' },
@@ -802,6 +797,7 @@ const _TOOL_RELATIONS = {
     mp_konduktiv:    ['mp_vibronik', 'leitfaehigkeit', 'mp_kapazitiv'],
     mp_lot:          ['mp_radar', 'tank', 'mp_gef_radar'],
     csv:             ['csvvisu', 'abweichung', 'kalibrierprotokoll'],
+    qr:              ['kalibrierprotokoll', 'inbetriebnahme', 'csv'],
     csvvisu:         ['csv', 'abweichung', 'impuls'],
     huellkurve:      ['hk_trainer', 'mp_gef_radar', 'eh_fehlersuche'],
     hk_trainer:      ['huellkurve', 'mp_radar', 'eh_fehlersuche'],
@@ -925,6 +921,7 @@ const TOOL_STICHWORTE = {
     inbetriebnahme: 'IBN Checkliste Montage Promag Promass Prowirl t-mass Prosonic Micropilot Levelflex Liquicap Gammapilot Silopilot Liquiphant Liquipoint Cerabar Deltabar iTEMP Liquiline Memosens',
     kalibrierprotokoll: 'Zertifikat Nachweis Dokumentation As-Found As-Left PDF',
     csv: 'Excel Tabelle Export Trennzeichen konvertieren',
+    qr: 'QRCode Etikett Aufkleber Label Barcode Typenschild WLAN WiFi vCard Visitenkarte Link drucken',
     csvvisu: 'Diagramm Graph Trend Datenlogger Memograph MultiRecorder',
     hk_trainer: 'Quiz Übung lernen Schulung Echokurve Levelflex Micropilot Prosonic Map Störecho Mehrfachecho Ansatz Fehlerbild',
     huellkurve: 'Echokurve Echo curves crv FieldCare DeviceCare ToF Tool Levelflex Micropilot Prosonic Map Ausblendung Radar Fehlerbild Kurvenbild Mehrfachecho Störecho',
@@ -1594,13 +1591,6 @@ document.addEventListener('DOMContentLoaded', () => {
         injectRelatedTools(toolId);
         initHistory(toolId);
 
-        // Berechnungen zählen: jede Eingabe-Interaktion, gedrosselt auf max. 1×/10 s
-        let _lastCalcTrack = 0;
-        document.addEventListener('input', (e) => {
-            if (!e.target.matches('input, select')) return;
-            const now = Date.now();
-            if (now - _lastCalcTrack > 10000) { _lastCalcTrack = now; trackCalculation(toolId); }
-        });
         document.querySelectorAll('select').forEach(s => {
             s.addEventListener('change', () => saveUnitPresets(toolId));
         });

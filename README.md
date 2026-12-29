@@ -8,7 +8,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 62 Rechner und Nachschlagewerke sowie 20 Erklärseiten in 12 Kategorien
+## 64 Rechner und Nachschlagewerke sowie 20 Erklärseiten in 12 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
@@ -132,6 +132,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 |------|-------------|
 | **Inbetriebnahme-Checkliste** | Checklisten für 21 Gerätefamilien, vom Einbau bis zur Prüfung |
 | **Kalibrierprotokoll** | Ausfüllbares Protokoll für Druckkalibrierungen mit PDF-Export |
+| **QR-Code-Generator** | Links, Geräte, WLAN, Kontakte oder eine ganze Liste als QR-Etiketten drucken, ohne Netz |
 | **SIL / PFD Rechner** | PFD, SIL-Einstufung und Proof-Test-Intervall nach IEC 61508 |
 
 ### CSV-Tools
@@ -167,7 +168,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 - Reines HTML, CSS, JavaScript — kein Framework, kein Build-Prozess
 - [Chart.js](https://www.chartjs.org/) (MIT) — Diagramme, lokal eingebunden (`lib/`)
 - [jsPDF](https://github.com/parallax/jsPDF) + jspdf-autotable (MIT) — PDF-Export, lokal eingebunden (`lib/`)
-- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) — QR-Codes für Messstellen, lokal eingebunden (`lib/`). „QR Code“ ist eine Marke der DENSO WAVE INCORPORATED.
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) — QR-Codes für Messstellen und den QR-Code-Generator, lokal eingebunden (`lib/`). „QR Code“ ist eine Marke der DENSO WAVE INCORPORATED.
 - IBM Plex Sans/Mono (OFL) — selbst gehostet (`fonts/`), kein Google-Fonts-Abruf
 - GitHub Pages — Hosting, keine externen Requests zur Laufzeit
 - `localStorage` — Theme, Favoriten, Einheitenvoreinstellungen, Nutzungsstatistik (max. 90 Tage)
