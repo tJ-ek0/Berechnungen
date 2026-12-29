@@ -53,6 +53,7 @@
         .mode-toggle-btn { padding: 6px 20px; font-size: 13px; font-weight: 500; border: none; background: var(--bg-default); color: var(--text-secondary); cursor: pointer; font-family: var(--font-sans); transition: background 0.15s, color 0.15s; }
         .mode-toggle-btn.active { background: var(--accent-fg); color: #fff; }
         .mode-toggle-btn:not(.active):hover { background: var(--bg-subtle); color: var(--text-primary); }
+        #urteil { white-space: normal; }
     </style>
     <link rel="stylesheet" href="design.css">
 </head>
@@ -99,18 +100,31 @@
             </div>
 
             <div class="description">
-                Prüft die Steilheit und den Nullpunkt einer pH-Sonde anhand einer Zwei-Punkt-Kalibrierung. Die ideale Steilheit wird nach der Nernst-Gleichung temperaturkompensiert berechnet.
+                Prüft den Zustand einer pH-Glassonde. Du gibst entweder die gemessenen Spannungen in 2 oder 3 Pufferlösungen ein oder die Werte, die der Messumformer nach der Kalibrierung zeigt.<br><br>
+                <strong>Steilheit:</strong> So viel ändert sich die Spannung der Sonde je pH-Stufe. Ideal sind 59,16 mV bei 25 °C. Der Idealwert steigt mit der Temperatur und wird nach der Nernst-Gleichung berechnet. Wird die Steilheit kleiner, ist die Sonde gealtert oder verschmutzt. Am Messumformer heißt sie oft Steigung.<br><br>
+                <strong>Nullpunkt:</strong> Der pH-Wert, bei dem die Sonde 0 mV liefert, ideal pH 7,00. Verschiebt er sich, liegt es meist an der Bezugselektrode oder am Diaphragma, der porösen Verbindung zur Flüssigkeit.
             </div>
 
-        <div class="seg" role="group" aria-label="Art der Kalibrierung">
-            <button type="button" id="btn2p" aria-pressed="true" onclick="setMode('2p')">2 Puffer</button>
-            <button type="button" id="btn3p" aria-pressed="false" onclick="setMode('3p')">3 Puffer</button>
-        </div>
-        <table>
+            <p class="seg-frage" id="segFrage">Was hast du gegeben?</p>
+            <div class="seg" role="group" aria-labelledby="segFrage">
+                <button type="button" id="btn2p" aria-pressed="true" onclick="setMode('2p')">2 Puffer</button>
+                <button type="button" id="btn3p" aria-pressed="false" onclick="setMode('3p')">3 Puffer</button>
+                <button type="button" id="btngeraet" aria-pressed="false" onclick="setMode('geraet')">Gerätewerte</button>
+            </div>
+
+            <table>
             <tr>
-                <td colspan="2">Temperatur der Puffer</td>
-                <td colspan="4"><input class="input-field" type="number" id="temperatur" value="25" step="any"> °C</td>
-            </tr>
+                <td colspan="2">Temperatur</td>
+                <td colspan="4"><input class="input-field" type="number" id="temperatur" value="25" step="any"> °C <span class="field-hint" id="tempHinweis"></span></td>
+                </tr>
+                <tr id="zg_steil">
+                    <td colspan="2">Steilheit (Steigung)</td>
+                    <td colspan="4"><input class="input-field" type="number" id="g_steil" value="" step="any" placeholder="z. B. 57.5"> mV/pH</td>
+                </tr>
+                <tr id="zg_null">
+                    <td colspan="2">Nullpunkt</td>
+                    <td colspan="4"><input class="input-field" type="number" id="g_null" value="" step="any" placeholder="z. B. 7.05"> pH</td>
+                </tr>
         </table>
         <table>
             <tr id="zph1">
@@ -138,25 +152,34 @@
                 <td colspan="4"><input class="input-field" type="number" id="mv3" value="" step="any" placeholder="gemessen"> mV</td>
             </tr>
         </table>
-        <div class="result-grid" id="resultGrid">
-            <div class="result-card is-main"><div class="result-card-value" id="res_pct">—</div><div class="result-card-label">Steilheit (%)</div></div>
-            <div class="result-card"><div class="result-card-value" id="res_slope">—</div><div class="result-card-label">Steilheit (mV/pH)</div></div>
-            <div class="result-card"><div class="result-card-value" id="res_pct2">—</div><div class="result-card-label">Steilheit zwischen Puffer 2 und 3 (%)</div></div>
-            <div class="result-card"><div class="result-card-value" id="res_slope2">—</div><div class="result-card-label">Puffer 2 bis 3 (mV/pH)</div></div>
-            <div class="result-card"><div class="result-card-value" id="res_nullpunkt">—</div><div class="result-card-label">Spannung bei pH 7 (mV)</div></div>
-            <div class="result-card"><div class="result-card-value" id="idealSlope">—</div><div class="result-card-label">Ideal bei dieser Temperatur (mV/pH)</div></div>
-        </div>
-        <p class="disp-empty">Gemessene Spannungen der Puffer eingeben. Die pH-Werte müssen verschieden sein.</p>
-        <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+        <div class="a-disp" data-ganz>
+                <div class="result-grid" id="resultGrid">
+                    <div class="result-card is-main"><div class="result-card-value" id="urteil">—</div><div class="result-card-label">Zustand der Sonde</div></div>
+                    <div class="result-card"><div class="result-card-value" id="res_pct">—</div><div class="result-card-label" id="lbl_pct">Steilheit</div></div>
+                    <div class="result-card"><div class="result-card-value" id="res_null_ph">—</div><div class="result-card-label">Nullpunkt</div></div>
+                    <div class="result-card"><div class="result-card-value" id="res_slope">—</div><div class="result-card-label">Steilheit (mV/pH)</div></div>
+                    <div class="result-card"><div class="result-card-value" id="res_nullpunkt">—</div><div class="result-card-label">Spannung bei pH 7 (mV)</div></div>
+                    <div class="result-card"><div class="result-card-value" id="res_pct1">—</div><div class="result-card-label" id="lbl_1">Unterer Abschnitt</div></div>
+                    <div class="result-card"><div class="result-card-value" id="res_pct2">—</div><div class="result-card-label" id="lbl_2">Oberer Abschnitt</div></div>
+                    <div class="result-card"><div class="result-card-value" id="idealSlope">—</div><div class="result-card-label">Ideal bei dieser Temperatur (mV/pH)</div></div>
+                </div>
+                <p class="disp-empty" id="leerText"></p>
+                <div class="status-bar status-idle" id="statusBar"><div class="status-dot"></div><span></span></div>
+            </div>
+
             <!-- Info-Box -->
             <div class="info-box">
-                <strong>Bewertung:</strong> Steilheit 95 bis 105 % und höchstens ±15 mV bei pH 7: gut. Steilheit ab 85 % und höchstens ±30 mV: noch brauchbar. Sonst Sonde reinigen, neu kalibrieren oder tauschen.<br>
-            Die Grenzen sind übliche Richtwerte, es gilt die Anleitung der Sonde.<br>
-            Bei pH unter 7 ist die Spannung positiv, bei pH über 7 negativ. Die Steilheit ist deshalb negativ.</div>
+                <strong>In Ordnung:</strong> Steilheit 95 bis 105 % und höchstens ±15 mV bei pH 7.<br>
+                <strong>Bald reinigen:</strong> Steilheit ab 85 % und höchstens ±30 mV.<br>
+                <strong>Nicht in Ordnung:</strong> alles andere. Sonde reinigen und neu kalibrieren. Hilft das nicht, tauschen.<br>
+                Diese Grenzen sind übliche Richtwerte, es gilt die Anleitung der Sonde.<br><br>
+                <strong>Vergleich mit dem Messumformer:</strong> Memosens-Messumformer von Endress+Hauser warnen ab Werk erst bei einer Steilheit unter 35,16 mV/pH und bei einem Nullpunkt unter pH 6,00 oder über pH 8,00 (Quelle: BA01245C). Keine Warnung heißt also nicht, dass die Sonde noch gut ist. Die Grenzen lassen sich am Gerät ändern.<br><br>
+                <strong>Puffer:</strong> Ihr pH-Wert ändert sich mit der Temperatur. Nimm den Wert aus der Tabelle auf der Flasche, passend zur gemessenen Temperatur. Verwende jeden Puffer nur einmal.<br><br>
+                <strong>Vorzeichen:</strong> Unter pH 7 ist die Spannung positiv, über pH 7 negativ. Die Steilheit ist deshalb rechnerisch negativ. Messumformer zeigen sie meist ohne Minus, beides ist hier richtig.</div>
 
             <!-- Chart -->
             <div class="chart-wrap" id="chartWrap" data-pane="results" style="display:none;">
-                <div class="chart-title">pH-Kennlinie: Ideal vs. Gemessen</div>
+                <div class="chart-title">Kennlinie: ideal und gemessen</div>
                 <canvas id="phChart"></canvas>
             </div>
 
@@ -194,7 +217,7 @@
 
         function setMode(m) {
             mode = m;
-            ['2p', '3p'].forEach(x => document.getElementById('btn' + x).setAttribute('aria-pressed', x === m));
+            ['2p', '3p', 'geraet'].forEach(x => document.getElementById('btn' + x).setAttribute('aria-pressed', x === m));
             berechne();
         }
 
@@ -213,63 +236,99 @@
 
         // ============ BERECHNUNG ============
         function berechne() {
-            const drei = mode === '3p';
-            ['zph3', 'zmv3'].forEach(id => { document.getElementById(id).style.display = drei ? '' : 'none'; });
-            ['res_pct2', 'res_slope2'].forEach(id => document.getElementById(id).parentElement.classList.toggle('is-hidden', !drei));
-            const chart = document.getElementById('chartWrap');
-            const leer = (klasse, text) => { zeigeErgebnis('resultGrid', null); chart.style.display = 'none'; statusZeigen('statusBar', klasse, text); };
+            const drei = mode === '3p', geraet = mode === 'geraet';
+            const zeilen = (ids, an) => ids.forEach(id => { document.getElementById(id).style.display = an ? '' : 'none'; });
+            zeilen(['zph1', 'zmv1', 'zph2', 'zmv2'], !geraet);
+            zeilen(['zph3', 'zmv3'], drei);
+            zeilen(['zg_steil', 'zg_null'], geraet);
+            ['res_pct1', 'res_pct2'].forEach(id => document.getElementById(id).parentElement.classList.toggle('is-hidden', !drei));
+            document.getElementById('lbl_pct').textContent = drei ? 'Schlechtere Steilheit' : 'Steilheit';
+            document.getElementById('tempHinweis').textContent = geraet ? '25 °C lassen, wenn das Gerät die Steilheit für 25 °C angibt' : 'Temperatur der Puffer';
+            document.getElementById('leerText').textContent = geraet ? 'Steilheit und Nullpunkt vom Messumformer eingeben.' : 'Gemessene Spannungen der Puffer eingeben.';
 
+            const leer = (klasse, text) => { zeigeErgebnis('resultGrid', null); document.getElementById('chartWrap').style.display = 'none'; statusZeigen('statusBar', klasse, text); };
             const tempC = feldZahl('temperatur');
             if (!(tempC >= -5 && tempC <= 130)) return leer('idle', 'Temperatur zwischen −5 und 130 °C eingeben');
-            const p = (drei ? [1, 2, 3] : [1, 2]).map(i => ({ ph: feldZahl('ph' + i), mv: feldZahl('mv' + i) }));
-            if (p.some(x => isNaN(x.ph) || isNaN(x.mv))) return leer('idle', '');
-            p.sort((a, b) => a.ph - b.ph); // Reihenfolge der Eingabe ist egal
-            if (p.some((x, i) => i && x.ph === p[i - 1].ph)) return leer('error', 'Zwei Puffer haben denselben pH-Wert');
-
             const ideal = idealNernstSlope(tempC);
-            const steil = p.slice(1).map((x, i) => (x.mv - p[i].mv) / (x.ph - p[i].ph));
+
+            // steil: Steilheit je Abschnitt in mV/pH (negativ), np: Spannung bei pH 7
+            let p = [], steil, np, nullPh;
+            if (geraet) {
+                const s = Math.abs(feldZahl('g_steil'));
+                nullPh = feldZahl('g_null');
+                if (isNaN(s) || isNaN(nullPh)) return leer('idle', '');
+                if (nullPh < 0 || nullPh > 14) return leer('error', 'Nullpunkt in pH eingeben, zwischen 0 und 14');
+                steil = [-s];
+                np = s * (nullPh - 7);
+            } else {
+                p = (drei ? [1, 2, 3] : [1, 2]).map(i => ({ ph: feldZahl('ph' + i), mv: feldZahl('mv' + i) }));
+                if (p.some(x => x.ph < 0 || x.ph > 14)) return leer('error', 'pH-Wert der Puffer prüfen: Er muss zwischen 0 und 14 liegen');
+                if (p.some(x => isNaN(x.ph) || isNaN(x.mv))) return leer('idle', '');
+                p.sort((a, b) => a.ph - b.ph); // Reihenfolge der Eingabe ist egal
+                if (p.some((x, i) => i && x.ph === p[i - 1].ph)) return leer('error', 'Zwei Puffer haben denselben pH-Wert');
+                steil = p.slice(1).map((x, i) => (x.mv - p[i].mv) / (x.ph - p[i].ph));
+                const teil = drei && p[1].ph < 7 ? 1 : 0;
+                np = p[teil].mv + steil[teil] * (7 - p[teil].ph);
+                nullPh = 7 - np / steil[teil];
+            }
             const pct = steil.map(s => -s / ideal * 100); // negativ = Spannung läuft falsch herum
-            const teil = drei && p[1].ph < 7 ? 1 : 0;
-            const np = p[teil].mv + steil[teil] * (7 - p[teil].ph);
+            const weit = x => Math.abs(x - 100);
+            const schlecht = drei && weit(pct[1]) > weit(pct[0]) ? 1 : 0;
+            const abschnitt = i => 'pH ' + formatDE(p[i].ph, 2) + ' bis ' + formatDE(p[i + 1].ph, 2);
+            const wo = drei ? ' (' + abschnitt(schlecht) + ')' : '';
+            const wert = pct[schlecht];
+
+            // Klasse, Urteil und Begründung
+            let klasse = 'ok', urteil = 'In Ordnung', text = 'Steilheit und Nullpunkt liegen im guten Bereich';
+            const eng = p.slice(1).map((x, i) => x.ph - p[i].ph).findIndex(d => d < 1);
+            const falschHerum = pct.some(x => x <= -10), tot = pct.some(x => Math.abs(x) < 10);
+            const zuFlach = wert < 85, zuSteil = wert > 105, versatz = Math.abs(np) > 30;
+            if (falschHerum) {
+                [klasse, urteil, text] = ['error', 'Eingabe prüfen', 'Spannung läuft falsch herum: Vorzeichen, Puffer oder Anschluss vertauscht'];
+            } else if (tot) {
+                [klasse, urteil, text] = ['error', 'Nicht in Ordnung', 'Sonde reagiert kaum auf den pH-Wert. Mögliche Ursachen: Haarriss im Glas, Schutzkappe noch drauf, Geräteeingang defekt oder zweimal derselbe Puffer.'];
+            } else if (eng >= 0) {
+                const jeMv = 100 / ideal / (p[eng + 1].ph - p[eng].ph);
+                [klasse, urteil, text] = ['warn', 'Unsicher', 'Puffer liegen zu nah beieinander (' + abschnitt(eng) + '). Schon 1 mV Messfehler ändert die Steilheit dort um ' + formatDE(jeMv, 1) + ' Prozentpunkte.'];
+            } else if (zuFlach || zuSteil || versatz) {
+                const gruende = [];
+                if (zuFlach) gruende.push('Steilheit zu niedrig' + wo + ', Sonde gealtert oder verschmutzt');
+                if (zuSteil) gruende.push('Steilheit zu hoch' + wo + ', ' + (geraet ? 'Eingabe' : 'Puffer') + ' und Temperatur prüfen');
+                if (versatz) gruende.push('Nullpunkt stark verschoben, Diaphragma und Bezugselektrode prüfen');
+                [klasse, urteil, text] = ['error', 'Nicht in Ordnung', gruende.join('. ')];
+            } else if (wert < 95 || Math.abs(np) > 15) {
+                const gruende = [];
+                if (wert < 95) gruende.push('Steilheit etwas niedrig' + wo);
+                if (Math.abs(np) > 15) gruende.push('Nullpunkt etwas verschoben');
+                [klasse, urteil, text] = ['warn', 'Bald reinigen', gruende.join('. ') + '. Noch brauchbar.'];
+            }
+
             const prozent = x => formatDE(x, 1) + ' %';
             zeigeErgebnis('resultGrid', {
-                res_pct: prozent(pct[0]), res_slope: formatDE(steil[0], 2), res_nullpunkt: formatDE(np, 1), idealSlope: formatDE(-ideal, 2),
-                res_pct2: drei ? prozent(pct[1]) : '—', res_slope2: drei ? formatDE(steil[1], 2) : '—',
+                urteil, res_pct: prozent(wert), res_slope: formatDE(steil[schlecht], 2), res_nullpunkt: formatDE(np, 1), idealSlope: formatDE(-ideal, 2),
+                res_null_ph: !falschHerum && !tot && nullPh >= 0 && nullPh <= 14 ? 'pH ' + formatDE(nullPh, 2) : '—',
+                res_pct1: drei ? prozent(pct[0]) : '—', res_pct2: drei ? prozent(pct[1]) : '—',
             });
-
-            const maengel = [];
-            if (pct.some(x => x < 85)) maengel.push('Steilheit zu niedrig');
-            if (pct.some(x => x > 105)) maengel.push('Steilheit zu hoch, Puffer und Temperatur prüfen');
-            if (Math.abs(np) > 30) maengel.push('mehr als ±30 mV bei pH 7');
-            if (pct.some(x => x <= 0)) statusZeigen('statusBar', 'error', 'Spannung läuft falsch herum: Vorzeichen, Puffer oder Anschluss vertauscht');
-            else if (maengel.length) statusZeigen('statusBar', 'error', 'Sonde nicht in Ordnung: ' + maengel.join(', '));
-            else if (pct.some(x => x < 95) || Math.abs(np) > 15) statusZeigen('statusBar', 'warn', 'Sonde noch brauchbar, bald reinigen oder tauschen');
-            else statusZeigen('statusBar', 'ok', '✓ Sonde in Ordnung');
-            renderChart(p[0].ph, p[0].mv, p[1].ph, p[1].mv, steil[0], np, ideal, tempC, ...(drei ? [p[2].ph, p[2].mv, steil[1]] : []));
+            if (drei) [0, 1].forEach(i => { document.getElementById('lbl_' + (i + 1)).textContent = abschnitt(i); });
+            statusZeigen('statusBar', klasse, text);
+            renderChart(p, steil, np, ideal, tempC);
         }
-        function renderChart(ph1, mv1, ph2, mv2, slope, nullpunkt, idealSlope, tempC, ph3, mv3, slope2) {
+
+        function renderChart(p, steil, np, idealSlope, tempC) {
             document.getElementById('chartWrap').style.display = 'block';
             const colors = getChartColors();
-            const has3p = ph3 !== undefined;
+            const has3p = p.length === 3;
             const phMin = 0, phMax = 14;
-
-            const idealData = [];
-            for (let p = phMin; p <= phMax; p += 0.5) {
-                idealData.push({ x: p, y: -idealSlope * (p - 7) });
+            const idealData = [], measuredData = [];
+            for (let x = phMin; x <= phMax; x += 0.5) {
+                idealData.push({ x, y: -idealSlope * (x - 7) });
+                measuredData.push({ x, y: !has3p ? np + steil[0] * (x - 7) : p[1].mv + steil[x <= p[1].ph ? 0 : 1] * (x - p[1].ph) });
             }
-
-            const measuredData = [];
-            for (let p = phMin; p <= phMax; p += 0.5) {
-                let y;
-                if (!has3p) y = nullpunkt + slope * (p - 7);
-                else if (p <= ph2) y = mv1 + slope * (p - ph1);
-                else y = mv2 + slope2 * (p - ph2);
-                measuredData.push({ x: p, y });
+            if (has3p) { // Knick genau am mittleren Puffer zeichnen
+                measuredData.push({ x: p[1].ph, y: p[1].mv });
+                measuredData.sort((a, b) => a.x - b.x);
             }
-
-            const calPoints = has3p
-                ? [{ x: ph1, y: mv1 }, { x: ph2, y: mv2 }, { x: ph3, y: mv3 }]
-                : [{ x: ph1, y: mv1 }, { x: ph2, y: mv2 }];
+            const calPoints = p.map(x => ({ x: x.ph, y: x.mv }));
 
             if (phChart) phChart.destroy();
             const ctx = document.getElementById('phChart').getContext('2d');
@@ -278,7 +337,7 @@
                 data: {
                     datasets: [
                         {
-                            label: 'Ideale Kennlinie (' + formatDE(idealSlope, 2) + ' mV/pH bei ' + tempC + '°C)',
+                            label: 'Ideale Kennlinie (' + formatDE(idealSlope, 2) + ' mV/pH bei ' + dezimalKomma(tempC) + ' °C)',
                             data: idealData,
                             showLine: true,
                             borderColor: colors.ideal,
@@ -289,8 +348,8 @@
                         },
                         {
                             label: has3p
-                                ? 'Gemessene Kennlinie (S1: ' + formatDE(Math.abs(slope), 2) + ', S2: ' + formatDE(Math.abs(slope2), 2) + ' mV/pH)'
-                                : 'Gemessene Kennlinie (' + formatDE(Math.abs(slope), 2) + ' mV/pH)',
+                                ? 'Gemessene Kennlinie (' + formatDE(Math.abs(steil[0]), 2) + ' und ' + formatDE(Math.abs(steil[1]), 2) + ' mV/pH)'
+                                : 'Gemessene Kennlinie (' + formatDE(Math.abs(steil[0]), 2) + ' mV/pH)',
                             data: measuredData,
                             showLine: true,
                             borderColor: colors.measured,
@@ -330,7 +389,7 @@
                         }
                     },
                     plugins: {
-                        legend: { labels: { color: colors.tick, usePointStyle: true } },
+                        legend: { labels: { color: colors.tick, usePointStyle: true, filter: eintrag => p.length > 0 || eintrag.datasetIndex !== 2 } },
                         tooltip: {
                             callbacks: {
                                 label: function(ctx) {
@@ -346,7 +405,7 @@
         onThemeChanged(berechne);
 
         // ============ EVENTS ============
-        document.querySelectorAll('#temperatur, #ph1, #ph2, #mv1, #mv2, #ph3, #mv3').forEach(el => {
+        document.querySelectorAll('#temperatur, #ph1, #ph2, #mv1, #mv2, #ph3, #mv3, #g_steil, #g_null').forEach(el => {
             el.addEventListener('input', berechne);
         });
 

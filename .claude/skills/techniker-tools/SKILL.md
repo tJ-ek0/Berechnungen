@@ -16,6 +16,8 @@ Statische Website mit Rechnern und Erklärseiten für Messtechniker. Techniker v
 - Quellen als reinen Text angeben (Dokumentnummer und Gerät). Keine Links auf E+H-Dokumente, Wikipedia-Links sind in Ordnung.
 - Das Repository ist öffentlich: keine internen Unterlagen, Kundendaten oder Angaben zu Personen aufnehmen.
 
+Offene Punkte stehen in `TODO.md` im Hauptordner. Erledigtes dort abhaken.
+
 Welche Unterlage zu welcher Seite gehört und was unbelegt ist, steht in `references/quellen.md`. Vor jeder fachlichen Änderung dort nachsehen.
 
 ## Sprache und Gestaltung

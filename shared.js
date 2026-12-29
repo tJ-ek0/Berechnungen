@@ -390,6 +390,33 @@ function pdfText(text) {
     return String(text).replace(/[^\x20-\x7E]/g, c => c in _PDF_ZEICHEN ? _PDF_ZEICHEN[c] : c).trim();
 }
 
+// Zeilen: ['titel', Text], ['text', Text], ['feld', Name, Wert], ['haken', Text, erledigt]
+function _pdfZeilen(pdf, zeilen, y) {
+    const absatz = (text, x, breite, h) => {
+        const teile = pdf.splitTextToSize(pdfText(text), breite);
+        teile.forEach(z => { if (y > 272) { pdf.addPage(); y = 20; } pdf.text(z, x, y); y += h; });
+    };
+    zeilen.forEach(([art, text, wert]) => {
+        pdf.setFont(undefined, art === 'titel' ? 'bold' : 'normal');
+        pdf.setFontSize(art === 'titel' ? 12 : 10);
+        pdf.setTextColor(15, 27, 45);
+        if (art === 'titel') { y += 3; if (y > 262) { pdf.addPage(); y = 20; } absatz(text, 20, 170, 6); return; }
+        if (art === 'text') { absatz(text, 20, 170, 5); y += 1; return; }
+        const hoehe = 5 * pdf.splitTextToSize(pdfText(art === 'feld' ? wert : text), art === 'feld' ? 115 : 162).length;
+        if (y + Math.min(hoehe, 200) > 277) { pdf.addPage(); y = 20; }
+        if (art === 'feld') { pdf.text(pdfText(text), 20, y); absatz(wert, 75, 115, 5); y += 1.5; return; }
+        pdf.setDrawColor(15, 27, 45); pdf.setLineWidth(0.3); pdf.rect(20, y - 3.2, 3.6, 3.6);
+        if (wert) { pdf.line(20.6, y - 1.6, 21.6, y - 0.4); pdf.line(21.6, y - 0.4, 23.1, y - 2.8); }
+        absatz(text, 27, 162, 5); y += 1;
+    });
+}
+
+function _pdfSeitentext() {
+    const weg = '.action-bar, .pruefstand, .description, .desc-wrap, .messstellen, .related-section, .shortcuts-hint, .history-panel, .eh-knoepfe';
+    return Array.from(document.querySelector('.container')?.children || []).filter(e => e.offsetParent && !e.matches(weg))
+        .flatMap(e => e.innerText.split('\n')).map(z => z.trim()).filter(Boolean).map(z => ['text', z]);
+}
+
 function _genPDF(title, logo) {
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF();
@@ -401,8 +428,11 @@ function _genPDF(title, logo) {
     pdf.setDrawColor(15, 107, 102); pdf.setLineWidth(0.5); pdf.line(20, 32, 190, 32);
 
     let y = 42;
+    // Seiten ohne Rechentabelle liefern ihren Inhalt selbst oder als sichtbaren Text
+    const eigen = window.pdfInhalt ? window.pdfInhalt() : document.querySelector('.container table') || visibleResults().length ? null : _pdfSeitentext();
+    if (eigen) _pdfZeilen(pdf, eigen, y);
     // Ergebniskarten stehen außerhalb der Tabellen und kommen deshalb zuerst
-    const cards = visibleResults().filter(el => !el.closest('table')).map(readResult).filter(Boolean);
+    const cards = eigen ? [] : visibleResults().filter(el => !el.closest('table')).map(readResult).filter(Boolean);
     if (cards.length) {
         pdf.setFontSize(13); pdf.setTextColor(15, 27, 45); pdf.setFont(undefined, 'bold');
         pdf.text('Ergebnisse', 20, y); y += 8;
@@ -419,7 +449,7 @@ function _genPDF(title, logo) {
         });
         y += 4;
     }
-    document.querySelectorAll('.container table').forEach(table => {
+    if (!eigen) document.querySelectorAll('.container table').forEach(table => {
         table.querySelectorAll('tr').forEach(row => {
             if (row.hidden) return;
             if (y > 270) { pdf.addPage(); y = 20; } // Seitenumbruch VOR dem Schreiben prüfen
@@ -436,10 +466,10 @@ function _genPDF(title, logo) {
                 if (inputs.length > 1) {
                     value = Array.from(inputs).map(i => i.value).join(' bis ');
                     const sel = cells[1].querySelector('select');
-                    if (sel) value += ' ' + sel.options[sel.selectedIndex].text;
+                    if (sel) value += ' ' + (sel.selectedOptions[0]?.text || '');
                 } else {
                     const inp = cells[1].querySelector('input, select');
-                    if (inp) value = inp.tagName === 'SELECT' ? inp.options[inp.selectedIndex].text : inp.value;
+                    if (inp) value = inp.tagName === 'SELECT' ? inp.selectedOptions[0]?.text || '' : inp.value;
                     else value = cells[1].textContent.trim();
                 }
                 if (label && value) {
@@ -644,6 +674,7 @@ const _TOOL_META = {
     sil_pfd:         { title: 'SIL / PFD Rechner',       href: 'SIL_PFD.html',           ic: 'shield' },
     prozessanschluesse: { title: 'Prozessanschlüsse',   href: 'Prozessanschluesse.html',ic: 'wrench' },
     eh_fehlercodes:  { title: 'E+H Fehlercodes',         href: 'EH_Fehlercodes.html',    ic: 'alert' },
+    eh_fehlersuche:  { title: 'Fehlersuche nach Symptom', href: 'Fehlersuche.html',     ic: 'wrench' },
     inbetriebnahme:  { title: 'Inbetriebnahme',          href: 'Inbetriebnahme.html',    ic: 'checklist' },
     kalibrierprotokoll: { title: 'Kalibrierprotokoll',  href: 'Kalibrierprotokoll.html',ic: 'file' },
     hydrostatik:     { title: 'Füllstand über Druck', href: 'Fuellstand_Druck.html', ic: 'tank' },
@@ -677,6 +708,7 @@ const _TOOL_META = {
     mp_lot:          { title: 'Elektromechanisches Lot', href: 'Prinzip_Lot.html', ic: 'weight' },
     csv:             { title: 'CSV-Umwandler',           href: 'csv.html',               ic: 'list' },
     csvvisu:         { title: 'CSV-Visualisierung',      href: 'csvauswertung.html',     ic: 'chart' },
+    huellkurve:      { title: 'Hüllkurven-Viewer',       href: 'Huellkurven.html',       ic: 'activity' },
 };
 
 const _TOOL_RELATIONS = {
@@ -726,7 +758,8 @@ const _TOOL_RELATIONS = {
     loop_diagnose:   ['burden', 'stromausgang', 'eh_fehlercodes'],
     sil_pfd:         ['eh_fehlercodes', 'loop_diagnose', 'kalibrierprotokoll'],
     prozessanschluesse: ['flansch', 'rohrklassen', 'schutzart'],
-    eh_fehlercodes:  ['loop_diagnose', 'inbetriebnahme', 'stromausgang'],
+    eh_fehlercodes:  ['eh_fehlersuche', 'loop_diagnose', 'inbetriebnahme'],
+    eh_fehlersuche:  ['eh_fehlercodes', 'loop_diagnose', 'inbetriebnahme'],
     inbetriebnahme:  ['kalibrierprotokoll', 'eh_fehlercodes', 'einbau'],
     kalibrierprotokoll: ['abweichung', 'kalibrier', 'stromausgang'],
     hydrostatik:     ['tank', 'druck', 'stromausgang'],
@@ -744,7 +777,7 @@ const _TOOL_RELATIONS = {
     mp_thermisch:    ['normdurchfluss', 'mp_coriolis', 'einbau'],
     mp_us_durchfluss:['schallgeschwindigkeit', 'fliess', 'einbau'],
     mp_radar:        ['radar', 'dkwerte', 'mp_gef_radar'],
-    mp_gef_radar:    ['mp_radar', 'dkwerte', 'tank'],
+    mp_gef_radar:    ['mp_radar', 'dkwerte', 'huellkurve'],
     mp_us_fuellstand:['schallgeschwindigkeit', 'gerinne', 'mp_radar'],
     mp_kapazitiv:    ['dkwerte', 'leitfaehigkeit', 'mp_gef_radar'],
     mp_vibronik:     ['mp_konduktiv', 'mp_kapazitiv', 'dichtetab'],
@@ -760,6 +793,7 @@ const _TOOL_RELATIONS = {
     mp_lot:          ['mp_radar', 'tank', 'mp_gef_radar'],
     csv:             ['csvvisu', 'abweichung', 'kalibrierprotokoll'],
     csvvisu:         ['csv', 'abweichung', 'impuls'],
+    huellkurve:      ['mp_gef_radar', 'mp_radar', 'eh_fehlersuche'],
 };
 
 function injectRelatedTools(toolId) {
@@ -876,10 +910,12 @@ const TOOL_STICHWORTE = {
     sil_pfd: 'Sicherheit IEC 61508 61511 Ausfallwahrscheinlichkeit Proof-Test',
     prozessanschluesse: 'Gewinde NPT Zoll G1/2 Tri-Clamp Varivent Milchrohr Clamp',
     eh_fehlercodes: 'Endress Hauser Diagnose Störung Alarm F C S M Meldung NE107 Promag Promass Prowirl t-mass Prosonic Micropilot Levelflex Liquicap Gammapilot Silopilot Cerabar Deltabar iTEMP Liquiline Memosens',
+    eh_fehlersuche: 'Störung Symptom Messwert springt schwankt null steht Anzeige dunkel Endress Hauser Promag Promass Prowirl t-mass Prosonic Micropilot Levelflex Echo verloren',
     inbetriebnahme: 'IBN Checkliste Montage Promag Promass Prowirl t-mass Prosonic Micropilot Levelflex Liquicap Gammapilot Silopilot Liquiphant Liquipoint Cerabar Deltabar iTEMP Liquiline Memosens',
     kalibrierprotokoll: 'Zertifikat Nachweis Dokumentation As-Found As-Left PDF',
     csv: 'Excel Tabelle Export Trennzeichen konvertieren',
     csvvisu: 'Diagramm Graph Trend Datenlogger Memograph MultiRecorder',
+    huellkurve: 'Echokurve Echo curves crv FieldCare DeviceCare ToF Tool Levelflex Micropilot Prosonic Map Ausblendung Radar Fehlerbild Kurvenbild Mehrfachecho Störecho',
 };
 
 // Schreibweisen angleichen: ä=ae, ß=ss, m³=m3, – = -, Groß/Klein egal

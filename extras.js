@@ -30,7 +30,7 @@ const PRUEFSTAND = {
     hydrostatik: ['g', 'Alle fünf Aufbauten von Hand nachgerechnet. Gewicht der Gassäule vernachlässigt.'],
     sps: ['g', 'Umrechnung von Hand nachgerechnet. Die Fehlersuche nennt mögliche Ursachen, keine Gewissheit.'],
     modbus: ['g', 'Umwandlung mit bekannten Float-Werten geprüft.'],
-    exi: ['t', 'Vergleiche und Kabellänge nachgerechnet, aber nicht von einer befähigten Person geprüft. Es gilt EN 60079-14.'],
+    exi: ['t', 'Mit Fachunterlagen und einem fertig gerechneten Beispiel abgeglichen, aber nicht von einer befähigten Person geprüft. Es gilt EN 60079-14.'],
     kv: ['t', 'Mit den üblichen vereinfachten Formeln nachgerechnet. Endgültige Auslegung beim Hersteller.'],
     gerinne: ['t', 'Mit Angaben von Endress+Hauser und USBR verglichen, Rechteckwehre nur nach Formel. Es zählt die Kurve des Herstellers.'],
     stromausgang: ['g', 'Umrechnung von Hand nachgerechnet, Grenzen nach NAMUR NE 43.'],
@@ -42,7 +42,7 @@ const PRUEFSTAND = {
     leitfaehigkeit: ['g', 'Formeln nachgerechnet. Der Temperaturkoeffizient hängt vom Medium ab.'],
     sauerstoff: ['g', 'Sättigung nach Benson & Krause nachgerechnet.'],
     tempsensor: ['g', 'Mit Tabellenwerten nach IEC 60751 und ITS-90 verglichen.'],
-    impuls: ['g', 'Impulse und Mengen von Hand nachgerechnet.'],
+    impuls: ['g', 'Impulse und Mengen von Hand nachgerechnet, Gerätegrenzen aus den Betriebsanleitungen.'],
     fliess: ['g', 'Geschwindigkeit nachgerechnet. Empfohlene Bereiche sind Richtwerte.'],
     einbau: ['r', 'Werte aus den genannten Betriebsanleitungen. Für andere Geräte gilt deren eigene Anleitung.'],
     blende: ['t', 'Formel nachgerechnet, aber mit festem Durchflusskoeffizienten. Ersetzt keine Auslegung nach ISO 5167.'],
@@ -80,10 +80,12 @@ const PRUEFSTAND = {
     sil_pfd: ['t', 'Vereinfachte Formel für ein einzelnes Gerät nachgerechnet. Kein SIL-Nachweis.'],
     prozessanschluesse: ['r', 'Übersicht üblicher Anschlüsse. Vor einer Bestellung das Datenblatt prüfen.'],
     eh_fehlercodes: ['r', 'Mit den Betriebsanleitungen abgeglichen, nicht am Gerät geprüft.'],
+    eh_fehlersuche: ['r', 'Mit den Betriebsanleitungen abgeglichen, nicht am Gerät geprüft.'],
     inbetriebnahme: ['r', 'Mit den Betriebsanleitungen abgeglichen, nicht am Gerät geprüft.'],
     kalibrierprotokoll: ['g', 'Abweichung und Urteil nachgerechnet. Kein DAkkS-Kalibrierschein.'],
-    csv: ['t', 'Mit Beispieldateien getestet.'],
-    csvvisu: ['t', 'Statistik mit Beispieldateien nachgerechnet.'],
+    csv: ['t', 'Mit selbst erstellten Dateien getestet, auch mit Umlauten, Vorspann und 200.000 Zeilen.'],
+    csvvisu: ['t', 'Statistik mit Beispieldateien nachgerechnet. Die feste Spaltenzuordnung für den MultiRecorder ist nicht belegt.'],
+    huellkurve: ['t', 'Mit echten Dateien vom Levelflex FMP55 und Micropilot FMR67 geprüft. Der Prosonic ist noch nicht getestet. Die typischen Kurvenbilder sind Skizzen nach den Anleitungen.'],
 };
 const PRUEF_NAMEN = { g: 'Nachgerechnet', t: 'Teilweise geprüft', r: 'Richtwerte' };
 

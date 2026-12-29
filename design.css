@@ -167,6 +167,7 @@ table.a-form { display: block; border: none; margin: 0 0 8px; }
 .von-bis { display: grid; grid-template-columns: 1fr auto 1fr 104px; align-items: center; gap: 8px; }
 .von-bis > * { min-width: 0; width: 100% !important; }
 
+.seg-frage { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--text-primary); }
 .seg { display: flex; padding: 4px; margin: 0 0 16px; background: var(--bg-inset); border-radius: var(--radius-md); }
 .seg button { flex: 1 1 0; width: auto; height: 42px; padding: 0 6px; border: none; border-radius: 9px; background: none; box-shadow: none; color: var(--text-primary); font-size: 15px; font-weight: 400; }
 .seg button:hover { filter: none; background: color-mix(in srgb, var(--bg-default) 45%, transparent); }

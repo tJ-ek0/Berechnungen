@@ -1,4 +1,4 @@
-// Prüft die Daten und die Suche der Seiten „E+H Fehlercodes“ und „Inbetriebnahme“.
+// Prüft die Daten und die Suche der Seiten „E+H Fehlercodes“, „Fehlersuche“ und „Inbetriebnahme“.
 // Sollwerte sind aus den Betriebsanleitungen abgelesen, nicht aus den eigenen Daten.
 // Start: node tests/eh_test.js
 const { chromium } = require('playwright');
@@ -8,8 +8,8 @@ let gut = 0, schlecht = 0;
 const pruefe = (ok, text) => { if (ok) gut++; else { schlecht++; console.log('FEHLER ' + text); } };
 
 const c = vm.createContext({});
-['eh-codes.js', 'eh-inbetriebnahme.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), c));
-const { geraete, ibn } = vm.runInContext('({ geraete: EH_CODES.map(g => ({ ...g, codes: ehMeldungen(g) })), ibn: EH_IBN })', c);
+['eh-codes.js', 'eh-inbetriebnahme.js', 'eh-fehlersuche.js', 'eh-geraete.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), c));
+const { geraete, ibn, symptome, mitSuche } = vm.runInContext('({ symptome: EH_SUCHE, mitSuche: EH_MIT_SUCHE, geraete: EH_CODES.map(g => ({ ...g, codes: ehMeldungen(g) })), ibn: EH_IBN })', c);
 geraete.forEach(g => {
     pruefe(g.quelle && (g.codes.length || (g.led || []).length), g.key + ': ohne Quelle oder Inhalt');
     g.codes.forEach(m => pruefe(m.titel && m.schritte.length && m.schritte.every(Boolean) && /^[FCSMAWE]$/.test(m.sig), g.key + ' ' + m.nr + ': unvollständig'));
@@ -23,9 +23,22 @@ geraete.forEach(g => {
 });
 ibn.forEach(g => {
     const s = g.teile.flatMap(t => t[1]);
-    pruefe(g.quelle && s.every(x => x.length === 3 && x[0] && x[1]), 'Checkliste ' + g.key + ': unvollständig');
+    pruefe(g.quelle && s.every(x => x[0] && x[1] && typeof x[2] === 'string' && (x.length === 3 || (x.length === 4 && x[3].zeilen.every(z => z.length === x[3].kopf.length)))), 'Checkliste ' + g.key + ': unvollständig');
     pruefe(new Set(s.map(x => x[0])).size === s.length, 'Checkliste ' + g.key + ': Schritt doppelt, Haken wären nicht eindeutig');
 });
+
+pruefe(symptome.map(g => g.key).sort().join() === [...mitSuche].sort().join() && symptome.length === 14, 'Fehlersuche: Knöpfe und Listen passen nicht zusammen');
+symptome.forEach(g => {
+    pruefe(g.quelle && g.liste.every(s => s.symptom && s.schritte.length && s.schritte.every(x => x[0] && x[1] && (x.length === 2 || /^[kp]$/.test(x[2])))), 'Fehlersuche ' + g.key + ': unvollständig');
+    pruefe(new Set(g.liste.map(s => s.symptom)).size === g.liste.length, 'Fehlersuche ' + g.key + ': Symptom doppelt');
+    // Genannte Codes muss es bei diesem Gerät geben
+    const codes = geraete.find(x => x.key === g.key).codes.map(m => m.nr.replace(/^\D/, ''));
+    (JSON.stringify(g.liste).match(/\b[FCSME]\d{3}\b/g) || []).forEach(z => pruefe(codes.includes(z.slice(1)), 'Fehlersuche ' + g.key + ': Code ' + z + ' gibt es dort nicht'));
+});
+// Von Hand aus den Anleitungen: Gerät, Symptom, Ursache oder Schritt
+[['promagW10', 'Strom', '3,5 mA oder über 23 mA'], ['promagP', 'Strom', '3,6 mA oder über 22 mA'], ['fmr5x', 'nach unten', 'Mehrfachechos'], ['fmp5x', 'befüllen nicht', 'Keine Historie'],
+    ['fmu4x', 'höhere', 'Integrationszeit (058)'], ['fmr20', 'SmartBlue', '60 °C'], ['prowirl', 'null', '5000'], ['promagW10', 'null', '20 µS/cm'], ['promass', 'nichts fließt', 'Ventil undicht']].forEach(([k, symptom, wort]) =>
+    pruefe(symptome.find(g => g.key === k).liste.some(s => s.symptom.toLowerCase().includes(symptom.toLowerCase()) && JSON.stringify(s).includes(wort)), 'Fehlersuche ' + k + ': ' + wort));
 
 (async () => {
     // Über HTTP wie auf der Website: Bei file:// vergisst Chromium den Speicher beim Neuladen gelegentlich
@@ -63,8 +76,67 @@ ibn.forEach(g => {
     pruefe(await p.inputValue('#ibn_geraet') === 'pmd75b' && await p.locator('.check-item[aria-checked="true"]').count() === 1, 'Haken und Gerät bleiben nach dem Neuladen');
     await p.locator('button', { hasText: 'Haken entfernen' }).first().click();
     pruefe(await p.locator('.check-item[aria-checked="true"]').count() === 0, 'Haken entfernen');
+    // Protokoll: Angaben bleiben je Gerät und stehen mit den Haken im PDF
+    await p.selectOption('#ibn_geraet', 'fmr60b');
+    pruefe((await p.locator('.ibn-tab').first().innerText()).includes('1850'), 'Stutzentabelle FMR60B');
+    await p.fill('#p_stelle', 'LT-204'); await p.fill('#p_sn', 'TEST123'); await p.fill('#p_datum', '2026-03-05'); await p.fill('#p_bem', 'Zeile Ω\n' + 'lange Bemerkung '.repeat(30));
+    await p.locator('.check-item').first().click();
+    await p.selectOption('#ibn_geraet', 'pmd75b');
+    pruefe(await p.inputValue('#p_stelle') === '', 'Angaben gelten nur für das gewählte Gerät');
+    await p.selectOption('#ibn_geraet', 'fmr60b');
+    await p.reload();
+    pruefe(await p.inputValue('#p_stelle') === 'LT-204' && await p.inputValue('#p_datum') === '2026-03-05', 'Angaben bleiben nach dem Neuladen');
+    pruefe(!(await p.evaluate(() => location.href + JSON.stringify(Object.entries(localStorage).filter(([k]) => k !== 'ibn_state_v2')))).includes('LT-204'), 'Angaben landen nicht in Link oder Verlauf');
+    const pdf = async knopf => {
+        const [d] = await Promise.all([p.waitForEvent('download'), p.locator('.action-btn', { hasText: knopf }).first().click()]);
+        return fs.readFileSync(await d.path(), 'latin1');
+    };
+    let text = await pdf('PDF');
+    ['LT-204', 'TEST123', '05.03.2026', 'Zeile Ohm', 'Drehmoment beachten'].forEach(w => pruefe(text.includes(w), 'Protokoll-PDF: ' + w + ' fehlt'));
+    p.once('dialog', d => d.dismiss());
+    await p.click('#neues_protokoll');
+    pruefe(await p.inputValue('#p_stelle') === 'LT-204', 'Abbrechen löscht nichts');
+    p.once('dialog', d => d.accept());
+    await p.click('#neues_protokoll');
+    pruefe(await p.inputValue('#p_stelle') === '' && await p.locator('.check-item[aria-checked="true"]').count() === 0, 'Neues Protokoll ist leer');
+    // Fehlersuche
+    await p.goto(basis + 'Fehlersuche.html');
+    pruefe(await p.locator('.err-card').count() === 0, 'Fehlersuche ohne Auswahl leer');
+    for (const g of symptome) {
+        await p.selectOption('#sy_geraet', g.key);
+        pruefe(await p.locator('.err-card').count() === g.liste.length, 'Fehlersuche ' + g.key + ': Karten');
+        await p.evaluate(() => document.querySelectorAll('.err-card').forEach(d => { d.open = true; }));
+        await breite('Fehlersuche ' + g.key);
+    }
+    await p.selectOption('#sy_geraet', 'fmr5x');
+    text = await pdf('PDF');
+    pruefe(text.includes('Mehrfachechos') && text.includes('BA01049F'), 'PDF der Fehlersuche');
+    // Seiten ohne Rechentabelle lieferten früher ein leeres PDF
+    await p.goto(basis + 'EH_Fehlercodes.html'); await p.selectOption('#dev_filter', 'promagP');
+    text = await pdf('PDF');
+    pruefe(text.includes('S962') && text.includes('F082'), 'PDF der Fehlercodes');
+    for (const [seite, wort] of [['Isotopdaten', 'Cs-137'], ['Loop_Diagnose', 'mA']]) {
+        await p.goto(basis + seite + '.html');
+        pruefe((await pdf('PDF')).includes(wort), 'PDF ' + seite);
+    }
+    await p.goto(basis + 'EH_Fehlercodes.html');
+    // Abhilfen, die sich je Gerät unterscheiden. Sollwerte von Hand aus den Anleitungen.
+    const ABHILFE = [
+        ['promagP', '437', 'Firmware aktualisieren;Auf Werkseinstellung zurücksetzen'], ['promagW400', '437', 'Gerät neu starten;Bleibt die Meldung: Service rufen'],
+        ['promagW10', '938', 'Umgebung auf starke elektrische Störer prüfen;Diagnosemeldung ausschalten'], ['promagW10', '373', 'Service rufen'],
+        ['promass', '383', 'Gerät zurücksetzen'], ['promagW400', '383', 'Gerät neu starten;T-DAT über „Gerät zurücksetzen“ löschen;T-DAT ersetzen'],
+        ['prowirl', '083', 'Gerät neu starten;Daten wiederherstellen;Sensor tauschen'], ['prowirl', '273', 'Hinweise im Notbetrieb der Anzeige beachten;Hauptelektronik tauschen'],
+        ['fmr60b', '273', 'Hauptelektronik oder Gerät ersetzen'], ['fmg50', '270', 'Hauptelektronik ersetzen'],
+        ['pmp71b', '273', 'Hauptelektronik ersetzen'], ['pmc71b', '273', 'Daten übertragen oder Gerät zurücksetzen;Bleibt die Meldung: Service rufen'],
+        ['pmp71b', '435', 'Datenpunkte und Mindestspanne prüfen'], ['pmd75b', '435', 'Linearisierungstabelle prüfen'],
+    ];
+    await p.goto(basis + 'EH_Fehlercodes.html');
+    for (const [geraet, nr, soll] of ABHILFE) {
+        const ist = await p.evaluate(([k, n]) => ehMeldungen(EH_CODES.find(g => g.key === k)).find(m => m.nr === n).schritte.join(';'), [geraet, nr]);
+        pruefe(ist === soll, `Abhilfe ${geraet} ${nr}: ${ist}`);
+    }
     // Knöpfe zwischen den Seiten: jeder muss mit dem richtigen Gerät ankommen
-    const FELD = { EH_Fehlercodes: '#dev_filter', Inbetriebnahme: '#ibn_geraet', Einbaulaengen: '#meterType' };
+    const FELD = { EH_Fehlercodes: '#dev_filter', Fehlersuche: '#sy_geraet', Inbetriebnahme: '#ibn_geraet', Einbaulaengen: '#meterType' };
     const knoepfe = async (seite, geraet) => {
         await p.goto(basis + seite + '.html');
         await p.selectOption(FELD[seite], geraet);
@@ -83,6 +155,11 @@ ibn.forEach(g => {
         ['Inbetriebnahme', 'cm44x', ['CM442', 'Memosens', 'pH', 'Leitfähig', 'Sauerstoff', 'Trübung']],
         ['Einbaulaengen', 'promagW', ['Promag W 400', 'Promag W 10', 'Promag W 400', 'Promag W 10', 'MID']], ['Einbaulaengen', 'tmass', ['t-mass', 't-mass', 'Thermisch']], ['Einbaulaengen', 'orifice', []],
     ];
+    // Knopf „Fehlersuche“ steht hinter Inbetriebnahme und Fehlercodes, bei den 14 Geräten mit Symptomliste
+    const SUCHE = { promagP: ['Promag P 300'], promagW400: ['Promag W 400'], promagW10: ['Promag W 10'], promass: ['Promass'], prowirl: ['Prowirl'], tmass: ['t-mass'], prosonicP500: ['P 500'], prosonicW400: ['Flow W 400'],
+        promag: ['Promag P 300'], prosonicflow: ['P 500', 'Flow W 400'], promagW: ['Promag W 400', 'Promag W 10'], fmr60b: ['FMR60B'], fmr5x: ['FMR51'], fmr20: ['FMR20'], fmp5x: ['FMP51'], fmu4x: ['FMU4'], fmu90: ['FMU90'] };
+    SOLL.forEach(zeile => { const [seite, geraet] = zeile, soll = zeile[2] = [...zeile[2]]; if (SUCHE[geraet]) soll.splice(geraet === 'prosonicflow' ? 2 : geraet === 'promagW' ? 4 : seite === 'Einbaulaengen' ? 2 : 1, 0, ...SUCHE[geraet]); });
+    SOLL.push(['Fehlersuche', 'promagW10', ['Promag W 10', 'Promag W 10', 'W 10', 'MID']], ['Fehlersuche', 'fmu90', ['FMU90', 'FMU90', 'Ultraschall-Füllstand']], ['Fehlersuche', '', []]);
     geraete.forEach(g => pruefe(SOLL.some(s => s[0] === 'EH_Fehlercodes' && s[1] === g.key), g.key + ': ohne Sollwert für Knöpfe'));
     ibn.forEach(g => pruefe(SOLL.some(s => s[0] === 'Inbetriebnahme' && s[1] === g.key) || /^(promass|prowirl|tmass)$/.test(g.key), g.key + ': ohne Sollwert für Knöpfe'));
     for (const [seite, geraet, soll] of SOLL) {

@@ -40,6 +40,17 @@ const { chromium } = require('playwright'), path = require('path');
         form('hCyl');
         for (const typ of opt('hCyl_headType')) { setze('hCyl_headType', typ); const k = tankKontur(), g = getGeom(), v = getVolumeAtLevel(g.d / 2); n++;
             if (Math.abs(v.fill * 2 - v.total) > v.total * 0.002) fehler.push('liegend ' + typ + ': halb voll ist nicht die Hälfte'); }
+        // Einbauprüfung: Endet der Sperrbereich im Stutzen, wird nur gewarnt, wenn URV bis an die Decke reicht. Bodenabstand je Sonde.
+        form('vCyl'); setze('vCyl_Da', 2000); setze('vCyl_L', 4000); setze('vCyl_botHead', 'flat'); setze('vCyl_topHead', 'flat'); setze('cfg_lrv', 200);
+        const waehle = (id, v) => { setze(id, v); document.getElementById(id).dispatchEvent(new Event('change')); };
+        const einbau = (name, text, soll) => { n++; if (evalInstallation().some(c => c.sev !== 'ok' && c.text.includes(text)) !== soll) fehler.push('Einbau ' + name); };
+        const decke = getTotalHeight() * 1000;
+        waehle('device_sel', 'fmp51'); waehle('probe_type', 'koax');
+        setze('cfg_urv', decke - 100); einbau('Koax, URV unter der Decke', 'Sperrbereich', false);
+        setze('cfg_urv', decke - 5); einbau('Koax, URV an der Decke', 'Sperrbereich endet im Stutzen', true);
+        setze('probe_length', getSensorHeight() - 100); einbau('Koax 100 mm über Boden', 'über dem Boden', false);
+        waehle('probe_type', 'seil'); einbau('Seil 100 mm über Boden', 'mehr als 150 mm', true);
+        waehle('device_sel', 'fmp55'); waehle('probe_type', 'seil'); einbau('FMP55 Seil 100 mm über Boden', 'über dem Boden', false);
         return { n, fehler };
     });
     r.fehler.forEach(f => console.log('FEHLER ' + f));

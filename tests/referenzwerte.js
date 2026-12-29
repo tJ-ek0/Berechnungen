@@ -45,6 +45,15 @@ module.exports = {
         [{ li: 0.1 }, { r_len: [182, 0], statusBar: ['50-%-Regel'] }, 'loadExample()'], // (41,5 − 5) ÷ 0,2 = 182,5 m
         [{ len: 400 }, { statusBar: ['Kapazität'] }, 'loadExample()'],
         [{ niv_g: 'ib', zone: 0 }, { statusBar: ['Schutzniveau'] }, 'loadExample()'], [{ gr_g: 2 }, { statusBar: ['Gasgruppe'] }, 'loadExample()'],
+        // RN221N nach XA02242K: Uo 27,3 V, Io 87,6 mA, Po 597 mW, IIC 86 nF und 5,2 mH. (86 − 5) nF ÷ 200 nF/km = 405 m
+        [{ uo: 27.3, io: 87.6, po: 597, co: 86, lo: 5.2, ui: 30, ii: 300, pi_: 1000, ci: 5, li: 0, len: 400 }, { r_erg: ['Passt zusammen'], r_len: [405, 0] }, 'loadExample()'],
+        // Dieselbe Barriere, IIB 683 nF und 18,9 mH: (683 − 5) ÷ 200 = 3390 m
+        [{ uo: 27.3, io: 87.6, po: 597, co: 683, lo: 18.9, ui: 30, ii: 300, pi_: 1000, ci: 5, li: 0, len: 400, gr_b: 2 }, { r_len: [3390, 0] }, 'loadExample()'],
+        // Durchgerechnetes Beispiel 3 aus der Broschüre „Intrinsic Safety“ von Pepperl+Fuchs, 200 m Kabel: 0,04 + 0,3 µF und 0,2 + 5 mH, Co auf 600 nF begrenzt
+        [{ uo: 10.5, io: 13, po: 34, co: 2410, lo: 210, ui: 16, ii: 52, pi_: 169, ci: 300, li: 5, len: 200 }, { r_erg: ['Passt zusammen'], r_c: [340, 0], r_l: [5.2, 0], r_len: [1500, 0], statusBar: ['50-%-Regel'] }, 'loadExample()'],
+        // Obergrenze nach dem Halbieren: IIC 600 nF, (600 − 20) ÷ 200 = 2900 m; IIB 1000 nF, (1000 − 30) ÷ 200 = 4850 m
+        [{ co: 1500, lo: 10, ci: 20, li: 0.1 }, { r_len: [2900, 0] }, 'loadExample()'],
+        [{ co: 3000, lo: 20, ci: 30, li: 0.2, gr_b: 2 }, { r_len: [4850, 0] }, 'loadExample()'],
     ],
     Kv_Wert: [
         [{}, { r_haupt: [10, 0], r_kvs: [16, 0], r_art: ['normal'] }], // Definition: 10 m³/h Wasser bei 1 bar
@@ -141,13 +150,30 @@ module.exports = {
         [{ messbereich_max: 400, signalwert: 12 }, { messwert_calc: [200, 0] }],
         [{ messbereich_min: -50, messbereich_max: 150, signalbereich: '0-10V', signalwert: 2.5 }, { messwert_calc: [0, 0.001] }],
         [{ messbereich_max: 400, richtung: 'messwert', messwert: 100 }, { signal_calc: [8, 0] }],
+        [{ messbereich_max: 0.5, messbereich_einheit: 'bar', signalwert: 4.1 }, { messwert_calc: ['0,0031'] }], // 0,1 ÷ 16 · 0,5 = 0,003125
+        [{ messbereich_max: 400, signalwert: 3.5 }, { messwert_calc: ['Ungültig'], statusText: ['Gerätefehler'] }],
+        [{ messbereich_max: 400, richtung: 'messwert', messwert: 500 }, { signal_calc: [24, 0], statusText: ['Außerhalb des Messbereichs'] }],
+        [{ messbereich_min: 5, messbereich_max: 5 }, { messwert_calc: ['—'], statusText: ['verschieden'] }],
+        [{ messbereich_min: 400, messbereich_max: 0, signalwert: 8 }, { messwert_calc: [300, 0] }],
     ],
     Normdurchfluss: [
         [{ qb: 100, pb: 3, tb: 20 }, { r_qn_m3h: [100 * 3 / 1.01325 * 273.15 / 293.15, 0.01] }],
         [{ qb: 1, qb_unit: '60', pb: 0, pb_type: 'ue', tb: 0 }, { r_qn_m3h: [60, 0.01] }], // 1 m³/min
         [{ qb: 1, qb_unit: '3.6', pb: 1013.25, pb_unit: '100', tb: 0 }, { r_qn_m3h: [3.6, 0.01] }], // 1 l/s, mbar
     ],
-    Impulswertigkeit: [[{ durchfluss: 45, impulswertigkeit: 10 }, { impulse_sek: [1.25, 0], impulse_h: [4500, 0], total_menge: [1080, 0] }]],
+    Impulswertigkeit: [
+        [{ durchfluss: 45, impulswertigkeit: 10 }, { urteil: ['Passt'], impulse_sek: [1.25, 0], impulse_h: [4500, 0], total_menge: [1080, 0], grenze: [5, 0], statusBar: ['25 %'] }],
+        [{ durchfluss: 162, impulswertigkeit: 10 }, { urteil: ['Knapp'], impulse_sek: [4.5, 0] }], // 4,5 von 5
+        [{ durchfluss: 200, impulswertigkeit: 10 }, { urteil: ['Passt nicht'], statusBar: ['Zu viele Impulse'] }],
+        [{ durchfluss: 360, impulswertigkeit: 10, sps_min_pb: 0.5 }, { urteil: ['Passt nicht'], grenze: [5, 0], statusBar: ['verkürzen'] }], // schnelle SPS hilft bei 100 ms nicht
+        [{ durchfluss: 360, impulswertigkeit: 10, sps_min_pb: 0.5, device_pb: 5 }, { urteil: ['Passt'], impulse_sek: [10, 0], grenze: [100, 0] }],
+        [{ device_max_freq: 100, device_pb: 0.5, sps_min_pb: 0.5 }, { grenze: [100, 0] }], // Prowirl, BA01686D: höchstens 100 Impulse/s
+        [{ device_pb: 50 }, { urteil: ['Passt nicht'], statusBar: ['zu kurz'] }],
+        [{ aufgabe: 'finden', durchfluss: 45 }, { rev_result: [3.125, 0], rev_vorschlag: ['5 l/Imp'], rev_freq: [2.5, 0], statusBar: ['50 %'] }], // 12,5 l/s ÷ 4 Imp/s
+        [{ aufgabe: 'finden', durchfluss: 45, rev_impulse: 2 }, { rev_result: [6.25, 0], rev_vorschlag: ['10 l/Imp'], rev_freq: [1.25, 0] }],
+        [{ aufgabe: 'finden', device_pb: 50 }, { rev_vorschlag: ['—'], statusBar: ['zu kurz'] }],
+        [{ aufgabe: 'maximum', impulswertigkeit: 10 }, { max_durchfluss_result: [180, 0], max_freq_result: [5, 0] }], // 5 · 3600 · 10 l
+    ],
     Dosisleistung: [[{ nuklid: 'Cs-137', aktivitaet: 100, abstand: 2 }, { resDosis: [0.0925 * 100 / 4, 0.001] }]],
     Abschirmung: [[{ h0: 1000, hziel: 125 }, { resN: [3, 0.001], resReduktion: [8, 0] }]],
     Abstandsquadrat: [[{ h1: 1000, r1: 1, r2: 3 }, { resMain: [111.11, 0.01], resSperr: ['0,58'] }]], // Sperrbereich ab 3 mSv/h
@@ -166,7 +192,20 @@ module.exports = {
     ],
     Konzentration: [[{ inp_dens: 1.2023 }, { r_conc: [28, 0.2] }]], // H₂SO₄ 28 % bei 20 °C
     Viskositaet: [[{ visk: 1, rho: 998 }, { r_kin: [1.002, 0.001] }], [{ visk: 2, visk_unit: 'Pas', rho: 1000 }, { r_kin: [2000, 0.1] }]],
-    PHWert: [[{ mv1: 176.89, mv2: 0 }, { res_pct: [100, 0.1], idealSlope: [-59.16, 0.01] }]],
+    PHWert: [
+        [{ mv1: 176.89, mv2: 0 }, { urteil: ['In Ordnung'], res_pct: [100, 0.1], idealSlope: [-59.16, 0.01], res_null_ph: ['pH 7,00'] }],
+        [{ ph1: 4, mv1: 175, mv2: 10 }, { res_slope: [-55, 0], res_pct: [93, 0.1], res_null_ph: ['pH 7,18'], urteil: ['Bald reinigen'] }], // 165 / 3 = 55; 10 / 55 = 0,18
+        [{ ph1: 4, mv1: 180, mv2: 0 }, { urteil: ['In Ordnung'], res_pct: [101.4, 0.1] }],
+        [{ ph1: 4, mv1: 215, mv2: 40 }, { urteil: ['Nicht in Ordnung'], statusBar: ['Nullpunkt stark verschoben'] }],
+        [{ mv1: 0, mv2: 0 }, { urteil: ['Nicht in Ordnung'], statusBar: ['reagiert kaum'], res_null_ph: ['—'] }],
+        [{ mv1: -177, mv2: 0 }, { urteil: ['Eingabe prüfen'], statusBar: ['falsch herum'] }],
+        [{ ph1: 40.1, mv1: 177, mv2: 0 }, { statusBar: ['zwischen 0 und 14'] }],
+        [{ ph1: 6.87, mv1: 8, mv2: 0 }, { urteil: ['Unsicher'], statusBar: ['13,0 Prozentpunkte'] }], // 1 / (59,16 · 0,13)
+        [{ ph1: 4, mv1: 174, mv2: 0, ph3: 10, mv3: -141 }, { res_pct1: [98, 0.1], res_pct2: [79.4, 0.1], res_pct: [79.4, 0.1], statusBar: ['pH 7,00 bis 10,00'] }, "setMode('3p')"], // 58 und 47 mV/pH
+        [{ g_steil: 55, g_null: 7.2 }, { res_pct: [93, 0.1], res_nullpunkt: [11, 0], urteil: ['Bald reinigen'] }, "setMode('geraet')"], // 55 · 0,2
+        [{ g_steil: -59.16, g_null: 7 }, { urteil: ['In Ordnung'] }, "setMode('geraet')"],
+        [{ g_steil: 58, g_null: 6.4 }, { res_nullpunkt: [-34.8, 0], urteil: ['Nicht in Ordnung'] }, "setMode('geraet')"],
+    ],
     WHG_Rohrleitungsinhalt: [[{ dn_1: 0, di_1: 50 }, { res_l: [pi / 4 * 0.05 ** 2 * 25 * 1000, 0.01], res_abschnitte: ['1'] }, 'delRow(2)']],
     WHG_Auffangwanne: [[{ wanne_l: 5, wanne_b: 4, wanne_h: 0.5 }, { r_erforderlich: [5, 0], r_wanne_vol: [10, 0] }]],
     WHG_Gefaehrdungsstufe: [ // AwSV § 39
@@ -183,6 +222,12 @@ module.exports = {
         [{ cone_level: 1.5 }, { res_vol_m3: [pi * 1.5 / 12 * (1 + 1.5 + 2.25), 0.002] }, "document.querySelector('[onclick*=cone]').click()"],
         [{ rect_level: 2000 }, { res_vol_m3: [1.99 * 1.49 * 2, 0.002] }, "document.querySelector('[onclick*=rect]').click()"],
         [{ device_sel: 'fmr60b', cfg_urv: 4000 }, { f_calib: [4500, 4500] }],
+        // Levelflex nach Datenblatt, E = Länge − unten, F = E − oben
+        [{ device_sel: 'fmp51', probe_length: 4000 }, { e_calib: [4000, 0], f_calib: [3800, 0] }],
+        [{ device_sel: 'fmp51', probe_type: 'koax', probe_length: 4000 }, { e_calib: [4000, 0], f_calib: [4000, 0] }],
+        [{ device_sel: 'fmp54', probe_type: 'seil', probe_length: 8000 }, { e_calib: [7750, 0], f_calib: [7550, 0] }],
+        [{ device_sel: 'fmp54', probe_type: 'seil', probe_length: 20000 }, { e_calib: [19750, 0], f_calib: [19250, 0] }], // oben 0,025 · 20 m = 500 mm
+        [{ device_sel: 'fmp56', probe_length: 5000 }, { e_calib: [4750, 0], f_calib: [4550, 0] }], // nur Seil
         // Füllstand in den Böden, geometrisch von Hand
         [{ vCyl_level: 100 }, { res_vol_m3: [pi * 0.01 * (6 - 0.1) / 3, 0.0006] }], // Klöpper: Kugelkappe mit R = Da = 2 m
         [{ vCyl_botHead: 'flat', vCyl_topHead: 'hemisphere', vCyl_h1_top: 0, vCyl_level: 4495 }, { res_vol_m3: [pi * 0.9801 * 4 + pi * (0.9801 * 0.495 - 0.495 ** 3 / 3), 0.002] }],

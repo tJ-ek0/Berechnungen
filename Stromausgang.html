@@ -90,8 +90,8 @@
 
             <div class="description">
                 Berechnet den Messwert aus einem gegebenen Signalausgang (4–20 mA, 0–20 mA oder 0–10 V) und den prozentualen Anteil des Messbereichs. Unterstützt drei Berechnungsrichtungen: Signal → Messwert, Messwert → Signal und Prozent → Signal + Messwert.<br><br>
-                ℹ️ <strong>NAMUR NE43 Signalstatus</strong> (nur bei 4–20 mA): Das Display färbt sich nach NAMUR-Standard. Unter 3,6 mA oder über 21 mA = Gerätefehler, 3,6–3,8 mA oder 20,5–21 mA = Warnbereich. Die Skala im Display zeigt, wo das Signal liegt.<br><br>
-                🔧 Der tatsächliche Fehlerstrom ist geräteabhängig konfigurierbar (z. B. E+H: Min-Alarm ≤ 3,6 mA oder Max-Alarm ≥ 21 mA). Berechnete Signale außerhalb des linearen Bereichs 3,8–20,5 mA geben reale Geräte nicht aus, sie sättigen dort.
+                ℹ️ <strong>NAMUR NE43 Signalstatus</strong> (nur bei 4–20 mA): Das Display färbt sich nach NAMUR-Standard. Unter 3,6 mA oder über 21 mA = Gerätefehler, dann gibt es keinen gültigen Messwert. 3,6–3,8 mA oder 20,5–21 mA = Warnbereich. Die Skala im Display zeigt, wo das Signal liegt.<br><br>
+                🔧 Der tatsächliche Fehlerstrom ist geräteabhängig konfigurierbar (z. B. E+H: Min-Alarm ≤ 3,6 mA oder Max-Alarm ≥ 21 mA). Außerhalb des Messbereichs folgt der Strom nach NAMUR nur bis 3,8 oder 20,5 mA. Dort bleibt er stehen, auch wenn der Messwert weiter steigt oder fällt.
             </div>
 
             <!-- Display: je Rechenrichtung eine Gruppe -->
@@ -120,7 +120,8 @@
             </div>
 
             <!-- Rechenrichtung: das Auswahlfeld merkt sich die Wahl (Teilen, Verlauf), bedient wird es über die Knöpfe -->
-            <div class="seg" role="group" aria-label="Was ist gegeben?">
+            <p class="seg-frage" id="segFrage">Was hast du gegeben?</p>
+            <div class="seg" role="group" aria-labelledby="segFrage">
                 <button type="button" data-richtung-knopf="signal">Signal</button>
                 <button type="button" data-richtung-knopf="messwert">Messwert</button>
                 <button type="button" data-richtung-knopf="prozent">Prozent</button>
@@ -252,6 +253,10 @@
 
         // ============ ANZEIGE ============
         // Leere Ergebnisse als Strich, damit das Display nie leer aussieht
+        // Kleine Messbereiche brauchen mehr Nachkommastellen: 0 bis 0,5 bar auf 0,0001 genau
+        const mbText = (wert, mb) => formatDE(wert, Math.min(8, Math.max(2, 3 - Math.floor(Math.log10(Math.abs(mb.spanne))))));
+        const signalText = s => formatDE(s, Math.abs(s - Math.round(s * 100) / 100) > 5e-5 ? 3 : 2);
+        const istFehlerstrom = (s, cfg) => cfg.isNamur && (s < 3.6 || s > 21);
         function zeige(id, text) { document.getElementById(id).textContent = text || '—'; }
 
         function updateLabels() {
@@ -307,8 +312,10 @@
             const pct = (sv - cfg.min) / (cfg.max - cfg.min) * 100;
             const mw = mb.min + (mb.spanne * pct / 100);
 
-            zeige('messwert_calc', formatDE(mw, 2));
-            zeige('prozent_mb_signal', formatDE(pct, 2) + '%');
+            const fehler = istFehlerstrom(sv, cfg);
+            if (fehler) delete document.getElementById('messwert_calc').dataset.unit;
+            zeige('messwert_calc', fehler ? 'Ungültig' : mbText(mw, mb));
+            zeige('prozent_mb_signal', fehler ? '' : formatDE(pct, 2) + ' %');
         }
 
         // Messwert → Signal
@@ -326,8 +333,8 @@
             const pct = (mw - mb.min) / mb.spanne * 100;
             const signal = cfg.min + ((cfg.max - cfg.min) * pct / 100);
 
-            zeige('signal_calc', formatDE(signal, 2));
-            zeige('prozent_mb_messwert', formatDE(pct, 2) + '%');
+            zeige('signal_calc', signalText(signal));
+            zeige('prozent_mb_messwert', formatDE(pct, 2) + ' %');
         }
 
         // Prozent → Signal + Messwert
@@ -345,14 +352,20 @@
             const signal = cfg.min + ((cfg.max - cfg.min) * pct / 100);
             const mw = mb.min + (mb.spanne * pct / 100);
 
-            zeige('pct_signal_calc', formatDE(signal, 2));
-            zeige('pct_messwert_calc', formatDE(mw, 2));
+            zeige('pct_signal_calc', signalText(signal));
+            zeige('pct_messwert_calc', mbText(mw, mb));
         }
 
         // ============ NAMUR NE43 STATUS ============
         function updateNamurStatus(signalwert, cfg) {
             const bar = document.getElementById('statusBar');
             const text = document.getElementById('statusText');
+            const mb = getMB();
+            if (!mbValid(mb)) {
+                bar.className = 'status-bar status-warn';
+                text.textContent = isFinite(mb.spanne) ? 'Anfang und Ende des Messbereichs müssen verschieden sein' : 'Messbereich eingeben';
+                return;
+            }
 
             if (!cfg.isNamur) {
                 const ausserhalb = signalwert < cfg.min || signalwert > cfg.max;
@@ -370,9 +383,16 @@
                 return;
             }
 
+            // Aus einem Messwert berechnet: kein Gerätefehler, sondern außerhalb des Messbereichs
+            if (getRichtung() !== 'signal' && (signalwert < 3.8 || signalwert > 20.5)) {
+                const drueber = signalwert > 20.5;
+                bar.className = 'status-bar status-warn';
+                text.textContent = 'Außerhalb des Messbereichs. Nach NAMUR bleibt der Strom bei ' + (drueber ? '20,5' : '3,8') + ' mA stehen.';
+                return;
+            }
             if (signalwert < 3.6 || signalwert > 21.0) {
                 bar.className = 'status-bar status-error';
-                text.textContent = 'Gerätefehler: Signal außerhalb 3,6 bis 21 mA (NAMUR NE43)';
+                text.textContent = signalwert < 3.6 ? 'Gerätefehler, Kabelbruch oder keine Versorgung: Signal unter 3,6 mA (NAMUR NE43)' : 'Gerätefehler oder Kurzschluss: Signal über 21 mA (NAMUR NE43)';
             } else if (signalwert < 3.8) {
                 bar.className = 'status-bar status-warn';
                 text.textContent = 'Warnbereich: Signal zwischen 3,6 und 3,8 mA (NAMUR NE43)';
@@ -405,9 +425,9 @@
                 const signal = cfg.min + ((cfg.max - cfg.min) * pct / 100);
                 const mw = mb.min + (mb.spanne * pct / 100);
                 tbody.innerHTML += '<tr>' +
-                    '<td>' + pct + '%</td>' +
+                    '<td>' + pct + ' %</td>' +
                     '<td>' + formatDE(signal, 2) + ' ' + cfg.einheit + '</td>' +
-                    '<td>' + formatDE(mw, 2) + (einheit ? ' ' + einheit : '') + '</td>' +
+                    '<td>' + mbText(mw, mb) + (einheit ? ' ' + einheit : '') + '</td>' +
                     '</tr>';
             });
         }

@@ -171,6 +171,15 @@
 
         ['input', 'change'].forEach(t => ['dev_filter', 'search'].forEach(id => $(id).addEventListener(t, () => { grenze = SEITE; render(); })));
         ehAuswahlMerken($('dev_filter'));
+        function pdfInhalt() { // alles zur Auswahl, auch noch nicht aufgeklappte Karten
+            grenze = Infinity;
+            render();
+            const text = e => e.textContent.trim(), wahl = $('dev_filter');
+            return [['titel', wahl.selectedOptions[0].text], ['text', text($('geraet_info')) || text($('treffer'))],
+                ...[...document.querySelectorAll('.led')].map(e => ['text', text(e.firstChild) + ': ' + text(e.lastChild)]),
+                ...[...document.querySelectorAll('.err-card')].flatMap(k => [['titel', text(k.querySelector('.err-badge')) + '  ' + text(k.querySelector('.err-title'))],
+                    ...[...k.querySelectorAll('.err-innen > p')].map(e => ['text', text(e)]), ...[...k.querySelectorAll('li')].map((e, i) => ['text', (i + 1) + '. ' + text(e)])])];
+        }
         $('mehr').addEventListener('click', () => { grenze += SEITE; render(); });
         render();
     </script>

@@ -339,9 +339,9 @@
                             <optgroup label="── Levelflex (Geführtes Radar) ──">
                                 <option value="fmp51">Levelflex FMP51</option>
                                 <option value="fmp52">Levelflex FMP52</option>
-                                <option value="fmp54">Levelflex FMP54 (beheizbar)</option>
-                                <option value="fmp55">Levelflex FMP55 (Hygiene)</option>
-                                <option value="fmp56">Levelflex FMP56 (Ex)</option>
+                                <option value="fmp54">Levelflex FMP54</option>
+                                <option value="fmp55">Levelflex FMP55 (Trennschicht)</option>
+                                <option value="fmp56">Levelflex FMP56 (Schüttgut)</option>
                             </optgroup>
                             <optgroup label="── Micropilot B-Serie (Freiraum-Radar, 80 GHz) ──">
                                 <option value="fmr10b">Micropilot FMR10B</option>
@@ -366,20 +366,24 @@
                         </select>
                     </td>
                 </tr>
-                <!-- Levelflex: Sondenlänge -->
+                <!-- Levelflex: Sondenart und Sondenlänge bestimmen die Sperrbereiche -->
+                <tr id="probe_type_row" class="hidden-row">
+                    <td colspan="2">Sondenart</td>
+                    <td colspan="4"><select class="input-field" id="probe_type" onchange="sondeGeaendert(true)"><option value="stab">Stab</option><option value="seil">Seil</option><option value="koax">Koax</option></select></td>
+                </tr>
                 <tr id="probe_row" class="hidden-row">
                     <td colspan="2">Sondenlänge</td>
-                    <td colspan="4"><input class="input-field" type="number" id="probe_length" value="3000" min="0" step="10"> mm</td>
+                    <td colspan="4"><input class="input-field" type="number" id="probe_length" value="3000" min="0" step="10" oninput="sondeGeaendert(false)"> mm</td>
                 </tr>
                 <!-- Sperrbereich oben (alle Geräte) -->
                 <tr id="bdt_row" class="hidden-row">
                     <td colspan="2">Sperrbereich oben (BDT)</td>
-                    <td colspan="4"><input class="input-field" type="number" id="bdt_mm" value="0" min="0" step="1"> mm</td>
+                    <td colspan="4"><input class="input-field" type="number" id="bdt_mm" value="0" min="0" step="1"> mm <span class="field-hint" id="bdt_hint"></span></td>
                 </tr>
                 <!-- Sperrbereich unten (Levelflex) -->
                 <tr id="bdb_row" class="hidden-row">
                     <td colspan="2">Sperrbereich unten (BDB)</td>
-                    <td colspan="4"><input class="input-field" type="number" id="bdb_mm" value="0" min="0" step="1"> mm</td>
+                    <td colspan="4"><input class="input-field" type="number" id="bdb_mm" value="0" min="0" step="1"> mm <span class="field-hint" id="bdb_hint"></span></td>
                 </tr>
                 <!-- Antennen-Variante (setzt den Abstrahlwinkel) -->
                 <tr id="beam_variant_row" class="hidden-row">
@@ -565,12 +569,12 @@
         // Micropilot B-Serie (80 GHz): keine feste Blockdistanz — messbar bis
         // ~10 mm vor Antennenspitze, Vollabgleich sollte den Stutzen abdecken.
         const EH_DEVICES = {
-            // Levelflex – Geführtes Radar (BD = Richtwerte, sonden-/medienabhängig)
-            fmp51: { name:'Levelflex FMP51', type:'levelflex', bdt:100, bdb:100, beams:null },
-            fmp52: { name:'Levelflex FMP52', type:'levelflex', bdt:100, bdb:100, beams:null },
-            fmp54: { name:'Levelflex FMP54', type:'levelflex', bdt:200, bdb:150, beams:null },
-            fmp55: { name:'Levelflex FMP55', type:'levelflex', bdt:100, bdb:100, beams:null },
-            fmp56: { name:'Levelflex FMP56', type:'levelflex', bdt:100, bdb:100, beams:null },
+            // Levelflex – Geführtes Radar. Die Sperrbereiche hängen von Sondenart und Länge ab, siehe levelflexSperre()
+            fmp51: { name:'Levelflex FMP51', type:'levelflex', sonden:['stab', 'seil', 'koax'], beams:null },
+            fmp52: { name:'Levelflex FMP52', type:'levelflex', sonden:['stab', 'seil'], beams:null },
+            fmp54: { name:'Levelflex FMP54', type:'levelflex', sonden:['stab', 'seil', 'koax'], beams:null },
+            fmp55: { name:'Levelflex FMP55', type:'levelflex', sonden:['stab', 'seil', 'koax'], beams:null },
+            fmp56: { name:'Levelflex FMP56', type:'levelflex', sonden:['seil'], beams:null },
             // Micropilot B-Serie – Freiraum-Radar 80 GHz
             fmr10b: { name:'Micropilot FMR10B', type:'radar', bdt:0, bdb:0,
                       beams:[ {deg:8, label:'8° — 40-mm-Antenne'}, {deg:4, label:'4° — 80-mm-Antenne'} ] },
@@ -677,6 +681,23 @@
         }
 
         // ============ GERÄT UI ============
+        // Werkseinstellung laut TI01001F, TI01003F und TI01004F (Levelflex). Unten nennt das Datenblatt nur beim Seil einen Bereich.
+        function levelflexSperre(art, laenge) {
+            return { oben: art === 'koax' ? 0 : laenge > 8000 ? Math.round(0.025 * laenge) : 200, unten: art === 'seil' ? 250 : 0 };
+        }
+        // Setzt die Sperrbereiche. Bei neuer Länge bleibt ein von Hand geänderter Wert stehen.
+        let sperreAuto = null;
+        function sondeGeaendert(immer) {
+            const art = document.getElementById('probe_type').value, oben = document.getElementById('bdt_mm'), unten = document.getElementById('bdb_mm');
+            const neu = levelflexSperre(art, parseFloat(document.getElementById('probe_length').value) || 0);
+            if (immer || !sperreAuto || Number(oben.value) === sperreAuto.oben) oben.value = neu.oben;
+            if (immer || !sperreAuto || Number(unten.value) === sperreAuto.unten) unten.value = neu.unten;
+            sperreAuto = neu;
+            document.getElementById('bdt_hint').textContent = art === 'koax' ? 'Werkseinstellung bei Koaxsonden, für Trennschicht 100 mm' : 'Werkseinstellung: bis 8 m Sonde 200 mm, darüber 2,5 % der Länge';
+            document.getElementById('bdb_hint').textContent = art === 'seil' ? 'Straffgewicht: Bei DK unter 7 ist dort keine Messung möglich' : 'Kein fester Bereich. Nahe am Sondenende misst das Gerät ungenauer';
+            calc();
+        }
+
         function onDeviceChanged() {
             const key = document.getElementById('device_sel').value;
             const dev = EH_DEVICES[key];
@@ -687,6 +708,7 @@
             if (hasDevice) document.getElementById('einbau').open = true;
 
             document.getElementById('probe_row').classList.toggle('hidden-row', !isLevelflex);
+            document.getElementById('probe_type_row').classList.toggle('hidden-row', !isLevelflex);
             document.getElementById('bdb_row').classList.toggle('hidden-row', !isLevelflex);
             document.getElementById('bdt_row').classList.toggle('hidden-row', !hasDevice);
             document.getElementById('beam_row').classList.toggle('hidden-row', !hasBeams);
@@ -694,8 +716,16 @@
             document.getElementById('calibBox').style.display = hasDevice ? '' : 'none';
 
             if (dev) {
-                document.getElementById('bdt_mm').value  = dev.bdt;
-                document.getElementById('bdb_mm').value  = dev.bdb;
+                if (isLevelflex) {
+                    const art = document.getElementById('probe_type');
+                    [...art.options].forEach(o => { o.hidden = o.disabled = !dev.sonden.includes(o.value); });
+                    if (!dev.sonden.includes(art.value)) art.value = dev.sonden[0];
+                    sondeGeaendert(true);
+                } else {
+                    document.getElementById('bdt_mm').value  = dev.bdt;
+                    document.getElementById('bdb_mm').value  = dev.bdb;
+                    document.getElementById('bdt_hint').textContent = '';
+                }
                 if (hasBeams) {
                     const sel = document.getElementById('beam_variant');
                     sel.innerHTML = dev.beams.map(b => '<option value="' + b.deg + '">' + b.label + '</option>').join('');
@@ -821,7 +851,9 @@
 
             // --- Sperrbereich / Vollabgleich vs. Stutzen und Tankdecke ---
             const maxLevel = hSensor - bdt; // höchster messbarer Füllstand (mm ab Boden)
-            if (maxLevel > totalH_mm + 0.5) {
+            if (maxLevel > totalH_mm + 0.5 && urv <= totalH_mm - 10) {
+                add('ok', 'Sperrbereich passt: Er endet im Stutzen, URV ' + fmtMM(urv) + ' mm liegt unter der Tankdecke (' + fmtMM(totalH_mm) + ' mm).');
+            } else if (maxLevel > totalH_mm + 0.5) {
                 add('warn', 'Sperrbereich endet im Stutzen: max. messbarer Füllstand ' + fmtMM(maxLevel) + ' mm > Tankdecke ' + fmtMM(totalH_mm) + ' mm. 100 % höchstens auf ' + fmtMM(totalH_mm - 10) + ' mm legen, sonst liegt der Messbereich im Stutzen.');
             } else if (urv > maxLevel + 0.5) {
                 add('err', 'URV (' + fmtMM(urv) + ' mm) liegt über dem max. messbaren Füllstand (' + fmtMM(maxLevel) + ' mm = Sensor − Sperrbereich).');
@@ -833,12 +865,16 @@
                 const probe = parseFloat(document.getElementById('probe_length').value) || 0;
                 const bdb   = parseFloat(document.getElementById('bdb_mm').value) || 0;
                 const clearance = hSensor - probe; // Sondenende über Boden
+                const art = document.getElementById('probe_type').value, seil = art === 'seil';
+                const boden = seil && key !== 'fmp55' ? 150 : 10; // Mindestabstand zum Boden laut BA01001F, TI01003F und TI01004F
+                const werk = levelflexSperre(art, probe).oben;
+                if (bdt < werk) add('warn', 'Sperrbereich oben ist kleiner als ab Werk (' + fmtMM(werk) + ' mm). Das passt nur, wenn die Blockdistanz am Gerät so eingestellt ist.');
                 if (probe <= 0) {
                     add('warn', 'Sondenlänge eingeben — ohne Sonde keine Längenprüfung.');
                 } else if (clearance < 0) {
-                    add('err', 'Sonde ist ' + fmtMM(-clearance) + ' mm zu lang — sie liegt auf dem Tankboden auf (Bodenabstand ≥ 10 mm einhalten).');
-                } else if (clearance < 10) {
-                    add('warn', 'Sondenende nur ' + fmtMM(clearance) + ' mm über dem Boden — E+H empfiehlt ≥ 10 mm Abstand.');
+                    add('err', 'Sonde ist ' + fmtMM(-clearance) + ' mm zu lang — sie liegt auf dem Tankboden auf (Bodenabstand über ' + boden + ' mm einhalten).');
+                } else if (clearance <= boden) {
+                    add('warn', 'Sondenende nur ' + fmtMM(clearance) + ' mm über dem Boden. Bei dieser Sonde sind mehr als ' + boden + ' mm nötig.');
                 } else {
                     add('ok', 'Sondenende ' + fmtMM(clearance) + ' mm über dem Tankboden.');
                 }

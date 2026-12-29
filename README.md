@@ -8,7 +8,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 
 ---
 
-## 60 Rechner und Nachschlagewerke sowie 9 Erklärseiten in 11 Kategorien
+## 61 Rechner und Nachschlagewerke sowie 20 Erklärseiten in 12 Kategorien
 
 ### Kalibrierung & Signal
 | Tool | Beschreibung |
@@ -41,7 +41,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **Verdünnen und Mischen** | Wie viel Konzentrat und Wasser? Lösungen verdünnen, mischen und Kalibrierlösungen aus Salz ansetzen. |
 | **Dichteberechnung** | Mehrfachwägung, Tara, Streuungsanalyse, 3 Einheiten gleichzeitig |
 | **Dichtetabelle** | Dichte häufiger Medien nach Temperatur |
-| **pH Steilheit** | Nernst-Temperaturkompensation, Steilheit in %, Kennlinien-Chart |
+| **pH Steilheit** | Zustand der Sonde aus 2 oder 3 Puffern oder aus Gerätewerten, Steilheit und Nullpunkt, Kennlinie |
 | **Leitfähigkeit** | Zellkonstante, Temperaturkompensation, TDS-Umrechnung |
 | **Sauerstoff** | % Sättigung ↔ mg/l, Temperatur-/Druckkorrektion, Salzgehalt |
 | **Temperatursensor-Rechner** | Pt100/Pt1000 (Callendar-Van-Dusen) und Thermoelemente Typ K, J, T, E, N |
@@ -100,6 +100,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 | **Rohrklassen (ASME)** | ASME B36.10 Wanddicken und Innendurchmesser (Schedule 5–XXS) |
 | **Prozessanschlüsse** | Übersicht messtechnischer Prozessanschlüsse und Dichtflächen |
 | **E+H Fehlercodes** | Diagnosemeldungen für 26 Gerätefamilien mit Bedeutung, Abhilfe und Verhalten ab Werk |
+| **Fehlersuche nach Symptom** | Prüfschritte der Reihe nach für 14 Durchfluss- und Füllstandgeräte, auch ohne Fehlercode |
 
 ### Strahlenschutz
 | Tool | Beschreibung |
@@ -138,6 +139,7 @@ Sammlung von Berechnungs- und Nachschlagetools für die Prozessmesstechnik — e
 |------|-------------|
 | **CSV-Umwandler** | Drag & Drop, Auto-Trennzeichen, Spaltenfilter, 4 Exportformate |
 | **CSV-Visualisierung** | MultiRecorder-Daten als interaktive Graphen mit Zoom und Statistik |
+| **Hüllkurven-Viewer** | Hüllkurven aus FieldCare und DeviceCare (.curves) ansehen, vergleichen, als PDF und CSV speichern |
 
 ---
 
@@ -204,6 +206,8 @@ MIT License — siehe [LICENSE](LICENSE)
 ```bash
 node tests/shared_test.js
 node tests/syntax_check.js
+node tests/csv_test.js             # CSV-Einlesen und beide CSV-Seiten
+node tests/kurven_test.js          # Hüllkurven-Viewer mit selbst gebauter Datei
 node tests/tools_test.js            # alle Seiten im Browser, braucht Playwright
 node tests/tools_test.js Tankinhalt # nur eine Seite
 node tests/funktionen_test.js       # Messstellen, Teilen, Prüfstand, Fehler melden

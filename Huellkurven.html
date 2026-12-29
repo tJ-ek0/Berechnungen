@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hüllkurven-Viewer – Techniker Berechnungstools</title>
+    <meta name="description" content="Hüllkurven aus FieldCare und DeviceCare (.curves) ansehen, vergleichen und als PDF speichern.">
+    <meta property="og:title" content="Hüllkurven-Viewer – Techniker Berechnungstools">
+    <meta property="og:description" content="Hüllkurven aus FieldCare und DeviceCare (.curves) ansehen, vergleichen und als PDF speichern.">
+    <script>try{var t=JSON.parse(localStorage.getItem('techtools_state')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e4ebea">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="lib/chart.umd.min.js"></script>
+    <script src="lib/chartjs-plugin-zoom.min.js"></script>
+    <script src="lib/jspdf.umd.min.js"></script>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        .action-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-default); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; box-shadow: none; font-family: var(--font-sans); }
+        .action-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-muted); transform: none; box-shadow: none; filter: none; }
+        .action-btn:disabled { opacity: 0.4; pointer-events: none; }
+        .action-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        /* Drop zone */
+        .drop-zone { border: 2px dashed var(--border-default); border-radius: var(--radius-md); padding: 32px 20px; text-align: center; cursor: pointer; transition: all 0.2s; background: var(--bg-subtle); margin-bottom: 16px; }
+        .drop-zone:hover, .drop-zone.drag-over { border-color: var(--accent-fg); background: var(--bg-accent); }
+        .drop-zone-icon { font-size: 32px; margin-bottom: 8px; }
+        .drop-zone-text { font-size: 14px; color: var(--text-secondary); }
+        .drop-zone-text strong { color: var(--accent-fg); }
+        .drop-zone-hint { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+        .drop-zone input[type="file"] { display: none; }
+
+        /* File info */
+        .file-info { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--bg-success); border: 1px solid var(--border-default); border-radius: var(--radius-md); margin-bottom: 16px; font-size: 13px; color: var(--text-success); }
+        .file-info .file-name { font-weight: 600; font-family: var(--font-mono); }
+        .file-info .file-remove { margin-left: auto; cursor: pointer; color: var(--text-danger); font-weight: bold; font-size: 16px; }
+
+        /* Chart */
+        .chart-wrap { width: 100%; margin-bottom: 20px; padding: 16px; background: var(--bg-default); border: 1px solid var(--border-default); border-radius: var(--radius-md); position: relative; }
+        .chart-wrap canvas { width: 100% !important; }
+        .chart-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+        .reset-btn { position: absolute; top: 12px; right: 12px; padding: 3px 10px; cursor: pointer; background: var(--bg-default); color: var(--text-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-sm); font-size: 11px; font-family: var(--font-sans); box-shadow: none; }
+        .reset-btn:hover { background: var(--bg-subtle); transform: none; box-shadow: none; filter: none; }
+
+        .csv-hinweise { display: grid; gap: 8px; margin-bottom: 16px; }
+        .csv-hinweise:empty { display: none; }
+        .csv-hinweise p { margin: 0; padding: 10px 14px; border-radius: var(--radius-md); background: var(--bg-attention); font-size: 14px; line-height: 1.45; color: var(--text-attention); }
+        .file-info { flex-wrap: wrap; }
+        .file-info .file-name { overflow-wrap: anywhere; }
+        .file-info .file-remove { font-size: 14px; padding: 6px 0; }
+        .chart-wrap canvas { touch-action: pan-y; height: 440px !important; }
+        @media (max-width: 768px) { .chart-wrap { padding: 12px 8px; } .chart-wrap canvas { height: 380px !important; } }
+        .hk-kopf { margin-bottom: 14px; }
+        .hk-kopf strong { display: block; font-size: 20px; overflow-wrap: anywhere; }
+        .hk-kopf span { font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
+        .hk-wahl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-bottom: 14px; }
+        .hk-wahl label { flex: 1 1 260px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .hk-wahl select { width: 100%; margin-top: 6px; }
+        .hk-wahl .action-btn { height: 50px; }
+        .hk-kurven, .hk-sicht { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+        .hk-kurven button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; font: 500 14px var(--font-sans); border: 1px solid var(--border-default); border-radius: 20px; background: var(--bg-default); color: var(--text-primary); cursor: pointer; box-shadow: none; }
+        .hk-kurven button[aria-pressed="false"] { background: transparent; color: var(--text-secondary); }
+        .hk-kurven button[aria-pressed="false"] svg { opacity: .35; }
+        .hk-kurven svg { width: 26px; height: 8px; flex: none; }
+        .hk-titel { font-size: 18px; font-weight: 600; margin: 24px 0 10px; color: var(--text-primary); }
+        .hk-lesen { font-size: 15px; line-height: 1.5; color: var(--text-primary); max-width: 75ch; }
+        .hk-lesen p { margin: 0 0 8px; }
+        .hk-tab { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .hk-tab th, .hk-tab td { padding: 8px 10px; border-bottom: 1px solid var(--border-muted); text-align: left; }
+        .hk-tab :is(th, td).zahl { text-align: right; white-space: nowrap; font-family: var(--font-mono); }
+        .hk-tab small { display: block; color: var(--text-secondary); font-size: 12.5px; }
+        .hk-mehr summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+        .hk-haken { display: flex; gap: 10px; align-items: center; font-size: 14px; margin: 0 0 16px; }
+        .hk-haken input { width: 20px; height: 20px; flex: none; }
+        #bilder { --kb-huelle: #d1343c; --kb-diff: #2f6fd6; --kb-map: #1d2b2a; --kb-gruen: #178a4c; }
+        [data-theme="dark"] #bilder { --kb-huelle: #ff8a86; --kb-diff: #7fb2ff; --kb-map: #dcebe8; --kb-gruen: #74d99b; }
+        .kb-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 24px; }
+        .kb-karte { min-width: 0; font-size: 15px; line-height: 1.5; color: var(--text-primary); }
+        .kb-karte h3 { margin: 0 0 8px; font-size: 17px; color: var(--text-primary); }
+        .kb-karte p { margin: 8px 0 0; }
+        .kb-karte svg { display: block; width: 100%; max-width: 420px; background: var(--bg-default); border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+        .kb-karte text { font: 500 12px var(--font-sans); fill: var(--text-secondary); }
+        .kb-karte .kb-stark { font-weight: 700; fill: var(--text-primary); }
+        .kb-linie { fill: none; stroke-width: 2; stroke-linejoin: round; }
+        .kb-huelle { stroke: var(--kb-huelle); } .kb-diff { stroke: var(--kb-diff); } .kb-map { stroke: var(--kb-map); }
+        /* Beim Levelflex liegen Kurven oft genau aufeinander: breite Map unten, schmale Differenzkurve oben */
+        [data-art="tdr"] .kb-map { stroke-width: 8; opacity: .3; } [data-art="tdr"] .kb-huelle { stroke-width: 4; } [data-art="tdr"] .kb-diff { stroke-width: 1.6; }
+        .kb-bew, .kb-schwelle { stroke: var(--kb-gruen); stroke-dasharray: 7 4; }
+        .kb-achse { fill: none; stroke: var(--text-tertiary); } .kb-null { stroke: var(--border-default); }
+        .kb-echt { stroke: var(--text-secondary); stroke-dasharray: 3 3; }
+        .kb-punkt { fill: var(--text-primary); stroke: var(--bg-default); stroke-width: 2; }
+        .kb-legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; font-size: 14px; color: var(--text-primary); }
+        .kb-legende span { display: inline-flex; align-items: center; gap: 8px; } .kb-legende svg { width: 26px; height: 8px; }
+        .kb-fuss { margin: 20px 0 0; font-size: 14px; color: var(--text-secondary); max-width: 75ch; }
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body data-tool-id="huellkurve" data-no-twocol>
+
+    <header>
+        <div class="header-left">
+            <img class="header-logo" src="icon.svg" alt="" width="34" height="34">
+            <span class="header-title">Techniker Berechnungstools</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Theme wechseln">
+                <span id="themeIcon"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="back-bar">
+        <a href="index.html" class="back-link">
+            <svg viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06z"/></svg>
+            Zurück zur Übersicht
+        </a>
+    </div>
+
+    <div class="page-container">
+        <div class="container" data-voll>
+            <div class="description">
+                Zeigt Hüllkurven, die du mit FieldCare oder DeviceCare als .curves gespeichert hast. Eine Hüllkurve zeigt, wie stark das Signal aus welcher Entfernung zurückkommt. Jede Spitze ist ein Echo.<br><br>
+                <strong>Hüllkurve:</strong> Das Signal, wie es das Gerät empfängt.<br>
+                <strong>Map:</strong> Die Ausblendungskurve. In ihr sind feste Störechos gespeichert, zum Beispiel von Einbauten oder vom Stutzen.<br><br>
+                <strong>Je nach Messprinzip liest du die Kurven anders:</strong> Beim Levelflex wird die Map von der Hüllkurve abgezogen. Bei Micropilot und Prosonic zählt, wie weit das Echo über eine Vergleichslinie hinausragt. Die Map wird dort nicht abgezogen. Die passende Erklärung steht unter dem Diagramm, sobald eine Datei offen ist.<br><br>
+                <strong>Vergleichen:</strong> Du kannst mehrere Dateien gleichzeitig öffnen, zum Beispiel vor und nach einer Reinigung.<br>
+                <strong>Zoom am PC:</strong> Bereich mit der Maus aufziehen, oder Strg halten und das Mausrad drehen.<br>
+                <strong>Zoom am Handy:</strong> Zwei Finger auf dem Diagramm auseinanderziehen.<br><br>
+                <strong>Geprüft mit:</strong> je einer Datei vom Levelflex FMP55 und vom Micropilot FMR67, beide mit HART. Andere Geräte wie der Prosonic sind noch nicht getestet. Vergleiche die Werte dann mit FieldCare oder DeviceCare.<br><br>
+                <strong>.crv aus dem ToF Tool:</strong> Dieses ältere Format kann die Seite nicht lesen. Das ToF Tool kann die Kurve als CSV exportieren.
+            </div>
+
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-text"><strong>.curves-Datei hierher ziehen</strong> oder klicken zum Auswählen</div>
+                <div class="drop-zone-hint">Auch mehrere auf einmal. Die Dateien bleiben auf deinem Gerät.</div>
+                <input type="file" id="fileInput" multiple>
+            </div>
+            <div class="file-info" id="fileInfo" style="display:none;">
+                <span class="file-name" id="fileName"></span>
+                <span id="fileSize"></span>
+                <span class="file-remove" onclick="removeFile()" role="button" tabindex="0">Schließen</span>
+            </div>
+            <p class="status-line error is-hidden" id="fehler" role="alert"></p>
+
+            <div id="ergebnis" hidden>
+                <div class="csv-hinweise" id="hinweise" role="status"></div>
+                <div class="hk-kopf"><strong id="hkGeraet"></strong><span id="hkInfo"></span></div>
+                <div class="hk-wahl" id="hkWahl">
+                    <label>Aufzeichnung<select class="input-field" id="satz" onchange="waehle(+this.value)"></select></label>
+                    <button type="button" class="action-btn" id="zurueck" onclick="waehle(nr - 1)">Vorherige</button>
+                    <button type="button" class="action-btn" id="weiter" onclick="waehle(nr + 1)">Nächste</button>
+                    <button type="button" class="action-btn" id="abspielen" onclick="spielen()">Abspielen</button>
+                    <label>Vergleichen mit<select class="input-field" id="vergleich" onchange="anzeigen(true)"></select></label>
+                </div>
+                <div class="hk-kurven" id="kurven" role="group" aria-label="Angezeigte Kurven"></div>
+                <div class="hk-sicht">
+                    <button type="button" class="action-btn" onclick="sicht(false)">Ganze Kurve</button>
+                    <button type="button" class="action-btn" id="messbereich" onclick="sicht(true)">Nur Messbereich</button>
+                </div>
+                <div class="chart-wrap"><canvas id="bild" role="img" aria-label="Hüllkurve"></canvas></div>
+                <div class="hk-lesen" id="lesen"></div>
+                <div class="hk-titel">Marken</div>
+                <table class="a-data hk-tab" id="marken"></table>
+                <div class="hk-titel" id="werteTitel">Werte aus dem Gerät</div>
+                <table class="a-data hk-tab" id="werte"></table>
+                <details class="hk-mehr"><summary>Alle Werte aus der Datei</summary><p>Namen und Auswahltexte stehen in der Datei auf Englisch.</p><table class="a-data hk-tab" id="alleWerte"></table></details>
+                <div class="hk-titel">Speichern</div>
+                <label class="hk-haken"><input type="checkbox" id="mitNamen" checked>Messstelle und Seriennummer mitspeichern</label>
+                <div class="action-bar">
+                    <button type="button" class="action-btn" onclick="alsPdf()">Als PDF speichern</button>
+                    <button type="button" class="action-btn" onclick="alsCsv()">Messpunkte als CSV speichern</button>
+                </div>
+            </div>
+
+            <section aria-labelledby="bilderTitel">
+                <h2 class="hk-titel" id="bilderTitel">Typische Kurvenbilder</h2>
+                <p class="hk-lesen">Hier siehst du, woran du häufige Fehler in der Hüllkurve erkennst. Die Kurven sind vereinfachte Skizzen, keine Messungen. Beim Micropilot und Prosonic steht oben ein starkes Signal, beim Levelflex liegt die Nulllinie in der Mitte.</p>
+                <div id="bilder"></div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="bottom-header">
+        <p>Keine Gewähr für die Genauigkeit oder Vollständigkeit der Berechnungsergebnisse. Nutzung auf eigenes Risiko.</p>
+        <div class="footer-links"><a href="Impressum.html">Impressum</a><span>&#183;</span><a href="Kontakt.html">Kontakt</a><span>&#183;</span><a href="Statistiken.html">Statistiken</a></div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="csv-lesen.js"></script>
+    <script src="kurven-lesen.js"></script>
+    <script src="kurvenbilder.js"></script>
+    <script src="design.js"></script>
+    <script src="extras.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        let saetze = [];   // Aufzeichnungen aller geöffneten Dateien
+        let nr = 0;        // gezeigte Aufzeichnung
+        let an = {};       // Kurve sichtbar?
+        let chart = null, uhr = null, dateiName = '';
+
+        // Farbe je Art der Kurve: [hell, dunkel, Strichmuster]
+        const ART = {
+            EnvelopeCurve: ['#d1343c', '#ff8a86', []], SubstractedSignal: ['#2f6fd6', '#7fb2ff', []], Map: ['#1d2b2a', '#dcebe8', []],
+            ThresholdCurve: ['#178a4c', '#74d99b', [7, 4]], WeightingCurve: ['#178a4c', '#74d99b', [7, 4]], RefEnvelopeCurve: ['#8a5a00', '#e0b45c', []],
+            ThresholdEOP: ['#7c3fb5', '#c9a0f0', [7, 4]], ThresholdBrokenProbe: ['#7c3fb5', '#c9a0f0', [2, 4]], IdealEcho: ['#0b7f86', '#6fd3da', [7, 4]],
+        };
+        const REST = [['#0b7f86', '#6fd3da', [2, 4]], ['#8a5a00', '#e0b45c', [7, 4]], ['#7c3fb5', '#c9a0f0', []]];
+        const VERGLEICH = ['#c77700', '#ffb454', []];
+        const MARKEN = { mrkLevel: 'Füllstand', mrkInterface: 'Trennschicht' }; // ohne Namen in der Datei
+        // Auswertung je Messprinzip. Quellen: Dateien vom FMP55 und FMR67, GP01101F zum FMR6x, BA zu FMU90, Prosonic M, FMR51 und FMR20
+        const PRINZIP = {
+            tdr: { muster: /\bFMP|Levelflex/i, titel: 'So liest du die Kurve: geführtes Radar (Levelflex)', text: [
+                'Das Gerät zieht die Map von der Hüllkurve ab. Übrig bleibt die Differenzkurve. An ihr siehst du, ob ein Störecho wirklich ausgeblendet ist.',
+                'Die Amplitude steht in mV und kann auch negativ sein. Das Echo vom Sondenende heißt EOP.',
+                'Mindestens 10 mV über der Echoschwelle gilt als starkes Signal, mindestens 5 mV als mittel, darunter als schwach.'] },
+            radar: { muster: /\bFMR|Micropilot/i, titel: 'So liest du die Kurve: freistrahlendes Radar (Micropilot)', text: [
+                'Hier zählt, wie weit die Echospitze über der Bewertungskurve liegt. Das Gerät nennt diesen Abstand relative Echoamplitude. Die Differenzkurve gehört zum Levelflex.',
+                'Mindestens 10 dB Abstand gilt als starkes Echo, mindestens 5 dB als mittel, darunter als schwach. Diese Stufen stehen in den Anleitungen zu FMR51 und FMR20.',
+                'Die Amplitude steht in dB und ist negativ. Je näher an 0, desto stärker ist das Signal: −20 dB ist viel stärker als −60 dB.'] },
+            ultraschall: { muster: /\bFMU|\bFDU|Prosonic/i, titel: 'So liest du die Kurve: Ultraschall (Prosonic)', text: [
+                'Die Map wird nicht abgezogen. Das Gerät wertet nur Echos aus, die über der Map liegen. Ein Störecho darunter zählt nicht.',
+                'Die Bewertungskurve heißt hier auch FAC. Der Abstand der Echospitze zu dieser Kurve ist die Echoqualität.'] },
+        };
+        const prinzip = s => Object.keys(PRINZIP).find(k => PRINZIP[k].muster.test(s.geraet + ' ' + s.typ)) || '';
+        const GEPRUEFT = /\bFMP|Levelflex|\bFMR6[0-7x]\b/i; // FMR60B und Verwandte sind eine andere Bauart
+        // Der Auswertemodus entscheidet beim Micropilot, ob die Map mitzählt (GP01101F)
+        const MODUS = {
+            HistoryOff: ['Keine Historie', 'Auswertemodus „Keine Historie“: Echos unterhalb der Map ignoriert das Gerät. Ein Füllstandecho muss also auch über die Map ragen.'],
+            ShortTimeHistory: ['Kurzzeithistorie', 'Auswertemodus „Kurzzeithistorie“: Das Gerät verfolgt die Echos über die Zeit. Die Map berücksichtigt es dabei nicht. Nur am Anfang, solange der Verlauf noch fehlt, zählt sie mit.'],
+        };
+        const ECHOS = { LevelX: 'Füllstand', None: 'keine', InterfaceAndEOP: 'Trennschicht und Sondenende' };
+        const wert = (s, id) => s.werte.find(w => w.id.replace(/^[A-Z]+_/, '') === id);
+        const keinEcho = s => (wert(s, 'FoundTargets_1') || {}).text === 'None';
+        // Wichtige Werte mit deutschem Namen, der Rest steht mit englischem Namen in der langen Liste
+        const WERTE = {
+            // Ohne Vorsilbe: Sie heißt beim Levelflex SB_, beim Micropilot FMR6x SMR_
+            PrimLevOut_Val_1: 'Füllstand', ScndLevOut_Val_1: 'Trennschicht', FilteredDistance_1: 'Distanz', FilteredInterfaceDistance_1: 'Distanz Trennschicht', FoundTargets_1: 'Gefundene Echos',
+            AbsoluteEchoAmplitude_1: 'Absolute Echoamplitude', RelativeEchoAmplitude_1: 'Relative Echoamplitude', AbsoluteInterfaceAmplitude_1: 'Absolute Amplitude Trennschicht', AbsoluteEopAmplitude_1: 'Absolute Amplitude Sondenende',
+            HighBlockDistance_1: 'Blockdistanz', UpperMediumDCValueDrag_1: 'Berechneter DK-Wert', TargetingMode_1: 'Auswertemodus', OperationHoursSinceReset_1: 'Betriebszeit seit Neustart',
+        };
+
+        kurvenbilderZeigen($('bilder'), 'radar');
+
+        csvDateiwahl((erste, alle) => oeffnen([...alle]));
+
+        async function oeffnen(dateien) {
+            removeFile();
+            const probleme = [], hinweise = [];
+            for (const f of dateien) {
+                try {
+                    if (/\.crv$/i.test(f.name)) throw new Error('Das Format .crv aus dem ToF Tool kann diese Seite nicht lesen. Exportiere die Kurve dort als CSV.');
+                    const d = await kurvenDatei(await f.arrayBuffer());
+                    d.aufzeichnungen.forEach((r, i) => saetze.push({ ...r, typ: d.typ, b: d.beschreibung, datei: f.name, i: i + 1 }));
+                    if (d.version && d.version !== KURVEN_VERSION) hinweise.push(f.name + ' hat die Dateiversion ' + d.version + '. Geprüft ist nur ' + KURVEN_VERSION + '. Vergleiche die Kurve mit FieldCare oder DeviceCare.');
+                } catch (e) { probleme.push(f.name + ': ' + (e instanceof TypeError || e instanceof RangeError ? 'Die Datei ist beschädigt oder der Browser zu alt.' : e.message)); }
+            }
+            $('fehler').textContent = probleme.join(' ');
+            $('fehler').classList.toggle('is-hidden', !probleme.length);
+            saetze = saetze.filter(s => s.kurven.length);
+            if (!saetze.length) { if (!probleme.length) { $('fehler').textContent = 'In der Datei sind keine Messpunkte.'; $('fehler').classList.remove('is-hidden'); } return; }
+
+            const namen = [...new Set(saetze.map(s => s.datei))];
+            [...new Set(saetze.filter(s => !GEPRUEFT.test(s.geraet || s.typ)).map(s => s.geraet || s.typ || 'Unbekanntes Gerät'))].forEach(g => hinweise.push(g + ': Dieser Viewer ist nur mit Dateien vom Levelflex FMP55 und Micropilot FMR67 geprüft. Vergleiche Kurven und Werte mit FieldCare oder DeviceCare.'));
+            dateiName = namen[0];
+            if (KURVENBILDER[prinzip(saetze[0])]) kurvenbilderZeigen($('bilder'), prinzip(saetze[0]));
+            $('fileInfo').style.display = 'flex';
+            $('fileName').textContent = namen.join(', ');
+            $('fileSize').textContent = saetze.length + (saetze.length === 1 ? ' Aufzeichnung' : ' Aufzeichnungen');
+            $('dropZone').style.display = 'none';
+            hinweise.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('hinweise').appendChild(p); });
+
+            const text = s => (namen.length > 1 ? s.datei + ', ' : '') + s.i + ': ' + zeitText(s.zeit);
+            const wahl = (feld, erste) => { feld.innerHTML = ''; erste.forEach(t => feld.add(new Option(t, ''))); saetze.forEach((s, i) => feld.add(new Option(text(s), i))); };
+            wahl($('satz'), []);
+            wahl($('vergleich'), ['nichts']);
+            $('hkWahl').hidden = saetze.length < 2;
+            $('hkWahl').style.display = saetze.length < 2 ? 'none' : '';
+            $('abspielen').hidden = saetze.length < 3;
+            $('abspielen').style.display = saetze.length < 3 ? 'none' : '';
+            $('ergebnis').hidden = false;
+            nr = 0;
+            anzeigen();
+        }
+
+        function removeFile() {
+            halt();
+            if (chart) chart.destroy();
+            chart = null; saetze = []; an = {};
+            $('fileInput').value = '';
+            $('hinweise').innerHTML = '';
+            $('ergebnis').hidden = true;
+            $('fileInfo').style.display = 'none';
+            $('fehler').classList.add('is-hidden');
+            $('dropZone').style.display = '';
+        }
+
+        // ============ TEXTE ============
+        const zeitText = t => { const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d:\d\d)/.exec(t); return m ? m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] : 'ohne Zeit'; };
+        const laenge = (x, s) => formatDE(x, s.xEinheit === 'mm' ? 0 : 3) + ' ' + s.xEinheit;
+        const hoehe = (y, s) => formatDE(y, 1) + (s.yEinheit ? ' ' + s.yEinheit : '');
+        const info = (s, k) => s.b.kurven[k.id.replace(/ 2$/, '')] || {};
+        const kurvenName = (s, k) => (info(s, k).name || k.id.replace(/^crv/, '')) + (k.id === 'crvFirstEchoFactor 2' ? ' minus Faktor' : / 2$/.test(k.id) ? ' 2' : '');
+        const markenName = (s, m) => { const b = s.b.marken[m.id] || {}; if (m.id === 'mrkStaticDyn' && prinzip(s) === 'tdr') return { kurz: 'Map-Ende', lang: '' }; return { kurz: MARKEN[m.id] || b.name || m.id.replace(/^mrk/, ''), lang: MARKEN[m.id] ? '' : b.lang || '' }; };
+        const wertText = w => w.text || (w.kommazahl ? formatSig(parseFloat(w.wert), 4) : w.wert) + (w.einheit ? ' ' + w.einheit : '');
+        function aussehen(s, k) {
+            const dunkel = document.documentElement.getAttribute('data-theme') === 'dark' ? 1 : 0;
+            const a = ART[info(s, k).art] || REST[s.kurven.filter(x => !ART[info(s, x).art]).indexOf(k) % REST.length];
+            return { farbe: a[dunkel], strich: a[2] };
+        }
+        // Verglichen wird die Hüllkurve, sonst die erste Kurve
+        const hauptkurve = s => s.kurven.find(k => info(s, k).art === 'EnvelopeCurve') || s.kurven[0];
+        const marke = (s, id) => (s.marken.find(m => m.id === id) || {}).x || 0;
+
+        // ============ BLÄTTERN ============
+        function waehle(i, ausUhr) {
+            if (!ausUhr) halt();
+            nr = Math.max(0, Math.min(saetze.length - 1, i));
+            anzeigen(true);
+        }
+        function spielen() {
+            if (uhr) return halt();
+            $('abspielen').textContent = 'Anhalten';
+            if (nr === saetze.length - 1) waehle(0, true);
+            uhr = setInterval(() => { waehle(nr + 1, true); if (nr === saetze.length - 1) halt(); }, 700);
+        }
+        function halt() { clearInterval(uhr); uhr = null; $('abspielen').textContent = 'Abspielen'; }
+        function sicht(nurMessbereich) {
+            if (!nurMessbereich) return chart.resetZoom('none');
+            const ende = Math.max(marke(saetze[nr], 'mrkEmpty'), marke(saetze[nr], 'mrkLn'));
+            chart.zoomScale('x', { min: Math.max(chart.von, -0.05 * ende), max: Math.min(chart.bis, 1.1 * ende) }, 'none');
+        }
+
+        // ============ DIAGRAMM ============
+        // Je Kurve der Punkt, der dem Zeiger am nächsten liegt
+        Chart.Interaction.modes.kurven = (c, e) => {
+            const pos = Chart.helpers.getRelativePosition(e, c), x = c.scales.x.getValueForPixel(pos.x), aus = [];
+            if (pos.x < c.chartArea.left || pos.x > c.chartArea.right) return aus;
+            c.data.datasets.forEach((d, i) => {
+                const p = d.data;
+                let a = 0, b = p.length - 1;
+                if (b < 0 || x < p[0].x - 0.02 * (chart ? chart.bis - chart.von : 0) || x > p[b].x + 0.02 * (chart ? chart.bis - chart.von : 0)) return;
+                while (b - a > 1) { const m = a + b >> 1; if (p[m].x < x) a = m; else b = m; }
+                const index = x - p[a].x < p[b].x - x ? a : b;
+                aus.push({ element: c.getDatasetMeta(i).data[index], datasetIndex: i, index });
+            });
+            return aus;
+        };
+        // Runde Distanzen, so viele wie Platz haben
+        function achsenMarken(a) {
+            const grob = (a.max - a.min) / Math.max(2, Math.floor(a.width / 60)), e = 10 ** Math.floor(Math.log10(grob)), schritt = [1, 2, 5, 10].find(n => n * e >= grob * 0.999) * e;
+            a.ticks = [];
+            for (let i = Math.ceil(a.min / schritt - 1e-6); i * schritt <= a.max + schritt * 1e-6; i++) a.ticks.push({ value: +(i * schritt).toPrecision(10) });
+        }
+        const farbe = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+        // Marken als senkrechte Linien, Beschriftung darüber in Reihen ohne Überlappung
+        const markenZeichnen = {
+            id: 'marken',
+            afterDatasetsDraw(c) {
+                const { ctx, chartArea: f, scales: { x, y } } = c, reihen = [], s = saetze[nr];
+                ctx.save();
+                ctx.font = '600 12px ' + (farbe('--font-sans') || 'sans-serif');
+                ctx.textAlign = 'center';
+                const sichtbar = [...s.marken].sort((a, b) => a.x - b.x).map(m => {
+                    const px = x.getPixelForValue(m.x);
+                    if (px < f.left - 0.5 || px > f.right + 0.5) return null;
+                    const t = markenName(s, m).kurz, b = ctx.measureText(t).width / 2 + 5, mitte = Math.max(f.left + b, Math.min(f.right - b, px));
+                    let r = 0;
+                    while (r < 4 && reihen[r] > mitte - b) r++;
+                    reihen[r] = mitte + b;
+                    return { px, t, b, mitte, oben: f.top - 8 - r * 16, py: (s.b.marken[m.id] || {}).kind === 'xy' && !keinEcho(s) ? y.getPixelForValue(m.y) : NaN };
+                }).filter(Boolean);
+                ctx.strokeStyle = farbe('--text-secondary');
+                ctx.lineWidth = 1;
+                ctx.setLineDash([3, 3]);
+                sichtbar.forEach(m => { ctx.beginPath(); ctx.moveTo(m.px, m.oben + 3); ctx.lineTo(m.px, f.bottom); ctx.stroke(); });
+                ctx.setLineDash([]);
+                sichtbar.forEach(m => {
+                    ctx.fillStyle = farbe('--bg-default');
+                    ctx.fillRect(m.mitte - m.b + 1, m.oben - 12, 2 * m.b - 2, 15);
+                    ctx.fillStyle = farbe('--text-primary');
+                    ctx.fillText(m.t, m.mitte, m.oben);
+                    if (m.py > f.top && m.py < f.bottom) { ctx.beginPath(); ctx.arc(m.px, m.py, 4.5, 0, 7); ctx.fill(); ctx.strokeStyle = farbe('--bg-default'); ctx.lineWidth = 2; ctx.stroke(); }
+                });
+                const aktiv = c.tooltip && c.tooltip.opacity && c.tooltip.dataPoints && c.tooltip.dataPoints[0];
+                if (aktiv) { ctx.strokeStyle = farbe('--text-primary'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(aktiv.element.x, f.top); ctx.lineTo(aktiv.element.x, f.bottom); ctx.stroke(); }
+                ctx.restore();
+            },
+        };
+
+        function anzeigen(ausschnittBleibt) {
+            const s = saetze[nr], alt = ausschnittBleibt && chart && chart.isZoomedOrPanned() ? { min: chart.scales.x.min, max: chart.scales.x.max } : null;
+            $('hkGeraet').textContent = [s.geraet, s.messstelle].filter(Boolean).join(', ') || 'Gerät ohne Namen';
+            $('hkInfo').textContent = [zeitText(s.zeit), s.serie && 'Seriennummer ' + s.serie, s.typ, s.kommentar].filter(Boolean).join(' | ');
+            $('satz').value = nr;
+            $('zurueck').disabled = nr === 0;
+            $('weiter').disabled = nr === saetze.length - 1;
+
+            const kurven = $('kurven');
+            kurven.innerHTML = '';
+            const beschrieben = s.kurven.some(k => info(s, k).kind);
+            s.kurven.forEach((k, i) => {
+                if (!(k.id in an)) an[k.id] = beschrieben ? !!info(s, k).sofort : i < 4;
+                const b = document.createElement('button'), a = aussehen(s, k);
+                b.type = 'button';
+                b.innerHTML = '<svg viewBox="0 0 26 8" aria-hidden="true"><line x1="0" x2="26" y1="4" y2="4" stroke-width="3"/></svg><span></span>';
+                b.querySelector('line').setAttribute('stroke', a.farbe);
+                b.querySelector('line').setAttribute('stroke-dasharray', a.strich.join(' '));
+                b.lastChild.textContent = kurvenName(s, k);
+                b.setAttribute('aria-pressed', an[k.id]);
+                b.addEventListener('click', () => { an[k.id] = !an[k.id]; anzeigen(true); $('kurven').children[i].focus(); });
+                kurven.appendChild(b);
+            });
+
+            const daten = s.kurven.filter(k => an[k.id]).map(k => ({ label: kurvenName(s, k), data: k.punkte, borderColor: aussehen(s, k).farbe, borderDash: aussehen(s, k).strich }));
+            const v = $('vergleich').value === '' ? null : saetze[+$('vergleich').value];
+            let fremd = '';
+            if (v && v !== s) {
+                if (v.xEinheit !== s.xEinheit || v.yEinheit !== s.yEinheit) fremd = 'Der Vergleich geht nicht: Die beiden Aufzeichnungen haben verschiedene Einheiten.';
+                else daten.push({ label: 'Vergleich ' + kurvenName(v, hauptkurve(v)) + ' ' + zeitText(v.zeit), data: hauptkurve(v).punkte, borderColor: VERGLEICH[document.documentElement.getAttribute('data-theme') === 'dark' ? 1 : 0], borderDash: [] });
+            }
+            [...$('hinweise').querySelectorAll('.vgl')].forEach(e => e.remove());
+            if (fremd) { const p = document.createElement('p'); p.className = 'vgl'; p.textContent = fremd; $('hinweise').appendChild(p); }
+
+            const alle = [...s.kurven, ...(v && !fremd ? [hauptkurve(v)] : [])], schrift = farbe('--text-secondary'), gitter = farbe('--border-default');
+            const von = Math.min(...alle.map(k => k.punkte[0].x)), bis = Math.max(...alle.map(k => k.punkte[k.punkte.length - 1].x));
+            // In dB fallen Map und Bewertungskurve stellenweise weit ab. Die Skala richtet sich deshalb nach den Hüllkurven,
+            // und zwar aller Aufzeichnungen, damit sie beim Blättern nicht springt.
+            const db = s.yEinheit === 'dB' ? saetze.filter(q => q.yEinheit === 'dB').flatMap(q => hauptkurve(q).punkte.map(k => k.y)).filter(y => y !== null) : [];
+            const [unten, oben] = db.length ? [Math.floor(db.reduce((x, y) => Math.min(x, y)) / 10 - 0.5) * 10, Math.ceil(db.reduce((x, y) => Math.max(x, y)) / 10) * 10] : [];
+            if (chart) chart.destroy();
+            const canvas = $('bild').cloneNode(); // neue Fläche, damit sich die Zoom-Handgriffe nicht sammeln
+            $('bild').replaceWith(canvas);
+            chart = new Chart(canvas, {
+                type: 'line',
+                data: { datasets: daten.map(d => ({ borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, pointBackgroundColor: d.borderColor, ...d })) },
+                plugins: [markenZeichnen],
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false, parsing: false, normalized: true, interaction: { mode: 'kurven', intersect: false },
+                    layout: { padding: { top: 84, right: 6 } },
+                    scales: {
+                        x: { type: 'linear', min: von, max: bis, title: { display: true, text: 'Distanz in ' + s.xEinheit, color: schrift }, afterBuildTicks: achsenMarken, ticks: { color: schrift, maxRotation: 0, autoSkip: false, callback: w => formatSig(w, 6) }, grid: { color: gitter } },
+                        y: { min: unten, suggestedMax: oben, title: { display: true, text: 'Amplitude' + (s.yEinheit ? ' in ' + s.yEinheit : ''), color: schrift }, ticks: { color: schrift, callback: w => formatSig(w, 6) }, grid: { color: gitter } },
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { title: c => c.length ? laenge(c[0].parsed.x, s) : '', label: c => ' ' + hoehe(c.parsed.y, s) + '  ' + c.dataset.label } },
+                        zoom: { zoom: { drag: { enabled: true, backgroundColor: farbe('--accent-fg') + '30' }, wheel: { enabled: true, modifierKey: 'ctrl' }, mode: 'x' }, limits: { x: { min: 'original', max: 'original' } } },
+                    },
+                },
+            });
+            chart.von = von; chart.bis = bis;
+            zweiFingerZoom(chart, von, bis);
+            if (alt) chart.zoomScale('x', { min: Math.max(von, alt.min), max: Math.min(bis, alt.max) }, 'none');
+            $('messbereich').style.display = marke(s, 'mrkEmpty') || marke(s, 'mrkLn') ? '' : 'none';
+
+            tabelle($('marken'), ['Marke', 'Distanz', 'Amplitude'], markenZeilen(s));
+            const wichtig = wichtigeWerte(s), hilfe = PRINZIP[prinzip(s)];
+            tabelle($('werte'), ['Wert', 'Anzeige'], wichtig);
+            $('werteTitel').hidden = !wichtig.length;
+            $('lesen').innerHTML = hilfe ? '<div class="hk-titel">' + hilfe.titel + '</div>' + [...befund(s), ...hilfe.text].map(t => '<p>' + t + '</p>').join('') : '';
+            tabelle($('alleWerte'), ['Name', 'Wert'], s.werte.map(w => [[w.name.replace(/([a-z])([A-Z])/g, '$1 $2'), ''], wertText(w)]));
+        }
+        onThemeChanged(() => { if (saetze.length) anzeigen(true); });
+
+        const markenZeilen = s => [...s.marken].sort((a, b) => a.x - b.x).map(m => {
+            const n = markenName(s, m), xy = (s.b.marken[m.id] || {}).kind === 'xy';
+            return [[n.kurz, [n.lang !== n.kurz && n.lang, chart && (m.x > chart.bis || m.x < chart.von) && 'außerhalb der aufgezeichneten Kurve'].filter(Boolean).join(', ')], laenge(m.x, s), !xy ? '' : keinEcho(s) ? 'kein Echo' : hoehe(m.y, s)];
+        });
+        const wichtigeWerte = s => Object.keys(WERTE).map(id => [id, wert(s, id)]).filter(([, w]) => w).map(([id, w]) => {
+            const name = id === 'AbsoluteEopAmplitude_1' && prinzip(s) === 'radar' ? 'Absolute Amplitude Tankboden' : WERTE[id];
+            // Ohne Echo meldet das Gerät genau 0 dB
+            const leer = /Amplitude/.test(id) && w.einheit === 'dB' && parseFloat(w.wert) === 0;
+            return [[name, ''], leer ? 'kein Echo' : id === 'FoundTargets_1' && ECHOS[w.text] || id === 'TargetingMode_1' && (MODUS[w.text] || [])[0] || wertText(w)];
+        });
+        // Was die gezeigte Aufzeichnung beim Micropilot aussagt
+        function befund(s) {
+            if (prinzip(s) !== 'radar') return [];
+            const rel = wert(s, 'RelativeEchoAmplitude_1'), modus = MODUS[(wert(s, 'TargetingMode_1') || {}).text], db = rel && rel.einheit === 'dB' ? parseFloat(rel.wert) : 0;
+            return [
+                keinEcho(s) ? '<strong>In dieser Aufzeichnung hat das Gerät kein Echo gefunden.</strong> Verlass dich bei dieser Kurve nicht auf die Werte für Füllstand und Distanz.'
+                    : db ? '<strong>In dieser Aufzeichnung liegt das Echo ' + formatDE(db, 1) + ' dB über der Bewertungskurve.</strong>' : '',
+                modus ? modus[1] : 'Ob die Map mitzählt, hängt vom Auswertemodus des Geräts ab.',
+                s.kurven.some(k => info(s, k).art === 'Map') ? 'Läuft die Map unten aus dem Bild, ist in diesem Bereich nichts ausgeblendet.' : '',
+            ].filter(Boolean);
+        }
+
+        // Texte aus der Datei nur als Text einsetzen, nie als HTML
+        function tabelle(t, kopf, zeilen) {
+            t.innerHTML = '';
+            const zeile = (ziel, zellen, art) => {
+                const tr = document.createElement('tr');
+                zellen.forEach((z, i) => {
+                    const e = document.createElement(art);
+                    if (i) e.className = 'zahl';
+                    e.textContent = Array.isArray(z) ? z[0] : z;
+                    if (Array.isArray(z) && z[1]) { const k = document.createElement('small'); k.textContent = z[1]; e.appendChild(k); }
+                    tr.appendChild(e);
+                });
+                ziel.appendChild(tr);
+            };
+            zeile(t.createTHead(), kopf, 'th');
+            zeilen.forEach(z => zeile(t.tBodies[0] || t.createTBody(), z, 'td'));
+            t.hidden = !zeilen.length;
+        }
+
+        // ============ SPEICHERN ============
+        const grundname = () => dateiName.replace(/\.[^.]+$/, '') + '_' + saetze[nr].i;
+        const angaben = s => $('mitNamen').checked ? [s.geraet, s.messstelle && 'Messstelle ' + s.messstelle, s.serie && 'Seriennummer ' + s.serie] : [s.geraet];
+
+        function alsPdf() {
+            const s = saetze[nr], pdf = new window.jspdf.jsPDF();
+            // Im PDF immer helle Farben
+            const thema = document.documentElement.getAttribute('data-theme');
+            document.documentElement.setAttribute('data-theme', 'light');
+            anzeigen(true);
+            const w = chart.width, h = chart.height;
+            chart.options.devicePixelRatio = 2;
+            chart.resize(900, 520);
+            const bild = chart.canvas.toDataURL('image/png'), linien = chart.data.datasets.map(d => [d.label, d.borderColor, d.borderDash]), von = chart.scales.x.min, bis = chart.scales.x.max;
+            chart.resize(w, h);
+            document.documentElement.setAttribute('data-theme', thema || 'light');
+            anzeigen(true);
+
+            let y = 16;
+            pdf.setFontSize(16); pdf.setTextColor(15, 27, 45);
+            pdf.text('Hüllkurve', 10, y); y += 7;
+            pdf.setFontSize(10); pdf.setTextColor(80);
+            const kopf = [angaben(s).filter(Boolean).join('  |  '), 'Aufgezeichnet: ' + zeitText(s.zeit) + '  |  Ausschnitt: ' + laenge(von, s) + ' bis ' + laenge(bis, s)];
+            if ($('mitNamen').checked) kopf.push('Datei: ' + s.datei);
+            kopf.filter(Boolean).forEach(t => pdf.splitTextToSize(t, 188).forEach(z => { pdf.text(z, 10, y); y += 5; }));
+            pdf.addImage(bild, 'PNG', 10, y, 190, 190 * 520 / 900);
+            y += 190 * 520 / 900 + 6;
+            pdf.setFontSize(9); pdf.setTextColor(15, 27, 45);
+            let x = 10;
+            linien.forEach(([t, f, strich]) => {
+                const b = pdf.getTextWidth(t) + 16;
+                if (x + b > 200) { x = 10; y += 5; }
+                pdf.setDrawColor(f); pdf.setLineWidth(0.7); pdf.setLineDashPattern(strich.map(n => n / 4), 0);
+                pdf.line(x, y - 1, x + 8, y - 1);
+                pdf.text(t, x + 10, y);
+                x += b;
+            });
+            pdf.setLineDashPattern([], 0);
+            y += 10;
+            const liste = (titel, zeilen) => {
+                if (y > 255) { pdf.addPage(); y = 20; }
+                pdf.setFontSize(12); pdf.text(titel, 10, y); y += 6; pdf.setFontSize(9);
+                zeilen.forEach(z => {
+                    if (y > 275) { pdf.addPage(); y = 20; }
+                    pdf.text(z[0][0] + (z[0][1] ? ' (' + z[0][1] + ')' : ''), 10, y);
+                    pdf.text(z[1], 150, y, { align: 'right' });
+                    if (z[2]) pdf.text(z[2], 190, y, { align: 'right' });
+                    y += 5;
+                });
+                y += 4;
+            };
+            liste('Marken: Distanz und Amplitude', markenZeilen(s));
+            liste('Werte aus dem Gerät', wichtigeWerte(s));
+            pdf.setFontSize(8); pdf.setTextColor(120);
+            pdf.text('Keine Gewähr für die Genauigkeit der Darstellung.', 10, 288);
+            pdf.save($('mitNamen').checked ? grundname() + '.pdf' : 'Huellkurve_' + s.i + '.pdf');
+        }
+
+        // Je Kurve zwei Spalten, weil die Kurven leicht verschobene Distanzen haben
+        function alsCsv() {
+            const s = saetze[nr], sicher = t => '"' + String(t).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"', zahl = n => n === null ? '' : String(+n.toPrecision(7)).replace('.', ',');
+            const kopf = s.kurven.flatMap(k => [sicher(kurvenName(s, k) + ' Distanz (' + s.xEinheit + ')'), sicher(kurvenName(s, k) + (s.yEinheit ? ' (' + s.yEinheit + ')' : ''))]);
+            const n = Math.max(...s.kurven.map(k => k.punkte.length));
+            const zeilen = Array.from({ length: n }, (_, i) => s.kurven.flatMap(k => k.punkte[i] ? [zahl(k.punkte[i].x), zahl(k.punkte[i].y)] : ['', '']).join(';'));
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['\ufeff' + [kopf.join(';'), ...zeilen].join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8;' }));
+            a.download = $('mitNamen').checked ? grundname() + '.csv' : 'Huellkurve_' + s.i + '.csv';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+    </script>
+
+</body>
+</html>

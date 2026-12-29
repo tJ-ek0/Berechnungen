@@ -1,5 +1,36 @@
 # TODO — Stand 12.06.2026 (nach Fix-Runde 2 + UI-Runde + globale Grundlagen)
 
+## 🔲 Offene Punkte (29.12.2026)
+
+Dateien mit echten Messdaten gehören nicht in dieses Repository.
+
+### Wartet auf Beispieldateien
+
+- [x] **Hüllkurven-Viewer, Micropilot:** `.curves`-Datei vom FMR67 geprüft. Offen: andere Baureihen (FMR5x, FMR60B) und ein Bild derselben Kurve aus FieldCare.
+- [ ] **Hüllkurven-Viewer, Prosonic:** `.curves`-Datei prüfen. Dasselbe, dazu die Bewertungskurve (FAC).
+- [ ] **Hüllkurven-Viewer, Levelflex:** Bild derselben Kurve aus FieldCare oder DeviceCare mit dem Viewer vergleichen.
+- [ ] **Hüllkurven-Viewer, ToF Tool:** `.crv`-Datei ansehen und entscheiden, ob sich das Einlesen lohnt.
+- [ ] **CSV-Visualisierung:** Datei vom MultiRecorder prüfen. Die Spalten 5, 6 und 11 sind bisher angenommen.
+
+### Danach
+
+- [x] Behälterzeichnung: Levelflex mit Sondenart, Sperrbereiche und Gerätenamen nach Datenblatt.
+- [x] Checklisten Levelflex, Micropilot FMR51/FMR52 und Prosonic S: Montagemaße, Stutzen, Sensorkabel.
+- [ ] Vibronik: Soliphant für Schüttgut ergänzen (TI00392F), er wertet die Dämpfung aus.
+- [ ] Neue Seite Mikrowellenschranke Soliwave (TI01330F).
+- [ ] Übersicht der Elektronikeinsätze bei Grenzschaltern.
+- [ ] Ausblendung und Echoverfolgung erklären (statisch, dynamisch, Tankhistorie).
+- [ ] Kapazitiv: aktive Ansatzkompensation. Behälterzeichnung: Sensoren FDU9x.
+- [x] Typische Kurvenbilder für Levelflex, Micropilot und Prosonic (`kurvenbilder.js`), Texte nach den Betriebsanleitungen.
+- [ ] Hinweis „nur mit Dateien von … geprüft“ für weitere geprüfte Geräte entfernen (`GEPRUEFT` in `Huellkurven.html`). FMP und FMR6x sind erledigt.
+- [ ] Abstand der Echospitze zur Bewertungskurve in dB anzeigen: beim Micropilot erledigt, beim Prosonic offen.
+
+### Prüfen
+
+- [ ] Neue Seiten auf einem echten Handy testen.
+- [ ] Ex-i-Nachweis von einer befähigten Person prüfen lassen (siehe auch unten).
+- [ ] pH-Steilheit: Bezieht der Messumformer die Steilheit immer auf 25 °C?
+
 ## ✅ Logo, Prüfstand, Messstellen (28.12.2026)
 
 - [x] Logo `icon.svg` (Maulschlüssel mit Messgerät) in Kopfzeile, Browser-Tab, App-Symbol und PDF
