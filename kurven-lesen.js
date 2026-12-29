@@ -77,7 +77,7 @@ function kurvenAufzeichnung(info, punkte, yEinheit) {
         zeit: a('RecTime').slice(0, 19), // Uhrzeit wie aufgezeichnet, ohne Umrechnung
         kurven: kurvenAlle(punkte, 'Curve').flatMap(c => {
             const p1 = c.getAttribute('Points1') || '', p2 = c.getAttribute('Points2') || '', id = c.getAttribute('Id');
-            return [[id, p1 || p2], p1 && p2 && p1 !== p2 ? [id + ' 2', p2] : null].filter(x => x && x[1]).map(([k, p]) => ({ id: k, punkte: kurvenPunkte(p) }));
+            return [[id, p1 || p2], p1 && p2 && p1 !== p2 ? [id + ' 2', p2] : null].filter(x => x && x[1]).map(([k, p]) => ({ id: k, punkte: kurvenPunkte(p) })).filter(k => k.punkte.length);
         }),
         marken: kurvenAlle(info, 'Marker').map(m => ({ id: m.getAttribute('Id'), x: zahl(m, 'XValue'), y: zahl(m, 'YValue') })).filter(m => isFinite(m.x)),
         werte: kurvenAlle(info, 'Parameter').filter(p => p.getAttribute('Quality') === 'Readable').map(p => ({

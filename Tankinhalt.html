@@ -851,7 +851,9 @@
 
             // --- Sperrbereich / Vollabgleich vs. Stutzen und Tankdecke ---
             const maxLevel = hSensor - bdt; // höchster messbarer Füllstand (mm ab Boden)
-            if (maxLevel > totalH_mm + 0.5) {
+            if (maxLevel > totalH_mm + 0.5 && urv <= totalH_mm - 10) {
+                add('ok', 'Sperrbereich passt: Er endet im Stutzen, URV ' + fmtMM(urv) + ' mm liegt unter der Tankdecke (' + fmtMM(totalH_mm) + ' mm).');
+            } else if (maxLevel > totalH_mm + 0.5) {
                 add('warn', 'Sperrbereich endet im Stutzen: max. messbarer Füllstand ' + fmtMM(maxLevel) + ' mm > Tankdecke ' + fmtMM(totalH_mm) + ' mm. 100 % höchstens auf ' + fmtMM(totalH_mm - 10) + ' mm legen, sonst liegt der Messbereich im Stutzen.');
             } else if (urv > maxLevel + 0.5) {
                 add('err', 'URV (' + fmtMM(urv) + ' mm) liegt über dem max. messbaren Füllstand (' + fmtMM(maxLevel) + ' mm = Sensor − Sperrbereich).');

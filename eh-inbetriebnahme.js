@@ -219,7 +219,7 @@ const EH_IBN = [
             ['Schirm des Sensorkabels anschließen', 'Die schwarze Ader ist der Schirm und kommt an die Klemme „BK“. Beim Verlängerungskabel den Schirm verdrillen und auch an „BK“ anschließen. Ist der Schirm unterbrochen, gibt es Funktionsstörungen.', ''],
             ['Sensorkabel richtig verlegen', 'Nicht parallel zu Hochspannungs- oder Starkstromkabeln und nicht nahe an Frequenzumrichtern.', ''],
             ['Verlängerungskabel prüfen', 'Mit Sensorkabel zusammen höchstens 300 m und höchstens 8 Ω je Ader. Die gelbe und die rote Ader brauchen je ein eigenes Schirmgeflecht, ein Folienschirm reicht nicht.', ''],
-            ['Metallische Sensoren erden', 'Bei FDU91F, FDU93, FDU95 und FDU96 den grün-gelben Leiter nach höchstens 30 m an den örtlichen Potenzialausgleich anschließen.', ''],
+            ['Sensoren mit grün-gelbem Leiter erden', 'Bei FDU91F, FDU93, FDU95 und FDU96 sowie FDU83 bis FDU86 diesen Leiter nach höchstens 30 m an den örtlichen Potenzialausgleich anschließen.', ''],
             ['Im Ex-Bereich: Sensor prüfen', 'Sensoren FDU83, FDU84, FDU85 und FDU86 mit ATEX-, FM- oder CSA-Zertifikat dürfen nicht an den FMU90.', ''],
             ['Mehrere Messumformer synchronisieren', 'Nötig, wenn ihre Sensorkabel parallel liegen. Sonst empfängt ein Gerät, während ein anderes sendet. Bis zu 20 Geräte lassen sich über die Klemmen 39 und 40 verbinden.', '']]],
         ['Einstellen', [
