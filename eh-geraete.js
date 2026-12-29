@@ -1,7 +1,7 @@
 // Knöpfe zwischen Fehlercodes, Inbetriebnahme, Einlaufstrecken und Messprinzip.
 // Neues Gerät: eine Zeile ergänzen. null heißt, dort gibt es das Gerät nicht, dann erscheint auch kein Knopf.
 const EH_GERAETE = [
-    // Name, Fehlercodes, Inbetriebnahme, Einlaufstrecken, Messprinzip
+    // Name, Fehlercodes, Inbetriebnahme, Einlaufstrecken, Messprinzip (auch mehrere)
     ['Promag P 300', 'promagP', 'promag', 'promag', 'MID'],
     ['Promag W 400', 'promagW400', null, 'promagW', 'MID'],
     ['Promag W 10', 'promagW10', null, 'promagW', 'MID'],
@@ -10,7 +10,27 @@ const EH_GERAETE = [
     ['t-mass I 300', 'tmass', 'tmass', 'tmass', 'Thermisch'],
     ['Prosonic Flow P 500', 'prosonicP500', 'prosonicflow', 'prosonicP', 'Ultraschall_Durchfluss'],
     ['Prosonic Flow W 400', 'prosonicW400', 'prosonicflow', 'prosonicW', 'Ultraschall_Durchfluss'],
-].map(([name, codes, ibn, einlauf, prinzip]) => ({ name, codes, ibn, einlauf, prinzip }));
+    ['Micropilot FMR60B', 'fmr60b', 'fmr60b', null, 'Radar'],
+    ['Micropilot FMR51/FMR52', 'fmr5x', 'fmr5x', null, 'Radar'],
+    ['Micropilot FMR20', 'fmr20', 'fmr20', null, 'Radar'],
+    ['Levelflex FMP51/FMP52/FMP54', 'fmp5x', 'fmp5x', null, 'Gefuehrtes_Radar'],
+    ['Prosonic M FMU4x', 'fmu4x', 'fmu4x', null, 'Ultraschall_Fuellstand'],
+    ['Prosonic S FMU90', 'fmu90', 'fmu90', null, 'Ultraschall_Fuellstand'],
+    ['Liquicap M FMI51/FMI52', 'fmi5x', 'fmi5x', null, 'Kapazitiv'],
+    ['Gammapilot FMG50', 'fmg50', 'fmg50', null, 'Radiometrie'],
+    ['Silopilot FMM50', 'fmm50', 'fmm50', null, 'Lot'],
+    ['Liquiphant FTL51B', 'ftl51b', 'ftl51b', null, 'Vibronik'],
+    ['Liquipoint T FTW31', 'ftw31', 'ftw31', null, 'Konduktiv'],
+    ['Cerabar PMP71B', 'pmp71b', 'pmp71b', null, 'Druck', 'Hydrostatik'],
+    ['Cerabar PMC71B', 'pmc71b', null, null, 'Druck', 'Hydrostatik'],
+    ['Deltabar PMD75B', 'pmd75b', 'pmd75b', null, 'Druck', 'Hydrostatik'],
+    ['Cerabar M, Deltabar M, Deltapilot M', 'cerabarM', 'cerabarM', null, 'Druck', 'Hydrostatik'],
+    ['iTEMP TMT82', 'tmt82', 'tmt82', null, 'Temperatur'],
+    ['CM44x', 'cm44x', 'cm44x', null, 'pH', 'Leitfaehigkeit', 'Sauerstoff', 'Truebung'],
+    ['Memosens', 'memosens', 'cm44x', null, 'pH', 'Leitfaehigkeit', 'Sauerstoff', 'Truebung'],
+].map(([name, codes, ibn, einlauf, ...prinzip]) => ({ name, codes, ibn, einlauf, prinzip }));
+
+const EH_PRINZIPNAMEN = { Leitfaehigkeit: 'Leitfähigkeit', Truebung: 'Trübung', Hydrostatik: 'Füllstand über Druck' };
 
 const EH_ZIELE = [
     ['ibn', 'Inbetriebnahme', k => 'Inbetriebnahme.html?ibn_geraet=' + k],
@@ -26,11 +46,12 @@ function ehKnoepfe(kasten, seite, key) {
     kasten.className = 'eh-knoepfe';
     kasten.setAttribute('aria-label', 'Mehr zu diesem Gerät');
     kasten.replaceChildren(...EH_ZIELE.filter(([z]) => z !== seite).flatMap(([ziel, titel, adresse]) => {
-        const keys = [...new Set(dabei.map(g => g[ziel]).filter(Boolean))];
+        const keys = [...new Set(dabei.flatMap(g => g[ziel]).filter(Boolean))];
         return keys.map(k => Object.assign(document.createElement('a'), {
             className: 'chain-btn', href: adresse(k),
             // Führt die Auswahl zu mehreren Geräten, steht die Baureihe dabei, zum Beispiel „W 400“
-            textContent: '→ ' + titel + (keys.length > 1 ? ' ' + dabei.find(g => g[ziel] === k).name.split(' ').slice(-2).join(' ') : ''),
+            textContent: '→ ' + (keys.length < 2 ? titel : ziel === 'prinzip' ? 'Prinzip ' + (EH_PRINZIPNAMEN[k] || k)
+                : titel + ' ' + dabei.find(g => g[ziel] === k).name.split(' ').slice(-2).join(' ')),
         }));
     }));
     kasten.hidden = !kasten.children.length;
